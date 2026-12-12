@@ -353,7 +353,7 @@ namespace LLLA.UI
             var right = new List<Action<Container>>();
             if (!string.IsNullOrEmpty(t.Link)) right.Add(p => Button(p, "Wiki", t.Link, () => OpenLink(t.Link)));
             right.Add(p => Button(p, tick == "Done" ? "Undo" : "Done", "Mark done for this reset", () => _onTick(t.Id, tick == "Done" ? null : "Done"), tick == "Done" ? null : Theme.CheckIcon));
-            right.Add(p => Button(p, tick == "Skip" ? "Undo" : "Skip", "Not doing it this reset", () => _onTick(t.Id, tick == "Skip" ? null : "Skip")));
+            right.Add(p => Button(p, tick == "Skip" ? "Track" : "Untrack", tick == "Skip" ? "Track this task again." : "Stop tracking this task until you click Track.", () => _onTick(t.Id, tick == "Skip" ? null : "Skip")));
             if (paired)
             {
                 // Two stacked columns side by side, with the time grid's line pitch (GridRowH + the 3 px Column gap).

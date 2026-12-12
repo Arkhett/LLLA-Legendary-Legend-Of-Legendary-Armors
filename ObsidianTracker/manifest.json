@@ -1,11 +1,11 @@
 ﻿{
   "name": "Legendary Legend of Legendary Armors",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "namespace": "arkhett.obsidiantracker",
   "package": "LLLA.dll",
   "manifest_version": 1,
 
-  "description": "Tracks your path to a legendary armor set (Obsidian, Perfected Envoy, Ardent Glorious, Triumphant Hero's): dailies, timegates, materials, pieces and guides.",
+  "description": "Aims to gather all the information to farm any legendary armor. Tracks materials, pieces, events, achievements, guides etc... The all in one companion to legendary armor!",
   "dependencies": {
     "bh.blishhud": ">=1.3.0"
   },

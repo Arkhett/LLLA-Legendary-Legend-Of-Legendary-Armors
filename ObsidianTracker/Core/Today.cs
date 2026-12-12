@@ -56,8 +56,11 @@ namespace LLLA.Core
         /// <summary>Weekly achievements under the task, open ones first.</summary>
         public List<SubRow> Subs = new List<SubRow>();
 
-        /// <summary>Upper-case label of <see cref="Status"/>.</summary>
-        public string StatusLabel => Today.Label(Status);
+        /// <summary>True when the player untracked the task (counted as not needed).</summary>
+        public bool Untracked;
+
+        /// <summary>Upper-case label of <see cref="Status"/>; "NOT TRACKED" for an untracked task.</summary>
+        public string StatusLabel => Untracked ? "NOT TRACKED" : Today.Label(Status);
     }
 
     /// <summary>The Today tab: daily and weekly tasks with status and next start.</summary>
@@ -91,6 +94,7 @@ namespace LLLA.Core
         {
             var row = new TodayRow { Task = t, Mat = M.ByKey.Get(t.Mat ?? "") };
             (row.Status, row.Detail) = StatusOf(M, t, row.Mat);
+            row.Untracked = M.Ticks.Get(t.Id) == "Skip";
             var a = t.Auto;
             if (a?.Type == "weekly")
                 foreach (var w in M.Weekly.Where(w => Matches(w, a))) row.Subs.Add(new SubRow { Title = w.Name, Progress = w.Progress, Done = w.Done });
@@ -106,7 +110,7 @@ namespace LLLA.Core
         {
             var a = t.Auto ?? new TaskAuto();
             var manual = M.Ticks.Get(t.Id);
-            if (!string.IsNullOrEmpty(manual)) return (manual == "Done" ? TaskStatus.Done : TaskStatus.NotNeeded, "marked " + manual);
+            if (!string.IsNullOrEmpty(manual)) return manual == "Done" ? (TaskStatus.Done, "marked Done") : (TaskStatus.NotNeeded, "");
             if (a.Type == "runestone") return Suffused.RunestoneStatus(M.T2);
             if (a.Type == "tincture") return Suffused.TinctureStatus(M.T2);
             if (m != null && m.Left <= 0 && t.Period == "Daily" && t.Id != "d_conv") return (TaskStatus.NotNeeded, "goal reached");
@@ -198,13 +202,17 @@ namespace LLLA.Core
                 .OrderBy(x => x.Run.IsNow ? 0 : 1).ThenBy(x => x.Run.MinutesToNext)
                 .Take(count).ToList();
 
-        /// <summary>The HUD strip's lines: up to <paramref name="count"/> next timed tasks, then today's done count and the timegate finish date.</summary>
-        public static string StripText(IList<TodayRow> rows, DateTime nowUtc, DateTime? finishUtc, TimeZoneInfo tz, int count = 1)
+        /// <summary>
+        /// The HUD strip's lines: up to <paramref name="count"/> next timed tasks, then (unless <paramref name="today"/> is false)
+        /// today's done count and the timegate finish date.
+        /// </summary>
+        public static string StripText(IList<TodayRow> rows, DateTime nowUtc, DateTime? finishUtc, TimeZoneInfo tz, int count = 1, bool today = true)
         {
             var next = NextTimedList(rows, nowUtc, Math.Max(1, count));
             var lines = next.Count == 0 ? new List<string> { "No timed task left today" }
                 : next.Select(n => n.Task.Task + (n.Run.Name != "" ? " (" + n.Run.Name + ")" : "")
                     + (n.Run.IsNow ? " - NOW" : " in " + Text.InMinutes(n.Run.MinutesToNext))).ToList();
+            if (!today) return string.Join("\n", lines);
             var counted = rows.Where(r => r.Status != TaskStatus.NotNeeded).ToList();
             lines.Add("Today " + counted.Count(r => r.Status == TaskStatus.Done) + "/" + counted.Count + " done"
                 + (finishUtc.HasValue ? " - finish ~" + Time.Local(finishUtc.Value, tz, "dd MMM yyyy") : ""));

@@ -128,7 +128,7 @@ namespace LLLA
             _farmWin.Show(FarmSessions(DateTime.UtcNow), _model);
         }
 
-        /// <summary>The farming session line: running gains and gold per hour, else the last session; Start / Stop button.</summary>
+        /// <summary>The farming session line: running gains and gold per hour, else a note pointing to "Latest farm session"; Start / Stop button.</summary>
         private VendorLine FarmLine(DateTime now)
         {
             var farm = _session.State.Farm;
@@ -137,7 +137,8 @@ namespace LLLA
             return new VendorLine
             {
                 Text = farm.Running ? "Farming " + farm.Measure(_model.Mats, copper, now).Summary()
-                     : last != null ? "Last farming session " + last.Summary() : "Farming session: press Start, farm, then Stop to see what it gave.",
+                     : last != null ? "The farming session only lists armor related materials, and can be seen on \"Latest farm session\"."
+                     : "Farming session: press Start, farm, then Stop to see what it gave.",
                 Tip = "Gains since Start as the API shows them (it lags a few minutes), unopened containers counted. "
                     + "Value: wallet gold change plus the materials gained at buy-order prices.",
                 Button = farm.Running ? "Stop farming" : "Start farming",

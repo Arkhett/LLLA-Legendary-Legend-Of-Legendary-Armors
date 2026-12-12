@@ -40,6 +40,10 @@ namespace LLLA.UI
         public SettingEntry<string> TextColor, Back;
         /// <summary>Text size in points (Settings slider, one of <see cref="Theme.TextSizes"/>).</summary>
         public SettingEntry<int> Size;
+        /// <summary>"What the strip tracks": the Today line (done count and finish date) and the set's overall progress line.</summary>
+        public SettingEntry<bool> Today, Progress;
+        /// <summary>Same place: slot of the piece the strip follows ("" = none), and the tracked materials per set ("set:key,key;...", see <see cref="Core.StripTrack"/>).</summary>
+        public SettingEntry<string> Piece, Items;
 
         /// <summary>"Timing" follows the next task (green = on now, amber = soon); the others are fixed.</summary>
         public static readonly Dictionary<string, Color?> TextColors = new Dictionary<string, Color?>
@@ -71,6 +75,10 @@ namespace LLLA.UI
             Next = hidden.DefineSetting("Next", 1);
             TextColor = hidden.DefineSetting("TextColor", "Timing");
             Back = hidden.DefineSetting("Back", "Black");
+            Today = hidden.DefineSetting("TrackToday", true);
+            Progress = hidden.DefineSetting("TrackProgress", false);
+            Piece = hidden.DefineSetting("TrackPiece", "");
+            Items = hidden.DefineSetting("TrackItems", "");
             // The old Small/Medium/Large/Huge pick ("Size") stays defined only to carry its choice into the point size on first start.
             Size = hidden.DefineSetting("SizePt", Pt(hidden.DefineSetting("Size", StripSize.Small).Value));
         }

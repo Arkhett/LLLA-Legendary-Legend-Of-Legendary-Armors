@@ -28,6 +28,8 @@ namespace LLLA.Core
         public string TicksDay;
         /// <summary>Today task ids with notifications on; kept across resets.</summary>
         public HashSet<string> Notify = new HashSet<string>();
+        /// <summary>Today task ids turned off with Skip; kept across resets until Undo turns the task back on.</summary>
+        public HashSet<string> Skipped = new HashSet<string>();
         /// <summary>Unix ms of the last "Reset timegate progress": the Timegate Plan's pace ignores refreshes before it (0 = never reset).</summary>
         public long TimegateSince;
 
@@ -106,15 +108,29 @@ namespace LLLA.Core
             if (on) Notify.Add(taskId); else Notify.Remove(taskId);
         }
 
-        /// <summary>Ticks that still apply on <paramref name="day"/>; ticks from an earlier day are dropped at reset.</summary>
-        public IDictionary<string, string> TicksFor(string day) =>
-            TicksDay == day ? Ticks : new Dictionary<string, string>();
+        /// <summary>
+        /// Ticks that apply on <paramref name="day"/>: that day's Done ticks (dropped at reset) and "Skip" for every task in
+        /// <see cref="Skipped"/> (kept across resets).
+        /// </summary>
+        public IDictionary<string, string> TicksFor(string day)
+        {
+            var ticks = TicksDay == day ? new Dictionary<string, string>(Ticks) : new Dictionary<string, string>();
+            foreach (var id in Skipped ?? new HashSet<string>()) ticks[id] = "Skip";
+            return ticks;
+        }
 
-        /// <summary>Sets the manual tick ("Done" or "Skip") of a task for <paramref name="day"/>; an empty value clears it. Ticks of another day are dropped.</summary>
+        /// <summary>
+        /// Sets the manual tick of a task: "Done" for <paramref name="day"/> only, "Skip" until cleared; an empty value clears
+        /// both. Done ticks of another day are dropped.
+        /// </summary>
         public void SetTick(string day, string taskId, string value)
         {
             if (TicksDay != day) { Ticks = new Dictionary<string, string>(); TicksDay = day; }
-            if (string.IsNullOrEmpty(value)) Ticks.Remove(taskId); else Ticks[taskId] = value;
+            if (Skipped == null) Skipped = new HashSet<string>();
+            Ticks.Remove(taskId);
+            Skipped.Remove(taskId);
+            if (value == "Skip") Skipped.Add(taskId);
+            else if (!string.IsNullOrEmpty(value)) Ticks[taskId] = value;
         }
 
         /// <summary>

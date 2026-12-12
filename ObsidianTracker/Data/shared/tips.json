@@ -14,5 +14,5 @@
   { "id": "reminders-off", "kind": "tip", "when": "remindersOff",
     "text": "Some tasks have Notification ON, but Event reminders are off in the Settings tab." },
   { "id": "manual-ticks", "kind": "tip", "when": "manualTasks",
-    "text": "{manualCount} task(s) show CHECK: the API can't tell if they are done. Tick them yourself with Done or Skip." }
+    "text": "{manualCount} task(s) show CHECK: the API can't tell if they are done. Tick them yourself with Done or Untrack." }
 ]

@@ -1308,7 +1308,7 @@
    "need_all": "YES in the end - each map's gift is different. Lantern loops are free and unlimited; the vendor is weekly and costs daily-meta items.",
    "where": "See the Map Gifts tab for each map's routes, lantern progress and vendor status.",
    "how": "Do one lantern loop when you have ~30-45 min, and buy from Gharr Leadclaw only with spare currency.",
-   "link": "https://www.tekkitsworkshop.net/",
+   "link": "https://wiki.guildwars2.com/wiki/Gift_of_Skywatch",
    "takes": "~30-45 min per lantern loop (estimate)",
    "auto": {
     "type": "gifts"

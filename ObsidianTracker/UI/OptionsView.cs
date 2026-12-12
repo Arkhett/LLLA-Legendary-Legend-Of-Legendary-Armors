@@ -12,7 +12,7 @@ using LLLA.Core;
 namespace LLLA.UI
 {
     /// <summary>
-    /// The Settings tab: the module's options on one page (armor weight, HUD strip and its look, map banner, event reminders).
+    /// The Settings tab: the module's options on one page (armor weight, HUD strip with its look and what it tracks, map banner, event reminders).
     /// Each option explains itself in a hover tooltip. Each control writes its <see cref="SettingEntry{T}"/> and follows it back,
     /// so Blish HUD's module settings page and a strip drag stay in sync.
     /// </summary>
@@ -64,12 +64,12 @@ namespace LLLA.UI
             new Heading("HUD strip", _w) { Parent = _list };
             Toggle(strip.Show, "Show HUD strip",
                    "Small box on the game screen with the next timed tasks, today's progress and the finish date. Drag it to move it, click it to open the tracker.");
-            Slider("Next tasks shown", "How many upcoming timed tasks the strip lists (1 to " + StripSettings.MaxNext + ").", strip.Next, 1, StripSettings.MaxNext);
             SizeSlider("Text size", "Size of the strip's text. Drag to change it.", strip.Size);
             Pick("Text colour", "Timing: green while the next task is on, amber when it starts soon. The others are fixed colours.",
                  strip.TextColor, StripSettings.TextColors.Keys.ToArray(), s => s);
             Pick("Background", "Colour of the box behind the text.", strip.Back, StripSettings.Backs.Keys.ToArray(), s => s);
             Slider("Background opacity", "0 = no box, only text; 100 = solid.", strip.Opacity, 0, 100);
+            Tracking(strip, set);
 
             new Heading("Guides", _w) { Parent = _list };
             SizeSlider("Text size", "Size of all text in the Guides tab except the titles: grey notes and the notice included. Drag to change it.", guideSize);
@@ -104,6 +104,155 @@ namespace LLLA.UI
             };
             _list.RecalculateLayout();
             _list.VerticalScrollOffset = _scroll;
+        }
+
+        private const string NoPiece = "None";
+        private StripSettings _strip;
+        private SettingEntry<string> _setId;
+        private TrackerModel _model;
+        private Dropdown _piecePick;
+        private FlowPanel _chips, _search, _results;
+        private TextBox _query;
+        private bool _filling;
+
+        /// <summary>
+        /// "What the strip tracks": overall progress, one piece from a dropdown, and materials added with "+" (a search box over
+        /// the set's materials). Pieces and materials come from the shown account data (<see cref="Show"/>).
+        /// </summary>
+        private void Tracking(StripSettings strip, SettingEntry<string> set)
+        {
+            _strip = strip;
+            _setId = set;
+            // A sub-heading of "HUD strip": smaller, no line under it.
+            new Label { Parent = _list, Text = "What the strip tracks", Width = _w, Height = RowH, Font = Theme.BodyFont, TextColor = Theme.Accent, VerticalAlignment = VerticalAlignment.Bottom };
+            Slider("Next tasks shown", "How many upcoming timed tasks the strip lists (1 to " + StripSettings.MaxNext + ").", strip.Next, 1, StripSettings.MaxNext);
+            Toggle(strip.Today, "Today line", "The line with today's done count and the finish date. Off leaves it out.");
+            Toggle(strip.Progress, "Overall progress", "One line with how far the whole set is, as on the History tab.");
+
+            const string pieceTip = "One piece the strip follows: its progress and parts done, or \"crafted\". None leaves it out.";
+            var row = Labeled("Piece", pieceTip);
+            _piecePick = new Dropdown { Parent = row, Width = 240, BasicTooltipText = pieceTip };
+            _piecePick.Items.Add(NoPiece);
+            _piecePick.SelectedItem = NoPiece;
+            _piecePick.ValueChanged += (s, e) =>
+            {
+                if (_filling) return;
+                var v = e.CurrentValue == NoPiece ? "" : e.CurrentValue;
+                if (v != strip.Piece.Value) strip.Piece.Value = v;
+            };
+            Follow(strip.Piece, SelectPiece);
+
+            const string itemTip = "Materials the strip counts, as have / need. Click + and type part of a name to add one (up to 8 per armor); click a name to remove it.";
+            row = Labeled("Materials", itemTip);
+            var add = new StandardButton { Parent = row, Text = "+", Width = 32, BasicTooltipText = "Add a material to the strip." };
+            _chips = new FlowPanel
+            {
+                Parent = _list, Width = _w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.LeftToRight,
+                ControlPadding = new Vector2(8, 4), OuterControlPadding = new Vector2(LabelW + 12, 0),
+            };
+            _search = new FlowPanel
+            {
+                Parent = _list, Width = _w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.SingleTopToBottom,
+                ControlPadding = new Vector2(0, 4), OuterControlPadding = new Vector2(LabelW + 12, 0), Visible = false,
+            };
+            _query = new TextBox { Parent = _search, Width = 300, PlaceholderText = "Type a material name", BasicTooltipText = "Enter adds the first match." };
+            _results = new FlowPanel
+            {
+                Parent = _search, Width = _w - LabelW - 24, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.LeftToRight, ControlPadding = new Vector2(8, 4),
+            };
+            add.Click += (s, e) =>
+            {
+                _search.Visible = !_search.Visible;
+                add.Text = _search.Visible ? "-" : "+";
+                _query.Text = "";
+                if (_search.Visible) { Results(); _query.Focused = true; }
+                _list.RecalculateLayout();
+            };
+            _query.TextChanged += (s, e) => Results();
+            _query.EnterPressed += (s, e) => { var first = Matches().FirstOrDefault(); if (first != null) AddItem(first.Key); };
+            Follow(strip.Items, () => { Chips(); if (_search.Visible) Results(); });
+            Chips();
+        }
+
+        /// <summary>Takes the shown model: fills the piece dropdown with its pieces and names the tracked materials.</summary>
+        public void Show(TrackerModel model)
+        {
+            _model = model;
+            if (_piecePick == null) return;
+            _filling = true;
+            _piecePick.Items.Clear();
+            _piecePick.Items.Add(NoPiece);
+            foreach (var p in model.Req.Pieces.OrderBy(p => p.Order)) _piecePick.Items.Add(p.Slot);
+            _filling = false;
+            SelectPiece();
+            Chips();
+            if (_search.Visible) Results();
+        }
+
+        private void SelectPiece()
+        {
+            var v = _strip.Piece.Value;
+            _filling = true;
+            _piecePick.SelectedItem = !string.IsNullOrEmpty(v) && _piecePick.Items.Contains(v) ? v : NoPiece;
+            _filling = false;
+        }
+
+        private List<string> TrackedKeys() => StripTrack.Keys(_strip.Items.Value, _setId.Value);
+
+        private void AddItem(string key)
+        {
+            var keys = TrackedKeys();
+            if (keys.Contains(key) || keys.Count >= StripTrack.MaxItems) return;
+            keys.Add(key);
+            _query.Text = "";
+            _strip.Items.Value = StripTrack.WithKeys(_strip.Items.Value, _setId.Value, keys);
+        }
+
+        /// <summary>Search matches that are not tracked yet.</summary>
+        private List<MaterialRow> Matches()
+        {
+            var keys = TrackedKeys();
+            return StripTrack.Search(_model, _query.Text, 12).Where(m => !keys.Contains(m.Key)).ToList();
+        }
+
+        /// <summary>The tracked materials as buttons; a click removes one.</summary>
+        private void Chips()
+        {
+            _chips.ClearChildren();
+            var keys = TrackedKeys();
+            if (keys.Count == 0)
+                new Label { Parent = _chips, Text = "None yet: click + to add one.", AutoSizeWidth = true, Height = 26, TextColor = Theme.Muted, Font = Theme.BodyFont };
+            foreach (var k in keys)
+            {
+                var key = k;
+                var name = _model != null && _model.ByKey.TryGetValue(key, out var m) ? m.Name : key;
+                var chip = new StandardButton { Parent = _chips, Text = name + "  x", Width = (int)Theme.BodyFont.MeasureString(name + "  x").Width + 30, BasicTooltipText = "Remove " + name + " from the strip." };
+                chip.Click += (s, e) => _strip.Items.Value = StripTrack.WithKeys(_strip.Items.Value, _setId.Value, TrackedKeys().Where(x => x != key));
+            }
+            _list.RecalculateLayout();
+        }
+
+        /// <summary>The search results as buttons; a click adds one.</summary>
+        private void Results()
+        {
+            _results.ClearChildren();
+            string note = null;
+            if (_model == null) note = "The materials show once the account data is read.";
+            else if (TrackedKeys().Count >= StripTrack.MaxItems) note = "The strip already tracks " + StripTrack.MaxItems + " materials: remove one first.";
+            else if (_query.Text.Trim() == "") note = "Type part of a name, e.g. clover.";
+            else
+            {
+                var found = Matches();
+                if (found.Count == 0) note = "No material of this armor matches.";
+                foreach (var m in found)
+                {
+                    var key = m.Key;
+                    var b = new StandardButton { Parent = _results, Text = m.Name, Width = (int)Theme.BodyFont.MeasureString(m.Name).Width + 30, BasicTooltipText = "Add " + m.Name + " to the strip." };
+                    b.Click += (s, e) => AddItem(key);
+                }
+            }
+            if (note != null) new Label { Parent = _results, Text = note, AutoSizeWidth = true, Height = 26, TextColor = Theme.Muted, Font = Theme.BodyFont };
+            _list.RecalculateLayout();
         }
 
         /// <summary>The API problems at the top of the tab in red, with a heading; none hides the block.</summary>

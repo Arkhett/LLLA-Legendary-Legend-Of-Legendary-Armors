@@ -27,7 +27,7 @@ Formerly **Obsidian Armor Tracker**: it updates in place, keeps your settings an
 
 ## Tabs
 
-- **Today**: daily and weekly tasks with countdowns, waypoints and Done / Skip ticks that clear at reset.
+- **Today**: daily and weekly tasks with countdowns, waypoints and Done ticks that clear at reset, and Untrack to set a task aside until you track it again.
 - **Timegate Plan**: your finish date at the current pace, days left per time-gated material, and the unlocks you need.
 - **Materials**: have / need for every material, trading post prices and the gold still needed.
 - **Craft & Forge**: the recipe tree per piece, and a step-by-step buy, craft and forge list with the cheapest route.
@@ -75,8 +75,6 @@ Needs the .NET SDK 8 or later. Writes `ObsidianTracker.bhm` to `ObsidianTracker\
 Data checked against the [Guild Wars 2 Wiki](https://wiki.guildwars2.com) (text under GNU FDL 1.3). The Guides tab summarises and links these guides in its own words, with nothing copied: [GuildJen](https://guildjen.com), [Snow Crows](https://snowcrows.com), [Hardstuck](https://hardstuck.gg), [MetaBattle](https://metabattle.com), [RTI guides](https://rtiguides.github.io), [Fast Farming Community](https://fast.farming-community.eu), [GW2 Lunchbox](https://www.gw2lunchbox.com), [PEU Research Center](https://peuresearchcenter.com) and [gw2efficiency](https://gw2efficiency.com).
 
 Maps use official Guild Wars 2 tiles with our own markers; diagrams are our own; item icons come from the official API.
-
-This module has been created using claude, investing lots of time, research, and user feedback. 
 
 ## License
 

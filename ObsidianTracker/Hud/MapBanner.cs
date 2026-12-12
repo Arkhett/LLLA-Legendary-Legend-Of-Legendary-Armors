@@ -1,6 +1,7 @@
 // Map banner and HUD strip: the arrival banner on a map change and the strip's text and drag handling.
 // Part of the module class.
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
@@ -30,6 +31,8 @@ namespace LLLA
         private HudStrip _strip;
         // Timegate finish estimate of the shown model, for the HUD strip; null without enough history.
         private DateTime? _finishUtc;
+        // Piece rows of the shown model, for the strip's progress and piece lines; set with each shown model.
+        private List<PieceRow> _stripPieces;
 
         /// <summary>Once a second: the HUD strip's text, shown in game with the world map closed, with a model and while the setting is on.</summary>
         private void TickStrip(DateTime now)
@@ -44,7 +47,10 @@ namespace LLLA
             var color = fixedColor ?? (next == null ? Theme.Text : Theme.Of(Look.TimingOf(new[] { next.Value.Run })));
             var back = (StripSettings.Backs.TryGetValue(c.Back.Value, out var b) ? b : Microsoft.Xna.Framework.Color.Black) * (MathHelper.Clamp(c.Opacity.Value, 0, 100) / 100f);
             var count = MathHelper.Clamp(c.Next.Value, 1, StripSettings.MaxNext);
-            _strip.SetText(Today.StripText(_today.Rows, now, _finishUtc, _model.Tz, count), color, back, Theme.Font(Theme.SizeOf(c.Size.Value)));
+            var text = Today.StripText(_today.Rows, now, _finishUtc, _model.Tz, count, c.Today.Value);
+            var extra = StripTrack.Lines(_model, _stripPieces, c.Progress.Value, c.Piece.Value, StripTrack.Keys(c.Items.Value, _model.Req.Set.Id));
+            if (extra.Count > 0) text += "\n" + string.Join("\n", extra);
+            _strip.SetText(text, color, back, Theme.Font(Theme.SizeOf(c.Size.Value)));
         }
 
         /// <summary>Strip clicked: opens the window.</summary>
