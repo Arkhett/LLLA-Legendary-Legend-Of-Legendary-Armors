@@ -37,13 +37,24 @@ namespace LLLA
             if (_modelFacts == null || _model == null) return;
             if (!_showTips.Value) { _today.SetTips(new List<Tip>()); return; }
             var f = _modelFacts.Copy();
-            Tips.AddResets(f, _today.Rows, now);
+            Tips.AddResets(f, _today.Rows, now, _weeklyNotices.Value);
             if (!_reminders.Value && _session.State?.Notify != null && _session.State.Notify.Count > 0) f.Set("remindersOff");
             var check = _today.Rows.Count(r => r.Status == Core.TaskStatus.Check);
             if (check > 0) f.Set("manualTasks", ("manualCount", check.ToString()));
             var until = _session.State?.ExtractorUntil(now);
             if (until.HasValue) f.Set("extractorUp", ("until", Time.Local(until.Value, _model.Tz, "HH:mm")));
             _today.SetTips(Tips.Pick(_tips, f, new string[0]));
+        }
+
+        /// <summary>Once a second: the on-screen weekly notice, at most once per UTC day, only in game and with "Weekly notices" on.</summary>
+        private void TickWeekly(DateTime now)
+        {
+            if (!_weeklyNotices.Value || _model == null || _weeklyShown.Value == Time.UtcDay(now)) return;
+            if (!GameService.GameIntegration.Gw2Instance.IsInGame) return;
+            var text = Tips.WeeklyNotice(_today.Rows, now);
+            if (text == null) return;
+            _weeklyShown.Value = Time.UtcDay(now);
+            ScreenNotification.ShowNotification(text, ScreenNotification.NotificationType.Info, null, 8);
         }
 
         /// <summary>Done/Skip pressed: store the tick and redraw from the current model, no API call.</summary>

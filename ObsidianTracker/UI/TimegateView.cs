@@ -51,7 +51,7 @@ namespace LLLA.UI
 
             Ui.Title(_root, "Time-gated materials", _w);
             // icon | Resource | Have / need | Your pace/day | Max/day | Days (you) | Days (max) | Limit
-            var cols = Ui.Columns(_w - 16 - ItemUi.IconSize - Ui.ColGap, 22, 16, 12, 8, 10, 10);
+            var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - Ui.ColGap, 22, 16, 12, 8, 10, 10);
             TableHead.Add(_root, _w, cols, new[] { "Resource", "Have / need", "Your pace / day", "Max / day", "Days (you)", "Days (max)", "Limit" });
             foreach (var r in plan.Rows)
             {
@@ -136,7 +136,7 @@ namespace LLLA.UI
             if (string.IsNullOrEmpty(wiki)) return;
             var w = new StandardButton { Parent = box, Text = "Wiki", Width = ItemUi.BtnW, BasicTooltipText = "Searches the wiki for \"" + wiki + "\" in your browser" };
             w.Click += (s, e) => TodayView.OpenLink("https://wiki.guildwars2.com/index.php?search=" + System.Uri.EscapeDataString(wiki));
-            if (!ItemUi.HasGuide(guideKey)) return;
+            if (!ItemUi.ShowGuide(guideKey)) return;
             var g = new StandardButton { Parent = box, Text = "Guide", Width = ItemUi.BtnW, BasicTooltipText = "Opens the guide for " + what + " in the Guides tab" };
             g.Click += (s, e) => ItemUi.OpenGuide(guideKey);
         }

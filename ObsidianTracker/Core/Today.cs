@@ -105,7 +105,7 @@ namespace LLLA.Core
         /// <summary>True when the category of weekly achievement <paramref name="w"/> contains a match text of <paramref name="a"/>.</summary>
         private static bool Matches(AchRow w, TaskAuto a) => a.Match.Any(s => Text.Lower(w.Category).Contains(s));
 
-        /// <summary>Order: manual tick, goal reached, then what the API shows for the task type.</summary>
+        /// <summary>Order: manual tick, tier 2 rows, nothing left to craft, goal reached, then what the API shows for the task type.</summary>
         public static (TaskStatus, string) StatusOf(TrackerModel M, TodayTask t, MaterialRow m)
         {
             var a = t.Auto ?? new TaskAuto();
@@ -113,6 +113,7 @@ namespace LLLA.Core
             if (!string.IsNullOrEmpty(manual)) return manual == "Done" ? (TaskStatus.Done, "marked Done") : (TaskStatus.NotNeeded, "");
             if (a.Type == "runestone") return Suffused.RunestoneStatus(M.T2);
             if (a.Type == "tincture") return Suffused.TinctureStatus(M.T2);
+            if (M.NothingToCraft) return (TaskStatus.NotNeeded, "nothing left to craft");
             if (m != null && m.Left <= 0 && t.Period == "Daily" && t.Id != "d_conv") return (TaskStatus.NotNeeded, "goal reached");
             bool? chest = null;
             if (!string.IsNullOrEmpty(a.Mapchest)) chest = M.Acc.MapChests.Any(c => c.StartsWith(a.Mapchest, StringComparison.Ordinal));
@@ -204,19 +205,31 @@ namespace LLLA.Core
 
         /// <summary>
         /// The HUD strip's lines: up to <paramref name="count"/> next timed tasks, then (unless <paramref name="today"/> is false)
-        /// today's done count and the timegate finish date.
+        /// today's done count and the timegate finish date; with <paramref name="weekly"/>, the weekly line while
+        /// <see cref="WeeklyLine"/> gives one.
         /// </summary>
-        public static string StripText(IList<TodayRow> rows, DateTime nowUtc, DateTime? finishUtc, TimeZoneInfo tz, int count = 1, bool today = true)
+        public static string StripText(IList<TodayRow> rows, DateTime nowUtc, DateTime? finishUtc, TimeZoneInfo tz, int count = 1, bool today = true, bool weekly = false)
         {
             var next = NextTimedList(rows, nowUtc, Math.Max(1, count));
             var lines = next.Count == 0 ? new List<string> { "No timed task left today" }
                 : next.Select(n => n.Task.Task + (n.Run.Name != "" ? " (" + n.Run.Name + ")" : "")
                     + (n.Run.IsNow ? " - NOW" : " in " + Text.InMinutes(n.Run.MinutesToNext))).ToList();
+            var week = weekly ? WeeklyLine(rows, nowUtc) : null;
+            if (week != null) lines.Add(week);
             if (!today) return string.Join("\n", lines);
             var counted = rows.Where(r => r.Status != TaskStatus.NotNeeded).ToList();
             lines.Add("Today " + counted.Count(r => r.Status == TaskStatus.Done) + "/" + counted.Count + " done"
                 + (finishUtc.HasValue ? " - finish ~" + Time.Local(finishUtc.Value, tz, "dd MMM yyyy") : ""));
             return string.Join("\n", lines);
+        }
+
+        /// <summary>"Weekly x/y done, reset in ..." while weekly tasks are open in the last <see cref="Tips.WeeklyHours"/> before the weekly reset; else null.</summary>
+        public static string WeeklyLine(IList<TodayRow> rows, DateTime nowUtc)
+        {
+            if (Tips.WeeklyOpen(rows).Count == 0 || !Tips.WeeklyWindow(nowUtc)) return null;
+            var counted = rows.Where(r => r.Task.Period == "Weekly" && r.Status != TaskStatus.NotNeeded && !r.Untracked).ToList();
+            return "Weekly " + counted.Count(r => r.Status == TaskStatus.Done) + "/" + counted.Count + " done, reset in "
+                + Text.Until((Time.NextWeeklyReset(nowUtc) - nowUtc).TotalMilliseconds);
         }
     }
 }

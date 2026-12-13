@@ -101,6 +101,19 @@ namespace LLLA.Core
         public double? FullGold, LeftGold;
     }
 
+    /// <summary>One line of the shopping list: a tradable material, how many to buy, the price of one (current price mode) and the gold for all.</summary>
+    public class ShopRow
+    {
+        /// <summary>The material row.</summary>
+        public MaterialRow Mat;
+        /// <summary>Amount still to buy.</summary>
+        public long Count;
+        /// <summary>Price of one in copper; null when unpriced.</summary>
+        public long? Unit;
+        /// <summary>Gold to buy them all.</summary>
+        public double Gold;
+    }
+
     /// <summary>One piece with its parts and progress.</summary>
     public class PieceRow
     {
@@ -285,10 +298,10 @@ namespace LLLA.Core
 
         /// <summary>
         /// One row per piece's Arcanum collection; with "farm only this piece" (<see cref="TrackerModel.OnlyPiece"/>) that piece's alone.
-        /// Omitted pieces and pieces with no Arcanum slot (sets without Arcanum collections) get no row.
+        /// Crafted and omitted pieces and pieces with no Arcanum slot (sets without Arcanum collections) get no row.
         /// </summary>
         public static List<ArcanumRow> Arcanum(TrackerModel M) => M.Req.Pieces
-            .Where(p => (M.OnlyPiece == null || p.Slot == M.OnlyPiece) && !M.Omitted.Contains(p.Slot ?? "") && M.Req.ArcanumSlots.ContainsKey(p.Slot ?? "")).Select(p =>
+            .Where(p => (M.OnlyPiece == null || p.Slot == M.OnlyPiece) && !M.Crafted.Contains(p.Slot ?? "") && !M.Omitted.Contains(p.Slot ?? "") && M.Req.ArcanumSlots.ContainsKey(p.Slot ?? "")).Select(p =>
         {
             var s = M.Req.ArcanumSlots[p.Slot];
             var a = M.GiftAch.Get(Text.Lower(s.Collection));
@@ -330,6 +343,24 @@ namespace LLLA.Core
                 o.FarmLeft = o.Parts.Count(x => x.Pct < 1 && !x.Tradable);
                 return o;
             }).OrderBy(o => o.Piece.Order).ToList();
+        }
+
+        /// <summary>
+        /// The Pieces tab's shopping list: every tradable material the counted pieces still lack (omitted pieces left out; with
+        /// "Farm only this piece", that piece alone), one row per material, dearest first. The totals add up to the tab's "Gold still to buy".
+        /// </summary>
+        public static List<ShopRow> Shopping(TrackerModel M)
+        {
+            var pieces = Pieces(M).Where(p => !p.Omitted && !p.Crafted).ToList();
+            var only = pieces.FirstOrDefault(p => p.Piece.Slot == M.OnlyPiece);
+            if (only != null) pieces = new List<PieceRow> { only };
+            return pieces.SelectMany(p => p.Parts).Where(x => x.Tradable && x.Need > x.Have).GroupBy(x => x.Key)
+                .Select(g =>
+                {
+                    var m = M.ByKey[g.Key];
+                    return new ShopRow { Mat = m, Count = g.Sum(x => x.Need - x.Have), Unit = m.Buy, Gold = g.Sum(x => x.LeftGold ?? 0) };
+                })
+                .OrderByDescending(r => r.Gold).ThenBy(r => r.Mat.Name).ToList();
         }
 
         // ------------------------------------------------------------ map gifts ----
@@ -413,10 +444,11 @@ namespace LLLA.Core
                 WalletGold = Text.Gold(M.Acc.Wallet.Get(1)),
                 SotoUnspent = soto != null ? soto.Earned - soto.Spent : (int?)null,
                 CraftLevel = craft,
-                QuickWins = M.Ach.Where(a => !a.Done).Take(5).ToList()
+                QuickWins = M.NothingToCraft ? new List<AchRow>() : M.Ach.Where(a => !a.Done).Take(5).ToList()
             };
             foreach (var x in M.Req.OneTime)
             {
+                if (M.NothingToCraft) break;
                 if (x.Auto == "astral" && M.AstralWardTrained >= 5) continue;
                 if (x.Auto == "craft" && craft >= 500) continue;
                 o.OneTimeOpen.Add(x.Task);

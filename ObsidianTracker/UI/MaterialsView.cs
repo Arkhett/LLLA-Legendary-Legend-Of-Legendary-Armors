@@ -46,7 +46,10 @@ namespace LLLA.UI
         }
 
         /// <summary>Redraws the filter state, the summary badges and the material rows for the current group and sort.</summary>
-        private void Redraw()
+        private void Redraw() { using (SetSwap.Look(_model)) DrawInLook(); }
+
+        // Redraw's body, in the shown armor's look.
+        private void DrawInLook()
         {
             // The Buy button stays clickable (its second click switches the price) and shows brackets while it filters.
             foreach (var b in _filters)
@@ -84,7 +87,7 @@ namespace LLLA.UI
             // icon | Material | Have / need | Left | Pending | Buy order / sell (each) | Gold to finish | Group + TP Wiki Guide
             // The Group pill and the buttons share one cell with a thin gap; the pill gets the width of the longest group name so it is never cut.
             ItemUi.TailWidths(out var groupW, out var tailW);
-            var cols = Ui.Columns(_w - 16 - ItemUi.IconSize - tailW - 2 * Ui.ColGap, 25, 19, 9, 9, 23);
+            var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - tailW - 2 * Ui.ColGap, 25, 19, 9, 9, 23);
             TableHead.Add(_list, _w, cols, new[] { "Material", "Have / need", "Left", "Pending", "Buy order / sell (each)", "Gold to finish" }, tailW, "Group");
             foreach (var m in mats)
             {

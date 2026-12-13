@@ -1,6 +1,7 @@
 {
   "id": "ardent",
   "name": "Ardent Glorious Armor",
+  "short": "PvP",
   "piece_word": "Ardent Glorious",
   "features": [ "api_today", "variants" ],
   "variants_label": "Variant skins",

@@ -96,6 +96,10 @@ namespace LLLA.Core
         public bool ShowSuffused = true;
         /// <summary>Built from the saved account read (<see cref="SavedAccount"/>) while the API is read again: the Today tab waits for live data.</summary>
         public bool Saved;
+        /// <summary>"Farm more than one legendary armor": the second armor's model from the same read, built from what this one leaves; null otherwise.</summary>
+        public TrackerModel Second;
+        /// <summary>This is the second armor's model (another model's <see cref="Second"/>): its pieces get no Farm first or Omit ticks.</summary>
+        public bool IsSecond;
         /// <summary>Slot of the "farm first" piece: it takes materials before the others. Null or unknown = craft order; ignored with <see cref="SinglePiece"/>. Set like <see cref="ShowSuffused"/>.</summary>
         public string FirstPiece;
         /// <summary>The "Farm a single piece" setting: the Pieces tab shows its "Farm only this piece" tick. Set like <see cref="ShowSuffused"/>.</summary>
@@ -104,6 +108,8 @@ namespace LLLA.Core
         public string OnlyPiece;
         /// <summary>Slots ticked "Omit this piece": left out of every need, progress, collection and tip, as if crafted. Set like <see cref="ShowSuffused"/>.</summary>
         public HashSet<string> Omitted = new HashSet<string>();
+        /// <summary>True when every piece is crafted or omitted: this weight has nothing left to farm.</summary>
+        public bool NothingToCraft => Req.Pieces.All(p => Crafted.Contains(p.Slot) || Omitted.Contains(p.Slot));
         /// <summary>This weight's day snapshots, newest first; the first is today's (this update).</summary>
         public List<DaySnapshot> Days = new List<DaySnapshot>();
     }
@@ -183,6 +189,8 @@ namespace LLLA.Core
                 M.Mats.Add(row);
                 M.ByKey[m.Key] = row;
             }
+            // every piece crafted or omitted: the set-wide materials drop to 0 as well
+            if (M.NothingToCraft) Focus(M, null);
 
             // since-reset baseline and history
             M.Snapshot = Snapshot(acc, req);
@@ -220,7 +228,7 @@ namespace LLLA.Core
         /// <summary>
         /// "Farm a single piece": every recipe material's need, left, % and gold become those of piece <paramref name="slot"/> alone,
         /// so all tabs and the HUD strip follow that piece. Null, unknown, crafted or omitted = the whole set again.
-        /// Also applies <see cref="TrackerModel.Omitted"/> to the set need. Safe to call again on the same model (UI thread).
+        /// Also applies <see cref="TrackerModel.Omitted"/> to the set need, and drops the set-wide materials to 0 once nothing is left to craft. Safe to call again on the same model (UI thread).
         /// </summary>
         public static void Focus(TrackerModel M, string slot)
         {
@@ -228,11 +236,17 @@ namespace LLLA.Core
             M.OnlyPiece = only?.Slot;
             var setNeed = Needs(M.Req, M.Crafted, M.Omitted, M.CollectionDone, null, out var bomKeys);
             var need = only == null ? setNeed : Needs(M.Req, M.Crafted, M.Omitted, M.CollectionDone, only, out _);
+            var none = M.NothingToCraft;
             foreach (var row in M.Mats)
             {
-                if (!bomKeys.Contains(row.Def.Key)) continue;
-                row.SetNeed = setNeed.Get(row.Def.Key);
-                row.Need = row.Def.Need = need.Get(row.Def.Key);
+                if (bomKeys.Contains(row.Def.Key))
+                {
+                    row.SetNeed = setNeed.Get(row.Def.Key);
+                    row.Need = row.Def.Need = need.Get(row.Def.Key);
+                }
+                else if (row.Def.Need == 0) continue;
+                // A set-wide material (outside the piece recipes) keeps its data amount until no piece is left to craft.
+                else row.Need = row.SetNeed = none ? 0 : row.Def.Need;
                 row.Left = Math.Max(0, row.Need - row.Have);
                 row.Pct = row.Need != 0 ? Math.Min(1, (double)row.Have / row.Need) : 1;
                 row.GoldLeft = row.Buy.HasValue && row.Buy != 0 && row.Left != 0 ? Text.Gold(row.Left * row.Buy.Value) : 0;
@@ -259,6 +273,40 @@ namespace LLLA.Core
             if (!collectionDone.Contains(p.Slot))
                 parts.AddRange(req.UnlockCommon.Concat(req.ArcanumSlots.TryGetValue(p.Slot ?? "", out var s) ? s.Parts : new List<BomPart>()));
             return parts;
+        }
+
+        /// <summary>
+        /// Two armors farmed at once: a copy of <paramref name="acc"/> without what the first armor's model <paramref name="first"/> takes
+        /// (for each material, the held amount up to its need). The second armor is built from this copy, so materials go to the first
+        /// armor first. The main item or currency gives first, then the further holdings (<see cref="Material.Plus"/>) in their order.
+        /// </summary>
+        public static AccountData Reserve(AccountData acc, TrackerModel first)
+        {
+            var left = new AccountData
+            {
+                Wallet = new Dictionary<int, long>(acc.Wallet), Items = new Dictionary<int, long>(acc.Items), Where = acc.Where, Crafting = acc.Crafting,
+                Masteries = acc.Masteries, MasteryTotals = acc.MasteryTotals, ArmoryIds = acc.ArmoryIds, MapChests = acc.MapChests, Skins = acc.Skins, Pvp = acc.Pvp,
+            };
+            // Takes up to "want" units from one holding worth "mult" units each; returns the units still wanted.
+            long Take(Dictionary<int, long> from, int id, long mult, long want)
+            {
+                if (want <= 0 || !from.TryGetValue(id, out var held) || held <= 0) return want;
+                var n = Math.Min(held, (want + mult - 1) / mult);
+                from[id] = held - n;
+                return Math.Max(0, want - n * mult);
+            }
+            Dictionary<int, long> Of(string kind) => kind == "wallet" ? left.Wallet : left.Items;
+            foreach (var row in first.Mats)
+            {
+                var want = Math.Min(row.Have, row.Need);
+                var m = row.Def;
+                if (m.Kind == "name")
+                    foreach (var id in left.Items.Keys.ToList().Where(id => first.Cat.Items.TryGetValue(id, out var i) && Text.Lower(i.Name) == Text.Lower(m.Name)))
+                        want = Take(left.Items, id, 1, want);
+                else if (m.Kind == "wallet" || m.Kind == "item") want = Take(Of(m.Kind), m.Id, 1, want);
+                foreach (var p in m.Plus ?? new List<MaterialPlus>()) want = Take(Of(p.Kind), p.Id, Math.Max(1, p.Mult), want);
+            }
+            return left;
         }
 
         /// <summary>How many the account has: a currency, an item id, or (kind "name") every item with that name.</summary>

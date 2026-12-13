@@ -26,8 +26,9 @@ namespace LLLA.UI
 
         /// <summary>Builds the Settings tab in <paramref name="parent"/>; each argument is the setting its control edits.</summary>
         public OptionsView(Panel parent, SettingEntry<string> set, IList<SetDef> sets, SettingEntry<ArmorWeight> weight, SettingEntry<bool> suffused, SettingEntry<bool> singlePiece, StripSettings strip,
-                           SettingEntry<bool> banner, SettingEntry<int> bannerSeconds, SettingEntry<bool> reminders, SettingEntry<bool> showTips,
-                           SettingEntry<int> guideSize, SettingEntry<string> colors, SettingEntry<int> shardSilver)
+                           SettingEntry<bool> banner, SettingEntry<int> bannerSeconds, SettingEntry<bool> reminders, SettingEntry<bool> weeklyNotices, SettingEntry<bool> showTips,
+                           SettingEntry<int> guideSize, SettingEntry<string> colors, SettingEntry<int> shardSilver,
+                           SettingEntry<bool> multiSet, SettingEntry<string> secondSet, SettingEntry<ArmorWeight> secondWeight)
         {
             _w = parent.Width - 30;
             _list = new FlowPanel
@@ -47,6 +48,13 @@ namespace LLLA.UI
             Pick("Legendary armor", "The armor set the whole module follows: tabs, guides and colours. Each set keeps its own progress.",
                  set, sets.Select(d => d.Name).ToArray(), n => sets.FirstOrDefault(d => d.Name == n)?.Id ?? set.Value,
                  id => sets.FirstOrDefault(d => d.Id == id)?.Name ?? id);
+            Toggle(multiSet, "Farm more than one legendary armor at the same time",
+                   "Adds a second armor (another set, or this one in another weight). Materials are prioritized towards the first armor: "
+                   + "the second counts only what the first one leaves. Timegate Plan, Materials, Craft & Forge, Pieces and History get a button at the top right to switch between the two.");
+            if (multiSet.Value)
+                Pick("Second legendary armor", "The second armor. Picking the first one again tracks it in a second weight.",
+                     secondSet, sets.Select(d => d.Name).ToArray(), n => sets.FirstOrDefault(d => d.Name == n)?.Id ?? secondSet.Value,
+                     id => sets.FirstOrDefault(d => d.Id == id)?.Name ?? id);
 
             new Heading("Armor", _w) { Parent = _list };
             var current = sets.FirstOrDefault(d => d.Id == set.Value) ?? SetDef.Obsidian();
@@ -60,6 +68,13 @@ namespace LLLA.UI
             Toggle(weightRow, singlePiece, "Farm a single piece",
                    "Replaces the Pieces tab's \"Farm first\" tick with \"Farm only this piece\". With a piece ticked, every tab and the HUD strip count that piece alone: "
                    + "needs, progress, gold, finish date, History and the piece's collection (Obsidian). Spare materials still count the whole set, so nothing another piece needs shows as spare.", 170);
+            if (multiSet.Value)
+            {
+                Pick("Second armor weight", "Weight of the second armor. Changing it reads the account again.",
+                     secondWeight, Enum.GetNames(typeof(ArmorWeight)), s => (ArmorWeight)Enum.Parse(typeof(ArmorWeight), s));
+                if (secondSet.Value == set.Value && secondWeight.Value == weight.Value)
+                    Ui.Cell(_list, _w, "The second armor is the same set and weight as the first: pick another weight or armor.", Theme.Warn);
+            }
 
             new Heading("HUD strip", _w) { Parent = _list };
             Toggle(strip.Show, "Show HUD strip",
@@ -82,6 +97,8 @@ namespace LLLA.UI
             Toggle(banner, "Map arrival banner", "When you enter a map with Today tasks still to do, names them on screen.");
             Slider("Map banner seconds", "How long the map arrival banner stays on screen (1 to 10 seconds).", bannerSeconds, 1, 10);
             Toggle(reminders, "Event reminders", "Master switch for the reminders you turn on per task with Notification ON in the Today tab.");
+            Toggle(weeklyNotices, "Weekly notices", "From Friday until the weekly reset (Monday 07:30 UTC), reminds you of weekly tasks still open: "
+                   + "on the Today tab, on screen once a day and on the HUD strip.");
             Toggle(showTips, "Today notices (warnings and tips)", "Off hides the whole Notices card at the bottom of the Today tab.");
 
             // Hidden until Show: the colour rows of every set take a lot of room. Open/closed and the scroll survive the window

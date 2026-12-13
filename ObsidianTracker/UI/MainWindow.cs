@@ -32,6 +32,9 @@ namespace LLLA
         private PiecesView _pieces;
         private MapGiftsView _mapGifts;
         private HistoryView _history;
+        // The armor swap of the Timegate, Materials, Craft & Forge, Pieces and History tabs, in that order.
+        private readonly List<SetSwap> _swaps = new List<SetSwap>();
+        private readonly List<Panel> _tints = new List<Panel>();
         private GuidesView _guides;
         private static readonly string[] TabNames = { "Today", "Timegate Plan", "Materials", "Craft & Forge", "Pieces", "Map Gifts", "History", "Guides", "Settings" };
         private const int MapGiftsTab = 5, GuidesTab = 7, SettingsTab = 8;
@@ -61,10 +64,17 @@ namespace LLLA
         private OptionsView _options;
         private TrackerModel _model;
 
+        /// <summary>Draws the Today tab from <paramref name="model"/>; a saved read is hours or days old, so the tab (dailies, weeklies, ticks) waits for the live one.</summary>
+        private void ShowToday(TrackerModel model)
+        {
+            if (model.Saved) ShowTodayNote(TodayWaitText);
+            else _today.Show(model, Today.Rows(model));
+        }
+
         /// <summary>Shows the panel of tab <paramref name="tab"/>, hides the others and sets the window subtitle.</summary>
         private void SelectTab(int tab)
         {
-            for (var i = 0; i < _tabPanels.Count; i++) _tabPanels[i].Visible = i == tab;
+            for (var i = 0; i < _tabPanels.Count; i++) _tabPanels[i].Visible = _tints[i].Visible = i == tab;
             _window.Subtitle = TabNames[tab];
         }
 
@@ -131,15 +141,9 @@ namespace LLLA
                 _notes[i].Visible = false;
                 _bodies[i].Visible = true;
             }
-            // A saved read is hours or days old: the Today tab (dailies, weeklies, ticks) waits for the live one.
-            if (model.Saved) ShowTodayNote(TodayWaitText);
-            else _today.Show(model, Today.Rows(model));
-            _timegates.Show(model);
-            _materials.Show(model);
-            _crafting.Show(model);
-            _pieces.Show(model);
+            if (model.Second != null) model.Second.ShowSuffused = _suffused.Value && model.Second.Req?.Set.HasVariantSkins == true;
+            foreach (var swap in _swaps) swap.Show(model);
             _mapGifts.Show(model);
-            _history.Show(model);
             _stripPieces = Views.Pieces(model);
             _options?.Show(model);
             _modelFacts = model.Saved ? null : Tips.Facts(model);
@@ -157,10 +161,14 @@ namespace LLLA
         private void ApplySetStatics(SetDef set, GuideBook guideBook)
         {
             Theme.Apply(Palette.Merge(set, _colors.Value));
-            RecipeTree.Book = SetData.LoadRecipes(_session.Id);
+            var book = SetData.LoadRecipes(_session.Id);
+            var second = _session.SecondReq;
+            if (second != null && second.Set.Id != _session.Id) book.Merge(SetData.LoadRecipes(second.Set.Id));
+            RecipeTree.Book = book;
             ItemText.Matcher = guideBook == null ? null : new ItemMentions(guideBook.Mentions);
             ItemUi.HasGuide = key => guideBook?.ForMaterial(key, out _) != null;
             ItemUi.OpenGuide = key => OpenGuide(guideBook, key);
+            SetSwap.PaletteOf = s => Palette.Merge(s, _colors.Value);
         }
 
         /// <summary>Drops the hooks <see cref="ApplySetStatics"/> left on static classes, so none points at a disposed window.</summary>
@@ -193,18 +201,22 @@ namespace LLLA
                 Id = ModuleIds.Window("MainWindow")
             };
 
-            // The set's tint (Theme.Shade) over the stone window texture, behind everything else.
-            new Panel { Parent = _window, Location = new Point(-8, -8), Size = _window.ContentRegion.Size + new Point(16, 16), BackgroundColor = Theme.Shade };
+            // The set's tint (Theme.Shade) over the stone window texture, behind everything else: one under the menu column and
+            // one per tab, shown with its tab, so a tab that shows the second armor tints its side in that armor's colours.
+            var cw = _window.ContentRegion.Width - NavW - NavGap;
+            var ch = _window.ContentRegion.Height;
+            new Panel { Parent = _window, Location = new Point(-8, -8), Size = new Point(NavW + NavGap + 8, ch + 16), BackgroundColor = Theme.Shade };
+            for (var i = 0; i < TabNames.Length; i++)
+                _tints.Add(new Panel { Parent = _window, Location = new Point(NavW + NavGap, -8), Size = new Point(cw + 8, ch + 16), BackgroundColor = Theme.Shade });
             BuildNav(guideBook);
 
             // One panel per tab right of the menu: a big title, then the tab's own body. Only the selected panel is visible.
-            var cw = _window.ContentRegion.Width - NavW - NavGap;
-            var ch = _window.ContentRegion.Height;
             var bodies = new List<Panel>();
+            var titles = new List<Heading>();
             for (var i = 0; i < TabNames.Length; i++)
             {
                 var page = new Panel { Parent = _window, Location = new Point(NavW + NavGap, 0), Size = new Point(cw, ch) };
-                new Heading(TabNames[i], cw - 10, Theme.TitleFont) { Parent = page, Color = Theme.TitleC };
+                titles.Add(new Heading(TabNames[i], cw - 10, Theme.TitleFont) { Parent = page, Color = Theme.TitleC });
                 bodies.Add(new Panel { Parent = page, Location = new Point(0, TitleH), Size = new Point(cw, ch - TitleH) });
                 _tabPanels.Add(page);
                 if (i >= AccountTabs) continue;
@@ -224,8 +236,19 @@ namespace LLLA
             _pieces = new PiecesView(bodies[4], OnFirstPiece, OnOnlyPiece, OnOmitPiece);
             _mapGifts = new MapGiftsView(bodies[5]);
             _history = new HistoryView(bodies[6], () => OnTrade(new[] { VendorLine.FarmKey }), ShowLatestFarm);
+            // "Farm more than one legendary armor": each of these tabs swaps between the two armors on its own.
+            // The button sits at the right end of the tab's title row, level with the title.
+            _swaps.Clear();
+            var at = new Point(cw - Ui.ScrollW - TabShell.CornerBtnW, TitleH - 32);
+            SetSwap Swap(int tab, System.Action<TrackerModel> show) => new SetSwap(_tabPanels[tab], at, _tints[tab], titles[tab], show);
+            _swaps.Add(Swap(0, ShowToday));
+            _swaps.Add(Swap(1, _timegates.Show));
+            _swaps.Add(Swap(2, _materials.Show));
+            _swaps.Add(Swap(3, _crafting.Show));
+            _swaps.Add(Swap(4, _pieces.Show));
+            _swaps.Add(Swap(6, _history.Show));
             _guides = new GuidesView(bodies[GuidesTab], guideBook, path => ContentsManager.GetTexture(path));
-            _options = new OptionsView(bodies[SettingsTab], _set, _session.Sets, _weight, _suffused, _singlePiece, _stripCfg, _showBanner, _bannerSeconds, _reminders, _showTips, _guideSize, _colors, _shardSilver);
+            _options = new OptionsView(bodies[SettingsTab], _set, _session.Sets, _weight, _suffused, _singlePiece, _stripCfg, _showBanner, _bannerSeconds, _reminders, _weeklyNotices, _showTips, _guideSize, _colors, _shardSilver, _multiSet, _secondSet, _secondWeight);
             if (_model != null && _model.Req.Set.Id == _session.Id) _options.Show(_model);   // a rebuilt Settings tab gets the shown model's pieces and materials
             _apiShown = -1; // new views: show the API problems again
             _menuItems[MapGiftsTab].Visible = set.Has("map_gifts");
@@ -252,6 +275,7 @@ namespace LLLA
             _window?.Dispose();
             _menuItems.Clear();
             _tabPanels.Clear();
+            _tints.Clear();
             _bodies.Clear();
             _notes.Clear();
         }

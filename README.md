@@ -74,7 +74,7 @@ Needs the .NET SDK 8 or later. Writes `ObsidianTracker.bhm` to `ObsidianTracker\
 
 Data checked against the [Guild Wars 2 Wiki](https://wiki.guildwars2.com) (text under GNU FDL 1.3). The Guides tab summarises and links these guides in its own words, with nothing copied: [GuildJen](https://guildjen.com), [Snow Crows](https://snowcrows.com), [Hardstuck](https://hardstuck.gg), [MetaBattle](https://metabattle.com), [RTI guides](https://rtiguides.github.io), [Fast Farming Community](https://fast.farming-community.eu), [GW2 Lunchbox](https://www.gw2lunchbox.com), [PEU Research Center](https://peuresearchcenter.com) and [gw2efficiency](https://gw2efficiency.com).
 
-Maps use official Guild Wars 2 tiles with our own markers; diagrams are our own; item icons come from the official API.
+Map tiles and item icons come from the official Guild Wars 2 API.
 
 ## License
 

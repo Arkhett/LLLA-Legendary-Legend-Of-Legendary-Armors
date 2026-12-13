@@ -1,6 +1,7 @@
 {
   "id": "envoy",
   "name": "Perfected Envoy Armor",
+  "short": "Envoy",
   "piece_word": "Perfected Envoy",
   "features": [ "api_today" ],
   "palette": {

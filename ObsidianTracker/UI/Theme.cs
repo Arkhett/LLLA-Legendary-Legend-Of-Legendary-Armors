@@ -86,6 +86,28 @@ namespace LLLA.UI
             Shade = C("shade"); Card = C("card"); RowAlt = C("row_alt"); Hover = C("hover"); Edge = C("edge"); Track = C("track"); Line = C("line");
         }
 
+        /// <summary>
+        /// Takes <paramref name="palette"/> until the result is disposed, then puts the colours back: a tab that shows the second
+        /// armor builds its controls in that armor's colours (controls keep the colours they were made with).
+        /// </summary>
+        public static System.IDisposable Scope(System.Collections.Generic.IDictionary<string, int[]> palette)
+        {
+            var saved = new[] { Accent, TitleC, Text, Muted, Head, Shade, Card, RowAlt, Hover, Edge, Track, Line };
+            Apply(palette);
+            return new Restore(() =>
+            {
+                Accent = saved[0]; TitleC = saved[1]; Text = saved[2]; Muted = saved[3]; Head = saved[4]; Shade = saved[5];
+                Card = saved[6]; RowAlt = saved[7]; Hover = saved[8]; Edge = saved[9]; Track = saved[10]; Line = saved[11];
+            });
+        }
+
+        private sealed class Restore : System.IDisposable
+        {
+            private System.Action _undo;
+            public Restore(System.Action undo) { _undo = undo; }
+            public void Dispose() { _undo?.Invoke(); _undo = null; }
+        }
+
         /// <summary>Vertical gap between rows in a list, in pixels.</summary>
         public const int RowGap = 4;
 

@@ -145,7 +145,10 @@ namespace LLLA.UI
         private string ProgTip => Only == null ? SetTip
             : "Progress of the " + Only.Slot + " alone (Farm only this piece): the share of its recipe parts you held that day, with this piece taking your materials first.";
 
-        private void Redraw()
+        private void Redraw() { using (SetSwap.Look(_model)) DrawInLook(); }
+
+        // Redraw's body, in the shown armor's look.
+        private void DrawInLook()
         {
             var M = _model;
             if (M == null || M.Days.Count == 0) return;
@@ -244,7 +247,7 @@ namespace LLLA.UI
                 x => x.m.Tradable && x.m.Buy.HasValue ? Math.Max(0, x.m.Need - x.have) * (double)x.m.Buy.Value : 0,
                 x => x.m.Name);
 
-            var cols = Ui.Columns(_w - 16 - ItemUi.IconSize - Ui.ColGap, 34, 14, 16, 12);
+            var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - Ui.ColGap, 34, 14, 16, 12);
             TableHead.Add(_detail, _w, cols, new[] { "Material", "Had", prev != null ? "Change vs " + vs : "Change", "Total needed", "Had / total needed" },
                 tipOf: i => i >= 3 ? NeedTip : null);
             foreach (var (m, have, change) in rows)

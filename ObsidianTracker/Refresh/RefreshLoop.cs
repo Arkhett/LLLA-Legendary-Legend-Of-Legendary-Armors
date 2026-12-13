@@ -146,6 +146,7 @@ namespace LLLA.Refresh
 
             var gen = Volatile.Read(ref _session.WeightGen);
             var req = _session.Req;
+            var second = _session.SecondReq;
             if (req == null)
             {
                 PendingMessage = _session.MissingText(_weight());
@@ -158,9 +159,9 @@ namespace LLLA.Refresh
                     PendingMessage = "Reading your account for " + req.Weight.ToLowerInvariant() + " armor...\n"
                         + "The GW2 API renews account data every 5 minutes, so the first read can take a while.";
                 var cache = StaticCache.Load(CachePath, DateTime.UtcNow);
-                var pvp = req.ReadsPvp && _api.HasPermissions(new[] { TokenPermission.Pvp });
+                var pvp = (req.ReadsPvp || second?.ReadsPvp == true) && _api.HasPermissions(new[] { TokenPermission.Pvp });
                 facts.PvpAllowed = pvp;
-                var snap = await new AccountReader(_api.Gw2ApiClient, cache).ReadAsync(req, pvp);
+                var snap = await new AccountReader(_api.Gw2ApiClient, cache).ReadAsync(req, pvp, second);
                 if (_stopped) return;
                 facts.PvpFailed = snap.Account?.Pvp?.Failed == true;
                 SetApiFacts(facts);
@@ -172,7 +173,8 @@ namespace LLLA.Refresh
                     // The set changed while this ran: _session.State belongs to the other set; leave it alone.
                     if (gen != Volatile.Read(ref _session.WeightGen)) return;
                     model = Tracker.Build(req, snap.Account, snap.Catalog, snap.Plan, _session.State, DateTime.UtcNow, TimeZoneInfo.Local, _firstPiece(), _omitted(req.Set.Id, req.Weight));
-                    StateStore.Save(_session.StateFile, _session.State);
+                    if (second != null && snap.Plan2 != null) model.Second = BuildSecond(model, second, snap);
+                    _session.SaveState();
                 }
                 LastRefreshUtc = DateTime.UtcNow;
                 // The weight changed while this ran: the model is for another weight, and the rerun reads the current one.
@@ -236,6 +238,28 @@ namespace LLLA.Refresh
             {
                 Logger.Warn(ex, "Could not save the account read.");
             }
+        }
+
+        /// <summary>
+        /// "Farm more than one legendary armor": the second armor's model from the same read, built from what the first armor
+        /// leaves (<see cref="Tracker.Reserve"/>). The same set in another weight shares one state.json: its model is built on a
+        /// copy, so the first armor's day baselines stay as they are, and only its day of History is written back. Call under the lock.
+        /// </summary>
+        private TrackerModel BuildSecond(TrackerModel first, Req second, AccountSnapshot snap)
+        {
+            Tracker.Focus(first, null);
+            var acc = Tracker.Reserve(snap.Account, first);
+            var shared = _session.SecondShared;
+            var state = shared ? JsonConvert.DeserializeObject<TrackerState>(JsonConvert.SerializeObject(_session.State, Req.JsonSettings), Req.JsonSettings) : _session.SecondState;
+            var model = Tracker.Build(second, acc, snap.Catalog, snap.Plan2, state, DateTime.UtcNow, TimeZoneInfo.Local, null, _omitted(second.Set.Id, second.Weight));
+            Tracker.Focus(model, null);
+            model.IsSecond = true;
+            if (shared)
+            {
+                _session.State.RecordDay(History.Snapshot(model));
+                model.Days = History.Days(_session.State.Daily, second.Weight);
+            }
+            return model;
         }
 
         /// <summary>

@@ -1,6 +1,7 @@
 {
   "id": "triumphant",
   "name": "Triumphant Hero's Armor",
+  "short": "WvW",
   "piece_word": "Triumphant Hero's",
   "features": [ "api_today", "variants" ],
   "variants_label": "Variant skins",

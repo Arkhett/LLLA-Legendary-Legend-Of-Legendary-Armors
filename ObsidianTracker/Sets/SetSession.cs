@@ -37,6 +37,41 @@ namespace LLLA.Sets
         /// <summary>Bumped on every weight or set change: a refresh that started before the change drops its model.</summary>
         public int WeightGen;
 
+        private volatile Req _secondReq;
+        /// <summary>
+        /// "Farm more than one legendary armor": the second armor's data (any set, or the current one in another weight); null when
+        /// only one is farmed. Set on the UI thread through <see cref="SetSecond"/>, read by refreshes.
+        /// </summary>
+        public Req SecondReq { get => _secondReq; private set => _secondReq = value; }
+        /// <summary>Path of the second armor's state.json and its progress; the current set's own when both are the same set. Guarded by <see cref="Lock"/>.</summary>
+        public string SecondStateFile;
+        public TrackerState SecondState;
+        /// <summary>True when the second armor is the current set in another weight: both share one state.json.</summary>
+        public bool SecondShared => SecondReq != null && SecondReq.Set.Id == Id;
+
+        /// <summary>
+        /// Sets the second armor (null <paramref name="req"/> = farm one armor only): saves the old second progress, loads the one of
+        /// <paramref name="req"/>'s set, or shares the current set's when it is the same set. Call again after <see cref="Switch"/>.
+        /// </summary>
+        public void SetSecond(Req req)
+        {
+            lock (Lock)
+            {
+                System.Threading.Interlocked.Increment(ref WeightGen);
+                if (SecondState != null && SecondState != State)
+                {
+                    try { StateStore.Save(SecondStateFile, SecondState); }
+                    catch (Exception ex) { Logger.Warn(ex, "Could not save the second armor's state.json."); }
+                }
+                SecondReq = req;
+                if (req == null) { SecondState = null; SecondStateFile = null; }
+                else if (req.Set.Id == Id) { SecondState = State; SecondStateFile = StateFile; }
+                else { SecondStateFile = StateFileOf(req.Set.Id); SecondState = StateStore.Load(SecondStateFile); }
+                // The second set's recipes join the book, so its model and its Craft & Forge trees have them.
+                if (req != null && req.Set.Id != Id) RecipeTree.Book.Merge(SetData.LoadRecipes(req.Set.Id));
+            }
+        }
+
         /// <summary>The text shown when the picked weight of the current set has no data in the module.</summary>
         public string MissingText(ArmorWeight w) =>
             w + " " + SetData.LoadSet(Id).Name + " is not in the module yet. Pick another weight or armor in the Settings tab.";
@@ -68,14 +103,20 @@ namespace LLLA.Sets
             }
         }
 
-        /// <summary>Saves state.json; call under <see cref="Lock"/>.</summary>
+        /// <summary>Saves state.json, and the second armor's when it has its own; call under <see cref="Lock"/>.</summary>
         public void SaveState()
         {
-            try { StateStore.Save(StateFile, State); }
+            Save(StateFile, State);
+            if (SecondState != null && SecondState != State) Save(SecondStateFile, SecondState);
+        }
+
+        private void Save(string file, TrackerState state)
+        {
+            try { StateStore.Save(file, state); }
             catch (UnauthorizedAccessException ex)
             {
                 Logger.Warn(ex, "Could not save state.json.");
-                Blish_HUD.Debug.Contingency.NotifyFileSaveAccessDenied(StateFile, "saving the tracker's progress");
+                Blish_HUD.Debug.Contingency.NotifyFileSaveAccessDenied(file, "saving the tracker's progress");
             }
             catch (Exception ex) { Logger.Warn(ex, "Could not save state.json."); }
         }

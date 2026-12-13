@@ -146,7 +146,7 @@ namespace LLLA.UI
 
             // icon | Material | Gained | Buy order (each) | Value | Group + TP Wiki Guide
             ItemUi.TailWidths(out var groupW, out var tailW);
-            var cols = Ui.Columns(_w - 16 - ItemUi.IconSize - tailW - 2 * Ui.ColGap, 40, 14, 23);
+            var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - tailW - 2 * Ui.ColGap, 40, 14, 23);
             TableHead.Add(_body, _w, cols, new[] { "Material", "Gained", "Buy order (each)", "Value" }, tailW, "Group");
             foreach (var r in rows)
             {
@@ -159,7 +159,7 @@ namespace LLLA.UI
                 }
                 else
                 {
-                    new Panel { Parent = row, Width = ItemUi.IconSize, Height = ItemUi.IconSize };
+                    new Panel { Parent = row, Width = ItemUi.IconCellW, Height = ItemUi.IconSize };
                     Ui.Cell(row, cols[0], r.Name, Theme.TitleC);
                 }
                 Ui.Cell(row, cols[1], "+" + Text.N(r.Gained), Theme.Good, big: true);

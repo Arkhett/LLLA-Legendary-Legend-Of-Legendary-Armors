@@ -38,17 +38,34 @@ namespace LLLA.UI
             _onOnly = onOnly;
             _onOmit = onOmit;
             _root = TabShell.Create(parent, 40, 6, out _w, out _summary, out _list);
+            Corner = TabShell.Corner(parent);
+            var shop = new StandardButton
+            {
+                Parent = Corner, Text = "Shopping list", Width = TabShell.CornerBtnW,
+                BasicTooltipText = "Every material the pieces still need that the trading post sells: how many, the price of one and the gold for all.",
+            };
+            shop.Click += (s, e) => { if (_model != null) _shop.Show(_model); };
         }
+
+        /// <summary>The top-right button row ("Shopping list" first, rightmost).</summary>
+        public FlowPanel Corner { get; }
+
+        // The "Shopping list" window; follows the shown model.
+        private readonly ShoppingWindow _shop = new ShoppingWindow();
 
         /// <summary>Stores <paramref name="model"/> and draws the cards.</summary>
         public void Show(TrackerModel model)
         {
             _model = model;
             Redraw();
+            _shop.Refresh(model);
         }
 
         // Expanding rebuilds the list (no Visible toggling, so the flow layout stays right).
-        private void Redraw()
+        private void Redraw() { using (SetSwap.Look(_model)) DrawInLook(); }
+
+        // Redraw's body, in the shown armor's look.
+        private void DrawInLook()
         {
             if (_model == null) return;
             var M = _model;
@@ -63,11 +80,12 @@ namespace LLLA.UI
             Ui.SummaryLabel(_summary, only != null ? "Gold still to buy (" + only.Piece.Slot + "):" : "Gold still to buy:");
             Ui.Coins(_summary, (long)((only != null ? only.LeftGold : counted.Sum(p => p.LeftGold)) * 10000), big: true);
             var first = M.SinglePiece ? null : pieces.FirstOrDefault(p => p.Piece.Slot == M.FirstPiece && !p.Crafted);
-            var how = only != null ? "   every tab counts the " + only.Piece.Slot + " alone; untick Farm only this piece for the whole set"
+            var how = M.IsSecond ? "   counts what the first armor leaves; the Farm first and Omit ticks are on the first armor's view"
+                : only != null ? "   every tab counts the " + only.Piece.Slot + " alone; untick Farm only this piece for the whole set"
                 : M.SinglePiece ? "   every tab counts the whole set; tick Farm only this piece to count one piece"
                 : first != null ? "   materials go to the " + first.Piece.Slot + " first, then top to bottom"
                 : "   materials go to pieces top to bottom; tick Farm first to change that";
-            Ui.Cell(_summary, _w, how.TrimStart(), Theme.Muted).Font = Theme.SmallFont;
+            Ui.Cell(_summary, _w - TabShell.CornerW, how.TrimStart(), Theme.Muted).Font = Theme.SmallFont;
 
             _list.ClearChildren();
             // "Farm a single piece" swaps the Farm first column for the Farm only this piece one.
@@ -87,9 +105,14 @@ namespace LLLA.UI
                 var name = Ui.Cell(head, cols[0], p.Piece.Slot, Theme.TitleC, p.Piece.Type, big: true);
                 name.Font = Theme.SectionFont;
                 name.ShowShadow = true;
-                if (M.SinglePiece) AddOnly(head, p, p.Piece.Slot == M.OnlyPiece);
-                else AddFirst(head, p, p.Piece.Slot == M.FirstPiece);
-                AddOmit(head, p);
+                // The ticks are settings of the first armor: the second armor's cards keep the room empty.
+                if (M.IsSecond) Ui.Spacer(head, tickW + Ui.ColGap + OmitW);
+                else
+                {
+                    if (M.SinglePiece) AddOnly(head, p, p.Piece.Slot == M.OnlyPiece);
+                    else AddFirst(head, p, p.Piece.Slot == M.FirstPiece);
+                    AddOmit(head, p);
+                }
                 var st = new FlowPanel { Parent = head, Width = cols[1], HeightSizingMode = SizingMode.AutoSize };
                 new Badge(p.StatusLabel, color) { Parent = st };
                 Ui.Bar(head, cols[2] - 10, p.Pct, color, $"{p.Pct:P0}  ({p.PartsDone}/{p.Parts.Count} parts)");
@@ -237,7 +260,7 @@ namespace LLLA.UI
             AddFilters(card, M, p, w);
             _filter.TryGetValue(p.Piece.Slot, out var only);
             // icon | Part (gift / via) | Have / need | Gold left | TP Wiki
-            var cols = Ui.Columns(w - 16 - ItemUi.IconSize - ItemUi.ButtonsW - 2 * Ui.ColGap, 42, 25);
+            var cols = Ui.Columns(w - 16 - ItemUi.IconCellW - ItemUi.ButtonsW - 2 * Ui.ColGap, 42, 25);
             foreach (var part in SortOf(p.Piece.Slot).Apply(p.Parts, x => x.Pct, x => x.LeftGold ?? 0, x => x.Name))
             {
                 if (only != null && KindOf(M, part) != only) continue;
@@ -247,7 +270,7 @@ namespace LLLA.UI
                 var sub = string.Join(" / ", new[] { part.Gift, part.Via }.Where(x => !string.IsNullOrEmpty(x)));
                 var text = part.Name + (sub.Length > 0 ? "  -  " + sub : "");
                 if (m != null) { ItemUi.Icon(row, M, m); ItemUi.Name(row, cols[0], M, m, text); }
-                else { new Panel { Parent = row, Width = ItemUi.IconSize, Height = 1 }; ItemText.Block(row, cols[0], text, Theme.BodyFont, Theme.Text); }
+                else { new Panel { Parent = row, Width = ItemUi.IconCellW, Height = 1 }; ItemText.Block(row, cols[0], text, Theme.BodyFont, Theme.Text); }
                 Ui.Bar(row, cols[1] - 10, part.Pct, ok ? Theme.Good : Theme.Warn, Ui.Count(part.Have, part.Need));
                 if (part.Tradable && (part.LeftGold ?? 0) > 0) Ui.CoinCell(row, cols[2], (long)(part.LeftGold.Value * 10000));
                 else Ui.Cell(row, cols[2], ok ? "" : (part.Tradable ? "-" : "farm"), Theme.Muted);
@@ -255,7 +278,12 @@ namespace LLLA.UI
             }
         }
 
-        /// <summary>Disposes the tab's controls.</summary>
-        public void Dispose() => _root.Dispose();
+        /// <summary>Disposes the tab's controls and the shopping list window.</summary>
+        public void Dispose()
+        {
+            _shop.Dispose();
+            Corner.Dispose();
+            _root.Dispose();
+        }
     }
 }

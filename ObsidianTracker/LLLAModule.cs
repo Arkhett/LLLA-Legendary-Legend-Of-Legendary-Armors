@@ -84,10 +84,14 @@ namespace LLLA
             _session.Req = SetData.LoadReq(_session.Id, _weight.Value);
             _session.StateFile = _session.StateFileOf(_session.Id);
             _session.State = StateStore.Load(_session.StateFile);
+            ApplySecond();
             BuildUi();
             if (imported) ScreenNotification.ShowNotification("Obsidian progress imported from the Obsidian Armor Tracker");
             _weight.SettingChanged += OnWeightChanged;
             _set.SettingChanged += OnSetChanged;
+            _multiSet.SettingChanged += OnSecondChanged;
+            _secondSet.SettingChanged += OnSecondChanged;
+            _secondWeight.SettingChanged += OnSecondChanged;
             _suffused.SettingChanged += OnSuffusedChanged;
             _instantPrices.SettingChanged += OnInstantPricesChanged;
             _guideSize.SettingChanged += OnGuideSizeChanged;
@@ -167,6 +171,7 @@ namespace LLLA
             _lastSecond = now;
             _today.Tick(now);
             _notifier.Tick(_session.Req?.Today, id => _reminders.Value && NotifyOn(id), now);
+            TickWeekly(now);
             TickNav(now);
             TickStrip(now);
             TickTips(now);
@@ -183,6 +188,9 @@ namespace LLLA
             _unloaded = true;
             _loop.Stop();
             if (_set != null) _set.SettingChanged -= OnSetChanged;
+            if (_multiSet != null) _multiSet.SettingChanged -= OnSecondChanged;
+            if (_secondSet != null) _secondSet.SettingChanged -= OnSecondChanged;
+            if (_secondWeight != null) _secondWeight.SettingChanged -= OnSecondChanged;
             Gw2ApiManager.SubtokenUpdated -= OnSubtokenUpdated;
             GameService.Gw2Mumble.CurrentMap.MapChanged -= OnMapChanged;
             if (_cornerIcon != null) _cornerIcon.Click -= OnCornerIconClick;

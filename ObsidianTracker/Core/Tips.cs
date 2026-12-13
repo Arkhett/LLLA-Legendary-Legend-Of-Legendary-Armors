@@ -39,8 +39,24 @@ namespace LLLA.Core
     /// <summary>Loads the tips and picks the ones to show.</summary>
     public static class Tips
     {
-        /// <summary>Hours before the weekly and the daily reset in which the reset tip appears; crafting rating at which a discipline is maxed.</summary>
-        public const int WeeklyHours = 12, DailyHours = 3, CraftMax = 500;
+        /// <summary>Hours before the weekly reset in which the weekly notices appear (from Friday 07:30 UTC), hours before the daily reset for the daily tip; crafting rating at which a discipline is maxed.</summary>
+        public const int WeeklyHours = 72, DailyHours = 3, CraftMax = 500;
+
+        /// <summary>True from <see cref="WeeklyHours"/> before the weekly reset until it comes.</summary>
+        public static bool WeeklyWindow(DateTime nowUtc) => (Time.NextWeeklyReset(nowUtc) - nowUtc).TotalHours < WeeklyHours;
+
+        /// <summary>Weekly rows still to do: pending and tracked.</summary>
+        public static List<TodayRow> WeeklyOpen(IEnumerable<TodayRow> rows) =>
+            rows.Where(r => r.Task.Period == "Weekly" && r.Status == TaskStatus.Pending && !r.Untracked).ToList();
+
+        /// <summary>The weekly notice text, or null outside the window or with nothing open: time left and the open tasks by name.</summary>
+        public static string WeeklyNotice(IList<TodayRow> rows, DateTime nowUtc)
+        {
+            var open = WeeklyOpen(rows);
+            if (open.Count == 0 || !WeeklyWindow(nowUtc)) return null;
+            return "Weekly reset in " + Text.Until((Time.NextWeeklyReset(nowUtc) - nowUtc).TotalMilliseconds) + ", still open: "
+                + string.Join(", ", open.Select(r => r.Task.Task));
+        }
 
         /// <summary>Reads the tips from a stream holding tips.json; empty when it holds nothing.</summary>
         public static List<Tip> Load(Stream s)
@@ -61,13 +77,15 @@ namespace LLLA.Core
             vars.Aggregate(text ?? "", (s, kv) => s.Replace("{" + kv.Key + "}", kv.Value));
 
         /// <summary>Facts from the Today rows and the clock alone (reset warnings).</summary>
-        public static void AddResets(TipFacts f, IList<TodayRow> rows, DateTime nowUtc)
+        public static void AddResets(TipFacts f, IList<TodayRow> rows, DateTime nowUtc, bool weekly = true)
         {
             int Left(string period) => rows.Count(r => r.Task.Period == period && r.Status == TaskStatus.Pending);
             var toWeekly = Time.NextWeeklyReset(nowUtc) - nowUtc;
             var toDaily = Time.NextDailyReset(nowUtc) - nowUtc;
-            if (Left("Weekly") > 0 && toWeekly.TotalHours < WeeklyHours)
-                f.Set("weeklyResetSoon", ("weeklyLeft", Left("Weekly").ToString()), ("weeklyIn", Text.Until(toWeekly.TotalMilliseconds)));
+            var open = WeeklyOpen(rows);
+            if (weekly && open.Count > 0 && WeeklyWindow(nowUtc))
+                f.Set("weeklyResetSoon", ("weeklyLeft", open.Count.ToString()), ("weeklyIn", Text.Until(toWeekly.TotalMilliseconds)),
+                    ("weeklyTasks", string.Join(", ", open.Select(r => r.Task.Task))));
             if (Left("Daily") > 0 && toDaily.TotalHours < DailyHours)
                 f.Set("dailyResetSoon", ("dailyLeft", Left("Daily").ToString()), ("dailyIn", Text.Until(toDaily.TotalMilliseconds)));
         }

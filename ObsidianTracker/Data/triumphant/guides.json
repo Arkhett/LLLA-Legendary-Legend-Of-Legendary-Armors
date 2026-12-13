@@ -1,6 +1,6 @@
 {
- "_about": "Guides for the Triumphant Hero's armor set. The text is our own summary of the linked sources; items are listed by id and their names, icons and details come from shared/items.json. Topics shared by every set live in shared/guides.json, and a set topic with the same id wins.",
- "notice": "Guide text: our own summaries; open the sources for the full guides. Maps and icons: official Guild Wars 2 map tiles and API icons, markers drawn by this module.\nAll information comes from the wiki, the official API, the guides and the patch notes. Some of it might not be exactly precise, because the community keeps most of this data up to date.\n© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.",
+ "_about": "Guides for the Triumphant Hero's armor set. The text summarizes the linked sources; items are listed by id and their names, icons and details come from shared/items.json. Topics shared by every set live in shared/guides.json, and a set topic with the same id wins.",
+ "notice": "Guide text summarizes the linked sources; open them for the full guides. Map tiles and icons come from the official Guild Wars 2 API.\nAll information comes from the wiki, the official API, the guides and the patch notes. Some of it might not be exactly precise, because the community keeps most of this data up to date.\n© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.",
  "topics": [
   {
    "id": "overview",
@@ -813,7 +813,7 @@
       },
       {
        "title": "How long it takes",
-       "text": "A rank 500 player gets about 7 to 9 pips a tick. The full 1,450 pips then take roughly 160 to 200 ticks, or 13 to 17 hours of active play. That is our own arithmetic, not a measured figure."
+       "text": "A rank 500 player gets about 7 to 9 pips a tick. The full 1,450 pips then take roughly 160 to 200 ticks, or 13 to 17 hours of active play. That is my own arithmetic, not a measured figure."
       },
       {
        "title": "Keep participation up",
@@ -1208,7 +1208,7 @@
       },
       {
        "title": "How many chests",
-       "text": "One weight is about 400 chests of your choice (150 for Badges and 250 for Heroics), less the 180 Badges a week from the weekly chests. By our arithmetic, the 42 track chests plus the 2 per skirmish reward cover that within the ticket time gate. This is not measured in game."
+       "text": "One weight is about 400 chests of your choice (150 for Badges and 250 for Heroics), less the 180 Badges a week from the weekly chests. By my arithmetic, the 42 track chests plus the 2 per skirmish reward cover that within the ticket time gate. This is not measured in game."
       }
      ]
     }

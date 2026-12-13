@@ -23,6 +23,8 @@ namespace LLLA.Api
         public Catalog Catalog;
         /// <summary>Which achievements the set's requirements map to, weeklies resolved.</summary>
         public AchievementPlan Plan;
+        /// <summary>The second tracked armor's plan when two are farmed at once (same read, its own achievements); else null.</summary>
+        public AchievementPlan Plan2;
         /// <summary>When the API made the newest account answer: the time of this update for the parts that are read live.</summary>
         public DateTime DataUtc;
         /// <summary>The parts the API renews only every few minutes, soonest first; an update before Next shows the same numbers.</summary>
@@ -55,10 +57,11 @@ namespace LLLA.Api
         public AccountReader(IGw2WebApiClient api, StaticCache cache) { _api = api; _cache = cache; }
 
         /// <summary>
-        /// Reads one snapshot for the set described by <paramref name="req"/>; <paramref name="pvp"/> also reads the PvP league.
-        /// Updates the static cache in memory; the caller saves it.
+        /// Reads one snapshot for the set described by <paramref name="req"/>, and for <paramref name="second"/> too when two armors
+        /// are farmed at once (the account is read once; achievements, items and prices of both); <paramref name="pvp"/> also reads
+        /// the PvP league. Updates the static cache in memory; the caller saves it.
         /// </summary>
-        public async Task<AccountSnapshot> ReadAsync(Req req, bool pvp = false)
+        public async Task<AccountSnapshot> ReadAsync(Req req, bool pvp = false, Req second = null)
         {
             // The pvp permission is optional: without it (or if the read fails) the league row just asks for it.
             var league = pvp ? LeagueAsync() : Task.FromResult<PvpLeague>(null);
@@ -75,7 +78,7 @@ namespace LLLA.Api
             var skins = v2.Account.Skins.GetAsync();
             var categories = _cache.Categories != null ? Task.FromResult(_cache.Categories) : AllCategoriesAsync();
             // Categories whose list changes every day (for example today's raid bounties) are read live, not from the cache.
-            var live = req.LiveCategories.ToList();
+            var live = req.LiveCategories.Concat(second?.LiveCategories ?? Enumerable.Empty<int>()).Distinct().ToList();
             var fresh = live.Count == 0 ? Task.FromResult(new List<AchCategory>()) : CategoriesAsync(live);
             await Task.WhenAll(wallet, materials, bank, shared, characters, masteries, points, armory, chests, skins, categories, fresh);
 
@@ -94,16 +97,20 @@ namespace LLLA.Api
             _cache.Categories = categories.Result;
             var cat = new Catalog { Categories = categories.Result.Where(c => !live.Contains(c.Id)).Concat(fresh.Result).ToList() };
             var plan = AchievementPlan.From(req, cat.Categories);
+            var plan2 = second == null ? null : AchievementPlan.From(second, cat.Categories);
+            var defIds = plan2 == null ? plan.DefinitionIds : plan.DefinitionIds.Concat(plan2.DefinitionIds).Distinct().ToList();
 
-            cat.AchDefs = await CachedManyAsync(plan.DefinitionIds, _cache.Achievements, _cache.NoAchievement, a => a.Id,
+            cat.AchDefs = await CachedManyAsync(defIds, _cache.Achievements, _cache.NoAchievement, a => a.Id,
                 async ids => (await v2.Achievements.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Achievement)).ConfigureAwait(false);
             plan.ResolveWeeklies(cat.AchDefs);
+            plan2?.ResolveWeeklies(cat.AchDefs);
 
             var progressIds = new HashSet<int>(plan.ProgressIds);
+            if (plan2 != null) progressIds.UnionWith(plan2.ProgressIds);
             var progress = v2.Account.Achievements.GetAsync();
-            var items = CachedManyAsync(Tracker.ItemIdsToFetch(req, acc), _cache.Items, _cache.NoItem, i => i.Id,
+            var items = CachedManyAsync(second == null ? Tracker.ItemIdsToFetch(req, acc) : Tracker.ItemIdsToFetch(req, acc).Concat(Tracker.ItemIdsToFetch(second, acc)).Distinct().ToList(), _cache.Items, _cache.NoItem, i => i.Id,
                 async ids => (await v2.Items.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Item));
-            var prices = KnownManyAsync<CommercePrices>(Tracker.PriceIds(req), _cache.NoPrice, p => p.Id,
+            var prices = KnownManyAsync<CommercePrices>(second == null ? Tracker.PriceIds(req) : Tracker.PriceIds(req).Concat(Tracker.PriceIds(second)).Distinct().ToList(), _cache.NoPrice, p => p.Id,
                 async ids => await v2.Commerce.Prices.ManyAsync(ids).ConfigureAwait(false));
             var currencies = _cache.CurrencyIcons != null ? Task.FromResult(_cache.CurrencyIcons) : CurrencyIconsAsync();
             await Task.WhenAll(progress, items, prices, currencies).ConfigureAwait(false);
@@ -124,7 +131,7 @@ namespace LLLA.Api
                 ("Mastery points", points.Result), ("Legendary armory", armory.Result),
                 ("Map chests", chests.Result), ("Wardrobe skins", skins.Result), ("Achievements", progress.Result),
             };
-            var snap = new AccountSnapshot { Account = acc, Catalog = cat, Plan = plan, DataUtc = now };
+            var snap = new AccountSnapshot { Account = acc, Catalog = cat, Plan = plan, Plan2 = plan2, DataUtc = now };
             var dates = new List<DateTime>();
             var cached = new List<(string Name, TimeSpan Every, DateTime Next)>();
             foreach (var (name, answer) in answers)

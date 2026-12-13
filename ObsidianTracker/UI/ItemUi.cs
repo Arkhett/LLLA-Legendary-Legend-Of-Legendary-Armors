@@ -51,6 +51,10 @@ namespace LLLA.UI
         /// <summary>Set by the module: does a guide cover this material key, and open it (switches to the Guides tab).</summary>
         public static Func<string, bool> HasGuide = key => false;
         public static Action<string> OpenGuide = key => { };
+        /// <summary>True while a tab draws the second armor (<see cref="SetSwap"/>): the guides are the first armor's, so no Guide buttons.</summary>
+        public static bool GuidesOff;
+        /// <summary>Whether to put a Guide button for <paramref name="key"/>.</summary>
+        public static bool ShowGuide(string key) => !GuidesOff && HasGuide(key);
 
         /// <summary>The API item behind a material; null for wallet currencies and unknown ids.</summary>
         public static ItemInfo ItemOf(TrackerModel M, MaterialRow m)
@@ -88,17 +92,43 @@ namespace LLLA.UI
             return Ui.Tip(string.Join("\n", lines));
         }
 
-        /// <summary>A 32 px icon; a click puts the item's chat link into chat (items only).</summary>
+        /// <summary>Width of the "$" price mark left of an icon, and of the whole icon cell (mark + icon).</summary>
+        public const int MarkW = 14, IconCellW = MarkW + IconSize;
+
+        /// <summary>
+        /// The icon cell: the "$" price mark (tradable materials only; green cheap, grey usual or no history yet, red expensive,
+        /// with the usual price in its tooltip), then the 32 px icon; a click on the icon puts the item's chat link into chat (items only).
+        /// </summary>
         public static void Icon(Container parent, TrackerModel M, MaterialRow m)
         {
+            var cell = new Panel { Parent = parent, Size = new Point(IconCellW, IconSize) };
+            PriceMark(cell, M, m);
             var url = IconUrl(M, m);
             var img = new Image
             {
-                Parent = parent, Size = new Point(IconSize, IconSize), BasicTooltipText = Tip(M, m),
+                Parent = cell, Location = new Point(MarkW, 0), Size = new Point(IconSize, IconSize), BasicTooltipText = Tip(M, m),
                 Texture = string.IsNullOrEmpty(url) ? null : GameService.Content.GetRenderServiceTexture(url),
             };
             var link = ItemOf(M, m)?.ChatLink;
             if (!string.IsNullOrEmpty(link)) img.Click += (s, e) => PasteLink(link, m.Name);
+        }
+
+        /// <summary>
+        /// The "$" price mark of a tradable material, <see cref="MarkW"/> wide, coloured by <see cref="PriceHistory.Level"/>;
+        /// an empty cell of the same width for other materials, so columns stay aligned.
+        /// </summary>
+        public static void PriceMark(Container parent, TrackerModel M, MaterialRow m, int height = IconSize)
+        {
+            if (m == null || !m.Tradable) { new Panel { Parent = parent, Size = new Point(MarkW, height) }; return; }
+            var series = M?.State == null ? new List<long>() : PriceHistory.Series(M.State.Prices, m.Key);
+            var level = PriceHistory.Level(series);
+            new Label
+            {
+                Parent = parent, Size = new Point(MarkW, height), Text = "$", Font = Theme.Font(ContentService.FontSize.Size16, true),
+                TextColor = level == PriceLevel.Cheap ? Theme.Good : level == PriceLevel.High ? Theme.Bad : Theme.Muted,
+                HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Middle, ShowShadow = true,
+                BasicTooltipText = Ui.Tip(m.Name + "\n" + PriceHistory.Explain(series)),
+            };
         }
 
         /// <summary>The item name in its rarity colour (with a shadow, like in game), with the item tooltip.</summary>
@@ -128,7 +158,7 @@ namespace LLLA.UI
             else Ui.Spacer(box, BtnW);
             var wiki = new StandardButton { Parent = box, Text = "Wiki", Width = BtnW, BasicTooltipText = "Opens the wiki page in your browser" };
             wiki.Click += (s, e) => TodayView.OpenLink("https://wiki.guildwars2.com/index.php?search=" + Uri.EscapeDataString(m.Name));
-            if (!HasGuide(m.Key)) return;
+            if (!ShowGuide(m.Key)) return;
             var guide = new StandardButton { Parent = box, Text = "Guide", Width = BtnW, BasicTooltipText = "Opens the guide for " + m.Name + " in the Guides tab" };
             guide.Click += (s, e) => OpenGuide(m.Key);
         }

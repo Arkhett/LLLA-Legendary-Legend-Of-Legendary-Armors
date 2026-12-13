@@ -1,6 +1,6 @@
 {
- "_about": "Guides for the Perfected Envoy armor set. The text is our own summary of the linked sources; items are listed by id and their names, icons and details come from shared/items.json. Topics shared by every set live in shared/guides.json, and a set topic with the same id wins.",
- "notice": "Guide text: our own summaries; open the sources for the full guides. Maps and icons: official Guild Wars 2 map tiles and API icons, markers drawn by this module.\nAll information comes from the wiki, the official API, the guides and the patch notes. Some of it might not be exactly precise, because the community keeps most of this data up to date.\n© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.",
+ "_about": "Guides for the Perfected Envoy armor set. The text summarizes the linked sources; items are listed by id and their names, icons and details come from shared/items.json. Topics shared by every set live in shared/guides.json, and a set topic with the same id wins.",
+ "notice": "Guide text summarizes the linked sources; open them for the full guides. Map tiles and icons come from the official Guild Wars 2 API.\nAll information comes from the wiki, the official API, the guides and the patch notes. Some of it might not be exactly precise, because the community keeps most of this data up to date.\n© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.",
  "topics": [
   {
    "id": "overview",
@@ -621,7 +621,7 @@
           35511.3,
           30577.1
          ],
-         "note": "Bloodstone Fen. This is the nearest waypoint to the Bastion portal (our inference)."
+         "note": "Bloodstone Fen. This is the nearest waypoint to the Bastion portal (my inference)."
         }
        ]
       }
@@ -632,7 +632,7 @@
      "sections": [
       {
        "title": "Open the chest",
-       "text": "Double-click the Chest of Refined Envoy Armor and pick Heavy, Medium or Light. Do not change the stats of the Refined pieces in the Mystic Forge, because that turns them into plain ascended armor. Opening the chest also unlocks 18 Refined recipes. According to the wiki, they cost 5 gold each at master crafters, but we have not rechecked this.",
+       "text": "Double-click the Chest of Refined Envoy Armor and pick Heavy, Medium or Light. Do not change the stats of the Refined pieces in the Mystic Forge, because that turns them into plain ascended armor. Opening the chest also unlocks 18 Refined recipes. According to the wiki, they cost 5 gold each at master crafters, but I have not rechecked this.",
        "items": [
         {
          "id": 78938
@@ -870,7 +870,7 @@
       },
       {
        "title": "Components per piece",
-       "text": "Every piece needs 1 Envoy Insignia, 1 Lesser Vision Crystal and 2 parts for its slot. The coat is the one exception: it takes a full Vision Crystal instead of the Lesser one. We have not looked up the part prices yet.",
+       "text": "Every piece needs 1 Envoy Insignia, 1 Lesser Vision Crystal and 2 parts for its slot. The coat is the one exception: it takes a full Vision Crystal instead of the Lesser one. I have not looked up the part prices yet.",
        "items": [
         {
          "id": 80516
@@ -1325,7 +1325,7 @@
       },
       {
        "title": "Order of a week",
-       "text": "This order is our own inference, because no source ranks the encounters.",
+       "text": "This order is my own inference, because no source ranks the encounters.",
        "steps": [
         "Each day, do that day's four bounties on the same day. They are gone at 00:00 UTC.",
         "Then do the single encounters, which are short.",
@@ -1509,7 +1509,7 @@
         "Tangled Depths starts with a 5 minute prep at :25 past every even hour. The Chak Gerent follows at :30 and lasts 20 minutes. Go to the Ley-Line Confluence Waypoint [&BPUHAAA=].",
         "Auric Basin Octovine starts at :00 of every odd hour at the Southwatch Waypoint [&BAIIAAA=]. It lasts 20 minutes, and then there is a 10 minute reset. Its pylon phase starts 1 hour 30 minutes earlier, at :30 of the previous odd hour. For example, the 03:00 Octovine has its pylons at 01:30. The challenges follow at :45, which is 15 minutes before the Octovine. For the 03:00 Octovine, that is 02:45.",
         "Dragon's Stand starts at :30 past every odd hour at the Pact Base Camp Waypoint [&BBAIAAA=] and runs for up to 2 hours.",
-        "As one 2-hour chain, this is 00:10 Verdant Brink, 00:30 Tangled Depths, 01:00 Auric Basin and 01:30 Dragon's Stand. We have not measured the walking time between maps."
+        "As one 2-hour chain, this is 00:10 Verdant Brink, 00:30 Tangled Depths, 01:00 Auric Basin and 01:30 Dragon's Stand. I have not measured the walking time between maps."
        ],
        "wps": [
         {
@@ -1686,9 +1686,9 @@
       },
       {
        "title": "Verdant Brink route",
-       "text": "The night bosses start at :10 past every even hour at the Pact Encampment Waypoint [&BAgIAAA=]. You get one chest a day, and every one of the five canopy boss events pays it, so one kill is enough. The closest waypoints for the bosses are Faren's Flyer [&BO8HAAA=] (Axemaster Gwyllion), Jaka Itzel [&BOAHAAA=] (Cotoni and Huetzi), Mellaggan's Valor [&BNUHAAA=] (the four champions), the Pact Encampment [&BAgIAAA=] (Wyvern Matriarch) and Shipwreck Peak [&BN4HAAA=] (Wyvern Patriarch). The markers show three of them. The order of the stops is our suggestion.",
+       "text": "The night bosses start at :10 past every even hour at the Pact Encampment Waypoint [&BAgIAAA=]. You get one chest a day, and every one of the five canopy boss events pays it, so one kill is enough. The closest waypoints for the bosses are Faren's Flyer [&BO8HAAA=] (Axemaster Gwyllion), Jaka Itzel [&BOAHAAA=] (Cotoni and Huetzi), Mellaggan's Valor [&BNUHAAA=] (the four champions), the Pact Encampment [&BAgIAAA=] (Wyvern Matriarch) and Shipwreck Peak [&BN4HAAA=] (Wyvern Patriarch). The markers show three of them. The order of the stops is my suggestion.",
        "image": "guides/envoy/dedi_vb.jpg",
-       "image_note": "Marker 1 is the Pact Encampment, where you start. Stops 2 to 4 are in our suggested order.",
+       "image_note": "Marker 1 is the Pact Encampment, where you start. Stops 2 to 4 are in my suggested order.",
        "map_image": {
         "file": "guides/envoy/dedi_vb.jpg",
         "map": 1052,

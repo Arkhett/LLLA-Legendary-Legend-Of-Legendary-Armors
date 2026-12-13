@@ -86,6 +86,9 @@ namespace LLLA.UI
         /// <summary>Text centred on the bar; null or empty draws none.</summary>
         public string Label;
 
+        // The set colours when the bar is made (a tab may draw the second armor in its own colours, see Theme.Scope).
+        private readonly Color _track = Theme.Track, _line = Theme.Line;
+
         /// <summary>Creates a bar; <paramref name="value"/> is clamped to 0..1 and the height defaults to 8 (18 with a label).</summary>
         public Bar(double value, Color fill, string label = null, int height = 0)
         {
@@ -98,7 +101,7 @@ namespace LLLA.UI
         protected override void Paint(SpriteBatch sb, Rectangle bounds)
         {
             var px = ContentService.Textures.Pixel;
-            sb.DrawOnCtrl(this, px, new Rectangle(0, 0, Width, Height), Theme.Track);
+            sb.DrawOnCtrl(this, px, new Rectangle(0, 0, Width, Height), _track);
             var w = (int)Math.Round(Width * Value);
             if (w > 0)
             {
@@ -108,8 +111,8 @@ namespace LLLA.UI
                 sb.DrawOnCtrl(this, px, new Rectangle(0, 0, w, 1), Color.White * 0.40f);
             }
             // thin violet frame
-            sb.DrawOnCtrl(this, px, new Rectangle(0, 0, Width, 1), Theme.Line);
-            sb.DrawOnCtrl(this, px, new Rectangle(0, Height - 1, Width, 1), Theme.Line);
+            sb.DrawOnCtrl(this, px, new Rectangle(0, 0, Width, 1), _line);
+            sb.DrawOnCtrl(this, px, new Rectangle(0, Height - 1, Width, 1), _line);
             if (!string.IsNullOrEmpty(Label))
                 sb.DrawStringOnCtrl(this, Label, Theme.TinyFont, new Rectangle(0, 0, Width, Height), Color.White, false, true, 1, HorizontalAlignment.Center, VerticalAlignment.Middle);
         }
@@ -161,16 +164,18 @@ namespace LLLA.UI
         public Color? Stripe;
         /// <summary>True to lighten the row while the mouse is over it.</summary>
         public bool Hover = true;
+        // The set colours when the card is made (a tab may draw the second armor in its own colours, see Theme.Scope).
+        private readonly Color _edge = Theme.Edge, _hover = Theme.Hover;
 
         public override void PaintBeforeChildren(SpriteBatch sb, Rectangle bounds)
         {
             var px = ContentService.Textures.Pixel;
             sb.DrawOnCtrl(this, px, new Rectangle(0, 0, Width, Height), Background);
             // glass: a faint violet edge on top, a darker one at the bottom
-            sb.DrawOnCtrl(this, px, new Rectangle(0, 0, Width, 1), Theme.Edge);
+            sb.DrawOnCtrl(this, px, new Rectangle(0, 0, Width, 1), _edge);
             sb.DrawOnCtrl(this, px, new Rectangle(0, Height - 1, Width, 1), Color.Black * 0.5f);
             if (Hover && AbsoluteBounds.Contains(GameService.Input.Mouse.Position))
-                sb.DrawOnCtrl(this, px, new Rectangle(0, 0, Width, Height), Theme.Hover);
+                sb.DrawOnCtrl(this, px, new Rectangle(0, 0, Width, Height), _hover);
             if (Stripe.HasValue)
                 sb.DrawOnCtrl(this, px, new Rectangle(0, 0, 3, Height), Stripe.Value);
             base.PaintBeforeChildren(sb, bounds);

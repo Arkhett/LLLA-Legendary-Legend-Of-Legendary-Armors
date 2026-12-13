@@ -5,6 +5,19 @@ using System.Linq;
 
 namespace LLLA.Core
 {
+    /// <summary>Today's buy-order price against its usual price: drives the colour of the "$" mark.</summary>
+    public enum PriceLevel
+    {
+        /// <summary>Fewer than <see cref="PriceHistory.MinDays"/> + 1 days kept: no verdict yet.</summary>
+        NoHistory,
+        /// <summary>At least 10% under the usual price.</summary>
+        Cheap,
+        /// <summary>Within 10% of the usual price.</summary>
+        Average,
+        /// <summary>At least 10% over the usual price.</summary>
+        High,
+    }
+
     /// <summary>
     /// One buy-order price per tradable material per UTC day (the day's last refresh), kept in state.json for
     /// <see cref="MaxDays"/> days: a sparkline per row, and a "cheaper than usual" mark when today's price is
@@ -50,6 +63,36 @@ namespace LLLA.Core
             if (series.Count <= MinDays) return false;
             var before = series.Take(series.Count - 1).ToList();
             return series[series.Count - 1] <= CheapRatio * Median(before);
+        }
+
+        /// <summary>A price at or over this share of the median counts as high.</summary>
+        public const double HighRatio = 1.1;
+
+        /// <summary>How the last price compares with the median of the days before it; <see cref="PriceLevel.NoHistory"/> under <see cref="MinDays"/> earlier days.</summary>
+        public static PriceLevel Level(IList<long> series)
+        {
+            if (series.Count <= MinDays) return PriceLevel.NoHistory;
+            var median = Median(series.Take(series.Count - 1).ToList());
+            var last = series[series.Count - 1];
+            // A small tolerance so a price exactly 10% over the median counts as high despite rounding (1.1 x 100 = 110.00000000000001).
+            return last <= CheapRatio * median ? PriceLevel.Cheap : last >= HighRatio * median - 1e-6 ? PriceLevel.High : PriceLevel.Average;
+        }
+
+        /// <summary>The price mark's tooltip: the usual buy-order price, its range, and today's price against it.</summary>
+        public static string Explain(IList<long> series)
+        {
+            var level = Level(series);
+            if (level == PriceLevel.NoHistory)
+                return "Not enough price history yet (" + series.Count + " of " + (MinDays + 1) + " days). One buy-order price is kept per day."
+                    + (series.Count > 0 ? "\nToday " + Coin(series[series.Count - 1]) + "." : "");
+            var before = series.Take(series.Count - 1).ToList();
+            var median = Median(before);
+            var last = series[series.Count - 1];
+            var pct = (int)Math.Round(Math.Abs(last - median) * 100 / median);
+            var head = level == PriceLevel.Cheap ? "Cheap: a good day to buy." : level == PriceLevel.High ? "Expensive: better to wait if you can." : "Usual price.";
+            return head + "\nUsual buy-order price: " + Coin((long)median) + " (median of the last " + before.Count + " days); lowest "
+                + Coin(before.Min()) + ", highest " + Coin(before.Max()) + ".\nToday " + Coin(last)
+                + (pct == 0 ? ", the same as usual." : ", " + pct + "% " + (last < median ? "below" : "above") + " usual.");
         }
 
         /// <summary>Tooltip text: today's buy-order price against the lowest, usual (median) and highest of the series.</summary>

@@ -15,7 +15,7 @@ namespace LLLA.UI
         public static FlowPanel Add(Container parent, int w, int[] cols, string[] titles, int tailW = 0, string tailTitle = null, Func<int, string> tipOf = null)
         {
             var head = Ui.Row(parent, w);
-            Ui.Spacer(head, 8 + ItemUi.IconSize);
+            Ui.Spacer(head, 8 + ItemUi.IconCellW);
             for (var i = 0; i < cols.Length; i++)
             {
                 var label = Ui.SmallHead(head, cols[i], titles[i]);

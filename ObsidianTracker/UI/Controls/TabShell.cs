@@ -35,6 +35,19 @@ namespace LLLA.UI
             };
         }
 
+        /// <summary>Width of the top-right button row, and of one button in it.</summary>
+        public const int CornerW = 140, CornerBtnW = 130;
+
+        /// <summary>
+        /// The tab's top-right button row ("Shopping list"), over the summary row: buttons added to it line up
+        /// from the right edge, first added rightmost.
+        /// </summary>
+        public static FlowPanel Corner(Container parent) => new FlowPanel
+        {
+            Parent = parent, Location = new Point(parent.ContentRegion.Width - Ui.ScrollW - CornerW, 0), Size = new Point(CornerW, 30),
+            FlowDirection = ControlFlowDirection.SingleRightToLeft, ControlPadding = new Vector2(6, 0),
+        };
+
         /// <summary>A whole tab frame: <see cref="Root"/> then <see cref="Body"/>.</summary>
         public static FlowPanel Create(Container parent, int reserve, int rowGap, out int w, out FlowPanel summary, out FlowPanel list)
         {

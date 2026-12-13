@@ -46,7 +46,7 @@ namespace LLLA.UI
                 };
                 var head = Ui.Row(card, inner);
                 ItemUi.Icon(head, M, r.Mat);
-                var titleW = inner - ItemUi.IconSize - 2 * 64 - ItemUi.ButtonsW - 180 - 5 * Ui.ColGap;
+                var titleW = inner - ItemUi.IconCellW - 2 * 64 - ItemUi.ButtonsW - 180 - 5 * Ui.ColGap;
                 var title = Ui.Cell(head, titleW, r.Def.Map, Theme.TitleC, ItemUi.Tip(M, r.Mat), big: true);
                 title.Font = Theme.SectionFont;
                 title.ShowShadow = true;

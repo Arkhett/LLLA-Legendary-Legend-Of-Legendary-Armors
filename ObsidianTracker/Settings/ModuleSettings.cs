@@ -26,8 +26,16 @@ namespace LLLA
         private SettingEntry<ArmorWeight> _weight;
         /// <summary>Id of the tracked armor set (a folder under Data/); picked at the top of the Settings tab.</summary>
         private SettingEntry<string> _set;
+        /// <summary>"Farm more than one legendary armor at the same time" (Settings tab), the second armor's set id and weight (not shown in Blish's list).</summary>
+        private SettingEntry<bool> _multiSet;
+        private SettingEntry<string> _secondSet;
+        private SettingEntry<ArmorWeight> _secondWeight;
         private SettingEntry<bool> _suffused;
         private SettingEntry<bool> _showBanner, _reminders;
+        /// <summary>"Weekly notices" (Settings tab): from Friday until the weekly reset, the open weekly tasks on Today, on screen once a day and on the HUD strip.</summary>
+        private SettingEntry<bool> _weeklyNotices;
+        /// <summary>UTC day ("yyyy-MM-dd") of the last on-screen weekly notice, so it shows once a day (not shown in settings).</summary>
+        private SettingEntry<string> _weeklyShown;
         private SettingEntry<int> _bannerSeconds;
         /// <summary>Slot of the Pieces tab's "Farm first" piece ("" = craft order); set from its checkbox, not shown in settings.</summary>
         private SettingEntry<string> _firstPiece;
@@ -54,7 +62,11 @@ namespace LLLA
         protected override void DefineSettings(SettingCollection settings)
         {
             // Hidden from Blish's settings list: the Settings tab shows it as a dropdown of set names.
-            _set = settings.AddSubCollection("Set", false).DefineSetting("TrackedSet", SetData.SetOrder[0]);
+            var setCol = settings.AddSubCollection("Set", false);
+            _set = setCol.DefineSetting("TrackedSet", SetData.SetOrder[0]);
+            _multiSet = setCol.DefineSetting("MultiSet", false);
+            _secondSet = setCol.DefineSetting("SecondSet", SetData.SetOrder.Length > 1 ? SetData.SetOrder[1] : SetData.SetOrder[0]);
+            _secondWeight = setCol.DefineSetting("SecondWeight", ArmorWeight.Light);
             _weight = settings.DefineSetting("ArmorWeight", ArmorWeight.Light, () => "Armor weight",
                 () => "Which weight of the selected armor set to track: light, medium or heavy.");
             _suffused = settings.DefineSetting("TrackSuffused", true, () => "Tier 2 / variant skins",
@@ -85,6 +97,9 @@ namespace LLLA
             _bannerSeconds.SetRange(BannerMinSeconds, BannerMaxSeconds);
             _reminders = settings.DefineSetting("EventReminders", true, () => "Event reminders",
                 () => "Master switch for the reminders you turn on per task with Notification ON in the Today tab.");
+            _weeklyNotices = settings.DefineSetting("WeeklyNotices", true, () => "Weekly notices",
+                () => "From Friday until the weekly reset (Monday 07:30 UTC), reminds me of weekly tasks still open: on the Today tab, on screen once a day and on the HUD strip.");
+            _weeklyShown = settings.AddSubCollection("Notices", false).DefineSetting("WeeklyShownDay", "");
             // The old Small/Medium/Large/Huge pick stays defined only to carry its choice into the point size on first start.
             var oldGuide = settings.DefineSetting("GuideTextSize", GuideTextSize.Medium);
             _guideSize = settings.DefineSetting("GuideTextPt", 14 + 2 * (int)oldGuide.Value, () => "Guides text size",
@@ -116,7 +131,29 @@ namespace LLLA
         {
             Interlocked.Increment(ref _session.WeightGen);
             _session.Req = SetData.LoadReq(_session.Id, e.NewValue);
-            Rebuild(false, "Loading " + e.NewValue.ToString().ToLowerInvariant() + " armor...");
+            ApplySecond();
+            Rebuild(_multiSet.Value, "Loading " + e.NewValue.ToString().ToLowerInvariant() + " armor...");
+        }
+
+        /// <summary>
+        /// Gives the session the second armor of "Farm more than one legendary armor": null when the tick is off, when the second pick is
+        /// the first armor in the same weight, or when that weight has no data.
+        /// </summary>
+        private void ApplySecond() => _session.SetSecond(SecondPick());
+
+        private Req SecondPick()
+        {
+            if (!_multiSet.Value) return null;
+            var id = _session.Sets.Any(d => d.Id == _secondSet.Value) ? _secondSet.Value : null;
+            if (id == null || (id == _session.Id && _secondWeight.Value == _weight.Value)) return null;
+            return SetData.LoadReq(id, _secondWeight.Value);
+        }
+
+        /// <summary>The tick, the second armor or its weight changed: reads both armors again and rebuilds the window (the swap buttons follow the tick).</summary>
+        private void OnSecondChanged<T>(object sender, ValueChangedEventArgs<T> e)
+        {
+            ApplySecond();
+            Rebuild(true, "Loading " + _session.Req?.Set.Name + "...");
         }
 
         /// <summary>Guides text size picked: applies it to the Guides tab.</summary>
@@ -216,6 +253,7 @@ namespace LLLA
             if (_session.Req != null && id != _session.Id) { _firstPiece.Value = ""; _onlyPiece.Value = ""; }
             _session.Switch(id);
             _session.Req = SetData.LoadReq(_session.Id, _weight.Value);
+            ApplySecond();
             Rebuild(true, "Loading " + _session.Req?.Set.Name + "...");
         }
 

@@ -16,6 +16,10 @@ namespace LLLA.Core
         public string Id = "obsidian";
         /// <summary>Shown in Settings and titles ("Obsidian Armor").</summary>
         public string Name = "Obsidian Armor";
+        /// <summary>Brief name on the armor swap button when two armors are farmed at once ("Obsidian", "PvP"); the name when missing.</summary>
+        public string Short;
+        /// <summary><see cref="Short"/>, or <see cref="Name"/> when the data has none.</summary>
+        public string ShortName => string.IsNullOrEmpty(Short) ? Name : Short;
         /// <summary>Word between weight and slot in a piece name ("Light Obsidian Helm").</summary>
         public string PieceWord = "Obsidian";
         /// <summary>Where a finished piece is made, and the note shown with it in the recipe tree.</summary>

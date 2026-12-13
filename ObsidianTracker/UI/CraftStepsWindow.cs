@@ -84,10 +84,10 @@ namespace LLLA.UI
         }
 
         /// <summary>Fills and shows the window for <paramref name="node"/>; <paramref name="mats"/> are the materials the plan is priced from and <paramref name="nameColor"/> tints the title. Refills itself on a price or switch change while visible.</summary>
-        public void Show(RecipeNode node, string iconUrl, IList<MaterialRow> mats, Color? nameColor = null)
+        public void Show(RecipeNode node, string iconUrl, IList<MaterialRow> mats, Color? nameColor = null, TrackerModel model = null)
         {
             if (_win == null) Build();
-            _reshow = () => { Prices.Apply(mats); Show(node, iconUrl, mats, nameColor); };
+            _reshow = () => { Prices.Apply(mats); Show(node, iconUrl, mats, nameColor, model); };
             var own = _own.Value;
             var plan = CraftSteps.For(node, mats, own, _promote.Value);
             var shown = node.Alt && node.For != null ? node.For : node;
@@ -122,7 +122,7 @@ namespace LLLA.UI
                 var steps = plan.Steps.Where(s => s.Kind == kind).ToList();
                 if (steps.Count == 0) return;
                 Section(title);
-                foreach (var s in steps) Step(++n, text(s), s.Copper, s.Note);
+                foreach (var s in steps) Step((++n) + ".", text(s), s.Copper, s.Note, kind == CraftStep.Buy ? mats.FirstOrDefault(m => m.Key == s.Key) : null, model);
             }
             Group("Buy on the trading post", CraftStep.Buy, s => "Buy " + Text.N(s.Qty) + " " + s.Name);
             Group("Buy from vendors", CraftStep.Vendor, s => "Buy " + Text.N(s.Qty) + " " + s.Name + " from " + s.Where);
@@ -167,13 +167,15 @@ namespace LLLA.UI
 
         private void Step(int n, string text, double? copper, string note) => Step(n + ".", text, copper, note);
 
-        private void Step(string mark, string text, double? copper, string note)
+        private void Step(string mark, string text, double? copper, string note, MaterialRow mat = null, TrackerModel model = null)
         {
             var row = new FlowPanel { Parent = _body, Width = _w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.LeftToRight, ControlPadding = new Vector2(8, 2) };
             new Label { Parent = row, Text = mark, Width = 30, Height = 20, Font = Theme.BodyFont, TextColor = Theme.Accent, VerticalAlignment = VerticalAlignment.Middle };
             var priced = copper.HasValue && copper.Value > 0;
             // Item names in the step get their icon and rarity colour; the coins keep a fixed slot on the right.
-            ItemText.Block(row, _w - 38 - (priced ? CoinsW : 0), text, Theme.BodyFont, Theme.Text);
+            // Trading post buys get the "$" price mark before the name.
+            if (mat != null) ItemUi.PriceMark(row, model, mat, 20);
+            ItemText.Block(row, _w - 38 - (mat != null ? ItemUi.MarkW + 8 : 0) - (priced ? CoinsW : 0), text, Theme.BodyFont, Theme.Text);
             if (priced) Ui.Coins(row, (long)System.Math.Round(copper.Value));
             if (!string.IsNullOrEmpty(note))
                 ItemText.Block(_body, _w - 38, note, Theme.SmallFont, Theme.Muted).Left = 38;

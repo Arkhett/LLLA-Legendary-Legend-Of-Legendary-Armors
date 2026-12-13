@@ -2,7 +2,7 @@
   { "id": "piece-ready", "kind": "tip", "when": "pieceReady",
     "text": "{piece} has every part: it is ready to craft (Pieces tab)." },
   { "id": "weekly-reset", "kind": "warn", "when": "weeklyResetSoon",
-    "text": "Weekly reset in {weeklyIn}: {weeklyLeft} weekly task(s) still to do." },
+    "text": "Weekly reset in {weeklyIn}: {weeklyLeft} weekly task(s) still to do: {weeklyTasks}." },
   { "id": "daily-reset", "kind": "warn", "when": "dailyResetSoon",
     "text": "Daily reset in {dailyIn}: {dailyLeft} daily task(s) still to do." },
   { "id": "gold-short", "kind": "warn", "when": "goldShort",

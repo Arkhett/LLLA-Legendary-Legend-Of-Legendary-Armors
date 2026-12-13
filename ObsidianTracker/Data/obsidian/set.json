@@ -1,6 +1,7 @@
 {
   "id": "obsidian",
   "name": "Obsidian Armor",
+  "short": "Obsidian",
   "piece_word": "Obsidian",
   "features": [ "map_gifts", "suffused" ],
   "piece_where": "Lyhr, Wizard's Tower",

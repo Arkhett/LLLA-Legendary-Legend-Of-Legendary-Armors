@@ -70,15 +70,19 @@ namespace LLLA.UI
                 _slot = model.Req.Pieces.OrderBy(p => p.Order).FirstOrDefault()?.Slot;
                 ResetOpen();
             }
-            _pieces.ClearChildren();
-            CraftStepsWindow.Switches(_pieces, _own, _promote);
-            // The piece buttons share what the stacked switches leave of the row, 100 wide at most.
-            var count = System.Math.Max(1, model.Req.Pieces.Count);
-            var pieceW = System.Math.Min(100, (_pieces.Width - CraftStepsWindow.SwitchesW - 6 * (count + 1)) / count);
-            foreach (var p in model.Req.Pieces.OrderBy(p => p.Order))
+            // The switches and piece buttons are built here, outside Redraw, and Show also runs from their own clicks.
+            using (SetSwap.Look(model))
             {
-                var b = new StandardButton { Parent = _pieces, Text = p.Slot, Width = pieceW, Enabled = p.Slot != _slot, BasicTooltipText = "Recipe tree of the " + p.Slot.ToLowerInvariant() };
-                b.Click += (s, e) => { _slot = p.Slot; ResetOpen(); Show(_model); };
+                _pieces.ClearChildren();
+                CraftStepsWindow.Switches(_pieces, _own, _promote);
+                // The piece buttons share what the stacked switches leave of the row, 100 wide at most.
+                var count = System.Math.Max(1, model.Req.Pieces.Count);
+                var pieceW = System.Math.Min(100, (_pieces.Width - CraftStepsWindow.SwitchesW - 6 * (count + 1)) / count);
+                foreach (var p in model.Req.Pieces.OrderBy(p => p.Order))
+                {
+                    var b = new StandardButton { Parent = _pieces, Text = p.Slot, Width = pieceW, Enabled = p.Slot != _slot, BasicTooltipText = "Recipe tree of the " + p.Slot.ToLowerInvariant() };
+                    b.Click += (s, e) => { _slot = p.Slot; ResetOpen(); Show(_model); };
+                }
             }
             var piece = model.Req.Pieces.FirstOrDefault(p => p.Slot == _slot);
             _top = piece == null ? null : RecipeTree.For(model.Req, piece);
@@ -103,7 +107,10 @@ namespace LLLA.UI
             _selected = "";
         }
 
-        private void Redraw()
+        private void Redraw() { using (SetSwap.Look(_model)) DrawInLook(); }
+
+        // Redraw's body, in the shown armor's look.
+        private void DrawInLook()
         {
             _tree.ClearChildren();
             _detail.ClearChildren();
@@ -193,7 +200,7 @@ namespace LLLA.UI
                 Parent = head, Text = "Step by step", Width = StepsW, Location = new Point(w - StepsW, 0),
                 BasicTooltipText = Ui.Tip("Opens a window with the cheapest way to make this: what to buy (trading post or vendor), what to forge and craft, in order."),
             };
-            steps.Click += (s, e) => _steps.Show(n, url, RecipeTree.WithLowTiers(M.Mats, M.Cat), NameColor(shown));
+            steps.Click += (s, e) => _steps.Show(n, url, RecipeTree.WithLowTiers(M.Mats, M.Cat), NameColor(shown), M);
             new Label { Parent = head, Location = new Point(tx, 0), Size = new Point(w - tx - StepsW - 8, 26), Text = n.Name, Font = Theme.SectionFont, TextColor = n.Alt ? Theme.Info : NameColor(n), ShowShadow = true };
             var have = HaveText(n);
             if (have != "") new Label { Parent = head, Location = new Point(tx, 28), Size = new Point(w - tx, 20), Text = have, Font = Theme.SmallFont, TextColor = HaveColor(n) };
@@ -343,8 +350,8 @@ namespace LLLA.UI
                 var others = rows.Select(x => x.Pick.MakeIt ? "buy" : (x.Pick.How.StartsWith("forge") ? "forge" : "vendor")).Distinct().ToList();
                 var other = others.Count == 1 ? others[0] : "forge/vendor";
                 var cols = new FlowPanel { Parent = _detail, Width = w, Height = 18, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(PickGap, 0), OuterControlPadding = new Vector2(4, 0) };
-                var nameW = w - 8 - PickIcon - 4 * PickGap - 3 * PickColW;
-                ColHead(cols, PickIcon + PickGap + nameW, "Material");
+                var nameW = w - 8 - ItemUi.MarkW - PickIcon - 5 * PickGap - 3 * PickColW;
+                ColHead(cols, ItemUi.MarkW + PickGap + PickIcon + PickGap + nameW, "Material");
                 ColHead(cols, PickColW, (way == "suggest" ? "Forge" : Cap(way)) + " one");
                 ColHead(cols, PickColW, Cap(other) + " one");
                 ColHead(cols, PickColW, way == "forge" || way == "suggest" ? "Saves on avg" : "You save");
@@ -359,6 +366,7 @@ namespace LLLA.UI
                         BasicTooltipText = ItemUi.Tip(_model, p.Mat, p.Mat.Key != null && _pieceNeed.TryGetValue(p.Mat.Key, out var pn) ? pn : (long?)null),
                     };
                     var url = ItemUi.IconUrl(_model, p.Mat);
+                    ItemUi.PriceMark(row, _model, p.Mat, PickIcon);
                     new Image { Parent = row, Size = new Point(PickIcon, PickIcon), Texture = url == null ? null : GameService.Content.GetRenderServiceTexture(url), BasicTooltipText = row.BasicTooltipText };
                     new Label
                     {
