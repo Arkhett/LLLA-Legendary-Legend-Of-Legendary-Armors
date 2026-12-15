@@ -1,5 +1,6 @@
 // Row of group filter buttons shown above a material table.
 // Used by the tabs with a material table, such as History and the Farm window.
+using LLLA.Core;
 using System;
 using System.Collections.Generic;
 using Blish_HUD.Controls;
@@ -24,7 +25,7 @@ namespace LLLA.UI
                 StandardButton b;
                 // Buy is the filter and the price switch in one: never greyed out, as its second click switches the price.
                 if (prices && g == PriceSwitch.BuyGroup)
-                    b = PriceSwitch.AddBuy(bar, 140, () => get() == g, () => set(g), "Only what you buy on the trading post.");
+                    b = PriceSwitch.AddBuy(bar, 140, () => get() == g, () => set(g), Loc.T("groups.buyTip"));
                 else
                 {
                     b = new StandardButton { Parent = bar, Text = g, Width = g.Length > 6 ? 150 : 80, Enabled = !disableCurrent || g != get() };

@@ -73,9 +73,25 @@ namespace LLLA
         /// <summary>The API key or its permissions changed: starts a read.</summary>
         private void OnSubtokenUpdated(object sender, ValueEventArgs<IEnumerable<TokenPermission>> e) => _loop.Start();
 
+        /// <summary>Two-letter code of a Blish HUD language, as the strings files are named.</summary>
+        private static string LangCode(Gw2Sharp.WebApi.Locale l)
+        {
+            switch (l)
+            {
+                case Gw2Sharp.WebApi.Locale.French: return "fr";
+                case Gw2Sharp.WebApi.Locale.German: return "de";
+                case Gw2Sharp.WebApi.Locale.Spanish: return "es";
+                case Gw2Sharp.WebApi.Locale.Korean: return "ko";
+                case Gw2Sharp.WebApi.Locale.Chinese: return "zh";
+                default: return "en";
+            }
+        }
+
         /// <summary>Opens the save folder, loads the tracked set and its progress, builds the window, corner icon and HUD strip, subscribes to settings and map changes, and starts the first read.</summary>
         protected override Task LoadAsync()
         {
+            // UI strings in Blish HUD's language (English when the module has none for it); the window takes a change at the next load
+            Loc.Use(LangCode(GameService.Overlay.UserLocale.Value));
             _session.Dir = DirectoriesManager.GetFullDirectoryPath(ModuleIds.SaveFolder);
             _loop.CachePath = Path.Combine(_session.Dir, "cache.json");
             _session.Sets = SetData.AvailableSets();
@@ -86,7 +102,7 @@ namespace LLLA
             _session.State = StateStore.Load(_session.StateFile);
             ApplySecond();
             BuildUi();
-            if (imported) ScreenNotification.ShowNotification("Obsidian progress imported from the Obsidian Armor Tracker");
+            if (imported) ScreenNotification.ShowNotification(Loc.T("module.imported"));
             _weight.SettingChanged += OnWeightChanged;
             _set.SettingChanged += OnSetChanged;
             _multiSet.SettingChanged += OnSecondChanged;
@@ -133,7 +149,7 @@ namespace LLLA
             if (_loop.PendingFailNotice)
             {
                 _loop.PendingFailNotice = false;
-                ScreenNotification.ShowNotification("Legendary Legend of Legendary Armors: update failed, showing older data");
+                ScreenNotification.ShowNotification(Loc.T("module.updateFailed"));
             }
 
             var gen = _loop.ApiGen;

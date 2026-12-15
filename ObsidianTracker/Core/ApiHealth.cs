@@ -38,8 +38,7 @@ namespace LLLA.Core
         }
 
         /// <summary>Warning text for a key the API refused.</summary>
-        public const string KeyRejectedText = "API key not working: the GW2 API refused it (deleted, mistyped or expired). "
-            + "Make a new key on account.arena.net/applications and add it in Blish HUD settings > API Keys.";
+        public static string KeyRejectedText => Loc.T("api.rejected");
 
         /// <summary>The warnings to show, one per problem; empty when there are none or <paramref name="f"/> is null.</summary>
         public static List<string> Warnings(Facts f)
@@ -47,21 +46,18 @@ namespace LLLA.Core
             var list = new List<string>();
             if (f == null) return list;
             if (f.NoKey)
-                list.Add("API key not working: Blish HUD has no key for this account. In Blish HUD settings > API Keys, "
-                         + "add a key for the account you are playing, then log in to one of its characters.");
+                list.Add(Loc.T("api.noKey"));
             if (f.LastFail == Fail.KeyRejected) list.Add(KeyRejectedText);
             if (!f.NoKey && f.Missing.Count > 0)
-                list.Add("API key lacks permission: " + string.Join(", ", f.Missing) + ". Nothing updates until it has them. "
-                         + "Make a key with account, characters, inventories, progression, unlocks and wallet, "
-                         + "then allow them for this module in Blish HUD > Modules > Legendary Legend of Legendary Armors.");
-            if (f.LastFail == Fail.Busy) list.Add("The GW2 API is busy: the last update failed and older data is shown. Try Update in a minute.");
-            if (f.LastFail == Fail.Other) list.Add("The last update could not read the GW2 API (servers down or maintenance?). Older data is shown. Try Update in a minute.");
+                list.Add(Loc.F("api.missing", string.Join(", ", f.Missing)));
+            if (f.LastFail == Fail.Busy) list.Add(Loc.T("api.busy"));
+            if (f.LastFail == Fail.Other) list.Add(Loc.T("api.other"));
             if (f.ReadsPvp && !f.NoKey && f.Missing.Count == 0 && f.LastFail == Fail.None)
             {
                 if (!f.PvpAllowed)
-                    list.Add("PvP pips not read: allow the optional pvp permission in Blish HUD > Modules > Legendary Legend of Legendary Armors (your API key needs pvp too).");
+                    list.Add(Loc.T("api.pvp.perm"));
                 else if (f.PvpFailed)
-                    list.Add("PvP pips not read: the GW2 API did not answer for your PvP standings. Try Update later.");
+                    list.Add(Loc.T("api.pvp.failed"));
             }
             return list;
         }

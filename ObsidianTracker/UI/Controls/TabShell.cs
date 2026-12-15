@@ -1,5 +1,6 @@
 // Common frame of the list tabs: root column, summary row and scrolling list.
 // Used by the Materials, Pieces and Map gifts tabs.
+using LLLA.Core;
 using Blish_HUD.Controls;
 using Microsoft.Xna.Framework;
 
@@ -21,13 +22,13 @@ namespace LLLA.UI
         }
 
         /// <summary>
-        /// The summary row (holding the "Waiting for the first refresh..." line) and the scrolling list under it;
+        /// The summary row (holding the Loc.T("tab.waiting") line) and the scrolling list under it;
         /// the list is <paramref name="reserve"/> px shorter than the root and spaces its rows by <paramref name="rowGap"/>.
         /// </summary>
         public static void Body(FlowPanel root, int w, int reserve, int rowGap, out FlowPanel summary, out FlowPanel list)
         {
             summary = Ui.Summary(root, w);
-            Ui.Cell(summary, w, "Waiting for the first refresh...", Theme.Muted, big: true);
+            Ui.Cell(summary, w, Loc.T("tab.waiting"), Theme.Muted, big: true);
             list = new FlowPanel
             {
                 Parent = root, Size = new Point(root.Width, root.Height - reserve),

@@ -133,14 +133,14 @@ namespace LLLA.Refresh
             {
                 facts.NoKey = true;
                 SetApiFacts(facts);
-                PendingMessage = "No API access yet. In Blish HUD settings > API Keys, add a key for the account of the character you are playing, then log in to that character.";
+                PendingMessage = Loc.T("refresh.noAccess");
                 return;
             }
             facts.Missing = Needed.Where(p => !_api.HasPermissions(new[] { p })).Select(p => p.ToString().ToLowerInvariant()).ToList();
             if (facts.Missing.Count > 0 || !_api.HasPermissions(Needed))
             {
                 SetApiFacts(facts);
-                PendingMessage = "The API key lacks a permission. Create a key with account, characters, inventories, progression, unlocks and wallet, then allow them for this module.";
+                PendingMessage = Loc.T("refresh.permission");
                 return;
             }
 
@@ -156,8 +156,7 @@ namespace LLLA.Refresh
             try
             {
                 if (!_hasModel())
-                    PendingMessage = "Reading your account for " + req.Weight.ToLowerInvariant() + " armor...\n"
-                        + "The GW2 API renews account data every 5 minutes, so the first read can take a while.";
+                    PendingMessage = Loc.F("refresh.reading", req.Weight.ToLowerInvariant());
                 var cache = StaticCache.Load(CachePath, DateTime.UtcNow);
                 var pvp = (req.ReadsPvp || second?.ReadsPvp == true) && _api.HasPermissions(new[] { TokenPermission.Pvp });
                 facts.PvpAllowed = pvp;
@@ -188,7 +187,7 @@ namespace LLLA.Refresh
                 // Security software can block writes to the module folder; Blish tells the user how to allow it.
                 Logger.Warn(ex, "Could not save cache.json or state.json.");
                 Blish_HUD.Debug.Contingency.NotifyFileSaveAccessDenied(_session.StateFile, "saving the tracker's progress");
-                PendingMessage = "Could not save to the module folder: it is blocked (see the Blish HUD message).";
+                PendingMessage = Loc.T("refresh.saveBlocked");
             }
             catch (Exception ex)
             {
@@ -204,9 +203,9 @@ namespace LLLA.Refresh
                 facts.LastFail = ex is Gw2Sharp.WebApi.Exceptions.TooManyRequestsException ? ApiHealth.Fail.Busy
                     : rejected ? ApiHealth.Fail.KeyRejected : ApiHealth.Fail.Other;
                 SetApiFacts(facts);
-                PendingMessage = facts.LastFail == ApiHealth.Fail.Busy ? "The GW2 API is busy. Try Update in a minute."
+                PendingMessage = facts.LastFail == ApiHealth.Fail.Busy ? Loc.T("refresh.busy")
                     : rejected ? ApiHealth.KeyRejectedText
-                    : "Could not read the GW2 API. Try Update in a minute.";
+                    : Loc.T("refresh.failed");
                 if (_hasModel()) PendingFailNotice = true;
             }
         }

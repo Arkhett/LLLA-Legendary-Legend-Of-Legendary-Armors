@@ -33,10 +33,10 @@ namespace LLLA.UI
                 {
                     var name = ItemUi.Short(t.Task + (r.Name != "" && r.Name != t.Task ? " - " + r.Name : ""));
                     if (nowUtc - r.LastStartUtc < StartGrace)
-                        Show(t.Id + "|" + r.Name + "|" + r.LastStartUtc.Ticks + "|now", name + " is starting now");
+                        Show(t.Id + "|" + r.Name + "|" + r.LastStartUtc.Ticks + "|now", Loc.F("notice.starting", name));
                     var left = r.NextStartUtc - nowUtc;
                     if (left > TimeSpan.Zero && left <= Ahead)
-                        Show(t.Id + "|" + r.Name + "|" + r.NextStartUtc.Ticks + "|soon", name + " starts in " + (int)Math.Ceiling(left.TotalMinutes) + " min");
+                        Show(t.Id + "|" + r.Name + "|" + r.NextStartUtc.Ticks + "|soon", Loc.F("notice.soon", name, (int)Math.Ceiling(left.TotalMinutes)));
                 }
             }
         }

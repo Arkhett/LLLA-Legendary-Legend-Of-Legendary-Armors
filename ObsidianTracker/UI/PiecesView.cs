@@ -41,8 +41,8 @@ namespace LLLA.UI
             Corner = TabShell.Corner(parent);
             var shop = new StandardButton
             {
-                Parent = Corner, Text = "Shopping list", Width = TabShell.CornerBtnW,
-                BasicTooltipText = "Every material the pieces still need that the trading post sells: how many, the price of one and the gold for all.",
+                Parent = Corner, Text = Loc.T("shopping.title"), Width = TabShell.CornerBtnW,
+                BasicTooltipText = Loc.T("pieces.shop.tip"),
             };
             shop.Click += (s, e) => { if (_model != null) _shop.Show(_model); };
         }
@@ -75,16 +75,16 @@ namespace LLLA.UI
             var omitted = pieces.Count - counted.Count;
 
             _summary.ClearChildren();
-            new Badge(crafted + " of " + counted.Count + " pieces crafted" + (omitted > 0 ? " (" + omitted + " omitted)" : ""), crafted == counted.Count ? Theme.Good : Theme.Warn) { Parent = _summary };
+            new Badge(Loc.F("pieces.crafted", crafted, counted.Count, omitted > 0 ? Loc.F("pieces.omitted", omitted) : ""), crafted == counted.Count ? Theme.Good : Theme.Warn) { Parent = _summary };
             var only = pieces.FirstOrDefault(p => p.Piece.Slot == M.OnlyPiece);
-            Ui.SummaryLabel(_summary, only != null ? "Gold still to buy (" + only.Piece.Slot + "):" : "Gold still to buy:");
+            Ui.SummaryLabel(_summary, only != null ? Loc.F("pieces.goldLeft.slot", only.Piece.Slot) : Loc.T("pieces.goldLeft"));
             Ui.Coins(_summary, (long)((only != null ? only.LeftGold : counted.Sum(p => p.LeftGold)) * 10000), big: true);
             var first = M.SinglePiece ? null : pieces.FirstOrDefault(p => p.Piece.Slot == M.FirstPiece && !p.Crafted);
-            var how = M.IsSecond ? "   counts what the first armor leaves; the Farm first and Omit ticks are on the first armor's view"
-                : only != null ? "   every tab counts the " + only.Piece.Slot + " alone; untick Farm only this piece for the whole set"
-                : M.SinglePiece ? "   every tab counts the whole set; tick Farm only this piece to count one piece"
-                : first != null ? "   materials go to the " + first.Piece.Slot + " first, then top to bottom"
-                : "   materials go to pieces top to bottom; tick Farm first to change that";
+            var how = M.IsSecond ? Loc.T("pieces.how.second")
+                : only != null ? Loc.F("pieces.how.only", only.Piece.Slot)
+                : M.SinglePiece ? Loc.T("pieces.how.single")
+                : first != null ? Loc.F("pieces.how.first", first.Piece.Slot)
+                : Loc.T("pieces.how.order");
             Ui.Cell(_summary, _w - TabShell.CornerW, how.TrimStart(), Theme.Muted).Font = Theme.SmallFont;
 
             _list.ClearChildren();
@@ -115,13 +115,13 @@ namespace LLLA.UI
                 }
                 var st = new FlowPanel { Parent = head, Width = cols[1], HeightSizingMode = SizingMode.AutoSize };
                 new Badge(p.StatusLabel, color) { Parent = st };
-                Ui.Bar(head, cols[2] - 10, p.Pct, color, $"{p.Pct:P0}  ({p.PartsDone}/{p.Parts.Count} parts)");
+                Ui.Bar(head, cols[2] - 10, p.Pct, color, Loc.F("pieces.progress", p.Pct.ToString("P0"), p.PartsDone, p.Parts.Count));
                 if (p.Crafted || p.Omitted) Ui.Cell(head, cols[3], "", Theme.Muted);
-                else Ui.CoinCell(head, cols[3], (long)(p.LeftGold * 10000)).BasicTooltipText = Ui.Tip("Gold still to buy (" + Prices.Word + " prices). Whole piece: " + Ui.Gold(p.FullGold));
-                Ui.Cell(head, cols[4], p.Crafted || p.Omitted || p.FarmLeft == 0 ? "" : p.FarmLeft + " part(s) to farm", Theme.Muted);
+                else Ui.CoinCell(head, cols[3], (long)(p.LeftGold * 10000)).BasicTooltipText = Ui.Tip(Loc.F("pieces.goldTip", Prices.Word, Ui.Gold(p.FullGold)));
+                Ui.Cell(head, cols[4], p.Crafted || p.Omitted || p.FarmLeft == 0 ? "" : Loc.F("pieces.farmLeft", p.FarmLeft), Theme.Muted);
                 var slot = p.Piece.Slot;
                 var open = _expanded.Contains(slot);
-                var b = new StandardButton { Parent = head, Text = open ? "Hide" : "Parts", Width = 90 };
+                var b = new StandardButton { Parent = head, Text = open ? Loc.T("pieces.hide") : Loc.T("pieces.parts"), Width = 90 };
                 b.Click += (s, e) => { if (!_expanded.Remove(slot)) _expanded.Add(slot); Redraw(); };
                 if (open) AddParts(card, M, p);
             }
@@ -130,24 +130,20 @@ namespace LLLA.UI
             var mapLine = MapCurrency.Line(M.Mats);
             if (mapLine != "")
             {
-                MoreInfo.Title(more, "Map currencies");
+                MoreInfo.Title(more, Loc.T("pieces.map"));
                 MoreInfo.Lines(more, mapLine, Theme.Text,
-                    "Static Charge, Pinch of Stardust and Calcified Gasp still short for " + (only != null ? "the " + only.Piece.Slot : "every piece") + ", unopened Large / Extra-Large ones counted. "
-                    + "250 of a map's currency also buys its Case / Pouch / Clot from the Astral Ward vendors there.");
+                    Loc.F("pieces.map.tip", only != null ? Loc.F("pieces.map.the", only.Piece.Slot) : Loc.T("pieces.map.every")));
             }
             if (M.ShowSuffused && M.Req?.Set.Has("suffused") == true)
             {
-                MoreInfo.Title(more, "Tier 2 (Suffused Obsidian)",
-                    "Tier 2 is a skin upgrade of crafted pieces: 1 Imbued Rune of Suffusion each from Conri (Wizard's Tower, Outer Ring). "
-                    + "Each round of 'Tier 2 Legendary Armor: Suffused Obsidian' starts with a Runestone and gives 2 runes; a daily Tincture skips one objective.");
+                MoreInfo.Title(more, Loc.T("pieces.tier2"), Loc.T("pieces.tier2.tip"));
                 MoreInfo.Lines(more, Suffused.Line(M.T2, crafted), M.T2.Unlocked ? Theme.Info : Theme.Muted);
                 MoreInfo.Lines(more, Suffused.SlumberingLine(M.T2), M.T2.SlumberingCount == Suffused.PiecesPerWeight ? Theme.Good : Theme.Muted,
-                        "Each Suffused skin item unlocks two looks: the Suffused skin and a Slumbering one without the visual and combat effects.");
+                        Loc.T("pieces.slumbering.tip"));
             }
             if (M.ShowSuffused && M.Variants.Count > 0)
             {
-                MoreInfo.Title(more, "Variant skins",
-                    "Other looks of this armor. Buying a variant's ascended piece unlocks its skin, and every legendary piece of that slot can wear it at no cost.");
+                MoreInfo.Title(more, Loc.T("pieces.variants"), Loc.T("pieces.variants.tip"));
                 foreach (var v in M.Variants)
                 {
                     MoreInfo.Lines(more, Variants.Line(v), v.Count == Suffused.PiecesPerWeight ? Theme.Good : Theme.Info, v.Def.How);
@@ -166,9 +162,8 @@ namespace LLLA.UI
             var slot = p.Piece.Slot;
             var box = new Checkbox
             {
-                Parent = cell, Text = "Farm first", Checked = on, Top = 3, Left = 16, // a little off the piece name
-                BasicTooltipText = Ui.Tip("Materials you hold go to this piece before the others, so its progress shows what it still needs. "
-                                   + "The rest is shared out top to bottom."),
+                Parent = cell, Text = Loc.T("pieces.first"), Checked = on, Top = 3, Left = 16, // a little off the piece name
+                BasicTooltipText = Ui.Tip(Loc.T("pieces.first.tip")),
             };
             box.CheckedChanged += (s, e) => _onFirst(e.Checked ? slot : "");
         }
@@ -181,8 +176,8 @@ namespace LLLA.UI
             var slot = p.Piece.Slot;
             var box = new Checkbox
             {
-                Parent = cell, Text = "Farm only this piece", Checked = on, Top = 3,
-                BasicTooltipText = Ui.Tip("Every tab and the HUD strip count this piece alone instead of the whole set. Untick for the whole set again."),
+                Parent = cell, Text = Loc.T("pieces.only"), Checked = on, Top = 3,
+                BasicTooltipText = Ui.Tip(Loc.T("pieces.only.tip")),
             };
             box.CheckedChanged += (s, e) => _onOnly(e.Checked ? slot : "");
         }
@@ -195,8 +190,8 @@ namespace LLLA.UI
             var slot = p.Piece.Slot;
             var box = new Checkbox
             {
-                Parent = cell, Text = "Omit this piece", Checked = p.Omitted, Top = 3,
-                BasicTooltipText = Ui.Tip("Leaves this piece out of every tab and the HUD strip: its materials, collections and progress count nowhere. Guides stay as they are."),
+                Parent = cell, Text = Loc.T("pieces.omit"), Checked = p.Omitted, Top = 3,
+                BasicTooltipText = Ui.Tip(Loc.T("pieces.omit.tip")),
             };
             box.CheckedChanged += (s, e) => _onOmit(slot, e.Checked);
         }
@@ -218,14 +213,14 @@ namespace LLLA.UI
             _filter.TryGetValue(slot, out var on);
             // LeftToRight wraps onto a second line when the buttons (about 860 px with Craft) do not fit.
             var bar = new FlowPanel { Parent = card, Width = w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.LeftToRight, ControlPadding = new Vector2(6, 4) };
-            var all = new StandardButton { Parent = bar, Width = 90, Text = "All (" + p.Parts.Count + ")", Enabled = on != null, BasicTooltipText = Ui.Tip("Every part of this piece.") };
+            var all = new StandardButton { Parent = bar, Width = 90, Text = Loc.F("pieces.all", p.Parts.Count), Enabled = on != null, BasicTooltipText = Ui.Tip(Loc.T("pieces.all.tip")) };
             all.Click += (s, e) => { _filter.Remove(slot); Redraw(); };
             foreach (var (kind, tip) in new[]
             {
-                ("Buy", "Only the parts you buy on the trading post."),
-                ("Farm", "Only the parts you farm with no time gate."),
-                (Gated, "Only the time-gated parts: limited per day or week, as in the Timegate Plan tab."),
-                ("Craft", "Only the parts you craft."),
+                ("Buy", Loc.T("pieces.kind.buy")),
+                ("Farm", Loc.T("pieces.kind.farm")),
+                (Gated, Loc.T("pieces.kind.gated")),
+                ("Craft", Loc.T("pieces.kind.craft")),
             })
             {
                 var n = p.Parts.Count(x => KindOf(M, x) == kind);
@@ -273,7 +268,7 @@ namespace LLLA.UI
                 else { new Panel { Parent = row, Width = ItemUi.IconCellW, Height = 1 }; ItemText.Block(row, cols[0], text, Theme.BodyFont, Theme.Text); }
                 Ui.Bar(row, cols[1] - 10, part.Pct, ok ? Theme.Good : Theme.Warn, Ui.Count(part.Have, part.Need));
                 if (part.Tradable && (part.LeftGold ?? 0) > 0) Ui.CoinCell(row, cols[2], (long)(part.LeftGold.Value * 10000));
-                else Ui.Cell(row, cols[2], ok ? "" : (part.Tradable ? "-" : "farm"), Theme.Muted);
+                else Ui.Cell(row, cols[2], ok ? "" : (part.Tradable ? "-" : Loc.T("pieces.farm")), Theme.Muted);
                 if (m != null) ItemUi.Buttons(row, m);
             }
         }

@@ -44,68 +44,60 @@ namespace LLLA.UI
                 FlowDirection = ControlFlowDirection.SingleTopToBottom, ControlPadding = new Vector2(0, 4),
             };
 
-            new Heading("What legendary armor to track?", _w) { Parent = _list };
-            Pick("Legendary armor", "The armor set the whole module follows: tabs, guides and colours. Each set keeps its own progress.",
+            new Heading(Loc.T("options.track"), _w) { Parent = _list };
+            Pick(Loc.T("options.set"), Loc.T("options.set.tip"),
                  set, sets.Select(d => d.Name).ToArray(), n => sets.FirstOrDefault(d => d.Name == n)?.Id ?? set.Value,
                  id => sets.FirstOrDefault(d => d.Id == id)?.Name ?? id);
-            Toggle(multiSet, "Farm more than one legendary armor at the same time",
-                   "Adds a second armor (another set, or this one in another weight). Materials are prioritized towards the first armor: "
-                   + "the second counts only what the first one leaves. Timegate Plan, Materials, Craft & Forge, Pieces and History get a button at the top right to switch between the two.");
+            Toggle(multiSet, Loc.T("options.multi"), Loc.T("options.multi.tip"));
             if (multiSet.Value)
-                Pick("Second legendary armor", "The second armor. Picking the first one again tracks it in a second weight.",
+                Pick(Loc.T("options.set2"), Loc.T("options.set2.tip"),
                      secondSet, sets.Select(d => d.Name).ToArray(), n => sets.FirstOrDefault(d => d.Name == n)?.Id ?? secondSet.Value,
                      id => sets.FirstOrDefault(d => d.Id == id)?.Name ?? id);
 
-            new Heading("Armor", _w) { Parent = _list };
+            new Heading(Loc.T("options.armor"), _w) { Parent = _list };
             var current = sets.FirstOrDefault(d => d.Id == set.Value) ?? SetDef.Obsidian();
-            var weightRow = Pick("Armor weight", "Which weight of the set the tabs follow. Changing it reads the account again.",
+            var weightRow = Pick(Loc.T("options.weight"), Loc.T("options.weight.tip"),
                  weight, Enum.GetNames(typeof(ArmorWeight)), s => (ArmorWeight)Enum.Parse(typeof(ArmorWeight), s));
             if (current.Has("suffused"))
-                Toggle(weightRow, suffused, "Suffused/Slumbering (tier 2)",
-                   "Also follow the tier 2 skins: the Runestone and Tincture rows on the Today tab, and on the Pieces tab the tier 2 info with the Suffused and Slumbering (no effects) skins you have unlocked. Off hides them.", 230);
+                Toggle(weightRow, suffused, Loc.T("options.suffused"), Loc.T("options.suffused.tip"), 230);
             else if (current.Has("variants"))
                 Toggle(weightRow, suffused, current.VariantsLabel, current.VariantsDescription, 230);
-            Toggle(weightRow, singlePiece, "Farm a single piece",
-                   "Replaces the Pieces tab's \"Farm first\" tick with \"Farm only this piece\". With a piece ticked, every tab and the HUD strip count that piece alone: "
-                   + "needs, progress, gold, finish date, History and the piece's collection (Obsidian). Spare materials still count the whole set, so nothing another piece needs shows as spare.", 170);
+            Toggle(weightRow, singlePiece, Loc.T("options.single"), Loc.T("options.single.tip"), 170);
             if (multiSet.Value)
             {
-                Pick("Second armor weight", "Weight of the second armor. Changing it reads the account again.",
+                Pick(Loc.T("options.weight2"), Loc.T("options.weight2.tip"),
                      secondWeight, Enum.GetNames(typeof(ArmorWeight)), s => (ArmorWeight)Enum.Parse(typeof(ArmorWeight), s));
                 if (secondSet.Value == set.Value && secondWeight.Value == weight.Value)
-                    Ui.Cell(_list, _w, "The second armor is the same set and weight as the first: pick another weight or armor.", Theme.Warn);
+                    Ui.Cell(_list, _w, Loc.T("options.same"), Theme.Warn);
             }
 
-            new Heading("HUD strip", _w) { Parent = _list };
-            Toggle(strip.Show, "Show HUD strip",
-                   "Small box on the game screen with the next timed tasks, today's progress and the finish date. Drag it to move it, click it to open the tracker.");
-            SizeSlider("Text size", "Size of the strip's text. Drag to change it.", strip.Size);
-            Pick("Text colour", "Timing: green while the next task is on, amber when it starts soon. The others are fixed colours.",
+            new Heading(Loc.T("options.strip"), _w) { Parent = _list };
+            Toggle(strip.Show, Loc.T("settings.showHudStrip.name"), Loc.T("options.strip.tip"));
+            SizeSlider(Loc.T("options.textSize"), Loc.T("options.strip.size.tip"), strip.Size);
+            Pick(Loc.T("options.strip.color"), Loc.T("options.strip.color.tip"),
                  strip.TextColor, StripSettings.TextColors.Keys.ToArray(), s => s);
-            Pick("Background", "Colour of the box behind the text.", strip.Back, StripSettings.Backs.Keys.ToArray(), s => s);
-            Slider("Background opacity", "0 = no box, only text; 100 = solid.", strip.Opacity, 0, 100);
+            Pick(Loc.T("options.strip.back"), Loc.T("options.strip.back.tip"), strip.Back, StripSettings.Backs.Keys.ToArray(), s => s);
+            Slider(Loc.T("options.strip.opacity"), Loc.T("options.strip.opacity.tip"), strip.Opacity, 0, 100);
             Tracking(strip, set);
 
-            new Heading("Guides", _w) { Parent = _list };
-            SizeSlider("Text size", "Size of all text in the Guides tab except the titles: grey notes and the notice included. Drag to change it.", guideSize);
+            new Heading(Loc.T("options.guides"), _w) { Parent = _list };
+            SizeSlider(Loc.T("options.textSize"), Loc.T("options.guides.size.tip"), guideSize);
 
-            new Heading("Craft & Forge", _w) { Parent = _list };
-            Slider("Spirit Shard value (silver)", "What one Spirit Shard is worth to you. Mystic Forge promotions take Philosopher's Stones, 10 per Spirit Shard; "
-                   + "their cost counts this value. 0 leaves them out of the gold, but the tab still names the shards used.", shardSilver, 0, 100);
+            new Heading(Loc.T("options.craft"), _w) { Parent = _list };
+            Slider(Loc.T("options.shard"), Loc.T("options.shard.tip"), shardSilver, 0, 100);
 
-            new Heading("Notices", _w) { Parent = _list };
-            Toggle(banner, "Map arrival banner", "When you enter a map with Today tasks still to do, names them on screen.");
-            Slider("Map banner seconds", "How long the map arrival banner stays on screen (1 to 10 seconds).", bannerSeconds, 1, 10);
-            Toggle(reminders, "Event reminders", "Master switch for the reminders you turn on per task with Notification ON in the Today tab.");
-            Toggle(weeklyNotices, "Weekly notices", "From Friday until the weekly reset (Monday 07:30 UTC), reminds you of weekly tasks still open: "
-                   + "on the Today tab, on screen once a day and on the HUD strip.");
-            Toggle(showTips, "Today notices (warnings and tips)", "Off hides the whole Notices card at the bottom of the Today tab.");
+            new Heading(Loc.T("options.notices"), _w) { Parent = _list };
+            Toggle(banner, Loc.T("settings.mapBanner.name"), Loc.T("options.banner.tip"));
+            Slider(Loc.T("options.bannerSeconds"), Loc.T("options.bannerSeconds.tip"), bannerSeconds, 1, 10);
+            Toggle(reminders, Loc.T("options.reminders"), Loc.T("options.reminders.tip"));
+            Toggle(weeklyNotices, Loc.T("options.weekly"), Loc.T("options.weekly.tip"));
+            Toggle(showTips, Loc.T("options.tips"), Loc.T("options.tips.tip"));
 
             // Hidden until Show: the colour rows of every set take a lot of room. Open/closed and the scroll survive the window
             // rebuild that a colour change of the shown set causes.
             var head = new FlowPanel { Parent = _list, Width = _w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(12, 0) };
-            new Heading("Customize colors", _w - 102) { Parent = head };
-            var toggle = new StandardButton { Parent = head, Text = _colorsOpen ? "Hide" : "Show", Width = 90, BasicTooltipText = "Show or hide the colour settings of each armor." };
+            new Heading(Loc.T("options.colors"), _w - 102) { Parent = head };
+            var toggle = new StandardButton { Parent = head, Text = _colorsOpen ? Loc.T("options.hide") : Loc.T("options.show"), Width = 90, BasicTooltipText = Loc.T("options.colors.tip") };
             var body = new FlowPanel
             {
                 Parent = _list, Width = _w, HeightSizingMode = SizingMode.AutoSize, Visible = _colorsOpen,
@@ -115,7 +107,7 @@ namespace LLLA.UI
             toggle.Click += (s, e) =>
             {
                 _colorsOpen = body.Visible = !body.Visible;
-                toggle.Text = body.Visible ? "Hide" : "Show";
+                toggle.Text = body.Visible ? Loc.T("options.hide") : Loc.T("options.show");
                 if (!body.Visible) ColorPopup.Close();
                 _list.RecalculateLayout();
             };
@@ -141,13 +133,13 @@ namespace LLLA.UI
             _strip = strip;
             _setId = set;
             // A sub-heading of "HUD strip": smaller, no line under it.
-            new Label { Parent = _list, Text = "What the strip tracks", Width = _w, Height = RowH, Font = Theme.BodyFont, TextColor = Theme.Accent, VerticalAlignment = VerticalAlignment.Bottom };
-            Slider("Next tasks shown", "How many upcoming timed tasks the strip lists (1 to " + StripSettings.MaxNext + ").", strip.Next, 1, StripSettings.MaxNext);
-            Toggle(strip.Today, "Today line", "The line with today's done count and the finish date. Off leaves it out.");
-            Toggle(strip.Progress, "Overall progress", "One line with how far the whole set is, as on the History tab.");
+            new Label { Parent = _list, Text = Loc.T("options.tracks"), Width = _w, Height = RowH, Font = Theme.BodyFont, TextColor = Theme.Accent, VerticalAlignment = VerticalAlignment.Bottom };
+            Slider(Loc.T("options.next"), Loc.F("options.next.tip", StripSettings.MaxNext), strip.Next, 1, StripSettings.MaxNext);
+            Toggle(strip.Today, Loc.T("options.todayLine"), Loc.T("options.todayLine.tip"));
+            Toggle(strip.Progress, Loc.T("options.progress"), Loc.T("options.progress.tip"));
 
-            const string pieceTip = "One piece the strip follows: its progress and parts done, or \"crafted\". None leaves it out.";
-            var row = Labeled("Piece", pieceTip);
+            var pieceTip = Loc.T("options.piece.tip");
+            var row = Labeled(Loc.T("options.piece"), pieceTip);
             _piecePick = new Dropdown { Parent = row, Width = 240, BasicTooltipText = pieceTip };
             _piecePick.Items.Add(NoPiece);
             _piecePick.SelectedItem = NoPiece;
@@ -159,9 +151,9 @@ namespace LLLA.UI
             };
             Follow(strip.Piece, SelectPiece);
 
-            const string itemTip = "Materials the strip counts, as have / need. Click + and type part of a name to add one (up to 8 per armor); click a name to remove it.";
-            row = Labeled("Materials", itemTip);
-            var add = new StandardButton { Parent = row, Text = "+", Width = 32, BasicTooltipText = "Add a material to the strip." };
+            var itemTip = Loc.T("options.items.tip");
+            row = Labeled(Loc.T("options.items"), itemTip);
+            var add = new StandardButton { Parent = row, Text = "+", Width = 32, BasicTooltipText = Loc.T("options.items.add") };
             _chips = new FlowPanel
             {
                 Parent = _list, Width = _w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.LeftToRight,
@@ -172,7 +164,7 @@ namespace LLLA.UI
                 Parent = _list, Width = _w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.SingleTopToBottom,
                 ControlPadding = new Vector2(0, 4), OuterControlPadding = new Vector2(LabelW + 12, 0), Visible = false,
             };
-            _query = new TextBox { Parent = _search, Width = 300, PlaceholderText = "Type a material name", BasicTooltipText = "Enter adds the first match." };
+            _query = new TextBox { Parent = _search, Width = 300, PlaceholderText = Loc.T("options.items.type"), BasicTooltipText = Loc.T("options.items.enter") };
             _results = new FlowPanel
             {
                 Parent = _search, Width = _w - LabelW - 24, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.LeftToRight, ControlPadding = new Vector2(8, 4),
@@ -238,12 +230,12 @@ namespace LLLA.UI
             _chips.ClearChildren();
             var keys = TrackedKeys();
             if (keys.Count == 0)
-                new Label { Parent = _chips, Text = "None yet: click + to add one.", AutoSizeWidth = true, Height = 26, TextColor = Theme.Muted, Font = Theme.BodyFont };
+                new Label { Parent = _chips, Text = Loc.T("options.items.none"), AutoSizeWidth = true, Height = 26, TextColor = Theme.Muted, Font = Theme.BodyFont };
             foreach (var k in keys)
             {
                 var key = k;
                 var name = _model != null && _model.ByKey.TryGetValue(key, out var m) ? m.Name : key;
-                var chip = new StandardButton { Parent = _chips, Text = name + "  x", Width = (int)Theme.BodyFont.MeasureString(name + "  x").Width + 30, BasicTooltipText = "Remove " + name + " from the strip." };
+                var chip = new StandardButton { Parent = _chips, Text = name + "  x", Width = (int)Theme.BodyFont.MeasureString(name + "  x").Width + 30, BasicTooltipText = Loc.F("options.items.remove", name) };
                 chip.Click += (s, e) => _strip.Items.Value = StripTrack.WithKeys(_strip.Items.Value, _setId.Value, TrackedKeys().Where(x => x != key));
             }
             _list.RecalculateLayout();
@@ -254,17 +246,17 @@ namespace LLLA.UI
         {
             _results.ClearChildren();
             string note = null;
-            if (_model == null) note = "The materials show once the account data is read.";
-            else if (TrackedKeys().Count >= StripTrack.MaxItems) note = "The strip already tracks " + StripTrack.MaxItems + " materials: remove one first.";
-            else if (_query.Text.Trim() == "") note = "Type part of a name, e.g. clover.";
+            if (_model == null) note = Loc.T("options.items.wait");
+            else if (TrackedKeys().Count >= StripTrack.MaxItems) note = Loc.F("options.items.full", StripTrack.MaxItems);
+            else if (_query.Text.Trim() == "") note = Loc.T("options.items.hint");
             else
             {
                 var found = Matches();
-                if (found.Count == 0) note = "No material of this armor matches.";
+                if (found.Count == 0) note = Loc.T("options.items.nomatch");
                 foreach (var m in found)
                 {
                     var key = m.Key;
-                    var b = new StandardButton { Parent = _results, Text = m.Name, Width = (int)Theme.BodyFont.MeasureString(m.Name).Width + 30, BasicTooltipText = "Add " + m.Name + " to the strip." };
+                    var b = new StandardButton { Parent = _results, Text = m.Name, Width = (int)Theme.BodyFont.MeasureString(m.Name).Width + 30, BasicTooltipText = Loc.F("options.items.addOne", m.Name) };
                     b.Click += (s, e) => AddItem(key);
                 }
             }
@@ -282,7 +274,7 @@ namespace LLLA.UI
             _warn.Visible = warnings != null && warnings.Count > 0;
             if (_warn.Visible)
             {
-                new Heading("API problems", _w) { Parent = _warn, Color = Theme.Bad };
+                new Heading(Loc.T("options.api"), _w) { Parent = _warn, Color = Theme.Bad };
                 foreach (var w in warnings)
                     new Label { Parent = _warn, Width = _w, AutoSizeHeight = true, Text = Theme.Wrap(Theme.BodyFont, w, _w - 2), Font = Theme.BodyFont, TextColor = Theme.Bad };
             }
@@ -302,7 +294,7 @@ namespace LLLA.UI
         {
             var head = Row(parent);
             new Label { Parent = head, Text = set.Name, Width = LabelW + 120, Height = RowH, TextColor = Theme.TitleC, Font = Theme.BodyFont, VerticalAlignment = VerticalAlignment.Middle };
-            var reset = new StandardButton { Parent = head, Text = "Reset", Width = 90, BasicTooltipText = "Back to the module's colours for " + set.Name + "." };
+            var reset = new StandardButton { Parent = head, Text = Loc.T("options.reset"), Width = 90, BasicTooltipText = Loc.F("options.reset.tip", set.Name) };
             reset.Click += (s, e) => colors.Value = Palette.Reset(colors.Value, set.Id);
 
             const int CellW = 230;
@@ -311,7 +303,7 @@ namespace LLLA.UI
             foreach (var c in Palette.Editable)
             {
                 var key = c.Key;
-                var tip = Ui.Tip(c.Tip + "\nClick the swatch to pick a colour, or type it as RRGGBB (e.g. E1B950) and press Enter.");
+                var tip = Ui.Tip(c.Tip + "\n" + Loc.T("options.swatch.tip"));
                 var cell = new FlowPanel { Parent = grid, Width = CellW, Height = RowH, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(6, 0), BasicTooltipText = tip };
                 new Label { Parent = cell, Text = c.Label, Width = 100, Height = RowH, TextColor = Theme.Text, Font = Theme.SmallFont, VerticalAlignment = VerticalAlignment.Middle, BasicTooltipText = tip };
                 var swatch = new Panel { Parent = cell, Width = 22, Height = 22, Top = 5, BasicTooltipText = tip };

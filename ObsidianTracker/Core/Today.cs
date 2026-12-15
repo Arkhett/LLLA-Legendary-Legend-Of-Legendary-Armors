@@ -113,11 +113,11 @@ namespace LLLA.Core
             if (!string.IsNullOrEmpty(manual)) return manual == "Done" ? (TaskStatus.Done, "marked Done") : (TaskStatus.NotNeeded, "");
             if (a.Type == "runestone") return Suffused.RunestoneStatus(M.T2);
             if (a.Type == "tincture") return Suffused.TinctureStatus(M.T2);
-            if (M.NothingToCraft) return (TaskStatus.NotNeeded, "nothing left to craft");
-            if (m != null && m.Left <= 0 && t.Period == "Daily" && t.Id != "d_conv") return (TaskStatus.NotNeeded, "goal reached");
+            if (M.NothingToCraft) return (TaskStatus.NotNeeded, Loc.T("taskstatus.nothing"));
+            if (m != null && m.Left <= 0 && t.Period == "Daily" && t.Id != "d_conv") return (TaskStatus.NotNeeded, Loc.T("taskstatus.goal"));
             bool? chest = null;
             if (!string.IsNullOrEmpty(a.Mapchest)) chest = M.Acc.MapChests.Any(c => c.StartsWith(a.Mapchest, StringComparison.Ordinal));
-            if (a.Type == "mapchest") return chest == true ? (TaskStatus.Done, "daily chest claimed") : (TaskStatus.Pending, "");
+            if (a.Type == "mapchest") return chest == true ? (TaskStatus.Done, Loc.T("taskstatus.chest")) : (TaskStatus.Pending, "");
             if (a.Type == "gain")
             {
                 var k = a.Kind + ":" + a.Id;
@@ -127,42 +127,42 @@ namespace LLLA.Core
                 var min = a.Min is long mn && mn != 0 ? mn : 1;
                 if (chest == true && gn < min)
                     return (TaskStatus.Done, "chest claimed - but no " + (a.Pick ?? "item") + " yet: if the chest is still in your bags, open it and pick it");
-                if (chest == true) return (TaskStatus.Done, "chest claimed, +" + gn + " " + (a.Pick ?? ""));
-                if (gn >= min) return (TaskStatus.Done, "+" + gn + " since reset");
-                return (TaskStatus.Pending, gn > 0 ? "+" + gn + " since reset" : "");
+                if (chest == true) return (TaskStatus.Done, Loc.F("taskstatus.chestGain", gn, a.Pick ?? ""));
+                if (gn >= min) return (TaskStatus.Done, Loc.F("taskstatus.since", gn));
+                return (TaskStatus.Pending, gn > 0 ? Loc.F("taskstatus.since", gn) : "");
             }
             if (a.Type == "league")
             {
                 var l = M.Acc.Pvp;
-                if (l == null) return (TaskStatus.Check, "no pips shown: in Blish HUD > Modules > Legendary Legend of Legendary Armors, allow the optional pvp permission (your API key needs pvp too)");
-                if (l.Failed) return (TaskStatus.Check, "the GW2 API did not answer for your pips; they show after the next refresh");
-                if (l.NoGames) return (TaskStatus.Pending, "0 pips: no ranked game this season yet");
-                var detail = l.TotalPoints + " pips this season" + (l.Repeats > 0 ? ", " + l.Repeats + " repeat chests" : "");
-                return (TaskStatus.Pending, l.TotalPoints >= 670 ? detail + " (all tier chests done)" : detail);
+                if (l == null) return (TaskStatus.Check, Loc.T("taskstatus.pips.perm"));
+                if (l.Failed) return (TaskStatus.Check, Loc.T("taskstatus.pips.failed"));
+                if (l.NoGames) return (TaskStatus.Pending, Loc.T("taskstatus.pips.none"));
+                var detail = Loc.F("taskstatus.pips", l.TotalPoints, l.Repeats > 0 ? Loc.F("taskstatus.pips.repeat", l.Repeats) : "");
+                return (TaskStatus.Pending, l.TotalPoints >= 670 ? detail + Loc.T("taskstatus.pips.all") : detail);
             }
             if (a.Type == "gifts")
             {
                 long left = 0, need = 0;
                 foreach (var q in M.Req.MapGifts) { left += M.ByKey[q.Key].Left; need += M.ByKey[q.Key].Need; }
-                return left <= 0 ? (TaskStatus.Done, "all gifts collected") : (TaskStatus.Pending, (need - left) + " / " + need + " gifts");
+                return left <= 0 ? (TaskStatus.Done, Loc.T("taskstatus.gifts.all")) : (TaskStatus.Pending, Loc.F("taskstatus.gifts", need - left, need));
             }
             if (a.Type == "weekly")
             {
                 var rows = M.Weekly.Where(w => Matches(w, a)).ToList();
-                if (rows.Count == 0) return (TaskStatus.Check, "no data");
+                if (rows.Count == 0) return (TaskStatus.Check, Loc.T("taskstatus.noData"));
                 var open = rows.Count(w => !w.Done);
-                return (open > 0 ? TaskStatus.Pending : TaskStatus.Done, (rows.Count - open) + " of " + rows.Count + " done");
+                return (open > 0 ? TaskStatus.Pending : TaskStatus.Done, Loc.F("taskstatus.ofDone", rows.Count - open, rows.Count));
             }
             var ids = a.Type == "category" ? M.Cat.Categories.FirstOrDefault(c => c.Id == a.Id)?.AchievementIds : a.Type == "achievements" ? a.Ids : null;
-            if (a.Type == "category" && (ids == null || ids.Count == 0)) return (TaskStatus.Check, "no data");
+            if (a.Type == "category" && (ids == null || ids.Count == 0)) return (TaskStatus.Check, Loc.T("taskstatus.noData"));
             if (ids != null && ids.Count > 0)
             {
                 var done = ids.Count(id => M.Cat.AchProgress.TryGetValue(id, out var p) && p.Done);
                 var need = a.Min is long mn2 && mn2 > 0 ? (int)Math.Min(mn2, ids.Count) : ids.Count;
-                return (done >= need ? TaskStatus.Done : TaskStatus.Pending, done + " of " + need + " done");
+                return (done >= need ? TaskStatus.Done : TaskStatus.Pending, Loc.F("taskstatus.ofDone", done, need));
             }
             // No auto type: the module reads nothing for this task, so only a manual mark changes it.
-            return (TaskStatus.Check, t.Auto == null ? "not read from the API: mark it by hand" : "");
+            return (TaskStatus.Check, t.Auto == null ? Loc.T("taskstatus.manual") : "");
         }
 
         /// <summary>Current or next start of each scheduled event of a task; empty for "any time" tasks.</summary>
@@ -211,15 +211,15 @@ namespace LLLA.Core
         public static string StripText(IList<TodayRow> rows, DateTime nowUtc, DateTime? finishUtc, TimeZoneInfo tz, int count = 1, bool today = true, bool weekly = false)
         {
             var next = NextTimedList(rows, nowUtc, Math.Max(1, count));
-            var lines = next.Count == 0 ? new List<string> { "No timed task left today" }
+            var lines = next.Count == 0 ? new List<string> { Loc.T("today.strip.none") }
                 : next.Select(n => n.Task.Task + (n.Run.Name != "" ? " (" + n.Run.Name + ")" : "")
-                    + (n.Run.IsNow ? " - NOW" : " in " + Text.InMinutes(n.Run.MinutesToNext))).ToList();
+                    + (n.Run.IsNow ? Loc.T("today.strip.now") : Loc.F("today.strip.in", Text.InMinutes(n.Run.MinutesToNext)))).ToList();
             var week = weekly ? WeeklyLine(rows, nowUtc) : null;
             if (week != null) lines.Add(week);
             if (!today) return string.Join("\n", lines);
             var counted = rows.Where(r => r.Status != TaskStatus.NotNeeded).ToList();
-            lines.Add("Today " + counted.Count(r => r.Status == TaskStatus.Done) + "/" + counted.Count + " done"
-                + (finishUtc.HasValue ? " - finish ~" + Time.Local(finishUtc.Value, tz, "dd MMM yyyy") : ""));
+            lines.Add(Loc.F("today.strip.today", counted.Count(r => r.Status == TaskStatus.Done), counted.Count)
+                + (finishUtc.HasValue ? Loc.F("today.strip.finish", Time.Local(finishUtc.Value, tz, "dd MMM yyyy")) : ""));
             return string.Join("\n", lines);
         }
 
@@ -228,8 +228,7 @@ namespace LLLA.Core
         {
             if (Tips.WeeklyOpen(rows).Count == 0 || !Tips.WeeklyWindow(nowUtc)) return null;
             var counted = rows.Where(r => r.Task.Period == "Weekly" && r.Status != TaskStatus.NotNeeded && !r.Untracked).ToList();
-            return "Weekly " + counted.Count(r => r.Status == TaskStatus.Done) + "/" + counted.Count + " done, reset in "
-                + Text.Until((Time.NextWeeklyReset(nowUtc) - nowUtc).TotalMilliseconds);
+            return Loc.F("today.strip.weekly", counted.Count(r => r.Status == TaskStatus.Done), counted.Count, Text.Until((Time.NextWeeklyReset(nowUtc) - nowUtc).TotalMilliseconds));
         }
     }
 }

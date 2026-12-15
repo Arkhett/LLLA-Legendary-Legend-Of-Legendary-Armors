@@ -36,7 +36,11 @@ namespace LLLA
         private readonly List<SetSwap> _swaps = new List<SetSwap>();
         private readonly List<Panel> _tints = new List<Panel>();
         private GuidesView _guides;
-        private static readonly string[] TabNames = { "Today", "Timegate Plan", "Materials", "Craft & Forge", "Pieces", "Map Gifts", "History", "Guides", "Settings" };
+        private static string[] TabNames => new[]
+        {
+            Loc.T("tab.today"), Loc.T("tab.timegate"), Loc.T("tab.materials"), Loc.T("tab.craft"), Loc.T("tab.pieces"),
+            Loc.T("tab.mapGifts"), Loc.T("tab.history"), Loc.T("tab.guides"), Loc.T("tab.settings"),
+        };
         private const int MapGiftsTab = 5, GuidesTab = 7, SettingsTab = 8;
         // Settings has no item icon: Blish's cog (asset 155052).
         private const int SettingsIcon = 155052;
@@ -114,7 +118,7 @@ namespace LLLA
             _menuItems[0].TextColor = Theme.Text;
         }
 
-        private const string TodayWaitText = "Today needs live data: reading your account from the GW2 API...\nThe GW2 API renews account data every 5 minutes, so this can take a while.\nThe other tabs show your last saved update meanwhile.";
+        private static string TodayWaitText => Loc.T("main.todayWait");
 
         /// <summary>The Today tab shows <paramref name="text"/> instead of its rows (the other tabs keep theirs).</summary>
         private void ShowTodayNote(string text)
@@ -194,8 +198,8 @@ namespace LLLA
                 new Point(1180, 920))
             {
                 Parent = GameService.Graphics.SpriteScreen,
-                Title = "Legendary Legend of Legendary Armors",
-                Subtitle = "Today",
+                Title = Loc.T("main.title"),
+                Subtitle = Loc.T("tab.today"),
                 Location = new Point(300, 300),
                 SavesPosition = true,
                 Id = ModuleIds.Window("MainWindow")
@@ -255,7 +259,7 @@ namespace LLLA
             SelectTab(0);
             _menuItems[0].Select();
             _guides.SetTextSize(_guideSize.Value);
-            ShowMessage("Waiting for API access...");
+            ShowMessage(Loc.T("main.waitingApi"));
         }
 
         /// <summary>Disposes the window and its views (set switch); the settings, corner icon and HUD strip stay.</summary>
@@ -290,7 +294,7 @@ namespace LLLA
             var nav = new Panel
             {
                 Parent = _window, Location = new Point(0, 0), Size = new Point(NavW, ch - FooterH),
-                ShowBorder = true, Title = "Legendary " + (_session.Req?.Set ?? SetData.LoadSet(_session.Id)).PieceWord, CanScroll = true,
+                ShowBorder = true, Title = Loc.F("main.nav.title", (_session.Req?.Set ?? SetData.LoadSet(_session.Id)).PieceWord), CanScroll = true,
             };
             var menu = new Menu { Parent = nav, Size = nav.ContentRegion.Size, MenuItemHeight = 40, CanSelect = true };
             for (var i = 0; i < TabNames.Length; i++)
@@ -310,9 +314,9 @@ namespace LLLA
                 FlowDirection = ControlFlowDirection.SingleTopToBottom, ControlPadding = new Vector2(0, 6), OuterControlPadding = new Vector2(8, 4),
             };
             _resets = new Label { Parent = foot, Width = NavW - 16, AutoSizeHeight = true, WrapText = true, Font = Theme.SmallFont, TextColor = Theme.Muted, Text = "" };
-            _updated = new Label { Parent = foot, Width = NavW - 16, AutoSizeHeight = true, WrapText = true, Font = Theme.SmallFont, TextColor = Theme.Muted, Text = "Not read yet" };
+            _updated = new Label { Parent = foot, Width = NavW - 16, AutoSizeHeight = true, WrapText = true, Font = Theme.SmallFont, TextColor = Theme.Muted, Text = Loc.T("main.notRead") };
             var line = new FlowPanel { Parent = foot, Width = NavW - 16, Height = 34, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(8, 0) };
-            _refresh = new StandardButton { Text = "Update", Width = 120, Parent = line, BasicTooltipText = Ui.Tip("Reads your account again (also every 5 minutes while this window is open). The GW2 API renews account data only every few minutes, so new progress can take that long to show.") };
+            _refresh = new StandardButton { Text = Loc.T("main.update"), Width = 120, Parent = line, BasicTooltipText = Ui.Tip(Loc.T("main.update.tip")) };
             _refresh.Click += OnRefreshClick;
             _spinner = new LoadingSpinner { Parent = line, Size = new Point(30, 30), Visible = false };
         }
@@ -320,9 +324,8 @@ namespace LLLA
         /// <summary>Once a second: reset timers, "updated" time, spinner, menu badges (text only, nothing rebuilt).</summary>
         private void TickNav(DateTime now)
         {
-            _resets.Text = "Daily reset in " + Text.Until((Time.NextDailyReset(now) - now).TotalMilliseconds) +
-                           "\nWeekly reset in " + Text.Until((Time.NextWeeklyReset(now) - now).TotalMilliseconds);
-            _updated.Text = _model == null ? "Not read yet" : "Updated " + Ago(now - _dataUtc) + (_model.Saved ? " (saved copy, reading the API)" : RenewText(now));
+            _resets.Text = Loc.F("main.resets", Text.Until((Time.NextDailyReset(now) - now).TotalMilliseconds), Text.Until((Time.NextWeeklyReset(now) - now).TotalMilliseconds));
+            _updated.Text = _model == null ? Loc.T("main.notRead") : Loc.F("main.updated", Ago(now - _dataUtc), _model.Saved ? Loc.T("main.savedCopy") : RenewText(now));
             _updated.BasicTooltipText = _model == null ? null : Ui.Tip(RenewTooltip(now));
             _spinner.Visible = _loop.Running;
             if (_model == null) return;
@@ -349,26 +352,25 @@ namespace LLLA
             // Meta tasks on Today are done once their chest is in the map chests list, which the API renews far less often.
             var chests = _renewals.FirstOrDefault(r => r.Name.Contains("Map chests"));
             if (chests != null && chests != _renewals[0])
-                text += "\nMap and meta chests renew every " + Math.Max(1, (int)Math.Round(chests.Every.TotalMinutes)) +
-                        " min, so Today can take a while to show them as done";
+                text += "\n" + Loc.F("main.chests", Math.Max(1, (int)Math.Round(chests.Every.TotalMinutes)));
             return text;
         }
 
         /// <summary>Tooltip of the "updated" label: every renewal line, or a note that all is read live.</summary>
         private string RenewTooltip(DateTime now) =>
-            _renewals.Count == 0 ? "Everything is read live on every update."
-                : "Read live on every update, except:\n" + string.Join("\n", _renewals.Select(r => RenewLine(r, now)));
+            _renewals.Count == 0 ? Loc.T("main.renew.none")
+                : Loc.T("main.renew.except") + "\n" + string.Join("\n", _renewals.Select(r => RenewLine(r, now)));
 
         /// <summary>One renewal line: the part's name, its renewal interval in minutes and when the next one is due.</summary>
         private static string RenewLine(Renewal r, DateTime now)
         {
             var left = r.NextUtc - now;
-            var next = left <= TimeSpan.Zero ? "new data is out" : left.TotalSeconds < 60 ? "next in less than a minute" : "next in about " + (int)Math.Ceiling(left.TotalMinutes) + " min";
-            return r.Name + ": the API renews it every " + Math.Max(1, (int)Math.Round(r.Every.TotalMinutes)) + " min, " + next;
+            var next = left <= TimeSpan.Zero ? Loc.T("main.renew.out") : left.TotalSeconds < 60 ? Loc.T("main.renew.soon") : Loc.F("main.renew.about", (int)Math.Ceiling(left.TotalMinutes));
+            return Loc.F("main.renew.line", r.Name, Math.Max(1, (int)Math.Round(r.Every.TotalMinutes)), next);
         }
 
         /// <summary>A span as "just now", "N min ago" or "N h ago".</summary>
         private static string Ago(TimeSpan t) =>
-            t.TotalMinutes < 1 ? "just now" : t.TotalMinutes < 60 ? (int)t.TotalMinutes + " min ago" : (int)t.TotalHours + " h ago";
+            t.TotalMinutes < 1 ? Loc.T("main.ago.now") : t.TotalMinutes < 60 ? Loc.F("main.ago.min", (int)t.TotalMinutes) : Loc.F("main.ago.hour", (int)t.TotalHours);
     }
 }

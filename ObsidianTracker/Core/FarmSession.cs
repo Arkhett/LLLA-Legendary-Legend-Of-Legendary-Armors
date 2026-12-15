@@ -84,8 +84,8 @@ namespace LLLA.Core
         {
             var mins = (long)(Hours * 60);
             var gains = Gains.OrderByDescending(g => g.Value).Take(max).Select(g => "+" + Text.N(g.Value) + " " + g.Key).ToList();
-            if (Gains.Count > max) gains.Add((Gains.Count - max) + " more");
-            return (mins / 60) + "h " + (mins % 60).ToString("00") + "m: " + (gains.Count == 0 ? "no gains yet" : string.Join(", ", gains))
+            if (Gains.Count > max) gains.Add(Loc.F("surplus.more", Gains.Count - max));
+            return (mins / 60) + "h " + (mins % 60).ToString("00") + "m: " + (gains.Count == 0 ? Loc.T("farmsession.none") : string.Join(", ", gains))
                 + "  |  " + Gold.ToString("0.0") + "g, " + GoldPerHour.ToString("0.0") + " g/h";
         }
     }

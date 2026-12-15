@@ -34,13 +34,13 @@ namespace LLLA.Core
             MaterialRow Row(string key) => mats.FirstOrDefault(m => m.Key == key);
             var rows = Maps.Select(x => (x.Map, x.Item, Cur: Row(x.Key), Got: Row(x.ItemKey))).Where(x => x.Cur != null).ToList();
             if (rows.Count == 0) return "";
-            var shorts = rows.Select(x => x.Map + " " + (Short(x.Cur) == 0 ? "done" : Text.N(Short(x.Cur))));
+            var shorts = rows.Select(x => x.Map + " " + (Short(x.Cur) == 0 ? Loc.T("views.done") : Text.N(Short(x.Cur))));
             var worst = rows.OrderByDescending(x => Short(x.Cur)).First();
-            var head = "Map currency short: " + string.Join(", ", shorts);
-            var farm = Short(worst.Cur) == 0 ? "all covered" : "farm " + worst.Map + " first; take its currency from Hero's Choice chests";
+            var head = Loc.F("mapcurrency.short", string.Join(", ", shorts));
+            var farm = Short(worst.Cur) == 0 ? Loc.T("mapcurrency.covered") : Loc.F("mapcurrency.farm", worst.Map);
             var buys = rows.Where(x => x.Got != null && x.Got.Left > 0 && Spare(x.Cur) >= PerItem)
-                .Select(x => System.Math.Min(x.Got.Left, Spare(x.Cur) / PerItem) + " " + x.Item + " from spare " + x.Cur.Name).ToList();
-            return head + "  |  " + farm + (buys.Count > 0 ? "  |  buy " + string.Join(", ", buys) : "");
+                .Select(x => System.Math.Min(x.Got.Left, Spare(x.Cur) / PerItem) + " " + Loc.F("mapcurrency.fromSpare", x.Item, x.Cur.Name)).ToList();
+            return head + "  |  " + farm + (buys.Count > 0 ? Loc.F("mapcurrency.buy", string.Join(", ", buys)) : "");
         }
     }
 }

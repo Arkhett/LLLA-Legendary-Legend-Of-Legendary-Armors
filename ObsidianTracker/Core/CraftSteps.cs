@@ -146,9 +146,9 @@ namespace LLLA.Core
                                 plan.Suggestions.Add(new CraftStep
                                 {
                                     Kind = CraftStep.Promote, Key = key, Name = NameOf(key, rows), Qty = runs, Where = RecipeTree.ForgeOnly, Copper = gain,
-                                    Note = "Instead of buying " + Text.N((long)Math.Ceiling(qty)) + ": saves about " + Math.Round(100 * gain / buyCost) + "% on average"
-                                           + (fromHeld > 0 ? ", your " + Text.N((long)fromHeld) + " " + NameOf(below, rows) + " counted at their price" : "")
-                                           + ". Under " + Math.Round(100 * BuyVsCraft.SureMargin) + "%, a few bad rolls make it a loss.",
+                                    Note = Loc.F("craftsteps.note.instead", Text.N((long)Math.Ceiling(qty)), Math.Round(100 * gain / buyCost))
+                                           + (fromHeld > 0 ? Loc.F("craftsteps.note.held", Text.N((long)fromHeld), NameOf(below, rows)) : "")
+                                           + Loc.F("craftsteps.note.under", Math.Round(100 * BuyVsCraft.SureMargin)),
                                 });
                             continue;
                         }
@@ -161,8 +161,7 @@ namespace LLLA.Core
                     promote.Add(new CraftStep
                     {
                         Kind = CraftStep.Promote, Key = key, Name = NameOf(key, rows), Qty = runs, Where = RecipeTree.ForgeOnly,
-                        Note = "Each: 50 " + NameOf(below, rows) + ", 1 " + NameOf(key, rows) + " (goes back in), 5 " + NameOf(dust, rows) + ", " + (tier - 1)
-                               + " Philosopher's Stone. Gives about " + (tier == 6 ? "6.91" : "18.51") + " (random); about " + Text.N((long)Math.Ceiling(qty)) + " needed.",
+                        Note = Loc.F("craftsteps.note.each", NameOf(below, rows), NameOf(key, rows), NameOf(dust, rows), tier - 1, tier == 6 ? "6.91" : "18.51", Text.N((long)Math.Ceiling(qty))),
                     });
                 }
             promote.Reverse();   // lowest tier first: its output feeds the next

@@ -29,7 +29,7 @@ namespace LLLA.UI
                 FlowDirection = ControlFlowDirection.SingleTopToBottom, ControlPadding = new Vector2(0, Theme.RowGap), CanScroll = true,
             };
             _w = _root.Width - Ui.ScrollW;
-            Ui.Cell(_root, _w, "Waiting for the first refresh...", Theme.Muted, big: true);
+            Ui.Cell(_root, _w, Loc.T("tab.waiting"), Theme.Muted, big: true);
         }
 
         /// <summary>Rebuilds the headline and every row from <paramref name="M"/>.</summary>
@@ -49,10 +49,10 @@ namespace LLLA.UI
             txt.ShowShadow = true;
             ResetButton();
 
-            Ui.Title(_root, "Time-gated materials", _w);
+            Ui.Title(_root, Loc.T("timegate.title"), _w);
             // icon | Resource | Have / need | Your pace/day | Max/day | Days (you) | Days (max) | Limit
             var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - Ui.ColGap, 22, 16, 12, 8, 10, 10);
-            TableHead.Add(_root, _w, cols, new[] { "Resource", "Have / need", "Your pace / day", "Max / day", "Days (you)", "Days (max)", "Limit" });
+            TableHead.Add(_root, _w, cols, new[] { Loc.T("timegate.col.resource"), Loc.T("timegate.col.have"), Loc.T("timegate.col.pace"), Loc.T("timegate.col.max"), Loc.T("timegate.col.daysYou"), Loc.T("timegate.col.daysMax"), Loc.T("timegate.col.limit") });
             foreach (var r in plan.Rows)
             {
                 var color = r.Mat.Left <= 0 ? Theme.Good : Theme.Of(r.Urgency);
@@ -69,29 +69,29 @@ namespace LLLA.UI
                 Ui.Cell(row, cols[6], r.Gate.Gate, Theme.Muted, tip);
             }
 
-            Ui.Title(_root, "Required unlocks", _w);
+            Ui.Title(_root, Loc.T("timegate.unlocks"), _w);
             var uc = Ui.Columns(_w - 16 - 20 - Ui.ColGap - LinksW - Ui.ColGap, 45);
             foreach (var u in Views.Unlocks(M))
             {
                 var c = u.Def.Info ? Theme.Muted : (u.Done == true ? Theme.Good : (u.Done == false ? Theme.Bad : Theme.Warn));
                 var row = Ui.RowCard(_root, _w, c);
-                if (u.Def.Info) new Badge("i", Theme.Muted) { Parent = row, Width = 20, BasicTooltipText = "Note: nothing to tick" };
+                if (u.Def.Info) new Badge("i", Theme.Muted) { Parent = row, Width = 20, BasicTooltipText = Loc.T("timegate.note") };
                 else StatusIcon(row, u.Done, u.StatusLabel);
                 Ui.Cell(row, uc[0], u.Def.What, u.Done == true || u.Def.Info ? Theme.Muted : Theme.TitleC);
                 Ui.Cell(row, uc[1], u.Def.Info ? "" : u.Details, Theme.Muted);
-                Links(row, u.Def.Wiki ?? WikiName(u.Def.What), "unlock:" + u.Def.Check, "this unlock");
+                Links(row, u.Def.Wiki ?? WikiName(u.Def.What), "unlock:" + u.Def.Check, Loc.T("timegate.what.unlock"));
             }
 
             var arcana = Views.Arcanum(M);
-            if (arcana.Count > 0) Ui.Title(_root, "Arcanum collections", _w);
+            if (arcana.Count > 0) Ui.Title(_root, Loc.T("timegate.arcanum"), _w);
             foreach (var a in arcana)
             {
                 var row = Ui.RowCard(_root, _w, a.Done ? Theme.Good : Theme.Bad);
-                StatusIcon(row, a.Done, a.Done ? "Done" : "To do");
+                StatusIcon(row, a.Done, a.Done ? Loc.T("status.done") : Loc.T("status.todo"));
                 Ui.Cell(row, uc[0], a.Piece.Slot + ": " + a.Slot.Collection, a.Done ? Theme.Muted : Theme.TitleC,
                     string.Join("\n", new[] { a.Slot.Boss, a.Slot.Where }.Where(s => !string.IsNullOrEmpty(s))));
                 Ui.Cell(row, uc[1], a.Progress, Theme.Muted);
-                Links(row, a.Slot.Collection, "topic:arcanum", "the Arcanum collections");
+                Links(row, a.Slot.Collection, "topic:arcanum", Loc.T("timegate.what.arcanum"));
             }
         }
 
@@ -103,8 +103,8 @@ namespace LLLA.UI
             if (_reset != null && _reset.Text == ConfirmText && System.DateTime.UtcNow >= _armedUntil) _reset.Text = ResetText;
         }
 
-        private const string ResetText = "Reset timegate progress";
-        private const string ConfirmText = "Click again to reset";
+        private static string ResetText => Loc.T("timegate.reset");
+        private static string ConfirmText => Loc.T("timegate.reset.confirm");
 
         /// <summary>
         /// "Reset timegate progress": the first click asks for a second within 5 seconds; the second makes the pace and days count
@@ -115,7 +115,7 @@ namespace LLLA.UI
             var b = _reset = new StandardButton
             {
                 Parent = _root, Text = ResetText, Width = 220,
-                BasicTooltipText = "Starts the pace and days estimates over from now, for this set. Your items are not touched.\nUseful after a break or a big trade-in.",
+                BasicTooltipText = Loc.T("timegate.reset.tip"),
             };
             b.Click += (s, e) =>
             {
@@ -134,10 +134,10 @@ namespace LLLA.UI
         {
             var box = new FlowPanel { Parent = parent, Width = LinksW, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(6, 0) };
             if (string.IsNullOrEmpty(wiki)) return;
-            var w = new StandardButton { Parent = box, Text = "Wiki", Width = ItemUi.BtnW, BasicTooltipText = "Searches the wiki for \"" + wiki + "\" in your browser" };
+            var w = new StandardButton { Parent = box, Text = Loc.T("links.wiki"), Width = ItemUi.BtnW, BasicTooltipText = Loc.F("timegate.wiki.tip", wiki) };
             w.Click += (s, e) => TodayView.OpenLink("https://wiki.guildwars2.com/index.php?search=" + System.Uri.EscapeDataString(wiki));
             if (!ItemUi.ShowGuide(guideKey)) return;
-            var g = new StandardButton { Parent = box, Text = "Guide", Width = ItemUi.BtnW, BasicTooltipText = "Opens the guide for " + what + " in the Guides tab" };
+            var g = new StandardButton { Parent = box, Text = Loc.T("links.guide"), Width = ItemUi.BtnW, BasicTooltipText = Loc.F("links.guide.tip", what) };
             g.Click += (s, e) => ItemUi.OpenGuide(guideKey);
         }
 

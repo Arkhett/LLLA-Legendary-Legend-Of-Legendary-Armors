@@ -53,7 +53,7 @@ namespace LLLA.UI
             var preview = new Panel { Parent = this, Location = new Point(Pad, barY), Size = new Point(BarH, BarH) };
             var hex = new Label { Parent = this, Location = new Point(Pad + BarH + 8, barY), Size = new Point(100, BarH), Text = current, TextColor = Theme.Text, Font = Theme.BodyFont, VerticalAlignment = VerticalAlignment.Middle };
             if (Palette.TryHex(current, out var rgb)) preview.BackgroundColor = new Color(rgb[0], rgb[1], rgb[2]);
-            var done = new StandardButton { Parent = this, Text = "Done", Width = 80, Location = new Point(Width - Pad - 80, barY) };
+            var done = new StandardButton { Parent = this, Text = Loc.T("colors.done"), Width = 80, Location = new Point(Width - Pad - 80, barY) };
             done.Click += (s, e) => Close();
 
             // hover or drag shows the colour; releasing the button keeps it (each change rebuilds the module window, too heavy

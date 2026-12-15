@@ -83,25 +83,23 @@ namespace LLLA.Core
         {
             var level = Level(series);
             if (level == PriceLevel.NoHistory)
-                return "Not enough price history yet (" + series.Count + " of " + (MinDays + 1) + " days). One buy-order price is kept per day."
-                    + (series.Count > 0 ? "\nToday " + Coin(series[series.Count - 1]) + "." : "");
+                return Loc.F("pricehistory.none", series.Count, MinDays + 1)
+                    + (series.Count > 0 ? "\n" + Loc.F("pricehistory.today", Coin(series[series.Count - 1])) : "");
             var before = series.Take(series.Count - 1).ToList();
             var median = Median(before);
             var last = series[series.Count - 1];
             var pct = (int)Math.Round(Math.Abs(last - median) * 100 / median);
-            var head = level == PriceLevel.Cheap ? "Cheap: a good day to buy." : level == PriceLevel.High ? "Expensive: better to wait if you can." : "Usual price.";
-            return head + "\nUsual buy-order price: " + Coin((long)median) + " (median of the last " + before.Count + " days); lowest "
-                + Coin(before.Min()) + ", highest " + Coin(before.Max()) + ".\nToday " + Coin(last)
-                + (pct == 0 ? ", the same as usual." : ", " + pct + "% " + (last < median ? "below" : "above") + " usual.");
+            var head = level == PriceLevel.Cheap ? Loc.T("pricehistory.cheap") : level == PriceLevel.High ? Loc.T("pricehistory.high") : Loc.T("pricehistory.usual");
+            return Loc.F("pricehistory.explain", head, Coin((long)median), before.Count, Coin(before.Min()), Coin(before.Max()), Coin(last),
+                pct == 0 ? Loc.T("pricehistory.same") : (last < median ? Loc.F("pricehistory.below", pct) : Loc.F("pricehistory.above", pct)));
         }
 
         /// <summary>Tooltip text: today's buy-order price against the lowest, usual (median) and highest of the series.</summary>
         public static string Tip(IList<long> series)
         {
-            if (series.Count < 2) return "Price history starts today: one buy-order price is kept per day.";
-            return "Buy-order price, last " + series.Count + " days: lowest " + Coin(series.Min()) + ", usual " + Coin((long)Median(series))
-                + ", highest " + Coin(series.Max()) + ". Today " + Coin(series[series.Count - 1]) + "."
-                + (Cheap(series) ? "\nCheaper than usual: a good day to buy." : "");
+            if (series.Count < 2) return Loc.T("pricehistory.starts");
+            return Loc.F("pricehistory.tip", series.Count, Coin(series.Min()), Coin((long)Median(series)), Coin(series.Max()), Coin(series[series.Count - 1]))
+                + (Cheap(series) ? "\n" + Loc.T("pricehistory.cheaper") : "");
         }
 
         /// <summary>Copper as "1g 52s 3c", dropping leading zero parts.</summary>

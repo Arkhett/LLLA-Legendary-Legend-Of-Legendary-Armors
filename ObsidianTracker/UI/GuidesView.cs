@@ -77,7 +77,7 @@ namespace LLLA.UI
             var list = new Panel
             {
                 Parent = root, Location = new Point(0, 0), Size = new Point(ListW, root.Height),
-                ShowBorder = true, Title = "Topics", CanScroll = true,
+                ShowBorder = true, Title = Loc.T("guides.topics"), CanScroll = true,
             };
             _content = new FlowPanel
             {
@@ -88,7 +88,7 @@ namespace LLLA.UI
 
             if (book == null || book.Topics.Count == 0)
             {
-                Text(_content, _textW, "The guides could not be loaded.", Theme.Bad);
+                Text(_content, _textW, Loc.T("guides.failed"), Theme.Bad);
                 return;
             }
 
@@ -220,8 +220,8 @@ namespace LLLA.UI
                 new Heading(t.Title, _textW - PopW - 8, Theme.Font(ContentService.FontSize.Size22)) { Parent = bar, Color = Theme.TitleC };
                 var pop = new StandardButton
                 {
-                    Parent = bar, Text = "Pop up window with WP", Width = PopW, Location = new Point(_textW - PopW, 0),
-                    BasicTooltipText = Ui.Tip("Opens a small window with every vendor waypoint, daily and weekly, to copy while you play."),
+                    Parent = bar, Text = Loc.T("guides.wp"), Width = PopW, Location = new Point(_textW - PopW, 0),
+                    BasicTooltipText = Ui.Tip(Loc.T("guides.wp.tip")),
                 };
                 pop.Click += (s, e) => _wpPopup.Show(t);
             }
@@ -234,7 +234,7 @@ namespace LLLA.UI
                 Ui.Separator(_content, _textW);
             }
             // Every guide opens with the same reminder: durations are rough, they depend on the player and the map.
-            new Label { Parent = _content, Width = _textW, AutoSizeHeight = true, Text = Theme.Wrap(Font(-1), "All times in this guide are approximate.", _textW - 2), Font = Font(-1), TextColor = Theme.Muted };
+            new Label { Parent = _content, Width = _textW, AutoSizeHeight = true, Text = Theme.Wrap(Font(-1), Loc.T("guides.approx"), _textW - 2), Font = Font(-1), TextColor = Theme.Muted };
             if (!string.IsNullOrEmpty(t.Summary)) Text(_content, _textW, t.Summary, Theme.Accent, step: 1);
             AddItems(t.Items);
 
@@ -252,7 +252,7 @@ namespace LLLA.UI
             _content.VerticalScrollOffset = keepScroll ? scroll : 0;
         }
 
-        private const string MiniGuideNote = "These are quick mini guides. For full, well explained guides, use the buttons above, at the top of each section.";
+        private static string MiniGuideNote => Loc.T("guides.mini");
 
         /// <summary>Room a nested menu item loses to its indent, arrow and scrollbar (kept generous so Blish does not wrap a line).</summary>
         private const int MenuIndent = 56;
@@ -268,15 +268,15 @@ namespace LLLA.UI
         {
             if (links == null || links.Count == 0) return;
             var row = Wrap();
-            new Label { Parent = row, Text = "Guides:", Font = Font(), TextColor = Theme.Head, AutoSizeWidth = true, Height = 26, VerticalAlignment = VerticalAlignment.Middle };
+            new Label { Parent = row, Text = Loc.T("guides.label"), Font = Font(), TextColor = Theme.Head, AutoSizeWidth = true, Height = 26, VerticalAlignment = VerticalAlignment.Middle };
             foreach (var src in links)
             {
-                var by = string.Join(", ", new[] { src.Author == null ? null : "by " + src.Author, src.Updated == null ? null : "updated " + src.Updated }
+                var by = string.Join(", ", new[] { src.Author == null ? null : Loc.F("guides.by", src.Author), src.Updated == null ? null : Loc.F("guides.updated", src.Updated) }
                     .Where(x => !string.IsNullOrEmpty(x)));
                 var b = new StandardButton
                 {
-                    Parent = row, Text = src.Site ?? "Link", Width = FitW(src.Site ?? "Link", LinkW),
-                    BasicTooltipText = Ui.Tip((src.Title ?? "") + (by == "" ? "" : "\n" + by) + "\nOpens in your browser\n" + src.Url),
+                    Parent = row, Text = src.Site ?? Loc.T("guides.link"), Width = FitW(src.Site ?? Loc.T("guides.link"), LinkW),
+                    BasicTooltipText = Ui.Tip((src.Title ?? "") + (by == "" ? "" : "\n" + by) + "\n" + Loc.T("guides.opens") + "\n" + src.Url),
                 };
                 b.Click += (o, e) => TodayView.OpenLink(src.Url);
             }
@@ -301,7 +301,7 @@ namespace LLLA.UI
             {
                 var row = new Card { Parent = _content, Width = _textW, HeightSizingMode = SizingMode.AutoSize, Background = Theme.Card, Stripe = Theme.Accent,
                     FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(Ui.ColGap, 0), OuterControlPadding = new Vector2(8, 4) };
-                var fold = new StandardButton { Parent = row, Text = folded ? "+" : "-", Width = FoldW, BasicTooltipText = folded ? "Show this part" : "Hide this part" };
+                var fold = new StandardButton { Parent = row, Text = folded ? "+" : "-", Width = FoldW, BasicTooltipText = folded ? Loc.T("guides.show") : Loc.T("guides.hide") };
                 fold.Click += (o, e) => Fold(s, row, folded);
                 if (s == _scrollTo) _scrollTarget = row;
                 new Label { Parent = row, Text = s.Title, Font = Theme.SectionFont, TextColor = Theme.Accent, Width = _textW - FoldW - Ui.ColGap - 16, AutoSizeHeight = true, WrapText = true, ShowShadow = true };
@@ -323,7 +323,7 @@ namespace LLLA.UI
             var row = Wrap();
             foreach (var it in items)
             {
-                var tip = it.Name + (string.IsNullOrEmpty(it.Note) ? "" : "\n" + it.Note) + (string.IsNullOrEmpty(it.ChatLink) ? "" : "\nClick to put its link in chat");
+                var tip = it.Name + (string.IsNullOrEmpty(it.Note) ? "" : "\n" + it.Note) + (string.IsNullOrEmpty(it.ChatLink) ? "" : "\n" + Loc.T("richtext.linkTip"));
                 var img = new Image
                 {
                     Parent = row, Size = new Point(ItemUi.IconSize, ItemUi.IconSize), BasicTooltipText = tip,
@@ -343,7 +343,7 @@ namespace LLLA.UI
                 var img = new Image
                 {
                     Parent = _content, Texture = tex, Size = new Point(w, w * tex.Height / tex.Width),
-                    BasicTooltipText = (string.IsNullOrEmpty(s.ImageNote) ? "" : s.ImageNote + "\n") + "Click to enlarge",
+                    BasicTooltipText = (string.IsNullOrEmpty(s.ImageNote) ? "" : s.ImageNote + "\n") + Loc.T("guides.enlarge"),
                 };
                 img.Click += (o, e) => OpenLightbox(tex);
             }
@@ -377,15 +377,15 @@ namespace LLLA.UI
             _lightbox = new Panel
             {
                 Parent = _root, Location = Point.Zero, Size = _root.Size, ZIndex = 100,
-                BackgroundColor = new Color(0, 0, 0, 230), BasicTooltipText = "Click to close",
+                BackgroundColor = new Color(0, 0, 0, 230), BasicTooltipText = Loc.T("guides.close"),
             };
             var scale = Math.Min(2.0, Math.Min((double)_root.Width / tex.Width, (double)_root.Height / tex.Height));
             var size = new Point((int)(tex.Width * scale), (int)(tex.Height * scale));
             var at = new Point((_root.Width - size.X) / 2, (_root.Height - size.Y) / 2);
             // a thin gold frame around the picture
             new Panel { Parent = _lightbox, Location = at - new Point(2, 2), Size = size + new Point(4, 4), BackgroundColor = Theme.Accent * 0.7f };
-            var img = new Image { Parent = _lightbox, Texture = tex, Size = size, BasicTooltipText = "Click to close", Location = at };
-            new Label { Parent = _lightbox, Text = "Click anywhere to close", Font = Font(-1), TextColor = Theme.Muted, AutoSizeWidth = true, AutoSizeHeight = true, Location = new Point(8, 4) };
+            var img = new Image { Parent = _lightbox, Texture = tex, Size = size, BasicTooltipText = Loc.T("guides.close"), Location = at };
+            new Label { Parent = _lightbox, Text = Loc.T("guides.closeAny"), Font = Font(-1), TextColor = Theme.Muted, AutoSizeWidth = true, AutoSizeHeight = true, Location = new Point(8, 4) };
             _lightbox.Click += (o, e) => CloseLightbox();
             img.Click += (o, e) => CloseLightbox();
         }

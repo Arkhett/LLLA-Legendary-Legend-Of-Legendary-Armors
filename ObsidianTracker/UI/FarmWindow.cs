@@ -64,7 +64,7 @@ namespace LLLA.UI
                 new Point(1080, 700))
             {
                 Parent = GameService.Graphics.SpriteScreen,
-                Title = "Farm sessions",
+                Title = Loc.T("farm.title"),
                 Location = new Point(420, 160),
                 SavesPosition = true,
                 Id = ModuleIds.Window("FarmSession"),
@@ -107,27 +107,27 @@ namespace LLLA.UI
             if (_run == null)
             {
                 _win.Subtitle = "";
-                Ui.Cell(_body, _w, "No farming session yet: press Start farming, farm, then Stop farming to see what it gave.", Theme.Muted, big: true);
+                Ui.Cell(_body, _w, Loc.T("farm.none"), Theme.Muted, big: true);
                 return;
             }
             var tz = _model?.Tz ?? TimeZoneInfo.Local;
             var mins = (long)(_run.Hours * 60);
             var span = (mins / 60) + "h " + (mins % 60).ToString("00") + "m";
-            _win.Subtitle = _live ? "running" : Time.Local(Time.FromUnixMs(_run.EndMs), tz, "ddd dd MMM HH:mm");
+            _win.Subtitle = _live ? Loc.T("farm.running") : Time.Local(Time.FromUnixMs(_run.EndMs), tz, "ddd dd MMM HH:mm");
 
             // Gold block: kept apart from the materials list.
-            Ui.Title(_body, "Gold", _w);
-            Ui.Cell(_body, _w, (_live ? "Running for " + span + " (since " : "Lasted " + span + " (")
-                + Time.Local(Time.FromUnixMs(_run.StartMs), tz, "HH:mm") + (_live ? ")" : " - " + Time.Local(Time.FromUnixMs(_run.EndMs), tz, "HH:mm") + ")"), Theme.Muted);
+            Ui.Title(_body, Loc.T("farm.gold"), _w);
+            Ui.Cell(_body, _w, _live ? Loc.F("farm.span.live", span, Time.Local(Time.FromUnixMs(_run.StartMs), tz, "HH:mm"))
+                    : Loc.F("farm.span.done", span, Time.Local(Time.FromUnixMs(_run.StartMs), tz, "HH:mm"), Time.Local(Time.FromUnixMs(_run.EndMs), tz, "HH:mm")), Theme.Muted);
             var stats = Ui.Row(_body, _w);
             int statW = (_w - 3 * Ui.ColGap) / 4;
-            Stat(stats, statW, "Total value", (long)Math.Round(_run.Gold * 10000), "Wallet gold change plus the materials gained at buy-order prices.");
-            Stat(stats, statW, "Gold per hour", (long)Math.Round(_run.GoldPerHour * 10000), "Total value divided by the session time (0 under a minute).");
-            Stat(stats, statW, "Wallet gold change", _run.Copper, "Coins in the wallet at the end minus at the start.");
-            Stat(stats, statW, "Materials (buy orders)", _run.ValueCopper, "Materials gained, valued at what buy orders pay for them now.");
+            Stat(stats, statW, Loc.T("farm.total"), (long)Math.Round(_run.Gold * 10000), Loc.T("farm.total.tip"));
+            Stat(stats, statW, Loc.T("farm.perHour"), (long)Math.Round(_run.GoldPerHour * 10000), Loc.T("farm.perHour.tip"));
+            Stat(stats, statW, Loc.T("farm.wallet"), _run.Copper, Loc.T("farm.wallet.tip"));
+            Stat(stats, statW, Loc.T("farm.mats"), _run.ValueCopper, Loc.T("farm.mats.tip"));
 
             // Materials block: the Materials tab's filters and sort.
-            Ui.Title(_body, "Materials gained", _w);
+            Ui.Title(_body, Loc.T("farm.gained"), _w);
             // Quantities only: Buy is a plain filter, no price switch.
             var bar = GroupBar.Create(_body, _w, MaterialsView.Groups, () => _group, g => { _group = g; Redraw(); }, true, prices: false);
             SortButton.Add(bar, _sort, () => Redraw());
@@ -140,14 +140,14 @@ namespace LLLA.UI
             rows = _sort.Apply(rows, r => r.Gained, r => Value(r.Gained, r.Mat), r => r.Name);
             if (rows.Count == 0)
             {
-                Ui.Cell(_body, _w, _run.Gains.Count == 0 ? "No materials gained" + (_live ? " yet (the API lags a few minutes)." : ".") : "Nothing from this group.", Theme.Muted);
+                Ui.Cell(_body, _w, _run.Gains.Count == 0 ? (_live ? Loc.T("farm.noGains.live") : Loc.T("farm.noGains")) : Loc.T("farm.noGroup"), Theme.Muted);
                 return;
             }
 
             // icon | Material | Gained | Buy order (each) | Value | Group + TP Wiki Guide
             ItemUi.TailWidths(out var groupW, out var tailW);
             var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - tailW - 2 * Ui.ColGap, 40, 14, 23);
-            TableHead.Add(_body, _w, cols, new[] { "Material", "Gained", "Buy order (each)", "Value" }, tailW, "Group");
+            TableHead.Add(_body, _w, cols, new[] { Loc.T("farm.col.material"), Loc.T("farm.col.gained"), Loc.T("farm.col.price"), Loc.T("farm.col.value") }, tailW, Loc.T("table.group"));
             foreach (var r in rows)
             {
                 var m = r.Mat;
@@ -164,7 +164,7 @@ namespace LLLA.UI
                 }
                 Ui.Cell(row, cols[1], "+" + Text.N(r.Gained), Theme.Good, big: true);
                 if (m != null && m.Tradable && m.Buy.HasValue) Ui.CoinCell(row, cols[2], m.Buy);
-                else Ui.Cell(row, cols[2], "not tradable", Theme.Muted);
+                else Ui.Cell(row, cols[2], Loc.T("materials.notTradable"), Theme.Muted);
                 var value = Value(r.Gained, m);
                 if (value > 0) Ui.CoinCell(row, cols[3], (long)value);
                 else Ui.Cell(row, cols[3], "-", Theme.Muted);
@@ -176,7 +176,7 @@ namespace LLLA.UI
         private void DrawNav()
         {
             _nav.ClearChildren();
-            Ui.SmallHead(_nav, NavW - 8, "Sessions (last " + FarmLog.MaxRuns + ")");
+            Ui.SmallHead(_nav, NavW - 8, Loc.F("farm.sessions", FarmLog.MaxRuns));
             var tz = _model?.Tz ?? TimeZoneInfo.Local;
             foreach (var (run, live) in _sessions)
             {
@@ -184,7 +184,7 @@ namespace LLLA.UI
                 var b = new StandardButton
                 {
                     Parent = _nav, Width = NavW - 8, Enabled = run != _run,
-                    Text = live ? "Running now" : Time.Local(Time.FromUnixMs(start), tz, "ddd dd MMM HH:mm"),
+                    Text = live ? Loc.T("farm.runningNow") : Time.Local(Time.FromUnixMs(start), tz, "ddd dd MMM HH:mm"),
                     BasicTooltipText = Ui.Tip(run.Summary()),
                 };
                 b.Click += (s, e) => { _pickedStart = start; Redraw(); };

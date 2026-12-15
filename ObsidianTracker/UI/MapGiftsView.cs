@@ -59,28 +59,28 @@ namespace LLLA.UI
                 var next = Ui.RowCard(card, inner, done ? Theme.Good : Theme.Accent);
                 next.Background = (done ? Theme.Good : Theme.Accent) * 0.12f;
                 next.Hover = false;
-                Ui.SmallHead(next, labelW - 10, "Next");
+                Ui.SmallHead(next, labelW - 10, Loc.T("gifts.next"));
                 Ui.Cell(next, valueW - 10, r.Next, done ? Theme.Good : Theme.Accent, null, big: true);
 
-                Line(card, labelW, valueW, "Spare currency", r.Spare, Theme.Text);
-                Line(card, labelW, valueW, "Lanterns", r.Lanterns, Theme.Text);
-                Line(card, labelW, valueW, "Vendor", r.Vendor, r.Vendor == "Yes" ? Theme.Good : Theme.Muted);
+                Line(card, labelW, valueW, Loc.T("gifts.spare"), r.Spare, Theme.Text);
+                Line(card, labelW, valueW, Loc.T("gifts.lanterns"), r.Lanterns, Theme.Text);
+                Line(card, labelW, valueW, Loc.T("gifts.vendor"), r.Vendor, r.Vendor == "Yes" ? Theme.Good : Theme.Muted);
 
-                Ui.SmallHead(card, inner, "Ways to get a gift");
+                Ui.SmallHead(card, inner, Loc.T("gifts.ways"));
                 var mw = (inner - indent - 20 - 4 * Ui.ColGap - 64) / 2;
                 foreach (var x in r.Methods)
                 {
                     var ok = x.Status.StartsWith("DONE") || x.Status == "Unlocked";
                     var row = Ui.Row(card, inner);
                     Ui.Spacer(row, indent);
-                    var tip = string.Join("\n", new[] { x.Def.How, Pre("Cost: ", x.Def.Cost), Pre("Repeat: ", x.Def.Repeat), Pre("", x.Def.Rec) }.Where(s => !string.IsNullOrEmpty(s)));
+                    var tip = string.Join("\n", new[] { x.Def.How, Pre(Loc.T("gifts.cost"), x.Def.Cost), Pre(Loc.T("gifts.repeat"), x.Def.Repeat), Pre("", x.Def.Rec) }.Where(s => !string.IsNullOrEmpty(s)));
                     Ui.CheckIcon(row, ok, 20, x.Status, dimNo: true);
                     Ui.Cell(row, mw, x.Def.Name, ok ? Theme.Muted : Theme.Text, tip);
                     Ui.Cell(row, mw, x.Status, ok ? Theme.Good : Theme.Muted, tip);
                     if (!string.IsNullOrEmpty(x.Def.Link))
                     {
                         var link = x.Def.Link;
-                        var b = new StandardButton { Parent = row, Text = link.Contains("wiki.guildwars2.com") ? "Wiki" : "Guide", Width = 64, BasicTooltipText = link };
+                        var b = new StandardButton { Parent = row, Text = link.Contains("wiki.guildwars2.com") ? Loc.T("links.wiki") : Loc.T("links.guide"), Width = 64, BasicTooltipText = link };
                         b.Click += (s, e) => TodayView.OpenLink(link);
                     }
                 }

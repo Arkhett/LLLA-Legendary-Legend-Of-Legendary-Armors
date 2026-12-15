@@ -13,8 +13,10 @@ namespace LLLA.Core
         public Material Def;
         /// <summary>Key of the material.</summary>
         public string Key => Def.Key;
-        /// <summary>Display name of the material.</summary>
-        public string Name => Def.Name;
+        /// <summary>Display name of the material: the client language's name when read (<see cref="Shown"/>), else the data's English name.</summary>
+        public string Name => Shown ?? Def.Name;
+        /// <summary>The name in the client's language (<see cref="Catalog.LocalNames"/>); null in English. Matching always uses <c>Def.Name</c>.</summary>
+        [Newtonsoft.Json.JsonIgnore] public string Shown;
         /// <summary>Amount needed (all remaining pieces, or the focused piece), amount held, and amount still missing.</summary>
         public long Need, Have, Left;
         /// <summary>Need of the whole set, also while <see cref="Tracker.Focus"/> narrows <see cref="Need"/> to one piece: "spare" is measured against it.</summary>
@@ -172,7 +174,8 @@ namespace LLLA.Core
             {
                 var h = HaveOf(acc, m.Kind, m.Id, m.Name, cat.Items);
                 foreach (var p in m.Plus ?? new List<MaterialPlus>()) h += HaveOf(acc, p.Kind, p.Id, null, null) * p.Mult;
-                var row = new MaterialRow { Def = m, Need = m.Need, SetNeed = m.Need, Have = h, Left = Math.Max(0, m.Need - h), Pending = Containers.Pending(acc, m.Key) };
+                var row = new MaterialRow { Def = m, Need = m.Need, SetNeed = m.Need, Have = h, Left = Math.Max(0, m.Need - h), Pending = Containers.Pending(acc, m.Key),
+                                            Shown = cat.LocalNames?.Get(m.Kind + ":" + m.Id) };
                 var pr = m.Kind == "item" ? cat.Prices.Get(m.Id) : null;
                 row.Tradable = pr != null;
                 row.Order = pr?.Buy;

@@ -52,6 +52,6 @@ namespace LLLA.Core
         /// <summary>One line per container held for <paramref name="key"/>: "3 x Name (+15)".</summary>
         public static string Describe(AccountData acc, string key) =>
             string.Join("\n", All.Where(c => c.Key == key && acc.Items.Get(c.Id) > 0)
-                .Select(c => acc.Items.Get(c.Id) + " x " + c.Name + " (+" + (acc.Items.Get(c.Id) * c.Each).ToString("N0") + ")"));
+                .Select(c => Loc.F("containers.line", acc.Items.Get(c.Id), c.Name, (acc.Items.Get(c.Id) * c.Each).ToString("N0"))));
     }
 }

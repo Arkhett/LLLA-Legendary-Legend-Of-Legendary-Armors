@@ -38,9 +38,9 @@ namespace LLLA.Core
         public Urgency Urgency;
 
         /// <summary>The pace as text.</summary>
-        public string PaceText => Rate.HasValue ? Fmt1(Rate.Value) : (Mat.Left > 0 ? "collecting data" : "-");
+        public string PaceText => Rate.HasValue ? Fmt1(Rate.Value) : (Mat.Left > 0 ? Loc.T("views.collecting") : "-");
         /// <summary>Days at the player's pace as text.</summary>
-        public string DaysYouText => Mat.Left <= 0 ? "done" : (DaysYou.HasValue ? Text.JsRound(DaysYou.Value).ToString() : (Rate.HasValue ? "no progress yet" : "-"));
+        public string DaysYouText => Mat.Left <= 0 ? Loc.T("views.done") : (DaysYou.HasValue ? Text.JsRound(DaysYou.Value).ToString() : (Rate.HasValue ? Loc.T("views.noProgress") : "-"));
         /// <summary>Days at the daily cap as text.</summary>
         public string DaysMaxText => DaysMax.HasValue ? Text.JsRound(DaysMax.Value).ToString() : "-";
 
@@ -132,7 +132,7 @@ namespace LLLA.Core
         /// <summary>Number of complete parts.</summary>
         public int PartsDone => Parts.Count(x => x.Pct >= 1);
         /// <summary>Status as a label.</summary>
-        public string StatusLabel => Crafted ? "CRAFTED" : (Omitted ? "OMITTED" : (Pct >= 1 ? "READY TO CRAFT" : "in progress"));
+        public string StatusLabel => Crafted ? Loc.T("views.crafted") : (Omitted ? Loc.T("views.omitted") : (Pct >= 1 ? Loc.T("views.ready") : Loc.T("views.inProgress")));
     }
 
     /// <summary>A way to obtain a map gift with its status text.</summary>
@@ -223,15 +223,14 @@ namespace LLLA.Core
             {
                 var dd = (plan.Bottleneck.DaysYou ?? plan.Bottleneck.DaysMax).Value;
                 plan.BottleneckDays = dd;
-                plan.BottleneckText = "Bottleneck right now: " + plan.Bottleneck.Mat.Name + " - about " + Text.JsRound(dd) + " days left -> earliest finish around " +
-                    Time.Local(M.NowUtc.AddMilliseconds(dd * 86400000), M.Tz, "dd MMM yyyy") + " (if everything else keeps pace).";
+                plan.BottleneckText = Loc.F("views.bottleneck", plan.Bottleneck.Mat.Name, Text.JsRound(dd), Time.Local(M.NowUtc.AddMilliseconds(dd * 86400000), M.Tz, "dd MMM yyyy"));
             }
             else
             {
                 plan.Bottleneck = null;
                 plan.BottleneckText = since > 0 && nowMs - since < 86400000
-                    ? "Timegate progress was reset: estimates start again after ~1 day - refresh at least once a day."
-                    : "Not enough history yet to estimate a finish date - refresh at least once a day; estimates start after ~1 day.";
+                    ? Loc.T("views.reset")
+                    : Loc.T("views.noHistory");
             }
             plan.Rows = rows.OrderBy(r => r.Mat.Left <= 0 ? 1 : 0).ThenByDescending(r => r.SortDays).ToList();
             return plan;
@@ -264,11 +263,11 @@ namespace LLLA.Core
                 {
                     var e = achByName.Get("the eleventh hour");
                     var done = e != null && e.Done;
-                    return (done, "final story chapter " + (done ? "done" : "not done"));
+                    return (done, done ? Loc.T("views.story.done") : Loc.T("views.story.not"));
                 }
                 if (kind.StartsWith("aw:", StringComparison.Ordinal))
-                    return (M.AstralWardTrained >= int.Parse(kind.Substring(3)), "Astral Ward " + M.AstralWardTrained + "/6 trained");
-                if (kind == "hoo:5") return (M.HeartOfObscureTrained >= 5, "Heart of the Obscure " + M.HeartOfObscureTrained + "/5 trained");
+                    return (M.AstralWardTrained >= int.Parse(kind.Substring(3)), Loc.F("views.astral", M.AstralWardTrained));
+                if (kind == "hoo:5") return (M.HeartOfObscureTrained >= 5, Loc.F("views.hoo", M.HeartOfObscureTrained));
                 if (kind == "craft" || kind == "craft_any") { var (d, t) = Craft(M); return (t >= 500, d + " " + t); }
                 if (kind == "illuminating")
                 {
@@ -277,7 +276,7 @@ namespace LLLA.Core
                         var x = M.GiftAch.Get("illuminating " + n);
                         return (n, ok: x != null && (x.Done || x.Repeated != 0));
                     }).ToList();
-                    return (parts.All(p => p.ok), string.Join(", ", parts.Select(p => p.n + " " + (p.ok ? "done" : "no"))));
+                    return (parts.All(p => p.ok), string.Join(", ", parts.Select(p => p.n + " " + (p.ok ? Loc.T("views.done") : Loc.T("views.no")))));
                 }
                 if (kind == "ingifts")
                 {
@@ -285,9 +284,9 @@ namespace LLLA.Core
                     AchRow a2 = null;
                     foreach (var kv in M.GiftAch) if (kv.Key.Contains("realm of dreams") && kv.Key.Contains("mastery")) a2 = kv.Value;
                     return (a1 != null && a1.Done && a2 != null && a2.Done,
-                        "IN Mastery II " + (a1 != null ? a1.Progress : "?") + ", Realm of Dreams Mastery " + (a2 != null ? a2.Progress : "?"));
+                        Loc.F("views.ingifts", a1 != null ? a1.Progress : "?", a2 != null ? a2.Progress : "?"));
                 }
-                return (null, "check in game");
+                return (null, Loc.T("views.check"));
             }
             return M.Req.RequiredUnlocks.Where(u => u.Check != "collections").Select(u =>
             {
@@ -305,7 +304,7 @@ namespace LLLA.Core
         {
             var s = M.Req.ArcanumSlots[p.Slot];
             var a = M.GiftAch.Get(Text.Lower(s.Collection));
-            return new ArcanumRow { Piece = p, Slot = s, Done = a != null && a.Done, Progress = a != null ? a.Progress : "not started" };
+            return new ArcanumRow { Piece = p, Slot = s, Done = a != null && a.Done, Progress = a != null ? a.Progress : Loc.T("views.notStarted") };
         }).ToList();
 
         // --------------------------------------------------------------- pieces ----
@@ -388,17 +387,17 @@ namespace LLLA.Core
                 var aff = (int)Math.Floor((spareI + Math.Floor(spareW / 250.0)) / (vend.Price ?? 1));
                 var oneTimeDone = q.Methods.Where(x => x.AchId.HasValue || !string.IsNullOrEmpty(x.AchName)).All(x => { var a = ByMethod(x); return a != null && a.Done; });
                 var row = new MapGiftRow { Def = q, Mat = m, Affordable = aff };
-                row.Next = m.Left <= 0 ? "Done - all " + m.Need + " collected" : (!oneTimeDone ? "Finish the one-time achievements (Inner Nayos Mastery II, Realm of Dreams Mastery)" :
-                    (!illum ? "Do the lantern loop once (also unlocks the vendor)" :
-                    (wayfinder && aff >= 1 ? "Buy " + Math.Min(aff, m.Left) + " from Gharr Leadclaw with spare currency, then lantern loops" : "Repeat the lantern loop")));
+                row.Next = m.Left <= 0 ? Loc.F("views.gift.done", m.Need) : (!oneTimeDone ? Loc.T("views.gift.oneTime") :
+                    (!illum ? Loc.T("views.gift.once") :
+                    (wayfinder && aff >= 1 ? Loc.F("views.gift.buy", Math.Min(aff, m.Left)) : Loc.T("views.gift.repeat"))));
                 var missing = new List<string>();
-                if (!illum) missing.Add("Illuminating achievement");
-                if (!wayfinder) missing.Add("Wayfinder Mastery (Astral Ward 6)");
+                if (!illum) missing.Add(Loc.T("views.gift.illum"));
+                if (!wayfinder) missing.Add(Loc.T("views.gift.wayfinder"));
                 row.Lanterns = la != null
-                    ? (la.Done ? la.Max : la.Current) + "/" + la.Max + " lanterns, completed " + (la.Repeated + (la.Done && la.Repeated == 0 ? 1 : 0)) + " time(s)"
-                    : "not started yet (0 lit)";
-                row.Vendor = missing.Count > 0 ? "No - needs " + string.Join(" + ", missing) : "Yes";
-                row.Spare = spareI + " " + ci.Name + " + " + spareW + " " + wl.Name + " spare (~" + aff + " gift" + (aff == 1 ? "" : "s") + ")";
+                    ? Loc.F("views.lanterns", la.Done ? la.Max : la.Current, la.Max, la.Repeated + (la.Done && la.Repeated == 0 ? 1 : 0))
+                    : Loc.T("views.lanterns.none");
+                row.Vendor = missing.Count > 0 ? Loc.F("views.gift.vendorNo", string.Join(" + ", missing)) : "Yes";
+                row.Spare = aff == 1 ? Loc.F("views.gift.spare.one", spareI, ci.Name, spareW, wl.Name, aff) : Loc.F("views.gift.spare", spareI, ci.Name, spareW, wl.Name, aff);
 
                 foreach (var x in q.Methods)
                 {
@@ -406,21 +405,21 @@ namespace LLLA.Core
                     if (!string.IsNullOrEmpty(x.Ach))
                     {
                         var l = ga.Get(Text.Lower(x.Ach));
-                        st = l != null ? l.Current + "/" + l.Max + " lanterns lit, completed " + l.Repeated + " time(s)" : "not started yet (needs the map 100% explored)";
+                        st = l != null ? Loc.F("views.lit", l.Current, l.Max, l.Repeated) : Loc.T("views.lit.none");
                     }
                     else if (x.AchId.HasValue || !string.IsNullOrEmpty(x.AchName))
                     {
                         var a = ByMethod(x);
-                        st = a != null ? (a.Done ? "DONE - gift received" : "in progress: " + a.Progress) : "check in game";
+                        st = a != null ? (a.Done ? "DONE - gift received" : Loc.F("views.progress", a.Progress)) : Loc.T("views.check");
                     }
                     else if (x.Vendor)
                     {
                         var miss = new List<string>();
-                        if (!illum) miss.Add("Illuminating not done");
-                        if (!wayfinder) miss.Add("no Wayfinder Mastery");
-                        st = miss.Count > 0 ? "Locked: " + string.Join(", ", miss) : "Unlocked";
+                        if (!illum) miss.Add(Loc.T("views.miss.illum"));
+                        if (!wayfinder) miss.Add(Loc.T("views.miss.wayfinder"));
+                        st = miss.Count > 0 ? Loc.F("views.locked", string.Join(", ", miss)) : "Unlocked";
                     }
-                    else st = "check in game (per character)";
+                    else st = Loc.T("views.checkChar");
                     row.Methods.Add(new MapGiftMethodRow { Def = x, Status = st });
                 }
                 output.Add(row);

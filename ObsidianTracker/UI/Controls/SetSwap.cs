@@ -50,8 +50,8 @@ namespace LLLA.UI
             if (other != null)
             {
                 _btn.Text = Name(shown);
-                _btn.BasicTooltipText = "This tab shows the " + Name(shown) + " " + shown.Req.Weight.ToString().ToLowerInvariant()
-                    + " armor. Click for the " + Name(_second ? model : other) + " " + (_second ? model : other).Req.Weight.ToString().ToLowerInvariant() + " one.";
+                _btn.BasicTooltipText = Loc.F("setswap.tip", Name(shown), shown.Req.Weight.ToString().ToLowerInvariant(),
+                    Name(_second ? model : other), (_second ? model : other).Req.Weight.ToString().ToLowerInvariant());
             }
             using (Look(shown))
             {

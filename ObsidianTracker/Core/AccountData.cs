@@ -87,6 +87,8 @@ namespace LLLA.Core
         public Dictionary<int, Price> Prices = new Dictionary<int, Price>();
         /// <summary>Icon URL per wallet currency id.</summary>
         public Dictionary<int, string> CurrencyIcons = new Dictionary<int, string>();
+        /// <summary>Item and currency names in the client's language for display ("item:id" / "wallet:id" -> name); empty in English.</summary>
+        public Dictionary<string, string> LocalNames = new Dictionary<string, string>();
     }
 
     /// <summary>Achievement category.</summary>

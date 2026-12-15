@@ -42,16 +42,16 @@ namespace LLLA.Core
         /// <summary>The Pieces tab line of one variant: skins unlocked, the slots missing and what they cost together.</summary>
         public static string Line(State s)
         {
-            var head = s.Def.Name + ": " + s.Count + "/" + Suffused.PiecesPerWeight + " skins unlocked";
+            var head = Loc.F("variants.head", s.Def.Name, s.Count, Suffused.PiecesPerWeight);
             if (s.Count == Suffused.PiecesPerWeight) return head;
             var missing = Enumerable.Range(0, Suffused.PiecesPerWeight).Where(i => !s.Have[i]).ToList();
             var cost = Cost(s.Def, missing);
-            return head + " | missing: " + string.Join(", ", missing.Select(i => Suffused.SlotNames[i])) + (cost != "" ? " | cost: " + cost : "");
+            return head + Loc.F("variants.missing", string.Join(", ", missing.Select(i => Suffused.SlotNames[i]))) + (cost != "" ? Loc.F("variants.cost", cost) : "");
         }
 
         /// <summary>The extra skin's line ("Slumbering coat ...: unlocked"); "" when the variant has none.</summary>
         public static string ExtraLine(State s) =>
-            s.ExtraHave == null || string.IsNullOrEmpty(s.Def.ExtraLabel) ? "" : s.Def.ExtraLabel + ": " + (s.ExtraHave.Value ? "unlocked" : "not yet");
+            s.ExtraHave == null || string.IsNullOrEmpty(s.Def.ExtraLabel) ? "" : s.Def.ExtraLabel + ": " + (s.ExtraHave.Value ? Loc.T("variants.unlocked") : Loc.T("variants.notYet"));
 
         /// <summary>The summed price of <paramref name="slots"/>, items in first-seen order ("700 WvW Skirmish Claim Ticket, 1000 Memory of Battle"); "" without cost data.</summary>
         public static string Cost(VariantDef d, IEnumerable<int> slots)

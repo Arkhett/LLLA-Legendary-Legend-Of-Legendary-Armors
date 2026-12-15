@@ -59,7 +59,7 @@ namespace LLLA.UI
                 new Point(760, 640))
             {
                 Parent = GameService.Graphics.SpriteScreen,
-                Title = "Shopping list",
+                Title = Loc.T("shopping.title"),
                 Location = new Point(220, 220),
                 SavesPosition = true,
                 Id = ModuleIds.Window("ShoppingList"),
@@ -92,15 +92,15 @@ namespace LLLA.UI
             var rows = Views.Shopping(_model);
             _win.Subtitle = _model.Req.Set.Name + " (" + _model.Req.Weight + ")";
             var total = new FlowPanel { Parent = _list, Width = _w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(8, 0) };
-            Ui.SummaryLabel(total, "Gold to buy everything (" + Prices.Words + "):");
+            Ui.SummaryLabel(total, Loc.F("shopping.total", Prices.Words));
             Ui.Coins(total, (long)(rows.Sum(r => r.Gold) * 10000), big: true);
             if (rows.Count == 0)
             {
-                Ui.Cell(_list, _w, "Nothing left to buy on the trading post.", Theme.Muted);
+                Ui.Cell(_list, _w, Loc.T("shopping.none"), Theme.Muted);
                 return;
             }
             var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - ItemUi.ButtonsW - 2 * Ui.ColGap, 40, 14, 23);   // the fourth column takes the rest
-            TableHead.Add(_list, _w, cols, new[] { "Material", "To buy", "Each", "Total" });
+            TableHead.Add(_list, _w, cols, new[] { Loc.T("shopping.col.material"), Loc.T("shopping.col.toBuy"), Loc.T("shopping.col.each"), Loc.T("shopping.col.total") });
             for (var i = 0; i < rows.Count; i++)
             {
                 var r = rows[i];

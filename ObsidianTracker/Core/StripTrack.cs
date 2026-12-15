@@ -24,11 +24,11 @@ namespace LLLA.Core
             if (progress) lines.Add(M.Req.Set.Name + " " + Pct(History.SetProgress(pieces)));
             var p = string.IsNullOrEmpty(slot) ? null : pieces.FirstOrDefault(r => r.Piece.Slot == slot);
             if (p != null)
-                lines.Add(p.Piece.Slot + " " + (p.Crafted ? "crafted" : p.Omitted ? "omitted" : Pct(Math.Min(1, p.Pct)) + " (" + p.PartsDone + "/" + p.Parts.Count + " parts)"));
+                lines.Add(p.Piece.Slot + " " + (p.Crafted ? Loc.T("striptrack.crafted") : p.Omitted ? Loc.T("striptrack.omitted") : Loc.F("striptrack.parts", Pct(Math.Min(1, p.Pct)), p.PartsDone, p.Parts.Count)));
             foreach (var k in keys ?? Enumerable.Empty<string>())
                 if (M.ByKey.TryGetValue(k, out var m))
                     lines.Add(m.Name + " " + m.Have.ToString("N0", CultureInfo.InvariantCulture)
-                        + (m.Need > 0 ? " / " + m.Need.ToString("N0", CultureInfo.InvariantCulture) + (m.Have >= m.Need ? " done" : "") : ""));
+                        + (m.Need > 0 ? " / " + m.Need.ToString("N0", CultureInfo.InvariantCulture) + (m.Have >= m.Need ? Loc.T("striptrack.done") : "") : ""));
             return lines;
         }
 

@@ -100,7 +100,23 @@ namespace LLLA.Core
             if (o.GoldNeeded > o.WalletGold) f.Set("goldShort", ("goldGap", Text.N((long)Math.Ceiling(o.GoldNeeded - o.WalletGold))));
             if (o.CraftLevel < CraftMax) f.Set("craftLow", ("craft", o.CraftLevel.ToString()), ("discipline", Views.Craft(M).Discipline ?? "Crafting"));
             if (!Views.Timegates(M).BottleneckDays.HasValue) f.Set("noFinishDate");
+            var bags = InBags(M);
+            if (bags.Count > 0)
+                f.Set("matsInBags", ("bagCount", Text.N(bags.Sum(b => b.Count))),
+                    ("bagItems", string.Join(", ", bags.Take(3).Select(b => Text.N(b.Count) + " " + b.Name)) + (bags.Count > 3 ? ", ..." : "")));
             return f;
         }
+
+        /// <summary>Places in <see cref="AccountData.Where"/> that are not a character's bags.</summary>
+        public static readonly HashSet<string> AccountPlaces = new HashSet<string> { "Material storage", "Bank", "Shared slots" };
+
+        /// <summary>
+        /// Tracked item materials the armor still needs that sit in character bags, most first: the material's name and how many
+        /// all characters hold. Info-only rows and wallet currencies are left out.
+        /// </summary>
+        public static List<(string Name, long Count)> InBags(TrackerModel M) =>
+            M.Mats.Where(m => !m.Def.InfoOnly && m.Def.Kind == "item" && m.Need > 0 && M.Acc.Where.ContainsKey(m.Def.Id))
+                  .Select(m => (m.Name, Count: M.Acc.Where[m.Def.Id].Where(kv => !AccountPlaces.Contains(kv.Key)).Sum(kv => kv.Value)))
+                  .Where(x => x.Count > 0).OrderByDescending(x => x.Count).ToList();
     }
 }

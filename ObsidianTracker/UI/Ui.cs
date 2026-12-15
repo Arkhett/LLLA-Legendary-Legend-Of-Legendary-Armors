@@ -49,6 +49,40 @@ namespace LLLA.UI
         }
 
         /// <summary>
+        /// A bar chart <paramref name="width"/> by <paramref name="height"/>, oldest value left, scaled between the series' low and high
+        /// like <see cref="Spark"/>; the low and high are written at the left. Bar <paramref name="mark"/> is drawn in
+        /// <paramref name="color"/>, the others muted. Each bar has its own tooltip and calls <paramref name="onClick"/> with its index.
+        /// Draws only the newest values that fit at 3 px a bar; nothing below two values.
+        /// </summary>
+        public static Panel Chart(Container parent, int width, int height, System.Collections.Generic.IList<double> values, System.Collections.Generic.IList<string> tips,
+                                  int mark, Color color, Func<double, string> label, Action<int> onClick)
+        {
+            var box = new Panel { Parent = parent, Width = width, Height = height };
+            if (values.Count < 2) return box;
+            const int axisW = 46, top = 8;
+            int plotW = width - axisW - 4, plotH = height - top - 8;
+            var n = Math.Min(values.Count, plotW / 3);
+            var skip = values.Count - n;
+            var bw = Math.Max(3, Math.Min(14, plotW / n));
+            double lo = values.Skip(skip).Min(), hi = values.Skip(skip).Max();
+            new Label { Parent = box, Location = new Point(0, top - 7), Width = axisW - 4, Height = 14, Text = label(hi), Font = Theme.SmallFont, TextColor = Theme.Muted, HorizontalAlignment = HorizontalAlignment.Right };
+            new Label { Parent = box, Location = new Point(0, top + plotH - 7), Width = axisW - 4, Height = 14, Text = label(lo), Font = Theme.SmallFont, TextColor = Theme.Muted, HorizontalAlignment = HorizontalAlignment.Right };
+            new Panel { Parent = box, Location = new Point(axisW, top + plotH), Width = n * bw, Height = 1, BackgroundColor = Theme.Muted * 0.5f };
+            for (var j = 0; j < n; j++)
+            {
+                var i = skip + j;
+                var bar = hi - lo < 1e-9 ? plotH / 2 : 2 + (int)((plotH - 2) * (values[i] - lo) / (hi - lo));
+                var b = new Panel
+                {
+                    Parent = box, Left = axisW + j * bw, Top = top + plotH - bar, Width = bw - 1, Height = bar,
+                    BackgroundColor = i == mark ? color : Theme.Muted * 0.6f, BasicTooltipText = tips[i],
+                };
+                if (onClick != null) b.Click += (s, e) => onClick(i);
+            }
+            return box;
+        }
+
+        /// <summary>
         /// Tooltip text with a line break at the last space before <paramref name="max"/> characters on each line
         /// (Blish tooltips do not wrap); existing line breaks stay.
         /// </summary>

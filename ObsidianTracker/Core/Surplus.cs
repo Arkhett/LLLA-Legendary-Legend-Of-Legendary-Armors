@@ -39,14 +39,14 @@ namespace LLLA.Core
             var rows = Rows(mats);
             if (rows.Count == 0) return "";
             var list = rows.Take(max).Select(r => Text.N(r.Spare) + " " + r.Mat.Name).ToList();
-            if (rows.Count > max) list.Add((rows.Count - max) + " more");
+            if (rows.Count > max) list.Add(Loc.F("surplus.more", rows.Count - max));
             var gold = rows.Sum(r => r.SellGold);
-            var text = "Spare beyond need: " + string.Join(", ", list) + (gold >= 1 ? "  |  tradable spare sells for ~" + Text.N((long)gold) + "g" : "");
+            var text = Loc.F("surplus.line", string.Join(", ", list)) + (gold >= 1 ? Loc.F("surplus.sells", Text.N((long)gold)) : "");
             var conv = MapCurrency.Maps
                 .Select(x => (x.Item, Cur: rows.FirstOrDefault(r => r.Mat.Key == x.Key)))
                 .Where(x => x.Cur != null && x.Cur.Spare >= MapCurrency.PerItem)
                 .Select(x => x.Cur.Spare / MapCurrency.PerItem + " " + x.Item).ToList();
-            return conv.Count > 0 ? text + "  |  spare map currency buys " + string.Join(", ", conv) : text;
+            return conv.Count > 0 ? text + Loc.F("surplus.buys", string.Join(", ", conv)) : text;
         }
     }
 }

@@ -47,8 +47,8 @@ namespace LLLA.UI
             };
             new Panel { Parent = _win, Location = new Point(-8, -8), Size = _win.ContentRegion.Size + new Point(16, 16), BackgroundColor = Theme.Shade };
             var bar = new FlowPanel { Parent = _win, Width = _win.ContentRegion.Width, Height = 34, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(8, 0), OuterControlPadding = new Vector2(8, 2) };
-            _dailyBtn = new StandardButton { Parent = bar, Text = "Daily", Width = 100, BasicTooltipText = "Waypoints of the daily vendors" };
-            _weeklyBtn = new StandardButton { Parent = bar, Text = "Weekly", Width = 100, BasicTooltipText = "Waypoints of the weekly vendors" };
+            _dailyBtn = new StandardButton { Parent = bar, Text = Loc.T("wp.daily"), Width = 100, BasicTooltipText = Loc.T("wp.daily.tip") };
+            _weeklyBtn = new StandardButton { Parent = bar, Text = Loc.T("wp.weekly"), Width = 100, BasicTooltipText = Loc.T("wp.weekly.tip") };
             _dailyBtn.Click += (s, e) => Fill(true);
             _weeklyBtn.Click += (s, e) => Fill(false);
             _list = new FlowPanel
@@ -64,11 +64,11 @@ namespace LLLA.UI
         {
             _dailyBtn.Enabled = !daily;
             _weeklyBtn.Enabled = daily;
-            _win.Subtitle = daily ? "Daily" : "Weekly";
+            _win.Subtitle = daily ? Loc.T("wp.daily") : Loc.T("wp.weekly");
             _list.ClearChildren();
             var entries = WpList.For(_topic, daily);
             if (entries.Count == 0)
-                new Label { Parent = _list, Width = _w, Height = 24, Text = "No waypoints here.", Font = Theme.SmallFont, TextColor = Theme.Muted };
+                new Label { Parent = _list, Width = _w, Height = 24, Text = Loc.T("wp.none"), Font = Theme.SmallFont, TextColor = Theme.Muted };
             foreach (var e in entries)
             {
                 var row = new FlowPanel { Parent = _list, Width = _w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(8, 0) };

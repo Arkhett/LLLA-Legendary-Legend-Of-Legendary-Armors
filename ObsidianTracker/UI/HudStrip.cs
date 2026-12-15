@@ -1,5 +1,6 @@
 ﻿// HUD strip: the small on-screen box with the next timed tasks, and its settings.
 // The module owns the control and reacts to its Clicked and Dropped events.
+using LLLA.Core;
 using System;
 using System.Collections.Generic;
 using Blish_HUD;
@@ -65,8 +66,8 @@ namespace LLLA.UI
         /// <summary>Defines the settings: <c>ShowHudStrip</c> in the visible list, the rest in a hidden sub-collection.</summary>
         public void Define(SettingCollection settings)
         {
-            Show = settings.DefineSetting("ShowHudStrip", true, () => "Show HUD strip",
-                () => "A small box on the game screen with the next timed tasks, today's progress and the finish date. Drag it to move it, click it to open the tracker.");
+            Show = settings.DefineSetting("ShowHudStrip", true, () => Loc.T("settings.showHudStrip.name"),
+                () => Loc.T("settings.showHudStrip.desc"));
             // The rest is set in the Settings tab only.
             var hidden = settings.AddSubCollection("HudStrip", false);
             X = hidden.DefineSetting("X", Home.X);
@@ -110,7 +111,7 @@ namespace LLLA.UI
         {
             Location = location;
             Size = new Point(200, 40);
-            BasicTooltipText = "Legendary Legend of Legendary Armors - click to open, drag to move";
+            BasicTooltipText = Loc.T("hudstrip.tip");
             GameService.Input.Mouse.LeftMouseButtonReleased += OnMouseReleased;
         }
 

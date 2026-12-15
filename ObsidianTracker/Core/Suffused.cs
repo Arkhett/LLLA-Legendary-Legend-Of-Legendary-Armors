@@ -90,38 +90,37 @@ namespace LLLA.Core
         /// <summary>The Pieces tab line for tier 2.</summary>
         public static string Line(State s, int crafted)
         {
-            if (!s.Unlocked) return "Tier 2 (Suffused): craft 1 Obsidian piece first, then Conri in the Wizard's Tower sells the Runestone (needs Wayfinder Mastery).";
-            var head = "Tier 2 (Suffused): " + s.SuffusedCount + "/6 skins unlocked - " + s.Runes + " Imbued Rune" + (s.Runes == 1 ? "" : "s") + " held";
-            var ach = s.RunestoneHeld ? " | Runestone in bags, objectives " + s.Current + "/" + (s.Max > 0 ? s.Max.ToString() : "?") + " (round " + (s.Repeated + 1) + ")"
-                : s.RunestoneShort == "" ? " | buy a Runestone from Conri" : " | next Runestone short: " + s.RunestoneShort;
+            if (!s.Unlocked) return Loc.T("suffused.locked");
+            var head = s.Runes == 1 ? Loc.F("suffused.head.one", s.SuffusedCount, s.Runes) : Loc.F("suffused.head", s.SuffusedCount, s.Runes);
+            var ach = s.RunestoneHeld ? Loc.F("suffused.held", s.Current, s.Max > 0 ? s.Max.ToString() : "?", s.Repeated + 1)
+                : s.RunestoneShort == "" ? Loc.T("suffused.buy") : Loc.F("suffused.short", s.RunestoneShort);
             var left = RoundsLeft(s, crafted);
-            return head + ach + (left > 0 ? " | " + left + " round" + (left == 1 ? "" : "s") + " left for your " + Math.Min(crafted, PiecesPerWeight) + " crafted piece" + (crafted == 1 ? "" : "s") : "");
+            return head + ach + (left > 0 ? Loc.F("suffused.left", left, left == 1 ? Loc.T("suffused.round") : Loc.T("suffused.rounds"), Math.Min(crafted, PiecesPerWeight), crafted == 1 ? Loc.T("suffused.piece") : Loc.T("suffused.pieces")) : "");
         }
 
         /// <summary>The Pieces tab line for the Slumbering look: unlocked count and the slots still missing.</summary>
         public static string SlumberingLine(State s)
         {
             var n = s.SlumberingCount;
-            if (n == PiecesPerWeight) return "Slumbering Suffused (no effects): all 6 unlocked";
+            if (n == PiecesPerWeight) return Loc.T("suffused.slumber.all");
             var missing = string.Join(", ", SlotNames.Where((_, i) => !s.SlumberingHave[i]));
-            return "Slumbering Suffused (no effects): " + n + "/6 unlocked | missing: " + missing
-                + " | each Suffused skin you apply unlocks it too, at no extra cost";
+            return Loc.F("suffused.slumber", n, missing);
         }
 
         /// <summary>Today status of the "runestone" task: done while one is held, pending when affordable.</summary>
         public static (TaskStatus, string) RunestoneStatus(State s)
         {
-            if (!s.Unlocked) return (TaskStatus.NotNeeded, "craft 1 Obsidian piece first");
-            if (s.RunestoneHeld) return (TaskStatus.Done, "held, objectives " + s.Current + "/" + (s.Max > 0 ? s.Max.ToString() : "?"));
-            return s.RunestoneShort == "" ? (TaskStatus.Pending, "buy one from Conri") : (TaskStatus.Pending, "short: " + s.RunestoneShort);
+            if (!s.Unlocked) return (TaskStatus.NotNeeded, Loc.T("suffused.craftFirst"));
+            if (s.RunestoneHeld) return (TaskStatus.Done, Loc.F("suffused.status.held", s.Current, s.Max > 0 ? s.Max.ToString() : "?"));
+            return s.RunestoneShort == "" ? (TaskStatus.Pending, Loc.T("suffused.status.buy")) : (TaskStatus.Pending, Loc.F("suffused.status.short", s.RunestoneShort));
         }
 
         /// <summary>Today status of the "tincture" task (the purchase is not in the API: tick it by hand once bought).</summary>
         public static (TaskStatus, string) TinctureStatus(State s)
         {
-            if (!s.Unlocked) return (TaskStatus.NotNeeded, "craft 1 Obsidian piece first");
-            if (!s.RunestoneHeld) return (TaskStatus.NotNeeded, "no Runestone held");
-            return s.TinctureShort == "" ? (TaskStatus.Pending, "skips one objective") : (TaskStatus.NotNeeded, "short: " + s.TinctureShort);
+            if (!s.Unlocked) return (TaskStatus.NotNeeded, Loc.T("suffused.craftFirst"));
+            if (!s.RunestoneHeld) return (TaskStatus.NotNeeded, Loc.T("suffused.status.none"));
+            return s.TinctureShort == "" ? (TaskStatus.Pending, Loc.T("suffused.status.skips")) : (TaskStatus.NotNeeded, Loc.F("suffused.status.short", s.TinctureShort));
         }
     }
 

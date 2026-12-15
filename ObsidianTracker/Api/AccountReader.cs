@@ -51,6 +51,9 @@ namespace LLLA.Api
     {
         private static readonly Blish_HUD.Logger Logger = Blish_HUD.Logger.GetLogger<AccountReader>();
         private readonly IGw2WebApiClient _api;
+        // Public game data (achievements, categories, items, currencies) in English, whatever language Blish HUD is set to:
+        // the data files and guides match English names. The names shown in the client's language come from _api (see LocalNamesAsync).
+        private readonly IGw2WebApiV2Client _en = new Gw2Sharp.Gw2Client(new Gw2Sharp.Connection(Locale.English)).WebApi.V2;
         private readonly StaticCache _cache;
 
         /// <summary>Reads through <paramref name="api"/> and keeps rarely changing answers in <paramref name="cache"/>.</summary>
@@ -101,7 +104,7 @@ namespace LLLA.Api
             var defIds = plan2 == null ? plan.DefinitionIds : plan.DefinitionIds.Concat(plan2.DefinitionIds).Distinct().ToList();
 
             cat.AchDefs = await CachedManyAsync(defIds, _cache.Achievements, _cache.NoAchievement, a => a.Id,
-                async ids => (await v2.Achievements.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Achievement)).ConfigureAwait(false);
+                async ids => (await _en.Achievements.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Achievement)).ConfigureAwait(false);
             plan.ResolveWeeklies(cat.AchDefs);
             plan2?.ResolveWeeklies(cat.AchDefs);
 
@@ -109,11 +112,12 @@ namespace LLLA.Api
             if (plan2 != null) progressIds.UnionWith(plan2.ProgressIds);
             var progress = v2.Account.Achievements.GetAsync();
             var items = CachedManyAsync(second == null ? Tracker.ItemIdsToFetch(req, acc) : Tracker.ItemIdsToFetch(req, acc).Concat(Tracker.ItemIdsToFetch(second, acc)).Distinct().ToList(), _cache.Items, _cache.NoItem, i => i.Id,
-                async ids => (await v2.Items.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Item));
+                async ids => (await _en.Items.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Item));
             var prices = KnownManyAsync<CommercePrices>(second == null ? Tracker.PriceIds(req) : Tracker.PriceIds(req).Concat(Tracker.PriceIds(second)).Distinct().ToList(), _cache.NoPrice, p => p.Id,
                 async ids => await v2.Commerce.Prices.ManyAsync(ids).ConfigureAwait(false));
             var currencies = _cache.CurrencyIcons != null ? Task.FromResult(_cache.CurrencyIcons) : CurrencyIconsAsync();
             await Task.WhenAll(progress, items, prices, currencies).ConfigureAwait(false);
+            cat.LocalNames = await LocalNamesAsync(items.Result.Keys).ConfigureAwait(false);
 
             foreach (var p in progress.Result.Where(p => progressIds.Contains(p.Id))) cat.AchProgress[p.Id] = Gw2Map.Progress(p);
             cat.Items = items.Result;
@@ -153,10 +157,10 @@ namespace LLLA.Api
         private static DateTime Min(DateTime a, DateTime b) => a < b ? a : b;
 
         private async Task<List<AchCategory>> CategoriesAsync(IEnumerable<int> ids) =>
-            (await _api.V2.Achievements.Categories.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Category).ToList();
+            (await _en.Achievements.Categories.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Category).ToList();
 
         private async Task<List<AchCategory>> AllCategoriesAsync() =>
-            (await _api.V2.Achievements.Categories.AllAsync().ConfigureAwait(false)).Select(Gw2Map.Category).ToList();
+            (await _en.Achievements.Categories.AllAsync().ConfigureAwait(false)).Select(Gw2Map.Category).ToList();
 
         /// <summary>
         /// The standing for the running season: the /v2/pvp/seasons entry whose dates hold now, matched by season id in
@@ -182,8 +186,35 @@ namespace LLLA.Api
             }
         }
 
+        /// <summary>
+        /// Item and currency names in Blish HUD's language ("item:id" / "wallet:id" -> name), for display only; empty in English.
+        /// Kept in <see cref="StaticCache"/> per language: only ids not read before are asked. A failed read leaves the English names.
+        /// </summary>
+        private async Task<Dictionary<string, string>> LocalNamesAsync(IEnumerable<int> itemIds)
+        {
+            var lang = Blish_HUD.GameService.Overlay.UserLocale.Value;
+            if (lang == Locale.English) return new Dictionary<string, string>();
+            if (_cache.LocalLang != lang.ToString()) { _cache.LocalLang = lang.ToString(); _cache.LocalNames = new Dictionary<string, string>(); }
+            var names = _cache.LocalNames;
+            try
+            {
+                var missing = itemIds.Where(id => !names.ContainsKey("item:" + id)).ToList();
+                foreach (var chunk in missing.Select((id, i) => (id, i)).GroupBy(x => x.i / 200, x => x.id))
+                    foreach (var x in await _api.V2.Items.ManyAsync(chunk.ToList()).ConfigureAwait(false))
+                        names["item:" + x.Id] = x.Name;
+                if (!names.Keys.Any(k => k.StartsWith("wallet:", StringComparison.Ordinal)))
+                    foreach (var c in await _api.V2.Currencies.AllAsync().ConfigureAwait(false))
+                        names["wallet:" + c.Id] = c.Name;
+            }
+            catch (Exception e)
+            {
+                Logger.Warn(e, "Names in the client language could not be read; English names stay");
+            }
+            return new Dictionary<string, string>(names);
+        }
+
         private async Task<Dictionary<int, string>> CurrencyIconsAsync() =>
-            (await _api.V2.Currencies.AllAsync().ConfigureAwait(false)).ToDictionary(c => c.Id, c => Gw2Map.Url(c.Icon));
+            (await _en.Currencies.AllAsync().ConfigureAwait(false)).ToDictionary(c => c.Id, c => Gw2Map.Url(c.Icon));
 
         /// <summary>Entries for <paramref name="ids"/>, fetching only the ones missing from <paramref name="store"/>.</summary>
         private static async Task<Dictionary<int, T>> CachedManyAsync<T>(IEnumerable<int> ids, Dictionary<int, T> store, HashSet<int> unknown,
@@ -234,7 +265,7 @@ namespace LLLA.Api
     {
         private static readonly TimeSpan MaxAge = TimeSpan.FromDays(3);
         /// <summary>Bumped when the stored shape changes; a cache.json of another version is dropped.</summary>
-        private const int CurrentVersion = 2;
+        private const int CurrentVersion = 3;
 
         /// <summary>Shape version this cache was written with; see <see cref="CurrentVersion"/>.</summary>
         public int Version;
@@ -248,6 +279,10 @@ namespace LLLA.Api
         public Dictionary<int, AchDef> Achievements = new Dictionary<int, AchDef>();
         /// <summary>Item details by id.</summary>
         public Dictionary<int, ItemInfo> Items = new Dictionary<int, ItemInfo>();
+        /// <summary>Language of <see cref="LocalNames"/> (a Gw2Sharp Locale name); null until a non-English read.</summary>
+        public string LocalLang;
+        /// <summary>Item and currency names in <see cref="LocalLang"/>, "item:id" / "wallet:id" -> name.</summary>
+        public Dictionary<string, string> LocalNames = new Dictionary<string, string>();
         /// <summary>Ids the API did not return, so they are not asked again.</summary>
         public HashSet<int> NoAchievement = new HashSet<int>(), NoItem = new HashSet<int>(), NoPrice = new HashSet<int>();
 

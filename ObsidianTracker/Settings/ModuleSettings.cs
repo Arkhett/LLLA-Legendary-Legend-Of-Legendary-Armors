@@ -67,15 +67,15 @@ namespace LLLA
             _multiSet = setCol.DefineSetting("MultiSet", false);
             _secondSet = setCol.DefineSetting("SecondSet", SetData.SetOrder.Length > 1 ? SetData.SetOrder[1] : SetData.SetOrder[0]);
             _secondWeight = setCol.DefineSetting("SecondWeight", ArmorWeight.Light);
-            _weight = settings.DefineSetting("ArmorWeight", ArmorWeight.Light, () => "Armor weight",
-                () => "Which weight of the selected armor set to track: light, medium or heavy.");
-            _suffused = settings.DefineSetting("TrackSuffused", true, () => "Tier 2 / variant skins",
-                () => "Also follow the extra skins of the set: Suffused and Slumbering (Obsidian), Glorious Hero's and Mistforged (PvP and WvW sets).");
+            _weight = settings.DefineSetting("ArmorWeight", ArmorWeight.Light, () => Loc.T("settings.weight.name"),
+                () => Loc.T("settings.weight.desc"));
+            _suffused = settings.DefineSetting("TrackSuffused", true, () => Loc.T("settings.suffused.name"),
+                () => Loc.T("settings.suffused.desc"));
             _stripCfg.Define(settings);
-            _showTips = settings.DefineSetting("ShowTips", true, () => "Today notices",
-                () => "Warnings and tips at the bottom of the Today tab. Off hides them all.");
-            _singlePiece = settings.DefineSetting("FarmSinglePiece", false, () => "Farm a single piece",
-                () => "Replaces the Pieces tab's \"Farm first\" tick with \"Farm only this piece\": with a piece ticked, every tab and the HUD strip count that piece alone instead of the whole set.");
+            _showTips = settings.DefineSetting("ShowTips", true, () => Loc.T("settings.showTips.name"),
+                () => Loc.T("settings.showTips.desc"));
+            _singlePiece = settings.DefineSetting("FarmSinglePiece", false, () => Loc.T("settings.singlePiece.name"),
+                () => Loc.T("settings.singlePiece.desc"));
             var pieces = settings.AddSubCollection("Pieces", false);
             _firstPiece = pieces.DefineSetting("FarmFirst", "");
             _onlyPiece = pieces.DefineSetting("FarmOnly", "");
@@ -90,20 +90,20 @@ namespace LLLA
             _shardSilver = crafting.DefineSetting("SpiritShardSilver", 0);
             _shardSilver.SetRange(0, 100);
             Prices.SetShard(100.0 * _shardSilver.Value);
-            _showBanner = settings.DefineSetting("ShowMapBanner", true, () => "Map arrival banner",
-                () => "When you enter a map with Today tasks still to do, names them on screen.");
-            _bannerSeconds = settings.DefineSetting("MapBannerSeconds", 5, () => "Map banner seconds",
-                () => "How long the map arrival banner stays on screen (1 to 10 seconds).");
+            _showBanner = settings.DefineSetting("ShowMapBanner", true, () => Loc.T("settings.mapBanner.name"),
+                () => Loc.T("settings.mapBanner.desc"));
+            _bannerSeconds = settings.DefineSetting("MapBannerSeconds", 5, () => Loc.T("settings.bannerSeconds.name"),
+                () => Loc.T("settings.bannerSeconds.desc"));
             _bannerSeconds.SetRange(BannerMinSeconds, BannerMaxSeconds);
-            _reminders = settings.DefineSetting("EventReminders", true, () => "Event reminders",
-                () => "Master switch for the reminders you turn on per task with Notification ON in the Today tab.");
-            _weeklyNotices = settings.DefineSetting("WeeklyNotices", true, () => "Weekly notices",
-                () => "From Friday until the weekly reset (Monday 07:30 UTC), reminds me of weekly tasks still open: on the Today tab, on screen once a day and on the HUD strip.");
+            _reminders = settings.DefineSetting("EventReminders", true, () => Loc.T("settings.reminders.name"),
+                () => Loc.T("settings.reminders.desc"));
+            _weeklyNotices = settings.DefineSetting("WeeklyNotices", true, () => Loc.T("settings.weeklyNotices.name"),
+                () => Loc.T("settings.weeklyNotices.desc"));
             _weeklyShown = settings.AddSubCollection("Notices", false).DefineSetting("WeeklyShownDay", "");
             // The old Small/Medium/Large/Huge pick stays defined only to carry its choice into the point size on first start.
             var oldGuide = settings.DefineSetting("GuideTextSize", GuideTextSize.Medium);
-            _guideSize = settings.DefineSetting("GuideTextPt", 14 + 2 * (int)oldGuide.Value, () => "Guides text size",
-                () => "Size of all text in the Guides tab except the titles.");
+            _guideSize = settings.DefineSetting("GuideTextPt", 14 + 2 * (int)oldGuide.Value, () => Loc.T("settings.guideSize.name"),
+                () => Loc.T("settings.guideSize.desc"));
         }
 
         /// <summary>
@@ -119,7 +119,7 @@ namespace LLLA
                 new Label
                 {
                     Parent = buildPanel, Location = new Point(10, 10), AutoSizeWidth = true, AutoSizeHeight = true, Font = GameService.Content.DefaultFont16,
-                    Text = "All settings are in the module window, Settings tab.",
+                    Text = Loc.T("settings.note"),
                 };
         }
 
@@ -132,7 +132,7 @@ namespace LLLA
             Interlocked.Increment(ref _session.WeightGen);
             _session.Req = SetData.LoadReq(_session.Id, e.NewValue);
             ApplySecond();
-            Rebuild(_multiSet.Value, "Loading " + e.NewValue.ToString().ToLowerInvariant() + " armor...");
+            Rebuild(_multiSet.Value, Loc.F("settings.loadingWeight", e.NewValue.ToString().ToLowerInvariant()));
         }
 
         /// <summary>
@@ -153,7 +153,7 @@ namespace LLLA
         private void OnSecondChanged<T>(object sender, ValueChangedEventArgs<T> e)
         {
             ApplySecond();
-            Rebuild(true, "Loading " + _session.Req?.Set.Name + "...");
+            Rebuild(true, Loc.F("settings.loading", _session.Req?.Set.Name));
         }
 
         /// <summary>Guides text size picked: applies it to the Guides tab.</summary>
@@ -254,7 +254,7 @@ namespace LLLA
             _session.Switch(id);
             _session.Req = SetData.LoadReq(_session.Id, _weight.Value);
             ApplySecond();
-            Rebuild(true, "Loading " + _session.Req?.Set.Name + "...");
+            Rebuild(true, Loc.F("settings.loading", _session.Req?.Set.Name));
         }
 
         /// <summary>

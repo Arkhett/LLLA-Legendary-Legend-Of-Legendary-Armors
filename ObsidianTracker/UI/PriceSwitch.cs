@@ -11,10 +11,9 @@ namespace LLLA.UI
     {
         /// <summary>The material group name of things bought on the trading post (the Buy filter).</summary>
         public const string BuyGroup = "Buy";
-        private const string PriceTip = "Order: the highest buy order (cheaper, you wait for it to fill).\n"
-                                      + "Instant: the lowest sell listing (you get it now).";
+        private static string PriceTip => Loc.T("price.tip");
 
-        private static string Way => Prices.Instant ? "instant" : "order";
+        private static string Way => Prices.Instant ? Loc.T("price.way.instant") : Loc.T("price.way.order");
 
         /// <summary>The Buy filter's label: "Buy: order", with <paramref name="extra"/> after "Buy" and brackets while it is the filter on.</summary>
         public static string BuyText(bool on, string extra = "") =>
@@ -33,7 +32,7 @@ namespace LLLA.UI
             void Relabel()
             {
                 b.Text = BuyText(on(), extra);
-                b.BasicTooltipText = tip + "\n" + (on() ? "Click again to switch the price.\n" : "Click once to filter, again to switch the price.\n") + PriceTip;
+                b.BasicTooltipText = tip + "\n" + (on() ? Loc.T("price.again") : Loc.T("price.once")) + "\n" + PriceTip;
             }
             b.Click += (s, e) =>
             {
@@ -53,7 +52,7 @@ namespace LLLA.UI
             var b = new StandardButton
             {
                 Parent = parent, Width = width,
-                BasicTooltipText = "Which trading post price every cost uses.\n" + PriceTip + "\nClick to switch.",
+                BasicTooltipText = Loc.F("price.tip.all", PriceTip),
             };
             void Relabel() => b.Text = "Buy: " + Way;
             b.Click += (s, e) => Prices.Toggle?.Invoke();

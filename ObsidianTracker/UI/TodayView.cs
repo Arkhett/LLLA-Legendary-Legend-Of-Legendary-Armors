@@ -136,15 +136,15 @@ namespace LLLA.UI
             _daily = new Badge("", Theme.Warn) { Parent = _summary };
             _weekly = new Badge("", Theme.Warn) { Parent = _summary };
             _nowBadge = new Badge("", Theme.Good) { Parent = _summary };
-            _hereBadge = new Badge("", Theme.Accent) { Parent = _summary, Visible = false, BasicTooltipText = "Tasks still to do on the map you are on" };
-            var keys = new List<string> { "Starts", "Takes", "When", "Notify" };
+            _hereBadge = new Badge("", Theme.Accent) { Parent = _summary, Visible = false, BasicTooltipText = Loc.T("today.here.tip") };
+            var keys = new List<string> { Loc.T("today.starts"), Loc.T("today.takes"), Loc.T("today.when"), Loc.T("today.notify") };
             keys.AddRange(rows.SelectMany(r => Today.Runs(r.Task, DateTime.UtcNow)).Select(x => x.Name).Where(n => !string.IsNullOrEmpty(n)));
             _keyW = Math.Min(keys.Max(k => (int)Math.Ceiling(Theme.SmallFont.MeasureString(k).Width)) + 10, _nextW * 40 / 100);
             foreach (var period in new[] { "Daily", "Weekly" })
             {
                 var group = Today.Sorted(rows, period).ToList();
                 if (group.Count == 0) continue;
-                new Heading(period, _rowW) { Parent = _list };
+                new Heading(period == "Daily" ? Loc.T("today.daily") : Loc.T("today.weekly"), _rowW) { Parent = _list };
                 foreach (var r in group) AddRow(r);
             }
             _conv = MoreInfo.Attach(_list, _rowW);
@@ -164,7 +164,7 @@ namespace LLLA.UI
             foreach (var (task, badge) in _here) badge.Visible = task.IsOn(mapId);
             if (_hereBadge == null) return;
             int n = PendingOn(mapId).Count;
-            SetPill(_hereBadge, n + " on this map", Theme.Accent);
+            SetPill(_hereBadge, Loc.F("today.here", n), Theme.Accent);
             ShowPill(_hereBadge, n > 0);
         }
 
@@ -185,7 +185,7 @@ namespace LLLA.UI
             _notices = null;
             if (_tips.Count == 0) return;
             _notices = MoreInfo.Attach(_list, _rowW);
-            MoreInfo.Title(_notices, "Notices", "Warnings and tips about your account. The Settings tab turns them all off.");
+            MoreInfo.Title(_notices, Loc.T("today.notices"), Loc.T("today.notices.tip"));
             var w = MoreInfo.Inner(_notices);
             foreach (var t in _tips)
             {
@@ -197,7 +197,7 @@ namespace LLLA.UI
                 new Label
                 {
                     Parent = row, Width = row.Width - 16, AutoSizeHeight = true, WrapText = true, Font = Theme.BodyFont,
-                    Text = (t.IsWarning ? "Warning: " : "Tip: ") + t.Text, TextColor = t.IsWarning ? Theme.Warn : Theme.Info,
+                    Text = t.IsWarning ? Loc.F("today.warning", t.Text) : Loc.F("today.tip", t.Text), TextColor = t.IsWarning ? Theme.Warn : Theme.Info,
                 };
             }
         }
@@ -219,7 +219,7 @@ namespace LLLA.UI
             _conv.ClearChildren();
             if (_vendors == null)
             {
-                MoreInfo.Lines(_conv, "Shown after the first update.", Theme.Muted);
+                MoreInfo.Lines(_conv, Loc.T("today.afterFirst"), Theme.Muted);
                 return;
             }
             foreach (var v in _vendors)
@@ -266,20 +266,20 @@ namespace LLLA.UI
                     var r = runs[i];
                     var (key, time, inText) = lines[i];
                     var c = Theme.Of(Look.TimingOf(new[] { r }));
-                    key.Text = string.IsNullOrEmpty(r.Name) ? "Starts" : r.Name;
+                    key.Text = string.IsNullOrEmpty(r.Name) ? Loc.T("today.starts") : r.Name;
                     key.BasicTooltipText = key.Text;
-                    time.Text = r.IsNow ? "NOW" : Time.Local(r.NextStartUtc, _model.Tz, "HH:mm");
-                    inText.Text = r.IsNow ? "started " + r.MinutesSinceStart + " min ago" : "in " + Text.InMinutes(r.MinutesToNext);
+                    time.Text = r.IsNow ? Loc.T("today.now") : Time.Local(r.NextStartUtc, _model.Tz, "HH:mm");
+                    inText.Text = r.IsNow ? Loc.F("today.started", r.MinutesSinceStart) : Loc.F("today.in", Text.InMinutes(r.MinutesToNext));
                     time.TextColor = c;
                     inText.TextColor = c;
                 }
             }
             int pd = _rows.Count(r => r.Task.Period == "Daily" && r.Status == TaskStatus.Pending);
             int pw = _rows.Count(r => r.Task.Period == "Weekly" && r.Status == TaskStatus.Pending);
-            SetPill(_daily, pd == 0 ? "Daily: all done" : "Daily: " + pd + " to do", pd == 0 ? Theme.Good : Theme.Warn);
-            SetPill(_weekly, pw == 0 ? "Weekly: all done" : "Weekly: " + pw + " to do", pw == 0 ? Theme.Good : Theme.Warn);
+            SetPill(_daily, pd == 0 ? Loc.T("today.daily.done") : Loc.F("today.daily.todo", pd), pd == 0 ? Theme.Good : Theme.Warn);
+            SetPill(_weekly, pw == 0 ? Loc.T("today.weekly.done") : Loc.F("today.weekly.todo", pw), pw == 0 ? Theme.Good : Theme.Warn);
             var now = Counts(nowUtc).Now;
-            SetPill(_nowBadge, now + " on now", Theme.Good);
+            SetPill(_nowBadge, Loc.F("today.onNow", now), Theme.Good);
             ShowPill(_nowBadge, now > 0);
         }
 
@@ -331,8 +331,8 @@ namespace LLLA.UI
             if (d != "") new Label { Parent = status, Width = _statusW, AutoSizeHeight = true, WrapText = true, Text = d, Font = Theme.TinyFont, TextColor = Theme.Muted, BasicTooltipText = r.Detail != "" ? Ui.Tip(r.Detail) : null };
 
             var task = Column(line, _taskW);
-            _here.Add((t, new Badge("You are here", Theme.Accent) { Parent = task, Visible = t.IsOn(_mapId), BasicTooltipText = "This task is done on the map you are on" }));
-            var tip = Join(t.Get, t.Where, t.How, t.Takes != null ? "Takes " + t.Takes : null);
+            _here.Add((t, new Badge(Loc.T("today.youAreHere"), Theme.Accent) { Parent = task, Visible = t.IsOn(_mapId), BasicTooltipText = Loc.T("today.youAreHere.tip") }));
+            var tip = Join(t.Get, t.Where, t.How, t.Takes != null ? Loc.F("today.takes.tip", t.Takes) : null);
             ItemText.Block(task, _taskW, t.Task, Theme.BodyFont, done ? Theme.Muted : Theme.TitleC, tip);
             var reward = RewardText(t);
             if (reward != "")
@@ -351,9 +351,9 @@ namespace LLLA.UI
             };
             var tick = _model.Ticks != null && _model.Ticks.TryGetValue(t.Id, out var v) ? v : null;
             var right = new List<Action<Container>>();
-            if (!string.IsNullOrEmpty(t.Link)) right.Add(p => Button(p, "Wiki", t.Link, () => OpenLink(t.Link)));
-            right.Add(p => Button(p, tick == "Done" ? "Undo" : "Done", "Mark done for this reset", () => _onTick(t.Id, tick == "Done" ? null : "Done"), tick == "Done" ? null : Theme.CheckIcon));
-            right.Add(p => Button(p, tick == "Skip" ? "Track" : "Untrack", tick == "Skip" ? "Track this task again." : "Stop tracking this task until you click Track.", () => _onTick(t.Id, tick == "Skip" ? null : "Skip")));
+            if (!string.IsNullOrEmpty(t.Link)) right.Add(p => Button(p, Loc.T("links.wiki"), t.Link, () => OpenLink(t.Link)));
+            right.Add(p => Button(p, tick == "Done" ? Loc.T("today.undo") : Loc.T("status.done"), Loc.T("today.markDone"), () => _onTick(t.Id, tick == "Done" ? null : "Done"), tick == "Done" ? null : Theme.CheckIcon));
+            right.Add(p => Button(p, tick == "Skip" ? Loc.T("today.track") : Loc.T("today.untrack"), tick == "Skip" ? Loc.T("today.track.tip") : Loc.T("today.untrack.tip"), () => _onTick(t.Id, tick == "Skip" ? null : "Skip")));
             if (paired)
             {
                 // Two stacked columns side by side, with the time grid's line pitch (GridRowH + the 3 px Column gap).
@@ -407,7 +407,7 @@ namespace LLLA.UI
                 var lines = new List<(Label, Label, Label)>();
                 foreach (var _ in runs)
                 {
-                    var (row, key) = GridRow(parent, "Starts");
+                    var (row, key) = GridRow(parent, Loc.T("today.starts"));
                     var time = new Label { Parent = row, Width = _timeW, Height = GridRowH, VerticalAlignment = VerticalAlignment.Middle, Font = Theme.BodyFont };
                     var inText = new Label { Parent = row, Width = valueW - _timeW, Height = GridRowH, VerticalAlignment = VerticalAlignment.Middle, Font = Theme.SmallFont };
                     lines.Add((key, time, inText));
@@ -415,15 +415,15 @@ namespace LLLA.UI
                 _countdowns.Add((t, lines));
             }
             else if (!string.IsNullOrEmpty(t.TimeNote))
-                GridValue(GridRow(parent, "When").Row, valueW, t.TimeNote, Theme.Muted);
+                GridValue(GridRow(parent, Loc.T("today.when")).Row, valueW, t.TimeNote, Theme.Muted);
             if (!string.IsNullOrEmpty(t.Takes))
-                GridValue(GridRow(parent, "Takes").Row, valueW, t.Takes, Theme.Text);
+                GridValue(GridRow(parent, Loc.T("today.takes")).Row, valueW, t.Takes, Theme.Text);
             if (t.Schedule == null || t.Schedule.Count == 0) return;
             var on = _notifyOn(t.Id);
             var b = new StandardButton
             {
-                Parent = GridRow(parent, "Notify").Row, Text = on ? "ON" : "OFF", Width = 56,
-                BasicTooltipText = Ui.Tip("On-screen notice 5 minutes before " + t.Task + " starts, and again when it starts"),
+                Parent = GridRow(parent, Loc.T("today.notify")).Row, Text = on ? Loc.T("switch.on") : Loc.T("switch.off"), Width = 56,
+                BasicTooltipText = Ui.Tip(Loc.F("today.notify.tip", t.Task)),
             };
             b.Click += (s, e) => _onNotify(t.Id, !on);
         }
@@ -455,14 +455,14 @@ namespace LLLA.UI
         /// <summary>What to take from the reward: the Hero's Choice pick when there is one, else the short reward line.</summary>
         private static string RewardText(TodayTask t)
         {
-            if (!string.IsNullOrEmpty(t.Auto?.Pick)) return "Pick: " + t.Auto.Pick;
+            if (!string.IsNullOrEmpty(t.Auto?.Pick)) return Loc.F("today.pick", t.Auto.Pick);
             return t.Reward ?? t.Get ?? "";
         }
 
         /// <summary>The status detail cut to a few words; the full text stays in the tooltip.</summary>
         private static string ShortDetail(TodayRow r)
         {
-            if (r.Detail.StartsWith("chest claimed - but no", StringComparison.Ordinal)) return "not picked yet: open the chest";
+            if (r.Detail.StartsWith("chest claimed - but no", StringComparison.Ordinal)) return Loc.T("today.notPicked");
             return r.Detail.Length <= 40 ? r.Detail : r.Detail.Substring(0, 37) + "...";
         }
 
@@ -473,15 +473,15 @@ namespace LLLA.UI
         internal static void AddWp(Container parent, string code, string name)
         {
             if (string.IsNullOrEmpty(code)) return;
-            Button(parent, "WP", (name ?? "Waypoint") + "\n" + code + "\nCopies the waypoint (pastes it if the chat is open): send it, then click the link to open the map",
+            Button(parent, Loc.T("today.wp"), (name ?? Loc.T("today.waypoint")) + "\n" + code + "\n" + Loc.T("today.wp.tip"),
                 () => ItemUi.ToChat(code, WpLabel(name)));
         }
 
         /// <summary>"Waypoint NAME" for the copy notice; GW2 names already ending in "Waypoint" stay as they are.</summary>
         internal static string WpLabel(string name)
         {
-            if (string.IsNullOrWhiteSpace(name)) return "Waypoint";
-            return name.IndexOf("Waypoint", StringComparison.OrdinalIgnoreCase) >= 0 ? name : "Waypoint " + name;
+            if (string.IsNullOrWhiteSpace(name)) return Loc.T("today.waypoint");
+            return name.IndexOf("Waypoint", StringComparison.OrdinalIgnoreCase) >= 0 ? name : Loc.F("today.waypoint.named", name);
         }
 
         private static void Button(Container parent, string text, string tooltip, Action onClick, Blish_HUD.Content.AsyncTexture2D icon = null)
@@ -495,7 +495,7 @@ namespace LLLA.UI
         internal static void OpenLink(string url)
         {
             if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase)) return;
-            try { Process.Start(url); } catch (Exception) { ScreenNotification.ShowNotification("Could not open the link"); }
+            try { Process.Start(url); } catch (Exception) { ScreenNotification.ShowNotification(Loc.T("today.openFailed")); }
         }
 
         private static string Join(params string[] parts) => string.Join("\n", parts.Where(p => !string.IsNullOrEmpty(p)));

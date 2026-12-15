@@ -17,20 +17,19 @@ namespace LLLA.UI
     internal sealed class HistoryView
     {
         private const int ListW = 200;
-        private const string SetTip =
-            "Progress towards the full set: the average of the six pieces. A crafted piece counts 100 %; any other piece counts " +
-            "the share of its recipe parts you hold, with materials given to the pieces in craft order (as on the Pieces tab).";
+        private static string SetTip => Loc.T("history.setTip");
 
         private string NeedTip => Only == null ? NeedSetTip
-            : "How many the " + Only.Slot + " needs in total (Farm only this piece), not what is left after what you hold. Always today's figure, also on older days.";
+            : Loc.F("history.needTip.only", Only.Slot);
 
-        private const string NeedSetTip =
-            "How many the pieces you have not crafted yet need in total, not what is left after what you hold. " +
-            "Always today's figure, also on older days.";
+        private static string NeedSetTip => Loc.T("history.needTip");
 
         private readonly Panel _root;
         private readonly Label _since;
         private readonly FlowPanel _days, _detail;
+        // Progress chart under the day list.
+        private const int ChartH = 120;
+        private readonly Panel _chart;
         // Farming session: its line, the Start / Stop button (onFarm toggles the session) and "Latest farm session" to its right (onLastFarm opens the window).
         private readonly Label _farmText;
         private readonly StandardButton _farmBtn, _lastFarmBtn;
@@ -53,19 +52,19 @@ namespace LLLA.UI
             new Label
             {
                 Parent = _root, Location = new Point(0, 0), Width = w / 2, Height = 26, WrapText = true, Font = Theme.SmallFont, TextColor = Theme.Muted,
-                Text = "One entry per reset day you updated; today changes live.", VerticalAlignment = VerticalAlignment.Middle,
+                Text = Loc.T("history.hint"), VerticalAlignment = VerticalAlignment.Middle,
             };
             _since = new Label
             {
                 Parent = _root, Location = new Point(w / 2, 0), Width = w - w / 2, Height = 26, Font = Theme.BodyFont, TextColor = Theme.Text,
                 HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Middle, Text = "", BasicTooltipText = Ui.Tip(SetTip),
             };
-            _farmBtn = new StandardButton { Parent = _root, Location = new Point(w - 160 - 6 - 170, 34), Width = 160, Text = "Start farming", Visible = false };
+            _farmBtn = new StandardButton { Parent = _root, Location = new Point(w - 160 - 6 - 170, 34), Width = 160, Text = Loc.T("history.farm"), Visible = false };
             _farmBtn.Click += (s, e) => onFarm();
             _lastFarmBtn = new StandardButton
             {
-                Parent = _root, Location = new Point(w - 170, 34), Width = 170, Text = "Latest farm session", Visible = false,
-                BasicTooltipText = Ui.Tip("Opens the running session, or the last one, with gold per hour and every material gained."),
+                Parent = _root, Location = new Point(w - 170, 34), Width = 170, Text = Loc.T("history.lastFarm"), Visible = false,
+                BasicTooltipText = Ui.Tip(Loc.T("history.lastFarm.tip")),
             };
             _lastFarmBtn.Click += (s, e) => onLastFarm();
             _farmText = new Label
@@ -76,9 +75,10 @@ namespace LLLA.UI
             var top = 76;
             _days = new FlowPanel
             {
-                Parent = _root, Location = new Point(0, top), Size = new Point(ListW, _root.Height - top),
+                Parent = _root, Location = new Point(0, top), Size = new Point(ListW, _root.Height - top - ChartH - 6),
                 FlowDirection = ControlFlowDirection.SingleTopToBottom, ControlPadding = new Vector2(0, 4), CanScroll = true,
             };
+            _chart = new Panel { Parent = _root, Location = new Point(0, _root.Height - ChartH), Size = new Point(ListW, ChartH) };
             _detail = new FlowPanel
             {
                 Parent = _root, Location = new Point(ListW + 12, top), Size = new Point(_root.Width - ListW - 12, _root.Height - top),
@@ -110,7 +110,7 @@ namespace LLLA.UI
             _farmText.Height = h;
             var top = Math.Max(76, _farmText.Bottom + 6);
             _days.Location = new Point(0, top);
-            _days.Height = _root.Height - top;
+            _days.Height = _root.Height - top - ChartH - 6;
             _detail.Location = new Point(ListW + 12, top);
             _detail.Height = _root.Height - top;
         }
@@ -140,10 +140,10 @@ namespace LLLA.UI
         }
 
         // "full set" or "Chest"
-        private string Target => Only == null ? "full set" : Only.Slot;
+        private string Target => Only == null ? Loc.T("history.target.set") : Only.Slot;
 
         private string ProgTip => Only == null ? SetTip
-            : "Progress of the " + Only.Slot + " alone (Farm only this piece): the share of its recipe parts you held that day, with this piece taking your materials first.";
+            : Loc.F("history.progTip.only", Only.Slot);
 
         private void Redraw() { using (SetSwap.Look(_model)) DrawInLook(); }
 
@@ -160,14 +160,14 @@ namespace LLLA.UI
             var prev = History.Before(days, M.Day);
             if (prev == null)
             {
-                _since.Text = "Progress towards " + Target + " since yesterday: no earlier day yet";
+                _since.Text = Loc.F("history.since.none", Target);
                 _since.TextColor = Theme.Muted;
             }
             else
             {
                 var d = Prog(today) - Prog(prev);
-                var when = prev.Day == History.PreviousDay(M.Day) ? "yesterday" : History.DayLabel(prev.Day, false);
-                _since.Text = "Progress towards " + Target + " since " + when + ": " + History.Delta(d);
+                var when = prev.Day == History.PreviousDay(M.Day) ? Loc.T("history.yesterday") : History.DayLabel(prev.Day, false);
+                _since.Text = Loc.F("history.since", Target, when, History.Delta(d));
                 _since.TextColor = d > 0.0005 ? Theme.Good : (d < -0.0005 ? Theme.Bad : Theme.Text);
             }
 
@@ -177,17 +177,36 @@ namespace LLLA.UI
             foreach (var s in days)
             {
                 var before = History.Before(days, s.Day);
-                var label = s.Day == M.Day ? "Today (live)" : History.DayLabel(s.Day, false);
+                var label = s.Day == M.Day ? Loc.T("history.todayLive") : History.DayLabel(s.Day, false);
                 var b = new StandardButton
                 {
                     Parent = _days, Width = ListW - Ui.ScrollW, Text = label, Enabled = s != picked,
-                    BasicTooltipText = History.DayLabel(s.Day) + "\n" + (Only == null ? "Set" : Only.Slot) + " " + History.Pct(Prog(s)) +
-                                       (before != null ? " (" + History.Delta(Prog(s) - Prog(before)) + ")" : ""),
+                    BasicTooltipText = Loc.F("history.day.tip", History.DayLabel(s.Day), Only == null ? Loc.T("history.set") : Only.Slot, History.Pct(Prog(s)),
+                                          before != null ? Loc.F("history.day.delta", History.Delta(Prog(s) - Prog(before))) : ""),
                 };
                 var day = s.Day;
                 b.Click += (o, e) => Pick(day);
             }
+            DrawChart(days, picked);
             ShowDay(picked, History.Before(days, picked.Day));
+        }
+
+        // Progress over the days, oldest left, under the day list; the picked day is lit and a click on a bar picks its day.
+        private void DrawChart(System.Collections.Generic.IList<DaySnapshot> newestFirst, DaySnapshot picked)
+        {
+            _chart.ClearChildren();
+            var old = newestFirst.Reverse().ToList();
+            new Label
+            {
+                Parent = _chart, Location = new Point(0, 0), Width = ListW, Height = 16, Font = Theme.SmallFont, TextColor = Theme.Head,
+                Text = Loc.F("history.chart.title", Only == null ? Loc.T("history.set") : Only.Slot), BasicTooltipText = Ui.Tip(ProgTip),
+            };
+            var tips = old.Select(s => History.DayLabel(s.Day) + ": " + History.Pct(Prog(s))).ToList();
+            var chart = Ui.Chart(_chart, ListW - 4, ChartH - 18, old.Select(Prog).ToList(), tips, old.IndexOf(picked), Theme.Accent, History.Pct, i => Pick(old[i].Day));
+            chart.Top = 18;
+            if (old.Count < 2)
+                new Label { Parent = _chart, Location = new Point(0, 40), Width = ListW, Height = 40, WrapText = true, Font = Theme.SmallFont, TextColor = Theme.Muted,
+                            Text = Loc.T("history.chart.wait") };
         }
 
         private void ShowDay(DaySnapshot s, DaySnapshot prev)
@@ -196,8 +215,9 @@ namespace LLLA.UI
             _detail.ClearChildren();
             var isToday = s.Day == M.Day;
             var at = DateTimeOffset.FromUnixTimeMilliseconds(s.T).UtcDateTime;
-            Ui.Title(_detail, (isToday ? "Today" : History.DayLabel(s.Day)) + "  -  " + (isToday ? "updated " : "last update ") + Time.Local(at, M.Tz, "HH:mm"), _w);
-            var vs = prev == null ? "" : (prev.Day == History.PreviousDay(s.Day) ? "the day before" : History.DayLabel(prev.Day, false));
+            Ui.Title(_detail, isToday ? Loc.F("history.title.today", Time.Local(at, M.Tz, "HH:mm")) : Loc.F("history.title.day", History.DayLabel(s.Day), Time.Local(at, M.Tz, "HH:mm")), _w);
+            var vs = prev == null ? "" : (prev.Day == History.PreviousDay(s.Day) ? Loc.T("history.dayBefore") : History.DayLabel(prev.Day, false));
+            WeekCard(s);
 
             // summary: set bar, change, pieces crafted, wallet
             var sum = new FlowPanel
@@ -206,15 +226,15 @@ namespace LLLA.UI
                 FlowDirection = ControlFlowDirection.LeftToRight, ControlPadding = new Vector2(10, 6),
             };
             var p0 = Prog(s);
-            Piece(sum, Only == null ? "Full set:" : Only.Slot + " only:").BasicTooltipText = Ui.Tip(ProgTip);
+            Piece(sum, Only == null ? Loc.T("history.fullSet") : Loc.F("history.only", Only.Slot)).BasicTooltipText = Ui.Tip(ProgTip);
             new Bar(p0, p0 >= 1 ? Theme.Good : Theme.Accent, History.Pct(p0)) { Parent = sum, Width = 260, BasicTooltipText = Ui.Tip(ProgTip) };
             if (prev != null)
             {
                 var d = p0 - Prog(prev);
-                new Badge(History.Delta(d) + " vs " + vs, d > 0.0005 ? Theme.Good : (d < -0.0005 ? Theme.Bad : Theme.Muted)) { Parent = sum };
+                new Badge(Loc.F("history.vs", History.Delta(d), vs), d > 0.0005 ? Theme.Good : (d < -0.0005 ? Theme.Bad : Theme.Muted)) { Parent = sum };
             }
-            new Badge(s.Crafted + " / " + Math.Max(6, s.Pieces.Count) + " crafted", s.Crafted > 0 ? Theme.Good : Theme.Muted) { Parent = sum };
-            Piece(sum, "   Wallet:");
+            new Badge(Loc.F("history.crafted", s.Crafted, Math.Max(6, s.Pieces.Count)), s.Crafted > 0 ? Theme.Good : Theme.Muted) { Parent = sum };
+            Piece(sum, "   " + Loc.T("history.wallet"));
             Ui.Coins(sum, (long)Math.Round(s.Gold * 10000), big: true);
 
             // pieces: slot and progress
@@ -228,7 +248,7 @@ namespace LLLA.UI
             {
                 if (M.Omitted.Contains(p.Slot) || !s.Pieces.TryGetValue(p.Slot, out var pct)) continue;
                 if (p == Only) pct = p0;
-                var label = p.Slot + " " + (pct >= 1 ? "done" : History.Pct(pct));
+                var label = Loc.F("history.piece", p.Slot, pct >= 1 ? Loc.T("history.done") : History.Pct(pct));
                 new Bar(pct, pct >= 1 ? Theme.Good : Theme.Warn, label) { Parent = pieces, Width = pw };
             }
 
@@ -248,7 +268,7 @@ namespace LLLA.UI
                 x => x.m.Name);
 
             var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - Ui.ColGap, 34, 14, 16, 12);
-            TableHead.Add(_detail, _w, cols, new[] { "Material", "Had", prev != null ? "Change vs " + vs : "Change", "Total needed", "Had / total needed" },
+            TableHead.Add(_detail, _w, cols, new[] { Loc.T("history.col.material"), Loc.T("history.col.had"), prev != null ? Loc.F("history.col.changeVs", vs) : Loc.T("history.col.change"), Loc.T("history.col.total"), Loc.T("history.col.hadTotal") },
                 tipOf: i => i >= 3 ? NeedTip : null);
             foreach (var (m, have, change) in rows)
             {
@@ -263,6 +283,37 @@ namespace LLLA.UI
                 var pct = m.Need > 0 ? Math.Min(1, (double)have / m.Need) : 1;
                 Ui.Bar(row, cols[4] - 10, pct, pct >= 1 ? Theme.Good : Theme.Group(m.Def.Group), Ui.Count(have, m.Need));
             }
+        }
+
+        // The week up to the shown day: progress gained, wallet change, material value change and timegates done of possible.
+        private void WeekCard(DaySnapshot s)
+        {
+            var w = History.Week(_model, _model.Days, s.Day, Prog);
+            if (w == null) return;
+            var card = Ui.RowCard(_detail, _w, Theme.Accent);
+            card.FlowDirection = ControlFlowDirection.LeftToRight;
+            card.ControlPadding = new Vector2(10, 4);
+            card.Hover = false;
+            var span = History.DayLabel(w.From, false) + " - " + History.DayLabel(w.To, false);
+            Piece(card, Loc.F("history.week", span)).BasicTooltipText = Ui.Tip(Loc.T("history.week.tip"));
+            new Badge(History.Delta(w.Progress) + " " + Target, w.Progress > 0.0005 ? Theme.Good : (w.Progress < -0.0005 ? Theme.Bad : Theme.Muted))
+                { Parent = card, BasicTooltipText = Ui.Tip(ProgTip) };
+            Money(card, Loc.T("history.money.wallet"), (long)Math.Round(w.Gold * 10000), Loc.T("history.money.wallet.tip"));
+            Money(card, Loc.T("history.money.mats"), w.MaterialsCopper, Loc.T("history.money.mats.tip"));
+            if (w.GatesPossible > 0)
+                new Badge(Loc.F("history.gates", w.GatesDone, w.GatesPossible), w.GatesDone >= w.GatesPossible ? Theme.Good : Theme.Warn)
+                {
+                    Parent = card, BasicTooltipText = Ui.Tip(Loc.T("history.gates.tip")),
+                };
+        }
+
+        // "Wallet: + 1g 20s", the sign before the coins.
+        private static void Money(Container parent, string name, long copper, string tip)
+        {
+            Piece(parent, name + ":").BasicTooltipText = Ui.Tip(tip);
+            if (copper == 0) { Ui.Word(parent, "0", Theme.Muted); return; }
+            Ui.Word(parent, copper > 0 ? "+" : "-", copper > 0 ? Theme.Good : Theme.Bad);
+            Ui.Coins(parent, Math.Abs(copper), big: true).BasicTooltipText = Ui.Tip(tip);
         }
 
         private static Label Piece(Container parent, string text) => Ui.SummaryLabel(parent, text);

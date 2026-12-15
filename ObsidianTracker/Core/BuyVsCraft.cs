@@ -138,8 +138,8 @@ namespace LLLA.Core
         {
             var picks = Picks(mats);
             if (picks.Count == 0) return "";
-            return "Buy or make: " + string.Join(", ", picks.Select(p =>
-                p.Mat.Name + " " + (p.MakeIt ? p.How + " " + Ui0(p.Make) + " vs buy " + Ui0(p.Buy) : "buy " + Ui0(p.Buy) + " vs " + p.How + " " + Ui0(p.Make))));
+            return Loc.F("buyvscraft.line", string.Join(", ", picks.Select(p =>
+                p.Mat.Name + " " + (p.MakeIt ? Loc.F("buyvscraft.make", p.How, Ui0(p.Make), Ui0(p.Buy)) : Loc.F("buyvscraft.buy", Ui0(p.Buy), p.How, Ui0(p.Make))))));
         }
 
         /// <summary>Copper as "1g 23s 45c" (zero parts left out).</summary>

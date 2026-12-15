@@ -147,13 +147,12 @@ namespace LLLA
             var last = farm.Runs.LastOrDefault();
             return new VendorLine
             {
-                Text = farm.Running ? "Farming " + farm.Measure(_model.Mats, copper, now).Summary()
-                     : last != null ? "The farming session only lists armor related materials, and can be seen on \"Latest farm session\"."
-                     : "Farming session: press Start, farm, then Stop to see what it gave.",
-                Tip = "Gains since Start as the API shows them (it lags a few minutes), unopened containers counted. "
-                    + "Value: wallet gold change plus the materials gained at buy-order prices.",
-                Button = farm.Running ? "Stop farming" : "Start farming",
-                ButtonTip = farm.Running ? "End the session and keep its summary." : "Start a session from the counts of the last refresh.",
+                Text = farm.Running ? Loc.F("farm.line.running", farm.Measure(_model.Mats, copper, now).Summary())
+                     : last != null ? Loc.T("farm.line.last")
+                     : Loc.T("farm.line.none"),
+                Tip = Loc.T("farm.line.tip"),
+                Button = farm.Running ? Loc.T("farm.stop") : Loc.T("history.farm"),
+                ButtonTip = farm.Running ? Loc.T("farm.stop.tip") : Loc.T("farm.start.tip"),
                 Keys = new[] { VendorLine.FarmKey },
             };
         }

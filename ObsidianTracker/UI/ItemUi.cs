@@ -80,15 +80,15 @@ namespace LLLA.UI
             if (item?.Rarity != null) lines.Add(item.Rarity);
             var of = need ?? m.Need;
             var left = need.HasValue ? Math.Max(0, need.Value - m.Have) : m.Left;
-            lines.Add("Have " + m.Have.ToString("N0") + " of " + of.ToString("N0") + (need.HasValue ? " for this piece" : "") + (left > 0 ? " (" + left.ToString("N0") + " left)" : " - done"));
-            if (m.Def.Kind == "wallet") lines.Add("  Wallet");
+            lines.Add(Loc.F("item.have", m.Have.ToString("N0"), of.ToString("N0"), need.HasValue ? Loc.T("item.have.piece") : "", left > 0 ? Loc.F("item.have.left", left.ToString("N0")) : Loc.T("item.have.done")));
+            if (m.Def.Kind == "wallet") lines.Add("  " + Loc.T("item.wallet"));
             else if (item != null && M.Acc.Where.TryGetValue(item.Id, out var at))
                 lines.AddRange(at.OrderByDescending(p => p.Value).Select(p => "  " + p.Key + ": " + p.Value.ToString("N0")));
-            if (m.Tradable) lines.Add("Trading post: buy order " + Ui.Coin(m.Buy) + ", sell " + Ui.Coin(m.Sell));
-            if (!string.IsNullOrEmpty(m.Def.UsedFor)) lines.Add("Used for: " + m.Def.UsedFor);
+            if (m.Tradable) lines.Add(Loc.F("item.tp", Ui.Coin(m.Buy), Ui.Coin(m.Sell)));
+            if (!string.IsNullOrEmpty(m.Def.UsedFor)) lines.Add(Loc.F("item.usedFor", m.Def.UsedFor));
             if (!string.IsNullOrEmpty(m.Def.How)) lines.Add(m.Def.How);
             if (!string.IsNullOrEmpty(m.Check)) lines.Add(m.Check);
-            if (item?.ChatLink != null) lines.Add("Click the icon to put its link in chat");
+            if (item?.ChatLink != null) lines.Add(Loc.T("item.linkTip"));
             return Ui.Tip(string.Join("\n", lines));
         }
 
@@ -146,20 +146,20 @@ namespace LLLA.UI
             var box = new FlowPanel { Parent = parent, Width = ButtonsW, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(6, 0) };
             if (m.Tradable)
             {
-                var tp = new StandardButton { Parent = box, Text = "TP", Width = BtnW, BasicTooltipText = "Copies \"" + m.Name + "\" for the trading post search box" };
+                var tp = new StandardButton { Parent = box, Text = Loc.T("item.btn.tp"), Width = BtnW, BasicTooltipText = Loc.F("item.btn.tp.tip", m.Name) };
                 tp.Click += async (s, e) =>
                 {
                     var ok = false;
                     try { ok = await ClipboardUtil.WindowsClipboardService.SetTextAsync(m.Name); }
                     catch (Exception) { /* clipboard held by another program: reported below */ }
-                    ScreenNotification.ShowNotification(ok ? "Copied " + Short(m.Name) : "Could not copy " + Short(m.Name));
+                    ScreenNotification.ShowNotification(ok ? Loc.F("item.copied", Short(m.Name)) : Loc.F("item.copyFailed", Short(m.Name)));
                 };
             }
             else Ui.Spacer(box, BtnW);
-            var wiki = new StandardButton { Parent = box, Text = "Wiki", Width = BtnW, BasicTooltipText = "Opens the wiki page in your browser" };
+            var wiki = new StandardButton { Parent = box, Text = Loc.T("links.wiki"), Width = BtnW, BasicTooltipText = Loc.T("item.btn.wiki.tip") };
             wiki.Click += (s, e) => TodayView.OpenLink("https://wiki.guildwars2.com/index.php?search=" + Uri.EscapeDataString(m.Name));
             if (!ShowGuide(m.Key)) return;
-            var guide = new StandardButton { Parent = box, Text = "Guide", Width = BtnW, BasicTooltipText = "Opens the guide for " + m.Name + " in the Guides tab" };
+            var guide = new StandardButton { Parent = box, Text = Loc.T("links.guide"), Width = BtnW, BasicTooltipText = Loc.F("links.guide.tip", m.Name) };
             guide.Click += (s, e) => OpenGuide(m.Key);
         }
 
@@ -176,13 +176,13 @@ namespace LLLA.UI
             var ok = false;
             try { ok = await ClipboardUtil.WindowsClipboardService.SetTextAsync(code); }
             catch (Exception) { /* clipboard held by another program: reported below */ }
-            if (!ok) { ScreenNotification.ShowNotification("Could not copy " + what); return; }
+            if (!ok) { ScreenNotification.ShowNotification(Loc.F("item.copyFailed", what)); return; }
             if (GameService.GameIntegration.Gw2Instance.IsInGame && GameService.Gw2Mumble.UI.IsTextInputFocused)
             {
                 try { GameService.GameIntegration.Chat.Paste(code); }
                 catch (Exception) { /* stays on the clipboard */ }
             }
-            ScreenNotification.ShowNotification("Copied " + what);
+            ScreenNotification.ShowNotification(Loc.F("item.copied", what));
         }
 
         /// <summary>A name short enough for a one-line screen notice: cut at the first " (" or ";", at most 40 characters.</summary>

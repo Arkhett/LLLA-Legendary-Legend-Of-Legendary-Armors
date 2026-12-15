@@ -30,6 +30,21 @@ namespace LLLA.Core
         public Dictionary<string, long> V = new Dictionary<string, long>();
     }
 
+    /// <summary>The History tab's weekly card: what changed over up to 7 reset days.</summary>
+    public class WeekSummary
+    {
+        /// <summary>The day measured from and the last day, "yyyy-MM-dd".</summary>
+        public string From, To;
+        /// <summary>Progress gained, in 0..1 share points.</summary>
+        public double Progress;
+        /// <summary>Wallet gold change.</summary>
+        public double Gold;
+        /// <summary>Change in trading post value of the tracked materials, in copper (count change times the last day's buy-order price).</summary>
+        public long MaterialsCopper;
+        /// <summary>Timegate days crafted and the days a timegate could have been crafted.</summary>
+        public int GatesDone, GatesPossible;
+    }
+
     /// <summary>Per-day snapshots for the History tab.</summary>
     public static class History
     {
@@ -107,6 +122,55 @@ namespace LLLA.Core
             var p = Math.Round(d * 1000) / 10;
             if (p == 0) return "0 %";
             return (p > 0 ? "+" : "") + p.ToString("0.0", CultureInfo.InvariantCulture) + " %";
+        }
+
+        /// <summary>
+        /// The 7 reset days ending at <paramref name="endDay"/>: the progress gained, the wallet gold change, the change in trading post
+        /// value of the tracked materials and the timegates done of possible. Measured from the last day updated before the 7 days
+        /// (else the oldest day inside them); null when fewer than two days are there to compare.
+        /// </summary>
+        /// <param name="M">The model: materials, needs, prices and timegates.</param>
+        /// <param name="newestFirst">The weight's snapshots, newest day first.</param>
+        /// <param name="endDay">Last day of the week, "yyyy-MM-dd".</param>
+        /// <param name="prog">A day's progress (full set or the focused piece).</param>
+        public static WeekSummary Week(TrackerModel M, IList<DaySnapshot> newestFirst, string endDay, Func<DaySnapshot, double> prog)
+        {
+            var start = DateTime.ParseExact(endDay, "yyyy-MM-dd", CultureInfo.InvariantCulture).AddDays(-6).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            var inside = newestFirst.Where(d => string.CompareOrdinal(d.Day, start) >= 0 && string.CompareOrdinal(d.Day, endDay) <= 0)
+                                    .OrderBy(d => d.Day, StringComparer.Ordinal).ToList();
+            if (inside.Count == 0) return null;
+            var end = inside[inside.Count - 1];
+            var from = Before(newestFirst, start) ?? inside[0];
+            if (from == end) return null;
+
+            var w = new WeekSummary { From = from.Day, To = end.Day, Progress = prog(end) - prog(from), Gold = end.Gold - from.Gold };
+            Dictionary<string, long> dayPrices = null;
+            M.State?.Prices.TryGetValue(end.Day, out dayPrices);
+            foreach (var m in M.Mats)
+            {
+                if (m.Def.InfoOnly || !m.Tradable) continue;
+                var change = end.V.Get(m.Key) - from.V.Get(m.Key);
+                if (change == 0) continue;
+                long? price = dayPrices != null && dayPrices.TryGetValue(m.Key, out var p) ? p : (m.Order ?? m.Buy);
+                if (price.HasValue) w.MaterialsCopper += change * price.Value;
+            }
+
+            // a day counts for a gate while the day before still lacked the material; done when the count rose that day
+            var all = newestFirst.OrderBy(d => d.Day, StringComparer.Ordinal).ToList();
+            foreach (var d in inside)
+            {
+                var prev = all.LastOrDefault(x => string.CompareOrdinal(x.Day, d.Day) < 0);
+                if (prev == null || prev.Day != PreviousDay(d.Day)) continue;
+                foreach (var tg in M.Req.Timegates)
+                {
+                    var m = M.ByKey.Get(tg.Key);
+                    if (m == null || !prev.V.ContainsKey(tg.Key) || !d.V.ContainsKey(tg.Key)) continue;
+                    if (prev.V[tg.Key] >= m.SetNeed) continue;
+                    w.GatesPossible++;
+                    if (d.V[tg.Key] > prev.V[tg.Key]) w.GatesDone++;
+                }
+            }
+            return w;
         }
 
         /// <summary>A 0..1 share as a percentage with one decimal: "12.3 %".</summary>

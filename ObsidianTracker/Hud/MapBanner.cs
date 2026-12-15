@@ -71,7 +71,7 @@ namespace LLLA
             var here = _today.PendingOn(e.Value);
             if (here.Count == 0 || !_showBanner.Value) return;
             // The banner is one fixed-width line: long task lists wrap instead of running off its edges.
-            ScreenNotification.ShowNotification((_session.Req?.Set ?? SetData.LoadSet(_session.Id)).PieceWord + ": " + (here.Count == 1 ? "1 task" : here.Count + " tasks") + " on this map\n"
+            ScreenNotification.ShowNotification(Loc.F("banner.map", (_session.Req?.Set ?? SetData.LoadSet(_session.Id)).PieceWord, here.Count == 1 ? Loc.T("banner.task.one") : Loc.F("banner.task.many", here.Count)) + "\n"
                 + Text.Wrap(string.Join(", ", here.Select(t => t.Task)), 50, 3), ScreenNotification.NotificationType.Info, null,
                 MathHelper.Clamp(_bannerSeconds.Value, BannerMinSeconds, BannerMaxSeconds));
         }

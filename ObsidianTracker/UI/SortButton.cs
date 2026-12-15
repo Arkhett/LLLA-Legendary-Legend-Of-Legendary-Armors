@@ -23,8 +23,7 @@ namespace LLLA.UI
         public static Panel Add(Container parent, SortMode sort, Action changed)
         {
             var box = new Panel { Parent = parent, Width = W, Height = 26 };
-            var tip = Ui.Tip("Click for the next order: Groups, Gathered up / down, Cost up / down, Name, then Groups again.\n"
-                      + "Gathered: share held. Cost: gold still to buy.");
+            var tip = Ui.Tip(Loc.T("sort.tip"));
             var b = new StandardButton { Parent = box, Width = W, Text = sort.Label, BasicTooltipText = tip };
             void Click(object s, MouseEventArgs e) { sort.Next(); changed(); }
             b.Click += Click;

@@ -41,9 +41,9 @@ namespace LLLA.Core
         }
 
         /// <summary>"instant buy" or "buy order", for labels.</summary>
-        public static string Word => Instant ? "instant buy" : "buy order";
+        public static string Word => Instant ? Loc.T("prices.word.instant") : Loc.T("prices.word.order");
         /// <summary>Plural form of <see cref="Word"/>.</summary>
-        public static string Words => Instant ? "instant buy" : "buy orders";
+        public static string Words => Instant ? Loc.T("prices.word.instant") : Loc.T("prices.words.order");
 
         /// <summary>The buy price for the current mode: the sell listing when instant (buy order if there is none), else the buy order.</summary>
         public static long? Pick(long? order, long? sell) => Instant ? sell ?? order : order;

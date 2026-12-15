@@ -22,7 +22,7 @@ namespace LLLA.Core
         public void Next() => Mode = (Mode + 1) % Count;
 
         /// <summary>Button text without the arrow: "Sort: Groups", "Sort: Gathered", "Sort: Cost", "Sort: Name".</summary>
-        public string Label => "Sort: " + (Mode == Groups ? "Groups" : Mode <= GatheredDown ? "Gathered" : Mode <= CostDown ? "Cost" : "Name");
+        public string Label => Loc.F("sort.label", Mode == Groups ? Loc.T("sort.groups") : Mode <= GatheredDown ? Loc.T("sort.gathered") : Mode <= CostDown ? Loc.T("sort.cost") : Loc.T("sort.name"));
 
         /// <summary>True for ascending, false for descending, null for Groups and Name (no direction).</summary>
         public bool? Up => Mode == GatheredUp || Mode == CostUp ? true : Mode == GatheredDown || Mode == CostDown ? false : (bool?)null;

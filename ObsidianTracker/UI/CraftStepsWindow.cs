@@ -45,31 +45,26 @@ namespace LLLA.UI
         public static void Switches(Container parent, SettingEntry<bool> own, SettingEntry<bool> promote)
         {
             var col = new FlowPanel { Parent = parent, Width = SwitchesW, Height = SwitchesH, FlowDirection = ControlFlowDirection.SingleTopToBottom, ControlPadding = new Vector2(0, 4) };
-            Switch(col, own, "Use own materials", SwitchesW,
-                   "ON: what you hold is used first and the prices are for what you still lack.\nOFF: prices from scratch, as if you held nothing.");
-            Switch(col, promote, "Allow promotion", SwitchesW,
-                   "ON: forges a material from the tier below when that saves at least " + Pct(BuyVsCraft.SureMargin) + ", your own inputs counted at their price.\n"
-                   + "Smaller gains are only suggested. Less gold spent can still mean more value used up in materials.\nOFF: every material is bought outright, no Mystic Forge gamble.");
+            Switch(col, own, Loc.T("craftsteps.own"), SwitchesW, Loc.T("craftsteps.own.tip"));
+            Switch(col, promote, Loc.T("craftsteps.promote"), SwitchesW, Loc.F("craftsteps.promote.tip", Pct(BuyVsCraft.SureMargin)));
             PriceSwitch.Add(col, SwitchesW);
         }
 
         /// <summary>The warning shown wherever a promotion saving is: wallet gold is not the whole cost.</summary>
-        public const string GoldVsMaterials =
-            "Gold or materials: a promotion can spend less gold yet use up materials worth more than it saves. "
-            + "These savings count every input at its trading post price, your own included, and use average yields: "
-            + "bad rolls can turn a small gain into a loss.";
+        public static string GoldVsMaterials => Loc.T("craftsteps.goldVsMaterials");
 
         /// <summary>"Plus N Spirit Shards (...)": the shards the promotions take, with their value when one is set in Settings; "" for none.</summary>
         public static string ShardText(long shards) =>
-            shards <= 0 ? "" : "Plus " + Text.N(shards) + " Spirit Shard" + (shards == 1 ? "" : "s") + " for Philosopher's Stones"
-                + (Prices.Shard > 0 ? ", counted at your Settings value." : ", not in the gold (set a value in Settings).");
+            shards <= 0 ? "" : (shards == 1 ? Loc.F("craftsteps.shards.one", Text.N(shards), ShardTail()) : Loc.F("craftsteps.shards", Text.N(shards), ShardTail()));
+
+        private static string ShardTail() => Prices.Shard > 0 ? Loc.T("craftsteps.shards.counted") : Loc.T("craftsteps.shards.notCounted");
 
         /// <summary>A share from 0 to 1 as a whole percent, for example "5%".</summary>
         public static string Pct(double share) => System.Math.Round(100 * share) + "%";
 
         private static void Switch(Container parent, SettingEntry<bool> entry, string text, int width, string tip)
         {
-            var b = new StandardButton { Parent = parent, Width = width, Text = text + ": " + (entry.Value ? "ON" : "OFF"), BasicTooltipText = tip };
+            var b = new StandardButton { Parent = parent, Width = width, Text = Loc.F("craftsteps.switch", text, entry.Value ? Loc.T("switch.on") : Loc.T("switch.off")), BasicTooltipText = tip };
             b.Click += (s, e) => entry.Value = !entry.Value;
         }
 
@@ -103,18 +98,18 @@ namespace LLLA.UI
                 tx = BigIcon + 10;
             }
             new Label { Parent = head, Location = new Point(tx, 0), Size = new Point(_w - tx, 26), Text = shown.Name, Font = Theme.SectionFont, TextColor = nameColor ?? Theme.TitleC, ShowShadow = true };
-            new Label { Parent = head, Location = new Point(tx, 28), Size = new Point(_w - tx, 20), Text = own ? "One, after what you hold." : "One, from scratch (as if you held nothing).", Font = Theme.SmallFont, TextColor = Theme.Muted };
+            new Label { Parent = head, Location = new Point(tx, 28), Size = new Point(_w - tx, 20), Text = own ? Loc.T("craftsteps.one.own") : Loc.T("craftsteps.one.scratch"), Font = Theme.SmallFont, TextColor = Theme.Muted };
 
-            Section("Buy all vs cheapest");
-            CoinLine(own ? "Buy what you lack (" + Prices.Words + "):" : "Buy every material (" + Prices.Words + "):", plan.BuyAll, Theme.Text);
-            CoinLine("Cheapest way, gold to spend (steps below):", plan.Cheapest, Theme.Good);
-            if (plan.HeldInputs > 0.5) CoinLine("Plus your own materials it forges with, at their price:", plan.HeldInputs, Theme.Text);
-            if (plan.ShardCost > 0.5) CoinLine("Plus Spirit Shards, at your Settings value:", plan.ShardCost, Theme.Text);
-            if (plan.BuyAll > plan.FullCost + 0.5) CoinLine("The cheapest way saves, on average:", plan.BuyAll - plan.FullCost, Theme.Good, big: true);
-            else Line("Buying every material is already the cheapest way right now.", Theme.Muted);
+            Section(Loc.T("craftsteps.vs"));
+            CoinLine(own ? Loc.F("craftsteps.buyLack", Prices.Words) : Loc.F("craftsteps.buyAll", Prices.Words), plan.BuyAll, Theme.Text);
+            CoinLine(Loc.T("craftsteps.cheapest"), plan.Cheapest, Theme.Good);
+            if (plan.HeldInputs > 0.5) CoinLine(Loc.T("craftsteps.plusHeld"), plan.HeldInputs, Theme.Text);
+            if (plan.ShardCost > 0.5) CoinLine(Loc.T("craftsteps.plusShards"), plan.ShardCost, Theme.Text);
+            if (plan.BuyAll > plan.FullCost + 0.5) CoinLine(Loc.T("craftsteps.saves"), plan.BuyAll - plan.FullCost, Theme.Good, big: true);
+            else Line(Loc.T("craftsteps.buyIsCheapest"), Theme.Muted);
             if (plan.Shards > 0) Line(ShardText(plan.Shards), Theme.Muted);
             if (plan.Steps.Any(s => s.Kind == CraftStep.Promote) || plan.Suggestions.Count > 0) Line(GoldVsMaterials, Theme.Muted);
-            if (plan.Unpriced.Count > 0) Line("Not counted (no trading post price): " + string.Join(", ", plan.Unpriced.OrderBy(s => s)), Theme.Muted);
+            if (plan.Unpriced.Count > 0) Line(Loc.F("craftsteps.unpriced", string.Join(", ", plan.Unpriced.OrderBy(s => s))), Theme.Muted);
 
             var n = 0;
             void Group(string title, string kind, System.Func<CraftStep, string> text)
@@ -124,18 +119,18 @@ namespace LLLA.UI
                 Section(title);
                 foreach (var s in steps) Step((++n) + ".", text(s), s.Copper, s.Note, kind == CraftStep.Buy ? mats.FirstOrDefault(m => m.Key == s.Key) : null, model);
             }
-            Group("Buy on the trading post", CraftStep.Buy, s => "Buy " + Text.N(s.Qty) + " " + s.Name);
-            Group("Buy from vendors", CraftStep.Vendor, s => "Buy " + Text.N(s.Qty) + " " + s.Name + " from " + s.Where);
-            Group("Get", CraftStep.Get, s => "Get " + Text.N(s.Qty) + " " + s.Name + (string.IsNullOrEmpty(s.Where) ? "" : " (" + s.Where + ")"));
-            Group("Forge promotions, lowest tier first", CraftStep.Promote, s => "Forge " + s.Name + " " + Text.N(s.Qty) + " time" + (s.Qty == 1 ? "" : "s"));
-            Group("Make the parts, in this order", CraftStep.Make, s => s.Note + " " + Text.N(s.Qty) + " " + s.Name + (string.IsNullOrEmpty(s.Where) ? "" : " at " + s.Where));
+            Group(Loc.T("craftsteps.group.buy"), CraftStep.Buy, s => Loc.F("craftsteps.buy", Text.N(s.Qty), s.Name));
+            Group(Loc.T("craftsteps.group.vendor"), CraftStep.Vendor, s => Loc.F("craftsteps.buyFrom", Text.N(s.Qty), s.Name, s.Where));
+            Group(Loc.T("craftsteps.group.get"), CraftStep.Get, s => string.IsNullOrEmpty(s.Where) ? Loc.F("craftsteps.get", Text.N(s.Qty), s.Name) : Loc.F("craftsteps.get.where", Text.N(s.Qty), s.Name, s.Where));
+            Group(Loc.T("craftsteps.group.promote"), CraftStep.Promote, ForgeText);
+            Group(Loc.T("craftsteps.group.make"), CraftStep.Make, s => string.IsNullOrEmpty(s.Where) ? Loc.F("craftsteps.make", s.Note, Text.N(s.Qty), s.Name) : Loc.F("craftsteps.make.at", s.Note, Text.N(s.Qty), s.Name, s.Where));
             if (plan.Steps.Any(s => s.Kind == CraftStep.Promote))
-                Line("Promotion yields are random: the counts use the average, so keep some spare.", Theme.Muted);
+                Line(Loc.T("craftsteps.random"), Theme.Muted);
             if (plan.Suggestions.Count > 0)
             {
-                Section("Suggestions (small gain, not in the steps)");
-                Line("These promotions beat buying on average by less than " + Pct(BuyVsCraft.SureMargin) + ", so the steps buy instead. Average gain on the right.", Theme.Muted);
-                foreach (var s in plan.Suggestions) Step("?", "Forge " + s.Name + " " + Text.N(s.Qty) + " time" + (s.Qty == 1 ? "" : "s"), s.Copper, s.Note);
+                Section(Loc.T("craftsteps.suggestions"));
+                Line(Loc.F("craftsteps.suggestions.tip", Pct(BuyVsCraft.SureMargin)), Theme.Muted);
+                foreach (var s in plan.Suggestions) Step("?", ForgeText(s), s.Copper, s.Note);
             }
 
             _win.Show();
@@ -151,7 +146,7 @@ namespace LLLA.UI
                 new Point(620, 760))
             {
                 Parent = GameService.Graphics.SpriteScreen,
-                Title = "Step by step",
+                Title = Loc.T("craftsteps.title"),
                 Location = new Point(500, 200),
                 SavesPosition = true,
                 Id = ModuleIds.Window("CraftSteps"),
@@ -164,6 +159,8 @@ namespace LLLA.UI
             };
             _w = _body.Width - Ui.ScrollW - 16;
         }
+
+        private static string ForgeText(CraftStep s) => s.Qty == 1 ? Loc.F("craftsteps.forge.one", s.Name, Text.N(s.Qty)) : Loc.F("craftsteps.forge", s.Name, Text.N(s.Qty));
 
         private void Step(int n, string text, double? copper, string note) => Step(n + ".", text, copper, note);
 

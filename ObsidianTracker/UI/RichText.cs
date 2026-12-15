@@ -119,7 +119,7 @@ namespace LLLA.UI
                 if (p.Item != null && p.Box.Contains(at)) { hit = p.Item; break; }
             if (hit == _hover) return;
             _hover = hit;
-            BasicTooltipText = hit == null ? _tip : hit.Name + (string.IsNullOrEmpty(hit.ChatLink) ? "" : "\nClick to put its link in chat");
+            BasicTooltipText = hit == null ? _tip : hit.Name + (string.IsNullOrEmpty(hit.ChatLink) ? "" : "\n" + Loc.T("richtext.linkTip"));
         }
 
         /// <summary>Clears the hovered item and restores the plain tooltip.</summary>
