@@ -24,6 +24,7 @@ namespace LLLA
 {
     public partial class LLLAModule
     {
+        private static readonly Logger Logger = Logger.GetLogger(typeof(LLLAModule));
         // The History tab's "Latest farm session" window; made on first open.
         private FarmWindow _farmWin;
         // Today tab notices: the rules from the set's tips.json and the facts of the shown model (null while saved data is shown).
@@ -34,6 +35,7 @@ namespace LLLA
         private void TickTips(DateTime now)
         {
             _timegates?.Tick();
+            _options?.Tick();
             if (_modelFacts == null || _model == null) return;
             if (!_showTips.Value) { _today.SetTips(new List<Tip>()); return; }
             var f = _modelFacts.Copy();
@@ -55,6 +57,48 @@ namespace LLLA
             if (text == null) return;
             _weeklyShown.Value = Time.UtcDay(now);
             ScreenNotification.ShowNotification(text, ScreenNotification.NotificationType.Info, null, 8);
+        }
+
+        /// <summary>
+        /// A new live model, in game: on-screen notices for pieces that just got every part ("Ready to craft notices") and for needed
+        /// materials at least the picked percent under their usual price (one notice listing them all, at most at the picked rate). Out of game nothing is
+        /// marked as shown, so the next refresh in game announces it.
+        /// </summary>
+        private void Announcements(TrackerModel model)
+        {
+            if (model.Saved || !GameService.GameIntegration.Gw2Instance.IsInGame) return;
+            var texts = new List<string>();
+            if (_readyNotices.Value)
+            {
+                lock (_session.Lock)
+                {
+                    var changed = false;
+                    foreach (var m in new[] { model, model.Second })
+                    {
+                        if (m?.State == null || m.Req == null) continue;
+                        var before = m.State.ReadyShown.Count;
+                        var fresh = Announce.NewlyReady(Views.Pieces(m), m.State.ReadyShown, m.Req.Weight);
+                        changed |= fresh.Count > 0 || m.State.ReadyShown.Count != before;
+                        if (fresh.Count > 0) texts.Add(Announce.ReadyText(fresh, model.Second != null ? m.Req.Set.Name : null));
+                    }
+                    if (changed) _session.SaveState();
+                }
+            }
+            var now = DateTime.UtcNow;
+            if (_priceDip.Value > 0 && Announce.PriceDue(_priceDipShown.Value, now, _priceDipRate.Value))
+            {
+                var none = new HashSet<string>();
+                var dips = Announce.PriceDips(model, _priceDip.Value, none);
+                if (model.Second != null)
+                    dips = dips.Concat(Announce.PriceDips(model.Second, _priceDip.Value, none).Where(d => dips.All(x => x.Mat.Key != d.Mat.Key)))
+                               .OrderByDescending(d => d.Pct).ToList();
+                if (dips.Count > 0)
+                {
+                    texts.Add(Announce.PriceText(dips));
+                    _priceDipShown.Value = Announce.PriceShown(now);
+                }
+            }
+            foreach (var t in texts) ScreenNotification.ShowNotification(t, ScreenNotification.NotificationType.Info, null, 8);
         }
 
         /// <summary>Done/Skip pressed: store the tick and redraw from the current model, no API call.</summary>
@@ -186,6 +230,60 @@ namespace LLLA
                 _session.SaveState();
             }
             if (_model != null && !_model.Saved) _today.Show(_model, Today.Rows(_model));
+        }
+
+        /// <summary>Settings tab "Export data": saves the progress, then writes every armor's progress to one dated backup file; returns the line to show.</summary>
+        private string ExportData()
+        {
+            try
+            {
+                lock (_session.Lock)
+                {
+                    if (_session.State != null) _session.SaveState();
+                    var (path, sets) = Backup.Export(_session.Dir, DateTime.UtcNow);
+                    return path == null ? Loc.T("options.export.none") : Loc.F("options.export.done", sets.Count, path);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex, "Could not export the progress.");
+                return Loc.T("options.export.failed");
+            }
+        }
+
+        /// <summary>File name of the backup "Import data" would restore (the newest export); null when there is none.</summary>
+        private string ImportSource()
+        {
+            var latest = Backup.Latest(_session.Dir);
+            return latest == null ? null : Path.GetFileName(latest);
+        }
+
+        /// <summary>
+        /// Settings tab "Import data", confirmed: the newest export replaces the progress of the armors it holds (the current progress
+        /// is copied to a "before import" file first), the progress is loaded again and the account read again. Returns the line to show.
+        /// </summary>
+        private string ImportData()
+        {
+            var latest = Backup.Latest(_session.Dir);
+            if (latest == null) return Loc.T("options.import.none");
+            List<string> restored;
+            try
+            {
+                lock (_session.Lock)
+                {
+                    if (_session.State != null) _session.SaveState();
+                    restored = Backup.Restore(_session.Dir, latest, _session.Sets.Select(d => d.Id).ToList(), DateTime.UtcNow);
+                    _session.Reload();
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex, "Could not import the progress from " + latest + ".");
+                return Loc.F("options.import.failed", Path.GetFileName(latest));
+            }
+            var names = restored.Select(id => _session.Sets.FirstOrDefault(d => d.Id == id)?.Name ?? id);
+            Rebuild(false, Loc.F("settings.loading", _session.Req?.Set.Name));
+            return Loc.F("options.import.done", string.Join(", ", names), Path.GetFileName(latest));
         }
 
         // Read on the UI thread without the lock: only the UI thread changes Notify.

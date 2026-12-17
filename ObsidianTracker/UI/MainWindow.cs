@@ -152,6 +152,7 @@ namespace LLLA
             _options?.Show(model);
             _modelFacts = model.Saved ? null : Tips.Facts(model);
             if (!model.Saved) SeeConvergences(model);
+            Announcements(model);
             var days = Views.Timegates(model).BottleneckDays;
             _finishUtc = days.HasValue ? model.NowUtc.AddDays(days.Value) : (DateTime?)null;
         }
@@ -252,7 +253,7 @@ namespace LLLA
             _swaps.Add(Swap(4, _pieces.Show));
             _swaps.Add(Swap(6, _history.Show));
             _guides = new GuidesView(bodies[GuidesTab], guideBook, path => ContentsManager.GetTexture(path));
-            _options = new OptionsView(bodies[SettingsTab], _set, _session.Sets, _weight, _suffused, _singlePiece, _stripCfg, _showBanner, _bannerSeconds, _reminders, _weeklyNotices, _showTips, _guideSize, _colors, _shardSilver, _multiSet, _secondSet, _secondWeight);
+            _options = new OptionsView(bodies[SettingsTab], _set, _session.Sets, _weight, _suffused, _singlePiece, _stripCfg, _showBanner, _bannerSeconds, _reminders, _weeklyNotices, _readyNotices, _priceDip, _priceDipRate, _showTips, _guideSize, _colors, _shardSilver, _multiSet, _secondSet, _secondWeight, ExportData, ImportData, ImportSource);
             if (_model != null && _model.Req.Set.Id == _session.Id) _options.Show(_model);   // a rebuilt Settings tab gets the shown model's pieces and materials
             _apiShown = -1; // new views: show the API problems again
             _menuItems[MapGiftsTab].Visible = set.Has("map_gifts");

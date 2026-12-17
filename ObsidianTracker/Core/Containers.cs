@@ -49,9 +49,28 @@ namespace LLLA.Core
         public static long Pending(AccountData acc, string key) =>
             All.Where(c => c.Key == key).Sum(c => acc.Items.Get(c.Id) * c.Each);
 
-        /// <summary>One line per container held for <paramref name="key"/>: "3 x Name (+15)".</summary>
-        public static string Describe(AccountData acc, string key) =>
-            string.Join("\n", All.Where(c => c.Key == key && acc.Items.Get(c.Id) > 0)
-                .Select(c => Loc.F("containers.line", acc.Items.Get(c.Id), c.Name, (acc.Items.Get(c.Id) * c.Each).ToString("N0"))));
+        /// <summary>
+        /// One line per place (character, bank, shared slots) holding containers for <paramref name="key"/>, most first:
+        /// "  Name: +15 (3 x Container, 1 x Other)". Counts the API gave without a place go under "Elsewhere".
+        /// </summary>
+        public static string Describe(AccountData acc, string key)
+        {
+            var byPlace = new Dictionary<string, List<(Entry C, long N)>>();
+            void Put(string place, Entry c, long n)
+            {
+                if (n <= 0) return;
+                if (!byPlace.TryGetValue(place, out var list)) byPlace[place] = list = new List<(Entry, long)>();
+                list.Add((c, n));
+            }
+            foreach (var c in All.Where(c => c.Key == key && acc.Items.Get(c.Id) > 0))
+            {
+                var at = acc.Where.Get(c.Id) ?? new Dictionary<string, long>();
+                foreach (var p in at) Put(p.Key, c, p.Value);
+                Put(Loc.T("containers.elsewhere"), c, acc.Items.Get(c.Id) - at.Values.Sum());
+            }
+            return string.Join("\n", byPlace.OrderByDescending(p => p.Value.Sum(x => x.N * x.C.Each)).Select(p =>
+                "  " + Loc.F("containers.place", p.Key, p.Value.Sum(x => x.N * x.C.Each).ToString("N0"),
+                             string.Join(", ", p.Value.Select(x => Loc.F("containers.count", x.N.ToString("N0"), x.C.Name))))));
+        }
     }
 }

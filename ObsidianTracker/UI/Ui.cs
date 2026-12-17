@@ -33,10 +33,11 @@ namespace LLLA.UI
         /// <summary>
         /// A tiny bar sparkline (3 px per value, 16 px high, scaled between the series' low and high). Nothing until
         /// <see cref="PriceHistory.MinDays"/> + 1 values: two or three bars read as stray "/" and "|" marks.
+        /// Returns the chart's panel, or null when nothing was drawn.
         /// </summary>
-        public static void Spark(Container parent, System.Collections.Generic.IList<long> values, Color color, string tip)
+        public static Panel Spark(Container parent, System.Collections.Generic.IList<long> values, Color color, string tip)
         {
-            if (values.Count <= PriceHistory.MinDays) return;
+            if (values.Count <= PriceHistory.MinDays) return null;
             const int h = 16, bw = 3;
             long lo = values.Min(), hi = values.Max();
             var box = new Panel { Parent = parent, Width = values.Count * bw + 6, Height = h, BasicTooltipText = tip };
@@ -46,6 +47,7 @@ namespace LLLA.UI
                 new Panel { Parent = box, Left = 6 + i * bw, Top = h - bar, Width = bw - 1 + (i == values.Count - 1 ? 1 : 0), Height = bar,
                             BackgroundColor = i == values.Count - 1 ? color : Theme.Muted * 0.6f, BasicTooltipText = tip };
             }
+            return box;
         }
 
         /// <summary>

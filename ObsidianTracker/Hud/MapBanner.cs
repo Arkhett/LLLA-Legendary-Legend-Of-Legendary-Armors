@@ -43,14 +43,16 @@ namespace LLLA
                 && !GameService.Gw2Mumble.UI.IsMapOpen;
             if (!_strip.Visible) return;
             StripSettings.TextColors.TryGetValue(c.TextColor.Value, out var fixedColor);
-            var next = Today.NextTimed(_today.Rows, now);
-            var color = fixedColor ?? (next == null ? Theme.Text : Theme.Of(Look.TimingOf(new[] { next.Value.Run })));
             var back = (StripSettings.Backs.TryGetValue(c.Back.Value, out var b) ? b : Microsoft.Xna.Framework.Color.Black) * (MathHelper.Clamp(c.Opacity.Value, 0, 100) / 100f);
             var count = MathHelper.Clamp(c.Next.Value, 1, StripSettings.MaxNext);
+            // Task lines on now or soon take the Today tab's colours whatever the text colour; later tasks and the other lines take the text colour.
+            var baseColor = fixedColor ?? Theme.Text;
+            var lineColors = Today.StripTimings(_today.Rows, now, count)
+                .Select(t => t == Timing.Now || t == Timing.Soon ? Theme.Of(t) : baseColor).ToList();
             var text = Today.StripText(_today.Rows, now, _finishUtc, _model.Tz, count, c.Today.Value, _weeklyNotices.Value);
             var extra = StripTrack.Lines(_model, _stripPieces, c.Progress.Value, c.Piece.Value, StripTrack.Keys(c.Items.Value, _model.Req.Set.Id));
             if (extra.Count > 0) text += "\n" + string.Join("\n", extra);
-            _strip.SetText(text, color, back, Theme.Font(Theme.SizeOf(c.Size.Value)));
+            _strip.SetText(text, baseColor, back, Theme.Font(Theme.SizeOf(c.Size.Value)), lineColors);
         }
 
         /// <summary>Strip clicked: opens the window.</summary>

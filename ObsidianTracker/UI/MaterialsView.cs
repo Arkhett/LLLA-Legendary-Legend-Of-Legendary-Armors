@@ -84,11 +84,11 @@ namespace LLLA.UI
             }
 
             _list.ClearChildren();
-            // icon | Material | Have / need | Left | Pending | Buy order / sell (each) | Gold to finish | Group + TP Wiki Guide
+            // icon | Material | Have / need | Left | Pending | Buy order or Instant buy (each) | Gold to finish | Group + TP Wiki Guide
             // The Group pill and the buttons share one cell with a thin gap; the pill gets the width of the longest group name so it is never cut.
             ItemUi.TailWidths(out var groupW, out var tailW);
             var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - tailW - 2 * Ui.ColGap, 25, 19, 9, 9, 23);
-            TableHead.Add(_list, _w, cols, new[] { Loc.T("materials.col.material"), Loc.T("materials.col.have"), Loc.T("materials.col.left"), Loc.T("materials.col.pending"), Loc.T("materials.col.price"), Loc.T("materials.col.gold") }, tailW, Loc.T("table.group"));
+            TableHead.Add(_list, _w, cols, new[] { Loc.T("materials.col.material"), Loc.T("materials.col.have"), Loc.T("materials.col.left"), Loc.T("materials.col.pending"), Prices.Instant ? Loc.T("materials.col.price.instant") : Loc.T("materials.col.price.order"), Loc.T("materials.col.gold") }, tailW, Loc.T("table.group"));
             foreach (var m in mats)
             {
                 var done = m.Left <= 0;
@@ -101,11 +101,12 @@ namespace LLLA.UI
                 if (m.Pending > 0) pend.BasicTooltipText = Ui.Tip(Loc.T("materials.pending.tip") + "\n" + Containers.Describe(M.Acc, m.Key));
                 if (m.Tradable)
                 {
-                    var prices = Ui.CoinCell(row, cols[4], m.Buy);
-                    Ui.Cell(prices, 10, "/", Theme.Muted).Width = 8;
-                    Ui.Coins(prices, m.Sell);
+                    // The price the Buy filter picks, with the price chart pinned to the cell's right edge so it never wraps below.
+                    var price = new Panel { Parent = row, Width = cols[4], HeightSizingMode = SizingMode.AutoSize };
+                    Ui.Coins(price, m.Buy);
                     var series = M.State == null ? new List<long>() : PriceHistory.Series(M.State.Prices, m.Key);
-                    Ui.Spark(prices, series, PriceHistory.Cheap(series) ? Theme.Good : Theme.Muted, PriceHistory.Tip(series));
+                    var spark = Ui.Spark(price, series, PriceHistory.Cheap(series) ? Theme.Good : Theme.Muted, PriceHistory.Tip(series));
+                    if (spark != null) spark.Left = price.Width - spark.Width;
                 }
                 else Ui.Cell(row, cols[4], Loc.T("materials.notTradable"), Theme.Muted);
                 if (m.GoldLeft > 0) Ui.CoinCell(row, cols[5], (long)(m.GoldLeft * 10000));

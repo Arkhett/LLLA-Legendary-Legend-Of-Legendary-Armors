@@ -103,6 +103,19 @@ namespace LLLA.Sets
             }
         }
 
+        /// <summary>
+        /// Loads the progress of the current set and of the second armor from disk again without saving first (after "Import data"
+        /// wrote new files); a refresh still running drops its result. Call under <see cref="Lock"/>.
+        /// </summary>
+        public void Reload()
+        {
+            System.Threading.Interlocked.Increment(ref WeightGen);
+            State = StateStore.Load(StateFile);
+            if (SecondReq == null) return;
+            if (SecondShared) SecondState = State;
+            else SecondState = StateStore.Load(SecondStateFile);
+        }
+
         /// <summary>Saves state.json, and the second armor's when it has its own; call under <see cref="Lock"/>.</summary>
         public void SaveState()
         {

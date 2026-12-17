@@ -3,6 +3,7 @@
 using LLLA.Core;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Blish_HUD;
 using Blish_HUD.Controls;
 using Blish_HUD.Input;
@@ -46,7 +47,7 @@ namespace LLLA.UI
         /// <summary>Same place: slot of the piece the strip follows ("" = none), and the tracked materials per set ("set:key,key;...", see <see cref="Core.StripTrack"/>).</summary>
         public SettingEntry<string> Piece, Items;
 
-        /// <summary>"Timing" follows the next task (green = on now, amber = soon); the others are fixed.</summary>
+        /// <summary>Text colour of the strip; "Timing" is plain white. Task lines on now (green) or soon (amber) keep the Today tab's colours with any of them.</summary>
         public static readonly Dictionary<string, Color?> TextColors = new Dictionary<string, Color?>
         {
             ["Timing"] = null, ["White"] = Color.White, ["Gold"] = new Color(255, 204, 102), ["Violet"] = new Color(196, 160, 255),
@@ -92,8 +93,9 @@ namespace LLLA.UI
     internal sealed class HudStrip : Control
     {
         private const int PadX = 10, PadY = 6, DragSlop = 4;
-        private string _text = "";
-        private Color _color = Theme.Text, _back = Color.Black * 0.6f;
+        private string[] _lines = new string[0];
+        private Color[] _colors = new Color[0];
+        private Color _back = Color.Black * 0.6f;
         private BitmapFont _font = Theme.SmallFont;
         private bool _down;
         private Point _grab, _start;
@@ -115,16 +117,22 @@ namespace LLLA.UI
             GameService.Input.Mouse.LeftMouseButtonReleased += OnMouseReleased;
         }
 
-        /// <summary>Sets the text, colours and font; the box resizes to fit.</summary>
-        public void SetText(string text, Color color, Color back, BitmapFont font)
+        /// <summary>
+        /// Sets the lines, colours and font; the box resizes to fit. Line i takes <paramref name="lineColors"/>[i] when given,
+        /// otherwise <paramref name="color"/>.
+        /// </summary>
+        public void SetText(string text, Color color, Color back, BitmapFont font, IList<Color> lineColors = null)
         {
-            if (text == _text && color == _color && back == _back && font == _font) return;
-            _text = text;
-            _color = color;
+            var lines = (text ?? "").Split('\n');
+            var colors = new Color[lines.Length];
+            for (var i = 0; i < lines.Length; i++) colors[i] = lineColors != null && i < lineColors.Count ? lineColors[i] : color;
+            if (back == _back && font == _font && lines.SequenceEqual(_lines) && colors.SequenceEqual(_colors)) return;
+            _lines = lines;
+            _colors = colors;
             _back = back;
             _font = font;
-            var s = font.MeasureString(text);
-            Size = new Point((int)Math.Ceiling(s.Width) + 2 * PadX, (int)Math.Ceiling(s.Height) + 2 * PadY);
+            var w = lines.Select(l => font.MeasureString(l).Width).DefaultIfEmpty(0).Max();
+            Size = new Point((int)Math.Ceiling(w) + 2 * PadX, lines.Length * font.LineHeight + 2 * PadY);
         }
 
         protected override void OnLeftMouseButtonPressed(MouseEventArgs e)
@@ -166,7 +174,8 @@ namespace LLLA.UI
         protected override void Paint(SpriteBatch spriteBatch, Rectangle bounds)
         {
             spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, bounds, _back);
-            spriteBatch.DrawStringOnCtrl(this, _text, _font, new Rectangle(PadX, PadY, bounds.Width - 2 * PadX, bounds.Height - 2 * PadY), _color);
+            for (var i = 0; i < _lines.Length; i++)
+                spriteBatch.DrawStringOnCtrl(this, _lines[i], _font, new Rectangle(PadX, PadY + i * _font.LineHeight, bounds.Width - 2 * PadX, _font.LineHeight), _colors[i]);
         }
     }
 }

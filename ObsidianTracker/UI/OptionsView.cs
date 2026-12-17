@@ -26,9 +26,10 @@ namespace LLLA.UI
 
         /// <summary>Builds the Settings tab in <paramref name="parent"/>; each argument is the setting its control edits.</summary>
         public OptionsView(Panel parent, SettingEntry<string> set, IList<SetDef> sets, SettingEntry<ArmorWeight> weight, SettingEntry<bool> suffused, SettingEntry<bool> singlePiece, StripSettings strip,
-                           SettingEntry<bool> banner, SettingEntry<int> bannerSeconds, SettingEntry<bool> reminders, SettingEntry<bool> weeklyNotices, SettingEntry<bool> showTips,
+                           SettingEntry<bool> banner, SettingEntry<int> bannerSeconds, SettingEntry<bool> reminders, SettingEntry<bool> weeklyNotices, SettingEntry<bool> readyNotices, SettingEntry<int> priceDip, SettingEntry<int> priceDipRate, SettingEntry<bool> showTips,
                            SettingEntry<int> guideSize, SettingEntry<string> colors, SettingEntry<int> shardSilver,
-                           SettingEntry<bool> multiSet, SettingEntry<string> secondSet, SettingEntry<ArmorWeight> secondWeight)
+                           SettingEntry<bool> multiSet, SettingEntry<string> secondSet, SettingEntry<ArmorWeight> secondWeight,
+                           Func<string> exportData, Func<string> importData, Func<string> importSource)
         {
             _w = parent.Width - 30;
             _list = new FlowPanel
@@ -91,7 +92,14 @@ namespace LLLA.UI
             Slider(Loc.T("options.bannerSeconds"), Loc.T("options.bannerSeconds.tip"), bannerSeconds, 1, 10);
             Toggle(reminders, Loc.T("options.reminders"), Loc.T("options.reminders.tip"));
             Toggle(weeklyNotices, Loc.T("options.weekly"), Loc.T("options.weekly.tip"));
+            Toggle(readyNotices, Loc.T("options.ready"), Loc.T("options.ready.tip"));
+            Slider(Loc.T("options.priceDip"), Loc.T("options.priceDip.tip"), priceDip, 0, Announce.MaxPercent,
+                   v => v == 0 ? Loc.T("options.off") : v + "%");
+            Slider(Loc.T("options.priceRate"), Loc.T("options.priceRate.tip"), priceDipRate, 0, Announce.Rates.Length - 1, Announce.RateLabel, 140);
             Toggle(showTips, Loc.T("options.tips"), Loc.T("options.tips.tip"));
+
+            new Heading(Loc.T("options.data"), _w) { Parent = _list };
+            DataButtons(exportData, importData, importSource);
 
             // Hidden until Show: the colour rows of every set take a lot of room. Open/closed and the scroll survive the window
             // rebuild that a colour change of the shown set causes.
@@ -364,14 +372,52 @@ namespace LLLA.UI
             return row;
         }
 
-        /// <summary>A slider with its number, bound both ways to an int setting.</summary>
-        private void Slider(string text, string tip, SettingEntry<int> entry, int min, int max)
+        /// <summary>A slider with its number (or <paramref name="show"/>'s text for it), bound both ways to an int setting.</summary>
+        private void Slider(string text, string tip, SettingEntry<int> entry, int min, int max, Func<int, string> show = null, int numW = 60)
         {
+            show = show ?? (v => v.ToString());
             var row = Labeled(text, tip);
             var bar = new TrackBar { Parent = row, Width = 260, MinValue = min, MaxValue = max, Value = MathHelper.Clamp(entry.Value, min, max), SmallStep = true, BasicTooltipText = tip };
-            var num = new Label { Parent = row, Width = 60, Height = RowH, Text = entry.Value.ToString(), TextColor = Theme.Muted, Font = Theme.BodyFont };
-            bar.ValueChanged += (s, e) => { var v = (int)Math.Round(e.Value); if (v != entry.Value) entry.Value = v; num.Text = v.ToString(); };
-            Follow(entry, () => { bar.Value = MathHelper.Clamp(entry.Value, min, max); num.Text = entry.Value.ToString(); });
+            var num = new Label { Parent = row, Width = numW, Height = RowH, Text = show(entry.Value), TextColor = Theme.Muted, Font = Theme.BodyFont };
+            bar.ValueChanged += (s, e) => { var v = (int)Math.Round(e.Value); if (v != entry.Value) entry.Value = v; num.Text = show(v); };
+            Follow(entry, () => { bar.Value = MathHelper.Clamp(entry.Value, min, max); num.Text = show(entry.Value); });
+        }
+
+        private StandardButton _import;
+        private Label _dataNote;
+        private DateTime _importArmed;
+
+        /// <summary>
+        /// "Export data" saves every armor's progress to one dated file; "Import data" puts the newest export back. Import asks for a
+        /// second click within 5 seconds. The line under them says what happened.
+        /// </summary>
+        private void DataButtons(Func<string> exportData, Func<string> importData, Func<string> importSource)
+        {
+            var row = Row();
+            var export = new StandardButton { Parent = row, Text = Loc.T("options.export"), Width = 160, BasicTooltipText = Loc.T("options.export.tip") };
+            _import = new StandardButton { Parent = row, Text = Loc.T("options.import"), Width = 200, BasicTooltipText = Loc.T("options.import.tip") };
+            _dataNote = new Label { Parent = _list, Width = _w, AutoSizeHeight = true, Text = "", TextColor = Theme.Muted, Font = Theme.BodyFont, WrapText = true };
+            void Note(string t) { _dataNote.Text = t ?? ""; _list.RecalculateLayout(); }
+            export.Click += (s, e) => Note(exportData());
+            _import.Click += (s, e) =>
+            {
+                var now = DateTime.UtcNow;
+                if (now < _importArmed) { _importArmed = default; _import.Text = Loc.T("options.import"); Note(importData()); return; }
+                var source = importSource();
+                if (source == null) { Note(Loc.T("options.import.none")); return; }
+                _importArmed = now.AddSeconds(5);
+                _import.Text = Loc.T("options.import.confirm");
+                Note(Loc.F("options.import.ask", source));
+            };
+        }
+
+        /// <summary>Once a second: an armed "Import data" that was not clicked again in time goes back to its normal text.</summary>
+        public void Tick()
+        {
+            if (_import == null || _importArmed == default || DateTime.UtcNow < _importArmed) return;
+            _importArmed = default;
+            _import.Text = Loc.T("options.import");
+            _dataNote.Text = "";
         }
 
         /// <summary>

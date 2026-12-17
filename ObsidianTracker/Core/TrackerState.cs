@@ -99,6 +99,9 @@ namespace LLLA.Core
         /// <summary>UTC day -> material key -> buy-order price in copper (see <see cref="PriceHistory"/>).</summary>
         public Dictionary<string, Dictionary<string, long>> Prices = new Dictionary<string, Dictionary<string, long>>();
 
+        /// <summary>Pieces announced on screen as ready to craft, "Weight:Slot" (see <see cref="Announce.NewlyReady"/>).</summary>
+        public HashSet<string> ReadyShown = new HashSet<string>();
+
         /// <summary>The farming session log (Start / Stop on the Today tab).</summary>
         public FarmLog Farm = new FarmLog();
 

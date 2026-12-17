@@ -36,6 +36,14 @@ namespace LLLA
         private SettingEntry<bool> _weeklyNotices;
         /// <summary>UTC day ("yyyy-MM-dd") of the last on-screen weekly notice, so it shows once a day (not shown in settings).</summary>
         private SettingEntry<string> _weeklyShown;
+        /// <summary>"Ready to craft notices" (Settings tab): an on-screen notice when a piece gets every part.</summary>
+        private SettingEntry<bool> _readyNotices;
+        /// <summary>"Announce cheap materials" (Settings tab): percent under the usual buy-order price that announces a needed material; 0 = off.</summary>
+        private SettingEntry<int> _priceDip;
+        /// <summary>"Cheap materials rate" (Settings tab): slider position in <see cref="Announce.Rates"/>, from once per day to every update.</summary>
+        private SettingEntry<int> _priceDipRate;
+        /// <summary>When each cheap material was last announced, "key=yyyyMMddHHmm,..." (UTC), for the rate (not shown in settings).</summary>
+        private SettingEntry<string> _priceDipShown;
         private SettingEntry<int> _bannerSeconds;
         /// <summary>Slot of the Pieces tab's "Farm first" piece ("" = craft order); set from its checkbox, not shown in settings.</summary>
         private SettingEntry<string> _firstPiece;
@@ -99,7 +107,14 @@ namespace LLLA
                 () => Loc.T("settings.reminders.desc"));
             _weeklyNotices = settings.DefineSetting("WeeklyNotices", true, () => Loc.T("settings.weeklyNotices.name"),
                 () => Loc.T("settings.weeklyNotices.desc"));
-            _weeklyShown = settings.AddSubCollection("Notices", false).DefineSetting("WeeklyShownDay", "");
+            var notices = settings.AddSubCollection("Notices", false);
+            _weeklyShown = notices.DefineSetting("WeeklyShownDay", "");
+            _priceDipShown = notices.DefineSetting("PriceDipShown", "");
+            _readyNotices = settings.DefineSetting("ReadyNotices", true, () => Loc.T("options.ready"), () => Loc.T("options.ready.tip"));
+            _priceDip = settings.DefineSetting("PriceDipPercent", 0, () => Loc.T("options.priceDip"), () => Loc.T("options.priceDip.tip"));
+            _priceDip.SetRange(0, Announce.MaxPercent);
+            _priceDipRate = settings.DefineSetting("PriceDipRate", 0, () => Loc.T("options.priceRate"), () => Loc.T("options.priceRate.tip"));
+            _priceDipRate.SetRange(0, Announce.Rates.Length - 1);
             // The old Small/Medium/Large/Huge pick stays defined only to carry its choice into the point size on first start.
             var oldGuide = settings.DefineSetting("GuideTextSize", GuideTextSize.Medium);
             _guideSize = settings.DefineSetting("GuideTextPt", 14 + 2 * (int)oldGuide.Value, () => Loc.T("settings.guideSize.name"),

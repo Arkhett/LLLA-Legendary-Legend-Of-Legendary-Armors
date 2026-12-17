@@ -223,6 +223,13 @@ namespace LLLA.Core
             return string.Join("\n", lines);
         }
 
+        /// <summary>
+        /// Timing of each task line at the top of <see cref="StripText"/>, in the same order (one per line); empty when it shows
+        /// no task. Lines past these are not task lines.
+        /// </summary>
+        public static List<Timing> StripTimings(IList<TodayRow> rows, DateTime nowUtc, int count = 1) =>
+            NextTimedList(rows, nowUtc, Math.Max(1, count)).Select(n => Look.TimingOf(new[] { n.Run })).ToList();
+
         /// <summary>"Weekly x/y done, reset in ..." while weekly tasks are open in the last <see cref="Tips.WeeklyHours"/> before the weekly reset; else null.</summary>
         public static string WeeklyLine(IList<TodayRow> rows, DateTime nowUtc)
         {
