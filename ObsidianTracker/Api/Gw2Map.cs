@@ -33,11 +33,13 @@ namespace LLLA.Api
                 if (s != null) acc.AddItem(s.Id, s.Count, place);
         }
 
-        /// <summary>Adds each character's bag items under the character's name, and their crafting ratings.</summary>
+        /// <summary>Adds each character's bag items under the character's name, the item ids worn, and their crafting ratings.</summary>
         public static void AddCharacters(AccountData acc, IEnumerable<Character> characters)
         {
             foreach (var c in characters ?? Enumerable.Empty<Character>())
             {
+                foreach (var e in c.Equipment ?? Enumerable.Empty<CharacterEquipmentItem>())
+                    if (e != null) acc.Equipped.Add(e.Id);
                 var name = c.Name ?? "Character";
                 foreach (var b in c.Bags ?? Enumerable.Empty<CharacterInventoryBag>())
                     if (b != null) AddSlots(acc, b.Inventory, name);

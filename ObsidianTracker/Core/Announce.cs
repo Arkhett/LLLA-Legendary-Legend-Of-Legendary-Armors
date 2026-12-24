@@ -131,6 +131,6 @@ namespace LLLA.Core
 
         /// <summary>The ready notice: the slots of one armor (its name first when two armors are farmed).</summary>
         public static string ReadyText(IList<string> slots, string armor) =>
-            armor == null ? Loc.F("announce.ready", string.Join(", ", slots)) : Loc.F("announce.ready.armor", armor, string.Join(", ", slots));
+            armor == null ? Loc.F("announce.ready", string.Join(", ", slots.Select(Words.Slot))) : Loc.F("announce.ready.armor", armor, string.Join(", ", slots.Select(Words.Slot)));
     }
 }

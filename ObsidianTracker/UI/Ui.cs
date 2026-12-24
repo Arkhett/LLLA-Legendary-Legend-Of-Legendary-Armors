@@ -204,6 +204,16 @@ namespace LLLA.UI
             return box;
         }
 
+        /// <summary>
+        /// Width of a button or other fixed box for <paramref name="text"/>: <paramref name="min"/>, or more when a translation needs it.
+        /// English keeps <paramref name="min"/>: its widths are set by hand.
+        /// </summary>
+        public static int FitW(string text, int min, int pad = 16) =>
+            Loc.Lang == "en" ? min : Math.Max(min, (int)Math.Ceiling(GameService.Content.DefaultFont14.MeasureString(text ?? "").Width) + pad);
+
+        /// <summary>The same for a checkbox: its box needs more room beside the text.</summary>
+        public static int FitCheckW(string text, int min) => FitW(text, min, 32);
+
         /// <summary>Splits <paramref name="total"/> into columns by percent; the last column takes the rest.</summary>
         public static int[] Columns(int total, params int[] percents)
         {
@@ -217,11 +227,11 @@ namespace LLLA.UI
         {
             if (!copper.HasValue || copper.Value <= 0) return "-";
             long c = copper.Value, g = c / 10000, s = c / 100 % 100;
-            return g > 0 ? $"{g:N0}g {s}s" : (s > 0 ? $"{s}s {c % 100}c" : $"{c}c");
+            return g > 0 ? Text.Coins(g.ToString("N0"), s, null) : Text.Coins(null, s > 0 ? s : (long?)null, c % 100);
         }
 
         /// <summary>Gold as "1,234 g"; "-" when zero or less.</summary>
-        public static string Gold(double gold) => gold <= 0 ? "-" : gold.ToString("N0") + " g";
+        public static string Gold(double gold) => gold <= 0 ? "-" : Loc.F("unit.gold", gold.ToString("N0"));
 
         /// <summary>"have / need" with thousands separators.</summary>
         public static string Count(long have, long need) => have.ToString("N0") + " / " + need.ToString("N0");

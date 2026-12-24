@@ -19,7 +19,7 @@ namespace LLLA.UI
     internal sealed class TodayView
     {
         /// <summary>Width of a card button (WP, Wiki, Done, Skip), in pixels.</summary>
-        internal const int BtnW = 62;
+        internal static int BtnW => new[] { "today.track", "today.untrack", "today.undo", "status.done" }.Max(k => Ui.FitW(Loc.T(k), 62));
         private const int BtnGap = 6, ColGap = 14, ScrollW = 24, Inner = 8, StatusW = 86, GridRowH = 22;
 
         private readonly FlowPanel _root;
@@ -235,7 +235,7 @@ namespace LLLA.UI
                 MoreInfo.Lines(_conv, text, Theme.Text, v.Tip);
                 if (v.Button == null) continue;
                 var keys = v.Keys;
-                new StandardButton { Parent = MoreInfo.Row(_conv), Text = v.Button, Width = 180, BasicTooltipText = Ui.Tip(v.ButtonTip) }
+                new StandardButton { Parent = MoreInfo.Row(_conv), Text = v.Button, Width = Ui.FitW(v.Button, 180), BasicTooltipText = Ui.Tip(v.ButtonTip) }
                     .Click += (s, e) => _onTrade(keys);
             }
         }
@@ -352,8 +352,8 @@ namespace LLLA.UI
             var tick = _model.Ticks != null && _model.Ticks.TryGetValue(t.Id, out var v) ? v : null;
             var right = new List<Action<Container>>();
             if (!string.IsNullOrEmpty(t.Link)) right.Add(p => Button(p, Loc.T("links.wiki"), t.Link, () => OpenLink(t.Link)));
-            right.Add(p => Button(p, tick == "Done" ? Loc.T("today.undo") : Loc.T("status.done"), Loc.T("today.markDone"), () => _onTick(t.Id, tick == "Done" ? null : "Done"), tick == "Done" ? null : Theme.CheckIcon));
-            right.Add(p => Button(p, tick == "Skip" ? Loc.T("today.track") : Loc.T("today.untrack"), tick == "Skip" ? Loc.T("today.track.tip") : Loc.T("today.untrack.tip"), () => _onTick(t.Id, tick == "Skip" ? null : "Skip")));
+            right.Add(p => Button(p, tick == TrackerState.TickDone ? Loc.T("today.undo") : Loc.T("status.done"), Loc.T("today.markDone"), () => _onTick(t.Id, tick == TrackerState.TickDone ? null : TrackerState.TickDone), tick == TrackerState.TickDone ? null : Theme.CheckIcon));
+            right.Add(p => Button(p, tick == TrackerState.TickSkip ? Loc.T("today.track") : Loc.T("today.untrack"), tick == TrackerState.TickSkip ? Loc.T("today.track.tip") : Loc.T("today.untrack.tip"), () => _onTick(t.Id, tick == TrackerState.TickSkip ? null : TrackerState.TickSkip)));
             if (paired)
             {
                 // Two stacked columns side by side, with the time grid's line pitch (GridRowH + the 3 px Column gap).
@@ -455,14 +455,14 @@ namespace LLLA.UI
         /// <summary>What to take from the reward: the Hero's Choice pick when there is one, else the short reward line.</summary>
         private static string RewardText(TodayTask t)
         {
-            if (!string.IsNullOrEmpty(t.Auto?.Pick)) return Loc.F("today.pick", t.Auto.Pick);
+            if (!string.IsNullOrEmpty(t.Auto?.Pick)) return Loc.F("today.pick", Names.Of(t.Auto.Pick));
             return t.Reward ?? t.Get ?? "";
         }
 
         /// <summary>The status detail cut to a few words; the full text stays in the tooltip.</summary>
         private static string ShortDetail(TodayRow r)
         {
-            if (r.Detail.StartsWith("chest claimed - but no", StringComparison.Ordinal)) return Loc.T("today.notPicked");
+            if (r.Detail == Today.NotPicked(r.Task.Auto)) return Loc.T("today.notPicked");
             return r.Detail.Length <= 40 ? r.Detail : r.Detail.Substring(0, 37) + "...";
         }
 

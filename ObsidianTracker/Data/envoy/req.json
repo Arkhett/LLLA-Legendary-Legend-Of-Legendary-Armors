@@ -1116,9 +1116,9 @@
   {
    "what": {
     "$weight": {
-     "light": "Tailor 500 (crafts the light Refined pieces and the Cube)",
-     "medium": "Leatherworker 500 (crafts the medium Refined pieces and the Cube)",
-     "heavy": "Armorsmith 500 (crafts the heavy Refined pieces and the Cube)"
+     "light": "Tailor 500 (crafts the light Refined pieces of a second or third weight, and the Cube; Lyhr also sells the Cube)",
+     "medium": "Leatherworker 500 (crafts the medium Refined pieces of a second or third weight, and the Cube; Lyhr also sells the Cube)",
+     "heavy": "Armorsmith 500 (crafts the heavy Refined pieces of a second or third weight, and the Cube; Lyhr also sells the Cube)"
     }
    },
    "check": "craft"

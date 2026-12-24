@@ -9,18 +9,13 @@ namespace LLLA.UI
     /// <summary>The "Buy: order / instant" button (<see cref="Prices"/>): the Buy filter and the price switch in one.</summary>
     public static class PriceSwitch
     {
-        /// <summary>The material group name of things bought on the trading post (the Buy filter).</summary>
-        public const string BuyGroup = "Buy";
         private static string PriceTip => Loc.T("price.tip");
 
         private static string Way => Prices.Instant ? Loc.T("price.way.instant") : Loc.T("price.way.order");
 
         /// <summary>The Buy filter's label: "Buy: order", with <paramref name="extra"/> after "Buy" and brackets while it is the filter on.</summary>
         public static string BuyText(bool on, string extra = "") =>
-            on ? "[ Buy" + extra + ": " + Way + " ]" : "Buy" + extra + ": " + Way;
-
-        /// <summary>Whether <paramref name="b"/> is a Buy filter button from <see cref="AddBuy"/>.</summary>
-        public static bool IsBuy(StandardButton b) => b.Text.StartsWith("Buy") || b.Text.StartsWith("[ Buy");
+            on ? "[ " + BuyText(false, extra) + " ]" : MatGroup.Label(MatGroup.Buy) + extra + ": " + Way;
 
         /// <summary>
         /// The Buy filter with the price switch in it. The first click calls <paramref name="select"/> (show only what you buy);
@@ -54,7 +49,7 @@ namespace LLLA.UI
                 Parent = parent, Width = width,
                 BasicTooltipText = Loc.F("price.tip.all", PriceTip),
             };
-            void Relabel() => b.Text = "Buy: " + Way;
+            void Relabel() => b.Text = BuyText(false);
             b.Click += (s, e) => Prices.Toggle?.Invoke();
             Relabel();
             Prices.Changed += Relabel;

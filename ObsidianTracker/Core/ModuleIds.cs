@@ -9,6 +9,9 @@ namespace LLLA.Core
         /// <summary>The manifest's "namespace"; window ids start with it so Blish HUD keeps their positions apart from other modules'.</summary>
         public const string Namespace = "arkhett.obsidiantracker";
 
+        /// <summary>The module's GitHub page (the manifest's "url").</summary>
+        public const string RepoUrl = "https://github.com/Arkhett/LLLA-Legendary-Legend-of-Legendary-Armors";
+
         /// <summary>The save folder under Blish HUD's settings (the manifest's "directories").</summary>
         public const string SaveFolder = "llla";
 

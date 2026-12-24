@@ -21,14 +21,14 @@ namespace LLLA.Core
         {
             var lines = new List<string>();
             if (M == null || pieces == null) return lines;
-            if (progress) lines.Add(M.Req.Set.Name + " " + Pct(History.SetProgress(pieces)));
+            if (progress) lines.Add(M.Req.Set.Label + " " + Pct(History.SetProgress(pieces)));
             var p = string.IsNullOrEmpty(slot) ? null : pieces.FirstOrDefault(r => r.Piece.Slot == slot);
             if (p != null)
-                lines.Add(p.Piece.Slot + " " + (p.Crafted ? Loc.T("striptrack.crafted") : p.Omitted ? Loc.T("striptrack.omitted") : Loc.F("striptrack.parts", Pct(Math.Min(1, p.Pct)), p.PartsDone, p.Parts.Count)));
+                lines.Add(Words.Slot(p.Piece.Slot) + " " + (p.Crafted ? Loc.T("striptrack.crafted") : p.Omitted ? Loc.T("striptrack.omitted") : Loc.F("striptrack.parts", Pct(Math.Min(1, p.Pct)), p.PartsDone, p.Parts.Count)));
             foreach (var k in keys ?? Enumerable.Empty<string>())
                 if (M.ByKey.TryGetValue(k, out var m))
-                    lines.Add(m.Name + " " + m.Have.ToString("N0", CultureInfo.InvariantCulture)
-                        + (m.Need > 0 ? " / " + m.Need.ToString("N0", CultureInfo.InvariantCulture) + (m.Have >= m.Need ? Loc.T("striptrack.done") : "") : ""));
+                    lines.Add(m.Name + " " + m.Got.ToString("N0", CultureInfo.InvariantCulture)
+                        + (m.Full > 0 ? " / " + m.Full.ToString("N0", CultureInfo.InvariantCulture) + (m.Got >= m.Full ? Loc.T("striptrack.done") : "") : ""));
             return lines;
         }
 

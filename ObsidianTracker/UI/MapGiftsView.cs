@@ -30,7 +30,7 @@ namespace LLLA.UI
             var rows = Views.MapGifts(M);
             _summary.ClearChildren();
             foreach (var r in rows)
-                new Badge(r.Def.Map + "  " + Ui.Count(r.Mat.Have, r.Mat.Need), r.Mat.Left <= 0 ? Theme.Good : Theme.Warn) { Parent = _summary };
+                new Badge(r.Def.Map + "  " + Ui.Count(r.Mat.Got, r.Mat.Full), r.Mat.Left <= 0 ? Theme.Good : Theme.Warn) { Parent = _summary };
             _list.ClearChildren();
 
             const int labelW = 130, indent = 24;
@@ -50,7 +50,7 @@ namespace LLLA.UI
                 var title = Ui.Cell(head, titleW, r.Def.Map, Theme.TitleC, ItemUi.Tip(M, r.Mat), big: true);
                 title.Font = Theme.SectionFont;
                 title.ShowShadow = true;
-                Ui.Bar(head, 180, r.Mat.Pct, done ? Theme.Good : Theme.Warn, r.Mat.Name + "  " + Ui.Count(r.Mat.Have, r.Mat.Need));
+                Ui.Bar(head, 180, r.Mat.Pct, done ? Theme.Good : Theme.Warn, r.Mat.Name + "  " + Ui.Count(r.Mat.Got, r.Mat.Full));
                 TodayView.AddWp(head, r.Def.Wp, r.Def.WpName);
                 TodayView.AddWp(head, r.Def.Wp2, r.Def.Wp2Name);
                 ItemUi.Buttons(head, r.Mat);
@@ -64,13 +64,13 @@ namespace LLLA.UI
 
                 Line(card, labelW, valueW, Loc.T("gifts.spare"), r.Spare, Theme.Text);
                 Line(card, labelW, valueW, Loc.T("gifts.lanterns"), r.Lanterns, Theme.Text);
-                Line(card, labelW, valueW, Loc.T("gifts.vendor"), r.Vendor, r.Vendor == "Yes" ? Theme.Good : Theme.Muted);
+                Line(card, labelW, valueW, Loc.T("gifts.vendor"), r.Vendor, r.VendorOpen ? Theme.Good : Theme.Muted);
 
                 Ui.SmallHead(card, inner, Loc.T("gifts.ways"));
                 var mw = (inner - indent - 20 - 4 * Ui.ColGap - 64) / 2;
                 foreach (var x in r.Methods)
                 {
-                    var ok = x.Status.StartsWith("DONE") || x.Status == "Unlocked";
+                    var ok = x.Ok;
                     var row = Ui.Row(card, inner);
                     Ui.Spacer(row, indent);
                     var tip = string.Join("\n", new[] { x.Def.How, Pre(Loc.T("gifts.cost"), x.Def.Cost), Pre(Loc.T("gifts.repeat"), x.Def.Repeat), Pre("", x.Def.Rec) }.Where(s => !string.IsNullOrEmpty(s)));

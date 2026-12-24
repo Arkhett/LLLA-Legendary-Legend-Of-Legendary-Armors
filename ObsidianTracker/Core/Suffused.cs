@@ -47,22 +47,27 @@ namespace LLLA.Core
             public string RunestoneShort = "", TinctureShort = "";
         }
 
-        /// <summary>The tier 2 picture for one weight of <paramref name="set"/>; an empty one when the set has no "suffused" data.</summary>
-        public static State From(AccountData acc, Catalog cat, string weight, SetDef set)
+        /// <summary>
+        /// The tier 2 picture for one weight of <paramref name="set"/>; an empty one when the set has no "suffused" data.
+        /// The Runestone and Tincture prices are paid from <paramref name="spare"/> (<see cref="Tracker.Spare"/>, default <paramref name="acc"/>).
+        /// <paramref name="crafted"/>: a piece of the weight is known to be crafted, also before the armory lists it.
+        /// </summary>
+        public static State From(AccountData acc, Catalog cat, string weight, SetDef set, AccountData spare = null, bool crafted = false)
         {
             var d = set?.Suffused;
             if (d == null) return new State();
+            var pay = spare ?? acc;
             var p = cat.AchProgress.Get(d.Achievement);
             var word = Text.Lower(set.PieceWord);
             var s = new State
             {
-                Unlocked = acc.ArmoryIds.Any(id => Text.Lower(cat.Items.Get(id)?.Name).Contains(word)),
+                Unlocked = crafted || acc.ArmoryIds.Any(id => Text.Lower(cat.Items.Get(id)?.Name).Contains(word)),
                 RunestoneHeld = acc.Items.Get(d.Runestone) > 0,
                 Runes = acc.Items.Get(d.ImbuedRune),
                 SkinItemsHeld = (d.SkinItems.TryGetValue(weight ?? "", out var ids) ? ids : new int[0]).Sum(id => acc.Items.Get(id)),
                 Current = p?.Current ?? 0, Max = p?.Max ?? 0, Repeated = p?.Repeated ?? 0,
-                RunestonesAffordable = d.RunestoneCost.Count == 0 ? 0 : d.RunestoneCost.Min(c => acc.Items.Get(c.Id) / c.Qty),
-                TinctureAffordable = d.TinctureCost.All(c => acc.Items.Get(c.Id) >= c.Qty),
+                RunestonesAffordable = d.RunestoneCost.Count == 0 ? 0 : d.RunestoneCost.Min(c => pay.Items.Get(c.Id) / c.Qty),
+                TinctureAffordable = d.TinctureCost.All(c => pay.Items.Get(c.Id) >= c.Qty),
             };
             if (s.Max == 0) s.Max = cat.AchDefs.Get(d.Achievement)?.LastTierCount ?? 0;
             if (d.SuffusedSkins.TryGetValue(weight ?? "", out var suf) && d.SlumberingSkins.TryGetValue(weight ?? "", out var slu))
@@ -71,14 +76,14 @@ namespace LLLA.Core
                     s.SuffusedHave[i] = acc.Skins.Contains(suf[i]);
                     s.SlumberingHave[i] = acc.Skins.Contains(slu[i]);
                 }
-            s.RunestoneShort = Short(acc, d.RunestoneCost);
-            s.TinctureShort = Short(acc, d.TinctureCost);
+            s.RunestoneShort = Short(pay, d.RunestoneCost);
+            s.TinctureShort = Short(pay, d.TinctureCost);
             return s;
         }
 
         /// <summary>What is missing of <paramref name="cost"/> as "amount name" items; empty when nothing is.</summary>
         private static string Short(AccountData acc, List<SuffusedDef.Cost> cost) =>
-            string.Join(", ", cost.Where(c => acc.Items.Get(c.Id) < c.Qty).Select(c => (c.Qty - acc.Items.Get(c.Id)) + " " + c.Name));
+            string.Join(", ", cost.Where(c => acc.Items.Get(c.Id) < c.Qty).Select(c => (c.Qty - acc.Items.Get(c.Id)) + " " + Names.Item(c.Id, c.Name)));
 
         /// <summary>Achievement rounds still to run for one weight, after the skins unlocked and the runes and skin items held.</summary>
         public static long RoundsLeft(State s, int crafted)
@@ -103,7 +108,7 @@ namespace LLLA.Core
         {
             var n = s.SlumberingCount;
             if (n == PiecesPerWeight) return Loc.T("suffused.slumber.all");
-            var missing = string.Join(", ", SlotNames.Where((_, i) => !s.SlumberingHave[i]));
+            var missing = string.Join(", ", SlotNames.Where((_, i) => !s.SlumberingHave[i]).Select(Words.Slot));
             return Loc.F("suffused.slumber", n, missing);
         }
 

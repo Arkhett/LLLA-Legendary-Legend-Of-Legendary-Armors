@@ -74,7 +74,7 @@ namespace LLLA.Sets
 
         /// <summary>The text shown when the picked weight of the current set has no data in the module.</summary>
         public string MissingText(ArmorWeight w) =>
-            w + " " + SetData.LoadSet(Id).Name + " is not in the module yet. Pick another weight or armor in the Settings tab.";
+            Loc.F("settings.missing", Words.Weight(w.ToString()), SetData.LoadSet(Id).Label);
 
         /// <summary>State file of one set: llla/&lt;set&gt;/state.json.</summary>
         public string StateFileOf(string set)
@@ -129,7 +129,7 @@ namespace LLLA.Sets
             catch (UnauthorizedAccessException ex)
             {
                 Logger.Warn(ex, "Could not save state.json.");
-                Blish_HUD.Debug.Contingency.NotifyFileSaveAccessDenied(file, "saving the tracker's progress");
+                Blish_HUD.Debug.Contingency.NotifyFileSaveAccessDenied(file, Loc.T("refresh.blish.saving"));
             }
             catch (Exception ex) { Logger.Warn(ex, "Could not save state.json."); }
         }

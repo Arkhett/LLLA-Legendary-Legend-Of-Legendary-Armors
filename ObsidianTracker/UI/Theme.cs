@@ -230,10 +230,10 @@ namespace LLLA.UI
         {
             switch (group)
             {
-                case "Buy": return GoldC;
-                case "Farm": return new Color(120, 200, 110);
-                case "Farm (time-gated)": return new Color(80, 205, 210);   // teal: distinct from the default violet accent
-                case "Craft": return new Color(240, 150, 70);
+                case MatGroup.Buy: return GoldC;
+                case MatGroup.Farm: return new Color(120, 200, 110);
+                case MatGroup.Gated: return new Color(80, 205, 210);   // teal: distinct from the default violet accent
+                case MatGroup.Craft: return new Color(240, 150, 70);
                 default: return Info;
             }
         }

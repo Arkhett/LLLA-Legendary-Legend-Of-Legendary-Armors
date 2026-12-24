@@ -976,8 +976,9 @@
    "check": "none"
   },
   {
-   "what": "One of six crafting disciplines at 500 (crafts the Cube)",
+   "what": "A crafting discipline at 500 - crafts the Cube (Lyhr and Ward Crafter Lucirae also sell it, for extra Ectoplasm); the weight's own discipline also crafts the Grandmaster Marks (Boxes of Grandmaster Marks give them too)",
    "check": "craft_any",
+   "tier": "recommended",
    "wiki": "Crafting"
   },
   {

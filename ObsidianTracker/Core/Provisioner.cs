@@ -34,6 +34,10 @@ namespace LLLA.Core
             public string Id, Vendor, Map, Wp, ItemName;
             /// <summary>Item id of the material and how many of it one trade takes.</summary>
             public int ItemId, Need;
+            /// <summary>Vendor name in the language in use.</summary>
+            public string VendorLabel => Loc.Or("provisioner." + Id + ".vendor", Vendor);
+            /// <summary>Map name in the language in use.</summary>
+            public string MapLabel => Loc.Or("provisioner." + Id + ".map", Map);
         }
 
         /// <summary>Builds a <see cref="Tab"/>.</summary>
@@ -105,14 +109,13 @@ namespace LLLA.Core
             var plan = Plan(items, traded);
             var free = plan.Where(p => p.Free > 0).ToList();
             var left = plan.Sum(p => p.Left);
-            var head = "Provisioner Tokens: " + tokens + " held";
             var week = free.Count == 0
-                ? (left == 0 ? "weekly tabs all used" : "no held stock pays for the " + left + " weekly trades left")
-                : free.Sum(p => p.Free) + " this week from held stock (" + string.Join(", ", free.Select(p => p.Tab.Map + " " + p.Free)) + ")";
+                ? (left == 0 ? Loc.T("provisioner.week.used") : Loc.F("provisioner.week.none", left))
+                : Loc.F("provisioner.week.free", free.Sum(p => p.Free), string.Join(", ", free.Select(p => p.Tab.MapLabel + " " + p.Free)));
             var quartz = QuartzForRend(plan, items);
             var crystals = items != null && items.TryGetValue(QuartzCrystal, out var c) ? c : 0;
-            var rend = "then Rend " + RendWp + ": " + quartz + " Charged Quartz" + (crystals >= 25 ? " (+" + crystals / 25 + " to charge)" : "");
-            return head + "  |  " + week + "  |  " + rend;
+            var rend = crystals >= 25 ? Loc.F("provisioner.rend.charge", RendWp, quartz, crystals / 25) : Loc.F("provisioner.rend", RendWp, quartz);
+            return Loc.F("provisioner.line", tokens, week, rend);
         }
 
         /// <summary>The Today line, with a "Traded" button for the next tab when held stock pays for one.</summary>
@@ -123,11 +126,9 @@ namespace LLLA.Core
             return new VendorLine
             {
                 Text = Line(tokens, items, traded),
-                Tip = "Provisioner Tokens from the weekly vendor tabs (7 trades per tab, counted by hand: the API shows no vendor limits), "
-                    + "paid with stock you already hold. After those, Rend Scorchmaul in the Wizard's Tower takes Charged Quartz with no limit.",
-                Button = t == null ? null : "Traded: " + t.Map,
-                ButtonTip = t == null ? null : "Count one trade at " + t.Vendor + ", " + t.Map + " " + t.Wp + " (" + t.Need + " " + t.ItemName + "; "
-                    + next.Left + " of " + PerTab + " left this week).",
+                Tip = Loc.T("provisioner.tip"),
+                Button = t == null ? null : Loc.F("provisioner.traded", t.MapLabel),
+                ButtonTip = t == null ? null : Loc.F("provisioner.traded.tip", t.VendorLabel, t.MapLabel, t.Wp, t.Need, Names.Item(t.ItemId, t.ItemName), next.Left, PerTab),
                 Keys = t == null ? new string[0] : new[] { Key(t) },
             };
         }

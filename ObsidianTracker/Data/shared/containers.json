@@ -47,5 +47,6 @@
   {"id": 70873, "name": "Large Bag of Obsidian", "key": "obsidian", "each": 10},
   {"id": 68352, "name": "Chest of Legendary Crafting Materials", "key": "obsidian", "each": 8},
   {"id": 68352, "name": "Chest of Legendary Crafting Materials", "key": "clover", "each": 7},
-  {"id": 103799, "name": "Box of Purified Rift Essence Components", "key": "clover", "each": 1}
+  {"id": 103799, "name": "Box of Purified Rift Essence Components", "key": "clover", "each": 1},
+  {"id": 103799, "name": "Box of Purified Rift Essence Components", "key": "amalg", "each": 1, "item": 100930}
 ]

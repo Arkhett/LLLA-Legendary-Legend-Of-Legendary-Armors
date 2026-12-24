@@ -60,7 +60,7 @@ namespace LLLA.UI
                 var tip = string.Join("\n", new[] { r.Gate.Gate, r.Gate.Extra, r.Gate.Competes, r.Mat.Def.How }.Where(s => !string.IsNullOrEmpty(s)));
                 ItemUi.Icon(row, M, r.Mat);
                 ItemUi.Name(row, cols[0], M, r.Mat).BasicTooltipText = ItemUi.Tip(M, r.Mat) + "\n\n" + tip;
-                Ui.Bar(row, cols[1] - 10, r.Mat.Pct, color, Ui.Count(r.Mat.Have, r.Mat.Need));
+                Ui.Bar(row, cols[1] - 10, r.Mat.Pct, color, Ui.Count(r.Mat.Got, r.Mat.Full));
                 Ui.Cell(row, cols[2], r.PaceText);
                 Ui.Cell(row, cols[3], r.Gate.PerDay.HasValue ? r.Gate.PerDay.Value.ToString("0.#") : "-", Theme.Muted);
                 var days = new FlowPanel { Parent = row, Width = cols[4], HeightSizingMode = SizingMode.AutoSize };
@@ -69,15 +69,25 @@ namespace LLLA.UI
                 Ui.Cell(row, cols[6], r.Gate.Gate, Theme.Muted, tip);
             }
 
-            Ui.Title(_root, Loc.T("timegate.unlocks"), _w);
+            // Required unlocks first, then the recommended ones under their own title (left out when the set has none).
+            // A missing recommended unlock is marked in warning colour, not as an error.
             var uc = Ui.Columns(_w - 16 - 20 - Ui.ColGap - LinksW - Ui.ColGap, 45);
-            foreach (var u in Views.Unlocks(M))
+            var unlocks = Views.Unlocks(M);
+            var required = unlocks.Where(u => !u.Def.Recommended).ToList();
+            var recommended = unlocks.Where(u => u.Def.Recommended).ToList();
+            Ui.Title(_root, Loc.T("timegate.unlocks"), _w);
+            foreach (var u in required.Concat(recommended))
             {
-                var c = u.Def.Info ? Theme.Muted : (u.Done == true ? Theme.Good : (u.Done == false ? Theme.Bad : Theme.Warn));
+                if (recommended.Count > 0 && u == recommended[0])
+                {
+                    Ui.Title(_root, Loc.T("timegate.recommended"), _w);
+                    Ui.Cell(_root, _w, Loc.T("timegate.recommended.tip"), Theme.Muted);
+                }
+                var c = u.Def.Info ? Theme.Muted : (u.Done == true ? Theme.Good : (u.Done == false && !u.Def.Recommended ? Theme.Bad : Theme.Warn));
                 var row = Ui.RowCard(_root, _w, c);
                 if (u.Def.Info) new Badge("i", Theme.Muted) { Parent = row, Width = 20, BasicTooltipText = Loc.T("timegate.note") };
                 else StatusIcon(row, u.Done, u.StatusLabel);
-                Ui.Cell(row, uc[0], u.Def.What, u.Done == true || u.Def.Info ? Theme.Muted : Theme.TitleC);
+                Ui.Cell(row, uc[0], Loc.Data(u.Def.What), u.Done == true || u.Def.Info ? Theme.Muted : Theme.TitleC);
                 Ui.Cell(row, uc[1], u.Def.Info ? "" : u.Details, Theme.Muted);
                 Links(row, u.Def.Wiki ?? WikiName(u.Def.What), "unlock:" + u.Def.Check, Loc.T("timegate.what.unlock"));
             }
@@ -88,7 +98,7 @@ namespace LLLA.UI
             {
                 var row = Ui.RowCard(_root, _w, a.Done ? Theme.Good : Theme.Bad);
                 StatusIcon(row, a.Done, a.Done ? Loc.T("status.done") : Loc.T("status.todo"));
-                Ui.Cell(row, uc[0], a.Piece.Slot + ": " + a.Slot.Collection, a.Done ? Theme.Muted : Theme.TitleC,
+                Ui.Cell(row, uc[0], Words.Slot(a.Piece.Slot) + ": " + Names.Of(a.Slot.Collection), a.Done ? Theme.Muted : Theme.TitleC,
                     string.Join("\n", new[] { a.Slot.Boss, a.Slot.Where }.Where(s => !string.IsNullOrEmpty(s))));
                 Ui.Cell(row, uc[1], a.Progress, Theme.Muted);
                 Links(row, a.Slot.Collection, "topic:arcanum", Loc.T("timegate.what.arcanum"));
@@ -100,7 +110,9 @@ namespace LLLA.UI
         /// <summary>Once a second: an armed reset button that was not clicked again in time goes back to its normal text.</summary>
         public void Tick()
         {
-            if (_reset != null && _reset.Text == ConfirmText && System.DateTime.UtcNow >= _armedUntil) _reset.Text = ResetText;
+            if (_reset == null || _armedUntil == default || System.DateTime.UtcNow < _armedUntil) return;
+            _armedUntil = default;
+            _reset.Text = ResetText;
         }
 
         private static string ResetText => Loc.T("timegate.reset");
@@ -120,7 +132,7 @@ namespace LLLA.UI
             b.Click += (s, e) =>
             {
                 var now = System.DateTime.UtcNow;
-                if (now < _armedUntil) { _armedUntil = default; _onReset?.Invoke(); return; }
+                if (now < _armedUntil) { _armedUntil = default; b.Text = ResetText; _onReset?.Invoke(); return; }
                 _armedUntil = now.AddSeconds(5);
                 b.Text = ConfirmText;
             };

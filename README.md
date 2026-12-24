@@ -44,7 +44,7 @@ Needs Blish HUD 1.3.0 or later and a Guild Wars 2 API key added in Blish HUD.
 - **In Blish HUD**: Settings > Modules > Module Repo, find the module, Install.
 - **By hand**: download the `.bhm` file from [Releases](https://github.com/Arkhett/LLLA-Legendary-Legend-of-Legendary-Armors/releases), put it in `Documents\Guild Wars 2\addons\blishhud\modules` and restart Blish HUD.
 
-Enable the module, allow its API permissions and open it from its corner icon. It updates every 5 minutes while open, or when you press Update.
+Enable the module, allow its API permissions and open it from its corner icon. It updates when you open the window, every 5 minutes even with it closed, or when you press Update.
 
 ## API permissions
 

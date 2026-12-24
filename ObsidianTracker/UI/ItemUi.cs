@@ -30,7 +30,7 @@ namespace LLLA.UI
         /// </summary>
         public static void TailWidths(out int groupW, out int tailW)
         {
-            groupW = MaterialsView.Groups.Max(g => (int)Math.Ceiling(Theme.TinyFont.MeasureString(g).Width) + 14);
+            groupW = MatGroup.Filters.Max(g => (int)Math.Ceiling(Theme.TinyFont.MeasureString(MatGroup.Label(g)).Width) + 14);
             tailW = groupW + TailGap + ButtonsW;
         }
 
@@ -44,7 +44,7 @@ namespace LLLA.UI
             };
             var grp = new FlowPanel { Parent = tail, Width = groupW, HeightSizingMode = SizingMode.AutoSize };
             if (m == null) return;
-            new Badge(m.Def.Group, Theme.Group(m.Def.Group)) { Parent = grp };
+            new Badge(MatGroup.Label(m.Def.Group), Theme.Group(m.Def.Group)) { Parent = grp };
             Buttons(tail, m);
         }
 
@@ -77,13 +77,13 @@ namespace LLLA.UI
         {
             var item = ItemOf(M, m);
             var lines = new List<string> { m.Name };
-            if (item?.Rarity != null) lines.Add(item.Rarity);
-            var of = need ?? m.Need;
-            var left = need.HasValue ? Math.Max(0, need.Value - m.Have) : m.Left;
-            lines.Add(Loc.F("item.have", m.Have.ToString("N0"), of.ToString("N0"), need.HasValue ? Loc.T("item.have.piece") : "", left > 0 ? Loc.F("item.have.left", left.ToString("N0")) : Loc.T("item.have.done")));
+            if (item?.Rarity != null) lines.Add(Words.Rarity(item.Rarity));
+            var of = need ?? m.Full;
+            var left = need.HasValue ? Math.Max(0, need.Value - m.Got) : m.Left;
+            lines.Add(Loc.F("item.have", m.Got.ToString("N0"), of.ToString("N0"), need.HasValue ? Loc.T("item.have.piece") : "", left > 0 ? Loc.F("item.have.left", left.ToString("N0")) : Loc.T("item.have.done")));
             if (m.Def.Kind == "wallet") lines.Add("  " + Loc.T("item.wallet"));
             else if (item != null && M.Acc.Where.TryGetValue(item.Id, out var at))
-                lines.AddRange(at.OrderByDescending(p => p.Value).Select(p => "  " + p.Key + ": " + p.Value.ToString("N0")));
+                lines.AddRange(at.OrderByDescending(p => p.Value).Select(p => "  " + Words.Place(p.Key) + ": " + p.Value.ToString("N0")));
             if (m.Tradable) lines.Add(Loc.F("item.tp", Ui.Coin(m.Buy), Ui.Coin(m.Sell)));
             if (!string.IsNullOrEmpty(m.Def.UsedFor)) lines.Add(Loc.F("item.usedFor", m.Def.UsedFor));
             if (!string.IsNullOrEmpty(m.Def.How)) lines.Add(m.Def.How);
@@ -114,7 +114,7 @@ namespace LLLA.UI
         }
 
         /// <summary>
-        /// The "$" price mark of a tradable material, <see cref="MarkW"/> wide, coloured by <see cref="PriceHistory.Level"/>;
+        /// The "$" price mark of a tradable material, <see cref="MarkW"/> wide, coloured by <see cref="PriceHistory.Level(IList{long})"/>;
         /// an empty cell of the same width for other materials, so columns stay aligned.
         /// </summary>
         public static void PriceMark(Container parent, TrackerModel M, MaterialRow m, int height = IconSize)
@@ -157,7 +157,7 @@ namespace LLLA.UI
             }
             else Ui.Spacer(box, BtnW);
             var wiki = new StandardButton { Parent = box, Text = Loc.T("links.wiki"), Width = BtnW, BasicTooltipText = Loc.T("item.btn.wiki.tip") };
-            wiki.Click += (s, e) => TodayView.OpenLink("https://wiki.guildwars2.com/index.php?search=" + Uri.EscapeDataString(m.Name));
+            wiki.Click += (s, e) => TodayView.OpenLink("https://wiki.guildwars2.com/index.php?search=" + Uri.EscapeDataString(m.Def.Name));
             if (!ShowGuide(m.Key)) return;
             var guide = new StandardButton { Parent = box, Text = Loc.T("links.guide"), Width = BtnW, BasicTooltipText = Loc.F("links.guide.tip", m.Name) };
             guide.Click += (s, e) => OpenGuide(m.Key);

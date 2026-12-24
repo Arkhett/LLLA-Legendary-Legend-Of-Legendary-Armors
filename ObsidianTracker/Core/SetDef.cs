@@ -38,6 +38,19 @@ namespace LLLA.Core
         /// <summary>Settings toggle label and description for the "variants" feature.</summary>
         public string VariantsLabel = "Variant skins", VariantsDescription = "";
 
+        /// <summary>The texts above in the language in use ("set.id.*" in the string table); the fields stay English, as code compares them.</summary>
+        [JsonIgnore] public string Label => Loc.Or("set." + Id + ".name", Name);
+        /// <summary><see cref="ShortName"/> in the language in use.</summary>
+        [JsonIgnore] public string ShortLabel => Loc.Or("set." + Id + ".short", ShortName);
+        /// <summary><see cref="PieceWord"/> in the language in use.</summary>
+        [JsonIgnore] public string WordLabel => Loc.Or("set." + Id + ".word", PieceWord);
+        /// <summary><see cref="PieceNote"/> in the language in use.</summary>
+        [JsonIgnore] public string NoteLabel => Loc.Or("set." + Id + ".note", PieceNote);
+        /// <summary><see cref="VariantsLabel"/> in the language in use.</summary>
+        [JsonIgnore] public string VariantsText => Loc.Or("set." + Id + ".variants", VariantsLabel);
+        /// <summary><see cref="VariantsDescription"/> in the language in use.</summary>
+        [JsonIgnore] public string VariantsTip => Loc.Or("set." + Id + ".variants.tip", VariantsDescription);
+
         /// <summary>True when the set has extra skins the "Suffused/variants" setting shows or hides.</summary>
         public bool HasVariantSkins => Has("suffused") || Has("variants");
 

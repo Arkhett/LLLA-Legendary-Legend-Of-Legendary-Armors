@@ -1001,8 +1001,9 @@
    "wiki": "Testimony of Castoran Heroics"
   },
   {
-   "what": "Any crafting discipline at 500 (crafts the Cube)",
+   "what": "A crafting discipline at 500 - crafts the Cube (Lyhr and Ward Crafter Lucirae also sell it, for extra Ectoplasm); the weight's own discipline also crafts the Grandmaster Marks (Boxes of Grandmaster Marks give them too)",
    "check": "craft_any",
+   "tier": "recommended",
    "wiki": "Crafting"
   },
   {
@@ -1019,6 +1020,7 @@
   {
    "what": "Optional Mistforged look: the Mistforged ascended pieces cost twice the tickets and Memories (2620 and 3000 a set) and need WvW rank 500.",
    "check": "none",
+   "tier": "recommended",
    "wiki": "Mistforged Triumphant Hero's armor"
   }
  ],

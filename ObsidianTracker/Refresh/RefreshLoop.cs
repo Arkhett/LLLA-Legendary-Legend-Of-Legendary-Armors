@@ -22,7 +22,7 @@ namespace LLLA.Refresh
     {
         private static readonly Logger Logger = Logger.GetLogger(typeof(RefreshLoop));
 
-        /// <summary>How often the account is read while the window is open.</summary>
+        /// <summary>How often the account is read, with the window open or closed (the API's cache time).</summary>
         public static readonly TimeSpan AutoRefresh = TimeSpan.FromMinutes(5);
         /// <summary>Retry pace right after the daily reset, until the API shows the new day.</summary>
         public static readonly TimeSpan DayRetry = TimeSpan.FromMinutes(1);
@@ -156,7 +156,7 @@ namespace LLLA.Refresh
             try
             {
                 if (!_hasModel())
-                    PendingMessage = Loc.F("refresh.reading", req.Weight.ToLowerInvariant());
+                    PendingMessage = Loc.F("refresh.reading", Words.WeightIn(req.Weight));
                 var cache = StaticCache.Load(CachePath, DateTime.UtcNow);
                 var pvp = (req.ReadsPvp || second?.ReadsPvp == true) && _api.HasPermissions(new[] { TokenPermission.Pvp });
                 facts.PvpAllowed = pvp;
@@ -186,7 +186,7 @@ namespace LLLA.Refresh
             {
                 // Security software can block writes to the module folder; Blish tells the user how to allow it.
                 Logger.Warn(ex, "Could not save cache.json or state.json.");
-                Blish_HUD.Debug.Contingency.NotifyFileSaveAccessDenied(_session.StateFile, "saving the tracker's progress");
+                Blish_HUD.Debug.Contingency.NotifyFileSaveAccessDenied(_session.StateFile, Loc.T("refresh.blish.saving"));
                 PendingMessage = Loc.T("refresh.saveBlocked");
             }
             catch (Exception ex)
@@ -197,7 +197,7 @@ namespace LLLA.Refresh
                 if (!_httpNoticeShown && HttpBlocked(ex))
                 {
                     _httpNoticeShown = true;
-                    Blish_HUD.Debug.Contingency.NotifyHttpAccessDenied("reading the Guild Wars 2 API");
+                    Blish_HUD.Debug.Contingency.NotifyHttpAccessDenied(Loc.T("refresh.blish.reading"));
                 }
                 var rejected = ex is Gw2Sharp.WebApi.Exceptions.InvalidAccessTokenException || ex is Gw2Sharp.WebApi.Exceptions.AuthorizationRequiredException;
                 facts.LastFail = ex is Gw2Sharp.WebApi.Exceptions.TooManyRequestsException ? ApiHealth.Fail.Busy

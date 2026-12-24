@@ -38,6 +38,10 @@ namespace LLLA.Core
             public string Where;
             /// <summary>Weekly cap; 0 = none.</summary>
             public int WeekCap;
+            /// <summary>Name and place in the language in use.</summary>
+            public string Label => Loc.Or("clovers." + Id, Name);
+            /// <summary>Place in the language in use.</summary>
+            public string WhereLabel => Loc.Or("clovers." + Id + ".where", Where);
             /// <summary>Daily cap; 0 = none.</summary>
             public int DayCap;
             /// <summary>Cost per clover.</summary>
@@ -83,24 +87,29 @@ namespace LLLA.Core
         public static Source Next(AccountData acc, IDictionary<string, int> traded, DateTime nowUtc) =>
             Sources.FirstOrDefault(s => Left(s, traded, nowUtc) > 0 && Payable(s, acc) > 0);
 
-        /// <summary>The Today line: clovers held, each vendor's count this week, and a "Bought" button for the next one.</summary>
-        public static VendorLine Vendor(AccountData acc, IDictionary<string, int> traded, DateTime nowUtc)
+        /// <summary>
+        /// The Today line: clovers held, each vendor's count this week, and a "Bought" button for the next one.
+        /// Prices are paid from <paramref name="spare"/> (<see cref="Tracker.Spare"/>, default <paramref name="acc"/>).
+        /// </summary>
+        public static VendorLine Vendor(AccountData acc, IDictionary<string, int> traded, DateTime nowUtc, AccountData spare = null)
         {
+            var pay = spare ?? acc;
             int Got(string k) => traded != null && traded.TryGetValue(k, out var n) ? n : 0;
             var parts = Sources.Select(s =>
             {
-                var t = s.Name + " " + Math.Min(Got(WeekKey(s)), s.WeekCap) + "/" + s.WeekCap;
-                return s.DayCap > 0 && Got(WeekKey(s)) < s.WeekCap ? t + " (" + Math.Min(Got(DayKey(s, nowUtc)), s.DayCap) + "/" + s.DayCap + " today)" : t;
+                var t = s.Label + " " + Math.Min(Got(WeekKey(s)), s.WeekCap) + "/" + s.WeekCap;
+                return s.DayCap > 0 && Got(WeekKey(s)) < s.WeekCap ? t + " " + Loc.F("clovers.today", Math.Min(Got(DayKey(s, nowUtc)), s.DayCap), s.DayCap) : t;
             });
-            var next = Next(acc, traded, nowUtc);
+            var next = Next(pay, traded, nowUtc);
             return new VendorLine
             {
-                Text = "Mystic Clovers: " + acc.Items.Get(Clover) + " held  |  this week: " + string.Join(", ", parts) + "  |  no cap: Lyhr, Lucirae",
-                Tip = string.Join("\n", Sources.Select(s => s.Name + ": " + s.Where + ", " + s.WeekCap + " a week" + (s.DayCap > 0 ? ", " + s.DayCap + " a day" : "")))
-                    + "\nNo cap, Miyani's price: Lyhr (Wizard's Tower [&BB8OAAA=]), Ward Crafter Lucirae (Lowland Shore [&BCcPAAA=]).\nCounted by hand: the API shows no vendor limits.",
-                Button = next == null ? null : "Bought: " + next.Name,
-                ButtonTip = next == null ? null : "Count one clover bought from " + next.Where + " (" + Left(next, traded, nowUtc) + " left now; held stock pays for "
-                    + Payable(next, acc) + ").",
+                Text = Loc.F("clovers.line", acc.Items.Get(Clover), string.Join(", ", parts)),
+                Tip = string.Join("\n", Sources.Select(s => s.DayCap > 0
+                        ? Loc.F("clovers.tip.capDay", s.Label, s.WhereLabel, s.WeekCap, s.DayCap)
+                        : Loc.F("clovers.tip.cap", s.Label, s.WhereLabel, s.WeekCap)))
+                    + "\n" + Loc.T("clovers.tip.noCap"),
+                Button = next == null ? null : Loc.F("clovers.bought", next.Label),
+                ButtonTip = next == null ? null : Loc.F("clovers.bought.tip", next.WhereLabel, Left(next, traded, nowUtc), Payable(next, pay)),
                 Keys = next == null ? new string[0]
                     : next.DayCap > 0 ? new[] { WeekKey(next), DayKey(next, nowUtc) } : new[] { WeekKey(next) },
             };

@@ -16,15 +16,12 @@ namespace LLLA.UI
     /// </summary>
     internal sealed class MaterialsView
     {
-        /// <summary>Filter buttons; History uses the same ones.</summary>
-        internal static readonly string[] Groups ={ "All", "Buy", "Farm", "Farm (time-gated)", "Craft" };
-
         private readonly FlowPanel _root;
         private readonly FlowPanel _summary;
         private readonly FlowPanel _list;
-        private readonly List<StandardButton> _filters = new List<StandardButton>();
+        private readonly List<(StandardButton Button, string Group)> _filters = new List<(StandardButton, string)>();
         private readonly int _w;
-        private string _group = "All";
+        private string _group = MatGroup.All;
         private TrackerModel _model;
         private readonly SortMode _sort = new SortMode();
         private readonly FlowPanel _sortBar;
@@ -34,7 +31,7 @@ namespace LLLA.UI
         public MaterialsView(Container parent)
         {
             _root = TabShell.Root(parent, out _w);
-            _sortBar = GroupBar.Create(_root, _w, Groups, () => _group, g => { _group = g; Redraw(); }, false, (b, g) => _filters.Add(b));
+            _sortBar = GroupBar.Create(_root, _w, MatGroup.Filters, () => _group, g => { _group = g; Redraw(); }, false, (b, g) => _filters.Add((b, g)));
             TabShell.Body(_root, _w, 84, Theme.RowGap, out _summary, out _list);
         }
 
@@ -52,15 +49,15 @@ namespace LLLA.UI
         private void DrawInLook()
         {
             // The Buy button stays clickable (its second click switches the price) and shows brackets while it filters.
-            foreach (var b in _filters)
-                if (PriceSwitch.IsBuy(b)) b.Text = PriceSwitch.BuyText(_group == PriceSwitch.BuyGroup);
-                else b.Enabled = b.Text != _group;
+            foreach (var (b, g) in _filters)
+                if (g == MatGroup.Buy) b.Text = PriceSwitch.BuyText(_group == g);
+                else b.Enabled = g != _group;
             _sortButton?.Dispose();
             _sortButton = SortButton.Add(_sortBar, _sort, Redraw);
             if (_model == null) return;
             var M = _model;
 
-            var mats = _sort.Apply(M.Mats.Where(m => !m.Def.InfoOnly && (_group == "All" || m.Def.Group == _group)).OrderBy(m => m.Left <= 0 ? 1 : 0),
+            var mats = _sort.Apply(M.Mats.Where(m => !m.Def.InfoOnly && MatGroup.Shows(_group, m.Def.Group)).OrderBy(m => m.Left <= 0 ? 1 : 0),
                                    m => m.Pct, m => m.GoldLeft, m => m.Name);
             var goldLeft = mats.Sum(m => m.GoldLeft);             // in gold, not copper
             var walletCopper = M.Acc.Wallet.Get(1);
@@ -95,10 +92,10 @@ namespace LLLA.UI
                 var row = Ui.RowCard(_list, _w, Theme.Group(m.Def.Group));
                 ItemUi.Icon(row, M, m);
                 ItemUi.Name(row, cols[0], M, m);
-                Ui.Bar(row, cols[1] - 10, m.Pct, done ? Theme.Good : Theme.Group(m.Def.Group), Ui.Count(m.Have, m.Need));
+                Ui.Bar(row, cols[1] - 10, m.Pct, done ? Theme.Good : Theme.Group(m.Def.Group), Ui.Count(m.Got, m.Full));
                 Ui.Cell(row, cols[2], done ? Loc.T("materials.done") : m.Left.ToString("N0"), done ? Theme.Good : Theme.TitleC);
                 var pend = Ui.Cell(row, cols[3], m.Pending > 0 ? "+" + m.Pending.ToString("N0") : "-", m.Pending > 0 ? Theme.Info : Theme.Muted);
-                if (m.Pending > 0) pend.BasicTooltipText = Ui.Tip(Loc.T("materials.pending.tip") + "\n" + Containers.Describe(M.Acc, m.Key));
+                if (m.Pending > 0) pend.BasicTooltipText = Ui.Tip(Loc.T("materials.pending.tip") + "\n" + Containers.Describe(M.Acc, m.Key, m.Def.Plus));
                 if (m.Tradable)
                 {
                     // The price the Buy filter picks, with the price chart pinned to the cell's right edge so it never wraps below.
@@ -147,8 +144,8 @@ namespace LLLA.UI
 
         // "Forge?" marks a promotion that gains under BuyVsCraft.SureMargin on average: a suggestion, buying is the safe way.
         private static string MakeWay(BuyVsCraft.Pick p) => p.How == "forge from T5" ? (p.Suggest ? Loc.T("materials.way.forgeMaybe") : Loc.T("materials.way.forge")) : Loc.T("materials.way.vendor");
-        private static string VsText(BuyVsCraft.Pick p) => Loc.F("materials.vs", p.MakeIt ? Loc.T("materials.way.buy").ToLowerInvariant() : MakeWay(p).ToLowerInvariant());
-        private static string GiftText(BuyVsCraft.Pick p) => Loc.F("materials.gift", p.Gift, p.GiftQty);
+        private static string VsText(BuyVsCraft.Pick p) => Loc.F("materials.vs", Loc.Lower(p.MakeIt ? Loc.T("materials.way.buy") : MakeWay(p)));
+        private static string GiftText(BuyVsCraft.Pick p) => Loc.F("materials.gift", Names.Of(p.Gift), p.GiftQty);
 
         /// <summary>One Buy or make line: name, the cheaper way and its price, the other way, and the saving per gift, all in coins.</summary>
         private static void MakeRow(Container card, BuyVsCraft.Pick p, MakeCols cols)

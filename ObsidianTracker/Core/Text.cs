@@ -1,6 +1,7 @@
 // Number, text and time helpers shared by the tabs: formatting, wrapping, resets and unix time.
 using System;
 using System.Globalization;
+using System.Linq;
 
 namespace LLLA.Core
 {
@@ -24,11 +25,20 @@ namespace LLLA.Core
         {
             var m = (long)Math.Max(0, Math.Floor(ms / 60000));
             var h = m / 60;
-            return h >= 24 ? (h / 24) + "d " + (h % 24) + "h" : h + "h " + (m % 60).ToString("00") + "m";
+            return h >= 24 ? Loc.F("unit.dh", h / 24, h % 24) : Hours(m);
         }
 
         /// <summary>"45 min" under an hour, else "1h 05m".</summary>
-        public static string InMinutes(long mins) => mins < 60 ? mins + " min" : (mins / 60) + "h " + (mins % 60).ToString("00") + "m";
+        public static string InMinutes(long mins) => mins < 60 ? Loc.F("unit.min", mins) : Hours(mins);
+
+        /// <summary>Minutes as "1h 05m".</summary>
+        public static string Hours(long mins) => Loc.F("unit.hm", mins / 60, (mins % 60).ToString("00"));
+
+        /// <summary>Gold, silver and copper as "1g 23s 45c"; a null part is left out.</summary>
+        public static string Coins(string g, long? s, long? c) => string.Join(" ", new[]
+        {
+            g == null ? null : Loc.F("unit.g", g), s == null ? null : Loc.F("unit.s", s), c == null ? null : Loc.F("unit.c", c),
+        }.Where(x => x != null));
 
         /// <summary>Breaks text at spaces into lines of at most <paramref name="width"/> chars (a longer word keeps its own line).
         /// Past <paramref name="maxLines"/> the last line ends in "...".</summary>
@@ -66,7 +76,7 @@ namespace LLLA.Core
 
         /// <summary>A UTC instant shown in <paramref name="tz"/> with <paramref name="format"/> (invariant culture).</summary>
         public static string Local(DateTime utc, TimeZoneInfo tz, string format) =>
-            TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), tz).ToString(format, CultureInfo.InvariantCulture);
+            Loc.Date(TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), tz), format);
 
         /// <summary>00:00 UTC of the day of an instant.</summary>
         public static DateTime DayStart(DateTime utc) => new DateTime(utc.Year, utc.Month, utc.Day, 0, 0, 0, DateTimeKind.Utc);

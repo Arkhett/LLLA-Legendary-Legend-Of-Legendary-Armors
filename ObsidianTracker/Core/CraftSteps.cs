@@ -58,7 +58,9 @@ namespace LLLA.Core
         /// <param name="mats">The material rows to plan from.</param>
         /// <param name="useOwn">True uses held materials first; false plans from scratch.</param>
         /// <param name="allowPromote">False buys every material outright: no Mystic Forge promotion steps.</param>
-        public static CraftPlan For(RecipeNode node, IList<MaterialRow> mats, bool useOwn = true, bool allowPromote = true)
+        /// <param name="heldItems">Item id -> count held (see <see cref="Tracker.Held"/>): with <paramref name="useOwn"/> a made part already held is
+        /// not made again, and its parts are not bought.</param>
+        public static CraftPlan For(RecipeNode node, IList<MaterialRow> mats, bool useOwn = true, bool allowPromote = true, IDictionary<int, long> heldItems = null)
         {
             var plan = new CraftPlan();
             var rows = new Dictionary<string, MaterialRow>();
@@ -69,23 +71,17 @@ namespace LLLA.Core
             var need = new Dictionary<string, double>();
             var other = new Dictionary<string, (long Qty, string Where)>();
             var made = new List<CraftStep>();
-            void Walk(RecipeNode n, long mult)
+            void Leaf(RecipeNode n, RecipeNode _, long mult)
             {
-                var parts = n.Made.ToList();
-                if (parts.Count > 0 && (n.Key == null || n.Key == "amalg"))
-                {
-                    foreach (var p in parts) Walk(p, mult * p.Qty);
-                    AddMade(made, n.Name, n.Where, mult);
-                    return;
-                }
                 if (n.Key != null) need[n.Key] = need.Get(n.Key) + mult;
                 else if (n.Name != null) other[n.Name] = ((other.TryGetValue(n.Name, out var o) ? o.Qty : 0) + mult, n.Where);
             }
+            var heldParts = useOwn && heldItems != null ? new Dictionary<int, long>(heldItems) : null;
             if (node.Made.Any())
             {
-                foreach (var p in node.Made) Walk(p, p.Qty);
+                foreach (var p in node.Made) RecipeTree.Walk(p, node, p.Qty, heldParts, Leaf, (n, mult) => AddMade(made, n.Name, n.Where, n.Forge, mult));
                 var top = node.Alt && node.For != null ? node.For : node;
-                AddMade(made, top.Name, node.Where ?? top.Where, 1);
+                AddMade(made, top.Name, node.Where ?? top.Where, node.Where != null ? node.Forge : top.Forge, 1);
             }
             else if (node.Key != null) need[node.Key] = 1;
 
@@ -177,23 +173,23 @@ namespace LLLA.Core
                 if (kv.Key == "thermo" && r?.Buy != null && BuyVsCraft.ReagentVendor < r.Buy.Value)
                 {
                     var c = qty * BuyVsCraft.ReagentVendor;
-                    buys.Add(new CraftStep { Kind = CraftStep.Vendor, Key = kv.Key, Name = r.Name, Qty = qty, Copper = c, Where = "Master craftsman", Note = "10 for 14s 96c" });
+                    buys.Add(new CraftStep { Kind = CraftStep.Vendor, Key = kv.Key, Name = r.Name, Qty = qty, Copper = c, Where = Loc.T("craftsteps.at.craftsman"), Note = Loc.T("craftsteps.note.craftsman") });
                     plan.Cheapest += c;
                 }
                 else if (r != null && r.Tradable && r.Buy.HasValue)
                 {
                     var c = qty * r.Buy.Value;
-                    buys.Add(new CraftStep { Kind = CraftStep.Buy, Key = kv.Key, Name = r.Name, Qty = qty, Copper = c, Where = "Trading post (buy order)", Note = used.Get(kv.Key) > 0 ? "after the " + Text.N(used.Get(kv.Key)) + " you hold" : null });
+                    buys.Add(new CraftStep { Kind = CraftStep.Buy, Key = kv.Key, Name = r.Name, Qty = qty, Copper = c, Where = Loc.T("craftsteps.at.tp"), Note = used.Get(kv.Key) > 0 ? Loc.F("craftsteps.after", Text.N(used.Get(kv.Key))) : null });
                     plan.Cheapest += c;
                 }
-                else gets.Add(new CraftStep { Kind = CraftStep.Get, Key = kv.Key, Name = r?.Name ?? kv.Key, Qty = qty, Note = r?.Def?.How, Where = used.Get(kv.Key) > 0 ? "after the " + Text.N(used.Get(kv.Key)) + " you hold" : null });
+                else gets.Add(new CraftStep { Kind = CraftStep.Get, Key = kv.Key, Name = r?.Name ?? kv.Key, Qty = qty, Note = r?.Def?.How, Where = used.Get(kv.Key) > 0 ? Loc.F("craftsteps.after", Text.N(used.Get(kv.Key))) : null });
             }
             foreach (var kv in other.OrderBy(k => k.Key))
                 gets.Add(new CraftStep { Kind = CraftStep.Get, Name = kv.Key, Qty = kv.Value.Qty, Where = kv.Value.Where });
             if (stones > 0)
             {
                 plan.Shards = (stones + 9) / 10;
-                buys.Add(new CraftStep { Kind = CraftStep.Vendor, Name = "Philosopher's Stone", Qty = stones, Where = "Miyani (Mystic Forge vendor)", Note = "10 for 1 Spirit Shard: " + Text.N(plan.Shards) + " Spirit Shards" });
+                buys.Add(new CraftStep { Kind = CraftStep.Vendor, Name = Names.Of("Philosopher's Stone"), Qty = stones, Where = Loc.T("craftsteps.at.miyani"), Note = Loc.F("craftsteps.note.shards", Text.N(plan.Shards)) });
             }
 
             // Held materials the plan uses beyond what buying everything uses went into promotions: count them at their gold price.
@@ -241,9 +237,9 @@ namespace LLLA.Core
         private static string NameOf(string key, Dictionary<string, MaterialRow> rows) => rows.TryGetValue(key, out var r) && r.Name != null ? r.Name : key;
 
         /// <summary>A made part: the same part made in several places of the tree is one step.</summary>
-        private static void AddMade(List<CraftStep> made, string name, string where, long qty)
+        private static void AddMade(List<CraftStep> made, string name, string where, bool forge, long qty)
         {
-            var kind = where != null && where.IndexOf("Forge", StringComparison.OrdinalIgnoreCase) >= 0 ? "Forge" : "Craft";
+            var kind = forge ? Loc.T("craftsteps.verb.forge") : Loc.T("craftsteps.verb.craft");
             var same = made.FirstOrDefault(s => s.Name == name && s.Where == where);
             if (same != null) { same.Qty += qty; return; }
             made.Add(new CraftStep { Kind = CraftStep.Make, Name = name, Where = where, Qty = qty, Note = kind });

@@ -36,6 +36,8 @@ namespace LLLA.Api
     {
         /// <summary>Display names of the endpoints that share this renewal time, comma-separated.</summary>
         public string Name;
+        /// <summary>True when the map chests are among these endpoints.</summary>
+        public bool MapChests;
         /// <summary>How often the API renews these endpoints.</summary>
         public TimeSpan Every;
         /// <summary>Soonest renewal among these endpoints, UTC.</summary>
@@ -117,7 +119,7 @@ namespace LLLA.Api
                 async ids => await v2.Commerce.Prices.ManyAsync(ids).ConfigureAwait(false));
             var currencies = _cache.CurrencyIcons != null ? Task.FromResult(_cache.CurrencyIcons) : CurrencyIconsAsync();
             await Task.WhenAll(progress, items, prices, currencies).ConfigureAwait(false);
-            cat.LocalNames = await LocalNamesAsync(items.Result.Keys).ConfigureAwait(false);
+            cat.LocalNames = await LocalNamesAsync(items.Result.Keys.Concat(Provisioner.Tabs.Select(t => t.ItemId)).Concat(Containers.All.Select(c => c.Id)).Distinct(), cat.AchDefs.Keys).ConfigureAwait(false);
 
             foreach (var p in progress.Result.Where(p => progressIds.Contains(p.Id))) cat.AchProgress[p.Id] = Gw2Map.Progress(p);
             cat.Items = items.Result;
@@ -137,7 +139,7 @@ namespace LLLA.Api
             };
             var snap = new AccountSnapshot { Account = acc, Catalog = cat, Plan = plan, Plan2 = plan2, DataUtc = now };
             var dates = new List<DateTime>();
-            var cached = new List<(string Name, TimeSpan Every, DateTime Next)>();
+            var cached = new List<(string Name, TimeSpan Every, DateTime Next, bool Chests)>();
             foreach (var (name, answer) in answers)
             {
                 var i = answer?.HttpResponseInfo;
@@ -145,11 +147,11 @@ namespace LLLA.Api
                 Logger.Debug("{Name}: {State}, made {Date:u}, max-age {MaxAge}, expires {Expires:u}", name, i.CacheState, i.Date, i.CacheMaxAge, i.Expires);
                 if (i.Date != default(DateTimeOffset)) dates.Add(i.Date.UtcDateTime);
                 if (i.CacheMaxAge is TimeSpan every && every > TimeSpan.Zero)
-                    cached.Add((name, every, i.Expires?.UtcDateTime ?? now));
+                    cached.Add((name, every, i.Expires?.UtcDateTime ?? now, ReferenceEquals(answer, chests.Result)));
             }
             if (dates.Count > 0) snap.DataUtc = Min(dates.Max(), now);
             snap.Renewals = cached.GroupBy(c => c.Every).OrderBy(g => g.Key)
-                .Select(g => new Renewal { Name = string.Join(", ", g.Select(c => c.Name)), Every = g.Key, NextUtc = g.Min(c => c.Next) })
+                .Select(g => new Renewal { Name = string.Join(", ", g.Select(c => Words.Place(c.Name))), MapChests = g.Any(c => c.Chests), Every = g.Key, NextUtc = g.Min(c => c.Next) })
                 .ToList();
             return snap;
         }
@@ -187,10 +189,10 @@ namespace LLLA.Api
         }
 
         /// <summary>
-        /// Item and currency names in Blish HUD's language ("item:id" / "wallet:id" -> name), for display only; empty in English.
+        /// Item, currency and achievement names in Blish HUD's language ("item:id" / "wallet:id" / "ach:id" -> name), for display only; empty in English.
         /// Kept in <see cref="StaticCache"/> per language: only ids not read before are asked. A failed read leaves the English names.
         /// </summary>
-        private async Task<Dictionary<string, string>> LocalNamesAsync(IEnumerable<int> itemIds)
+        private async Task<Dictionary<string, string>> LocalNamesAsync(IEnumerable<int> itemIds, IEnumerable<int> achievementIds)
         {
             var lang = Blish_HUD.GameService.Overlay.UserLocale.Value;
             if (lang == Locale.English) return new Dictionary<string, string>();
@@ -202,6 +204,10 @@ namespace LLLA.Api
                 foreach (var chunk in missing.Select((id, i) => (id, i)).GroupBy(x => x.i / 200, x => x.id))
                     foreach (var x in await _api.V2.Items.ManyAsync(chunk.ToList()).ConfigureAwait(false))
                         names["item:" + x.Id] = x.Name;
+                var ach = achievementIds.Where(id => !names.ContainsKey("ach:" + id)).ToList();
+                foreach (var chunk in ach.Select((id, i) => (id, i)).GroupBy(x => x.i / 200, x => x.id))
+                    foreach (var x in await _api.V2.Achievements.ManyAsync(chunk.ToList()).ConfigureAwait(false))
+                        names["ach:" + x.Id] = x.Name;
                 if (!names.Keys.Any(k => k.StartsWith("wallet:", StringComparison.Ordinal)))
                     foreach (var c in await _api.V2.Currencies.AllAsync().ConfigureAwait(false))
                         names["wallet:" + c.Id] = c.Name;
@@ -281,7 +287,7 @@ namespace LLLA.Api
         public Dictionary<int, ItemInfo> Items = new Dictionary<int, ItemInfo>();
         /// <summary>Language of <see cref="LocalNames"/> (a Gw2Sharp Locale name); null until a non-English read.</summary>
         public string LocalLang;
-        /// <summary>Item and currency names in <see cref="LocalLang"/>, "item:id" / "wallet:id" -> name.</summary>
+        /// <summary>Item, currency and achievement names in <see cref="LocalLang"/>, "item:id" / "wallet:id" / "ach:id" -> name.</summary>
         public Dictionary<string, string> LocalNames = new Dictionary<string, string>();
         /// <summary>Ids the API did not return, so they are not asked again.</summary>
         public HashSet<int> NoAchievement = new HashSet<int>(), NoItem = new HashSet<int>(), NoPrice = new HashSet<int>();

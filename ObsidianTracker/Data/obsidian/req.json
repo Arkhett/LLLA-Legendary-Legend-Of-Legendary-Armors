@@ -59,7 +59,7 @@
    "id": 100930,
    "need": 84,
    "group": "Craft",
-   "used_for": "Gift of Expertise (12 each) + Arcanum unlocks (12)",
+   "used_for": "Gift of Expertise (12 each) + Purified Rift Essence for the Arcanum unlocks (12)",
    "how": "Craft at any 400 discipline (recipe 50s from Lyhr): 250 Fine + 100 Masterwork + 50 Rare essence + 50 Ecto. Only craft when you are ready to make the gift.",
    "info_only": true
   },
@@ -88,14 +88,7 @@
    "need": 21000,
    "group": "Farm",
    "used_for": "Hydrocatalytic Reagents for Gift of Research (2,500 per piece) + Arcanum (6,000)",
-   "how": "Craft cheap items with 'Automatically salvage output with a research kit' ticked. Salvage unwanted crafted items with a Research Kit (not confirmed for ascended gear).",
-   "plus": [
-    {
-     "kind": "item",
-     "id": 95813,
-     "mult": 5
-    }
-   ]
+   "how": "Craft cheap items with 'Automatically salvage output with a research kit' ticked. Salvage unwanted crafted items with a Research Kit (not confirmed for ascended gear)."
   },
   {
    "key": "thermo",
@@ -1825,7 +1818,7 @@
  },
  "required_unlocks": [
   {
-   "what": "SotO story completed (Rift Hunter armor skins for every Arcanum, Inner Nayos access)",
+   "what": "SotO story completed (gives the Rift Hunter skins every Arcanum collection needs)",
    "check": "story",
    "wiki": "Guild Wars 2: Secrets of the Obscure"
   },
@@ -1838,36 +1831,40 @@
    "check": "aw:5"
   },
   {
-   "what": "Mastery: Wayfinder (Astral Ward 6) - map gift vendor (Gharr Leadclaw) + Tier 2 Suffused",
-   "check": "aw:6"
+   "what": "Mastery: Wayfinder (Astral Ward 6) - Gharr Leadclaw sells map gifts and swaps map currencies, arcane chests open faster, and the cosmetic Tier 2 Suffused upgrade opens up",
+   "check": "aw:6",
+   "tier": "recommended"
   },
   {
-   "what": "Mastery: Greater Arcane Treasures (Heart of the Obscure 5) - Greater Arcane Chests = Ancient Coins",
-   "check": "hoo:5"
+   "what": "Mastery: Greater Arcane Treasures (Heart of the Obscure 5) - Greater Arcane Chests give 7-10 Ancient Coins each; Lesser Arcane Chests give 4-6",
+   "check": "hoo:5",
+   "tier": "recommended"
   },
   {
    "what": {
     "$weight": {
-     "light": "Tailor 500 (light armor crafting)",
-     "medium": "Leatherworker 500 (medium armor crafting)",
-     "heavy": "Armorsmith 500 (heavy armor crafting)"
+     "light": "Tailor 500 (crafts the pieces and the Cube; without it, Lyhr crafts each piece for 10 Globs of Ectoplasm and sells the Cube for 10 more)",
+     "medium": "Leatherworker 500 (crafts the pieces and the Cube; without it, Lyhr crafts each piece for 10 Globs of Ectoplasm and sells the Cube for 10 more)",
+     "heavy": "Armorsmith 500 (crafts the pieces and the Cube; without it, Lyhr crafts each piece for 10 Globs of Ectoplasm and sells the Cube for 10 more)"
     }
    },
-   "check": "craft"
+   "check": "craft",
+   "tier": "recommended"
   },
   {
-   "what": "Map completion: Skywatch, Amnytas, Inner Nayos (unlocks the lantern loops)",
+   "what": "Map completion: Skywatch and Amnytas (one gift each, and their lanterns only appear after it; Inner Nayos lanterns need none)",
    "check": "manual",
    "wiki": "Map completion"
   },
   {
-   "what": "Illuminating Skywatch / Amnytas / Inner Nayos done once (unlocks map gift vendor)",
+   "what": "Illuminating Skywatch / Amnytas / Inner Nayos (repeatable, one map gift per round; done once, it also unlocks that gift at Gharr Leadclaw)",
    "check": "illuminating",
    "wiki": "Illuminating Skywatch Archipelago"
   },
   {
-   "what": "Inner Nayos Mastery II + Realm of Dreams Mastery (1 free Gift of Inner Nayos each)",
+   "what": "Inner Nayos Mastery II + Realm of Dreams Mastery - 1 free Gift of Inner Nayos each, two Illuminating Inner Nayos rounds fewer",
    "check": "ingifts",
+   "tier": "recommended",
    "wiki": "Inner Nayos Mastery II"
   },
   {
@@ -2628,31 +2625,36 @@
    "gift": "Arcanum unlock: 2 skins",
    "key": "clover",
    "qty": 2,
-   "via": "2 Purified Rift Essence"
+   "via": "2 Purified Rift Essence",
+   "via_id": 100569
   },
   {
    "gift": "Arcanum unlock: 2 skins",
    "key": "fine_rift",
    "qty": 500,
-   "via": "2 Purified Rift Essence"
+   "via": "2 Purified Rift Essence",
+   "via_id": 100569
   },
   {
    "gift": "Arcanum unlock: 2 skins",
    "key": "mw_rift",
    "qty": 200,
-   "via": "2 Purified Rift Essence"
+   "via": "2 Purified Rift Essence",
+   "via_id": 100569
   },
   {
    "gift": "Arcanum unlock: 2 skins",
    "key": "rare_rift",
    "qty": 100,
-   "via": "2 Purified Rift Essence"
+   "via": "2 Purified Rift Essence",
+   "via_id": 100569
   },
   {
    "gift": "Arcanum unlock: 2 skins",
    "key": "ecto",
    "qty": 100,
-   "via": "2 Purified Rift Essence (50 each)"
+   "via": "2 Purified Rift Essence (50 each)",
+   "via_id": 100569
   },
   {
    "gift": "Arcanum unlock: 2 skins",

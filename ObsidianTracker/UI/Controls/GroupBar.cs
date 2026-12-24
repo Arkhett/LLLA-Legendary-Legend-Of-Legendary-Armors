@@ -12,7 +12,7 @@ namespace LLLA.UI
     internal static class GroupBar
     {
         /// <summary>
-        /// A 32 px button row with one button per group; a click calls <paramref name="set"/>. With <paramref name="disableCurrent"/>
+        /// A 32 px button row with one button per group (<see cref="MatGroup"/> ids); a click calls <paramref name="set"/>. With <paramref name="disableCurrent"/>
         /// the button of the group <paramref name="get"/> returns is greyed out; <paramref name="perButton"/> runs after each button is added.
         /// With <paramref name="prices"/> off (tables of quantities only, as History and the farm session window) Buy is a plain filter.
         /// </summary>
@@ -24,11 +24,12 @@ namespace LLLA.UI
             {
                 StandardButton b;
                 // Buy is the filter and the price switch in one: never greyed out, as its second click switches the price.
-                if (prices && g == PriceSwitch.BuyGroup)
+                if (prices && g == MatGroup.Buy)
                     b = PriceSwitch.AddBuy(bar, 140, () => get() == g, () => set(g), Loc.T("groups.buyTip"));
                 else
                 {
-                    b = new StandardButton { Parent = bar, Text = g, Width = g.Length > 6 ? 150 : 80, Enabled = !disableCurrent || g != get() };
+                    var label = MatGroup.Label(g);
+                    b = new StandardButton { Parent = bar, Text = label, Width = Ui.FitW(label, label.Length > 6 ? 150 : 80), Enabled = !disableCurrent || g != get() };
                     b.Click += (s, e) => set(g);
                 }
                 perButton?.Invoke(b, g);

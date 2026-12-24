@@ -45,7 +45,7 @@ namespace LLLA.Core
             var conv = MapCurrency.Maps
                 .Select(x => (x.Item, Cur: rows.FirstOrDefault(r => r.Mat.Key == x.Key)))
                 .Where(x => x.Cur != null && x.Cur.Spare >= MapCurrency.PerItem)
-                .Select(x => x.Cur.Spare / MapCurrency.PerItem + " " + x.Item).ToList();
+                .Select(x => x.Cur.Spare / MapCurrency.PerItem + " " + Names.Of(x.Item)).ToList();
             return conv.Count > 0 ? text + Loc.F("surplus.buys", string.Join(", ", conv)) : text;
         }
     }

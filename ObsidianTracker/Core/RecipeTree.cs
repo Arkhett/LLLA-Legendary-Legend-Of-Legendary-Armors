@@ -1,5 +1,6 @@
 // Recipe tree of one piece: nodes, the recipe book, Mystic Forge promotions, and cost and leaf counts.
 // Used by the Crafting tab, the tracker's materials list and the buy-or-craft logic.
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -20,6 +21,10 @@ namespace LLLA.Core
         public long Qty = 1;
         /// <summary>Another way to get this part (T6 promotion, a vendor): shown, but never counted in the parent's cost.</summary>
         public bool Alt;
+        /// <summary>Made in the Mystic Forge (or bought from its vendor), not at a crafting station.</summary>
+        [Newtonsoft.Json.JsonIgnore] public bool Forge;
+        /// <summary>An "or" way that buys from a master craftsman.</summary>
+        [Newtonsoft.Json.JsonIgnore] public bool Craftsman;
         /// <summary>On a recipe (<see cref="Alt"/>) node: the item it makes, and how many one craft gives (<see cref="Upper"/> &gt; 0: a random amount up to it).</summary>
         public RecipeNode For;
         /// <summary>On a recipe node: how many one craft gives, and the upper bound when random (0 when fixed).</summary>
@@ -41,8 +46,13 @@ namespace LLLA.Core
         /// <summary>All recipes of the book.</summary>
         public List<BookRecipe> Recipes = new List<BookRecipe>();
 
-        /// <summary>Reads a book from JSON text; an empty book when the text is empty.</summary>
-        public static RecipeBook Parse(string json) => Newtonsoft.Json.JsonConvert.DeserializeObject<RecipeBook>(json, Req.JsonSettings) ?? new RecipeBook();
+        /// <summary>Reads a book from JSON text; an empty book when the text is empty. A "chance" of 0 or less counts as a sure recipe (1).</summary>
+        public static RecipeBook Parse(string json)
+        {
+            var b = Newtonsoft.Json.JsonConvert.DeserializeObject<RecipeBook>(json, Req.JsonSettings) ?? new RecipeBook();
+            foreach (var r in b.Recipes) if (r.Chance <= 0) r.Chance = 1;
+            return b;
+        }
 
         /// <summary>The recipes that make item <paramref name="id"/>.</summary>
         public IEnumerable<BookRecipe> For(int id) => Recipes.Where(r => r.Out == id);
@@ -76,7 +86,7 @@ namespace LLLA.Core
     /// <summary>Builds the recipe tree of a piece from the data and the recipe book, and prices and counts its leaves.</summary>
     public static class RecipeTree
     {
-        /// <summary>The "where" text of a Mystic Forge step.</summary>
+        /// <summary>The "where" text of a Mystic Forge step, as the set data writes it (shown through <see cref="Words.Where"/>).</summary>
         public const string ForgeOnly = "Mystic Forge";
 
         /// <summary>Mystic Forge promotion ingredients that are not materials, with item ids (GW2 wiki).</summary>
@@ -105,12 +115,12 @@ namespace LLLA.Core
         private static RecipeNode Gift(string name, long qty, string where) =>
             new RecipeNode { Name = name, ItemId = PromotionIds.TryGetValue(name, out var id) ? id : 0, Qty = qty, Where = where };
 
-        /// <summary>A tracked material leaf (name and id from the data).</summary>
-        private static RecipeNode Mat(Req req, string key, long qty, params RecipeNode[] alts)
+        /// <summary>A tracked material leaf (name and id from the data), with its promotion when <paramref name="ways"/> is set.</summary>
+        private static RecipeNode Mat(Req req, string key, long qty, bool ways = true, params RecipeNode[] alts)
         {
             var n = Raw(req, key, qty);
             n.Parts.AddRange(alts);
-            var promo = Promotion(req, key);
+            var promo = ways ? Promotion(req, key) : null;
             if (promo != null) { promo.For = n; n.Parts.Add(promo); }
             return n;
         }
@@ -148,7 +158,7 @@ namespace LLLA.Core
                 var price = cat?.Prices.Get(id);
                 all.Add(new MaterialRow
                 {
-                    Def = new Material { Key = key, Name = name, Kind = "item", Id = id, Group = "Buy" },
+                    Def = new Material { Key = key, Name = name, Kind = "item", Id = id, Group = MatGroup.Buy }, Shown = Names.Find("item:" + id),
                     Tradable = price?.Buy != null, Order = price?.Buy, Sell = price?.Sell, Buy = Prices.Pick(price?.Buy, price?.Sell),
                 });
             }
@@ -163,14 +173,14 @@ namespace LLLA.Core
         public static string IdKey(int id) => "id:" + id;
 
         /// <summary>The node for <paramref name="qty"/> of item <paramref name="id"/>: the tracked material (with its promotion) when there is one.</summary>
-        private static RecipeNode ItemNode(Req req, int id, long qty)
+        private static RecipeNode ItemNode(Req req, int id, long qty, bool ways = true)
         {
             var m = req.Materials.FirstOrDefault(x => x.Kind == "item" && x.Id == id)
                     ?? (Book.Items.TryGetValue(id, out var nm) ? req.Materials.FirstOrDefault(x => x.Kind == "name" && x.Name == nm) : null);
-            if (m != null) return Mat(req, m.Key, qty);
+            if (m != null) return Mat(req, m.Key, qty, ways);
             var low = LowTiers.FirstOrDefault(l => l.Value.Id == id);
-            if (low.Key != null) return Mat(req, low.Key, qty);
-            return new RecipeNode { Name = Book.Items.TryGetValue(id, out var n) ? n : "Item " + id, ItemId = id, Key = IdKey(id), Qty = qty };
+            if (low.Key != null) return Mat(req, low.Key, qty, ways);
+            return new RecipeNode { Name = Book.Items.TryGetValue(id, out var n) ? n : Loc.F("recipe.item", id), ItemId = id, Key = IdKey(id), Qty = qty };
         }
 
         /// <summary>Item id of a node, also for tracked materials matched by name (Lesser Vision Crystal).</summary>
@@ -179,6 +189,21 @@ namespace LLLA.Core
             if (n.ItemId != 0) return n.ItemId;
             var m = n.Key == null ? null : req.Materials.FirstOrDefault(x => x.Key == n.Key && x.Kind == "name");
             return m == null ? 0 : Book.Items.FirstOrDefault(kv => kv.Value == m.Name).Key;
+        }
+
+        /// <summary>"Crafting station (Tailor 400)": the disciplines and rating of a crafting recipe.</summary>
+        private static string Station(BookRecipe r) =>
+            string.IsNullOrEmpty(r.Disciplines) ? Loc.T("recipe.station")
+                : Loc.F("recipe.station.for", Words.Crafts(r.Disciplines) + (r.Rating > 0 ? " " + r.Rating : ""));
+
+        /// <summary>"Mystic Forge: makes 6-40": what one run of a recipe gives, with its chance when it is not sure.</summary>
+        private static string MakesText(BookRecipe r)
+        {
+            var qty = r.Upper > 0 ? r.Qty + "-" + r.Upper : r.Qty.ToString();
+            var forge = r.Source == "Mystic Forge";
+            if (r.Chance >= 1) return forge ? Loc.F("recipe.makes.forge", qty) : Loc.F("recipe.makes.craft", qty);
+            var pct = System.Math.Round(r.Chance * 100);
+            return forge ? Loc.F("recipe.makes.forge.chance", qty, pct) : Loc.F("recipe.makes.craft.chance", qty, pct);
         }
 
         /// <summary>
@@ -195,12 +220,12 @@ namespace LLLA.Core
                     var alt = new RecipeNode
                     {
                         Alt = true, For = n, Makes = r.Qty, Upper = r.Upper, Chance = r.Chance,
-                        Where = r.Source == "Mystic Forge" ? ForgeOnly : "Crafting station" + (string.IsNullOrEmpty(r.Disciplines) ? "" : " (" + r.Disciplines + (r.Rating > 0 ? " " + r.Rating : "") + ")"),
-                        Name = (r.Source == "Mystic Forge" ? "Mystic Forge" : "Crafting") + ": makes " + (r.Upper > 0 ? r.Qty + "-" + r.Upper : r.Qty.ToString())
-                               + (r.Chance < 1 ? ", " + System.Math.Round(r.Chance * 100) + "% of the time" : ""),
+                        Forge = r.Source == "Mystic Forge",
+                        Where = r.Source == "Mystic Forge" ? ForgeOnly : Station(r),
+                        Name = MakesText(r),
                         Note = string.Join(" ", new[] {
-                            r.Chance < 1 ? "A random result: on average " + (r.Qty * r.Chance).ToString("0.##") + " per forge, the rest of the time you get other items." : null,
-                            string.IsNullOrEmpty(r.Sheet) ? null : "Needs " + r.Sheet + "." }.Where(x => x != null)) is var note && note.Length > 0 ? note : null,
+                            r.Chance < 1 ? Loc.F("recipe.random", (r.Qty * r.Chance).ToString("0.##")) : null,
+                            string.IsNullOrEmpty(r.Sheet) ? null : Loc.F("recipe.sheet", Loc.Data(r.Sheet)) }.Where(x => x != null)) is var note && note.Length > 0 ? note : null,
                     };
                     foreach (var ing in r.Ings) alt.Parts.Add(ItemNode(req, (int)ing[0], ing[1]));
                     n.Parts.Add(alt);
@@ -213,71 +238,98 @@ namespace LLLA.Core
         /// One piece of <paramref name="req"/>'s weight, from the top: the precursor (when the set has one), then the parts in
         /// <see cref="Req.Forge"/> that fit the piece, with tracked leaves, their promotions and the "or" recipes of <see cref="Book"/>.
         /// </summary>
-        public static RecipeNode For(Req req, Piece piece)
+        public static RecipeNode For(Req req, Piece piece) => Tree(req, piece, true);
+
+        /// <summary>
+        /// The same tree without the "or" ways (promotions and <see cref="Book"/> recipes), for counting: its <see cref="RecipeNode.Made"/> parts
+        /// are the same at every level, and it takes a small part of the time. Every refresh counts each piece many times.
+        /// </summary>
+        public static RecipeNode Counted(Req req, Piece piece)
+        {
+            var top = Tree(req, piece, false);
+            return top.Made.Any() ? top : For(req, piece);
+        }
+
+        private static RecipeNode Tree(Req req, Piece piece, bool ways)
         {
             var top = new RecipeNode
             {
                 Name = req.Weight + " " + req.Set.PieceWord + " " + piece.Slot, ItemId = piece.ItemId,
-                Where = req.Set.PieceWhere, Note = req.Set.PieceNote,
+                Where = req.Set.PieceWhere, Forge = InForge(req.Set.PieceWhere), Note = req.Set.NoteLabel,
             };
             if (piece.PrecursorId != 0 || piece.Precursor != null)
             {
-                var pre = piece.PrecursorId != 0 ? ItemNode(req, piece.PrecursorId, 1) : new RecipeNode { Name = piece.Precursor };
+                var pre = piece.PrecursorId != 0 ? ItemNode(req, piece.PrecursorId, 1, ways) : new RecipeNode { Name = piece.Precursor };
                 if (piece.Precursor != null && !Book.Items.ContainsKey(piece.PrecursorId)) pre.Name = piece.Precursor;
                 top.Parts.Add(pre);
             }
-            top.Parts.AddRange(Nodes(req, piece, req.Forge));
-            Expand(req, top, new HashSet<int>());
+            top.Parts.AddRange(Nodes(req, piece, req.Forge, ways));
+            if (ways) Expand(req, top, new HashSet<int>());
+            Localize(top);
             return top;
         }
 
+        /// <summary>Puts the client language's item names on the finished tree; the "or" ways have titles of their own.</summary>
+        private static void Localize(RecipeNode n)
+        {
+            if (!n.Alt) n.Name = Names.Item(n.ItemId, n.Name);
+            foreach (var p in n.Parts) Localize(p);
+        }
+
+        /// <summary>Whether a "where" text of the set data (always English) names the Mystic Forge.</summary>
+        private static bool InForge(string where) => where != null && where.IndexOf("Forge", System.StringComparison.OrdinalIgnoreCase) >= 0;
+
         /// <summary>The tree nodes of <paramref name="nodes"/> that fit <paramref name="piece"/>.</summary>
-        private static IEnumerable<RecipeNode> Nodes(Req req, Piece piece, IEnumerable<ForgeNode> nodes)
+        private static IEnumerable<RecipeNode> Nodes(Req req, Piece piece, IEnumerable<ForgeNode> nodes, bool ways)
         {
             foreach (var f in nodes)
             {
                 if (!f.Fits(piece)) continue;
                 if (f.Unlock)
                 {
-                    var unlock = Unlock(req, piece);
+                    var unlock = Unlock(req, piece, ways);
                     if (unlock != null) yield return unlock;
                     continue;
                 }
                 if (f.Key != null)
                 {
-                    var m = Mat(req, f.Key, f.Qty, Nodes(req, piece, f.Parts).ToArray());
-                    if (f.Where != null) m.Where = f.Where;
-                    if (f.Note != null) m.Note = f.Note;
+                    var m = Mat(req, f.Key, f.Qty, ways, Nodes(req, piece, f.Parts, ways).ToArray());
+                    if (f.Where != null) { m.Where = f.Where; m.Forge = InForge(f.Where); }
+                    if (f.Note != null) m.Note = Loc.Data(f.Note);
                     yield return m;
                     continue;
                 }
-                var n = new RecipeNode { Name = f.Name, ItemId = f.ItemId, Qty = f.Qty, Where = f.Where, Note = f.Note, Alt = f.Alt };
-                n.Parts.AddRange(Nodes(req, piece, f.Parts));
+                var n = new RecipeNode
+                {
+                    Name = f.Name, ItemId = f.ItemId, Qty = f.Qty, Where = f.Where, Note = Loc.Data(f.Note), Alt = f.Alt,
+                    Forge = InForge(f.Where), Craftsman = f.Alt && f.Name != null && f.Name.StartsWith("Master craftsman", System.StringComparison.Ordinal),
+                };
+                n.Parts.AddRange(Nodes(req, piece, f.Parts, ways));
                 yield return n;
             }
         }
 
         /// <summary>The first-time collection unlock of the piece's slot (<see cref="Req.ArcanumSlots"/>), shown as another way; null when there is none.</summary>
-        private static RecipeNode Unlock(Req req, Piece piece)
+        private static RecipeNode Unlock(Req req, Piece piece, bool ways)
         {
             if (!req.ArcanumSlots.TryGetValue(piece.Slot ?? "", out var slot) || slot.Parts.Count == 0) return null;
-            var unlock = new RecipeNode { Name = "Collection unlock (first set)", Alt = true, Where = slot.Boss == null ? null : "Boss: " + slot.Boss, Note = slot.Where };
+            var unlock = new RecipeNode { Name = Loc.T("recipe.unlock"), Alt = true, Where = slot.Boss == null ? null : Loc.F("recipe.unlock.boss", slot.Boss), Note = slot.Where };
             foreach (var g in slot.Parts.GroupBy(p => p.Via))
             {
                 var via = g.Key ?? "";
                 RecipeNode gift = null;
                 if (via.StartsWith("Gift of"))
                 {
-                    gift = new RecipeNode { Name = via, ItemId = ForgeId(req.Forge, via), Where = "Crafting station (rating 400)" };
+                    gift = new RecipeNode { Name = via, ItemId = ForgeId(req.Forge, via), Where = Loc.F("recipe.station.rating", 400) };
                 }
-                foreach (var p in g) (gift?.Parts ?? unlock.Parts).Add(Mat(req, p.Key, p.Qty));
+                foreach (var p in g) (gift?.Parts ?? unlock.Parts).Add(Mat(req, p.Key, p.Qty, ways));
                 if (gift != null) unlock.Parts.Add(gift);
             }
             return unlock;
         }
 
         /// <summary>Item id of the first node named <paramref name="name"/> in <paramref name="nodes"/>; 0 when none is.</summary>
-        private static int ForgeId(IEnumerable<ForgeNode> nodes, string name)
+        public static int ForgeId(IEnumerable<ForgeNode> nodes, string name)
         {
             foreach (var f in nodes)
             {
@@ -306,48 +358,43 @@ namespace LLLA.Core
             if (req.Materials.All(m => m.Key != below) && !LowTiers.ContainsKey(below)) return null;
             var stones = tier - 1;   // T6: 5, T5: 4, T4: 3, T3: 2, T2: 1
             // The yield goes in the note, so the title stays short in the tree and the detail.
-            var n = new RecipeNode { Alt = true, Where = ForgeOnly, Name = "Mystic Forge promotion" };
+            var n = new RecipeNode { Alt = true, Forge = true, Where = ForgeOnly, Name = Loc.T("recipe.promotion") };
             if (family == "dust")
             {
-                n.Note = "Makes " + (tier == 6 ? "6-40" : "40-200") + ".";
+                n.Note = Loc.F("recipe.yield", tier == 6 ? "6-40" : "40-200");
                 n.Parts.Add(Mat(req, below, 250));
                 n.Parts.Add(Raw(req, key, 1));
                 n.Parts.Add(Gift("Mystic Crystal", stones, null));
             }
             else
             {
-                n.Note = "Makes " + (tier == 6 ? "5-12, 6.91" : "7-40, 18.51") + " on average.";
+                n.Note = tier == 6 ? Loc.F("recipe.yield.avg", "5-12", "6.91") : Loc.F("recipe.yield.avg", "7-40", "18.51");
                 n.Parts.Add(Mat(req, below, 50));
                 n.Parts.Add(Raw(req, key, 1));
                 n.Parts.Add(Mat(req, "t" + tier + "_dust", 5));
             }
-            n.Parts.Add(Gift("Philosopher's Stone", stones, "Vendor: 10 for 1 Spirit Shard"));
+            n.Parts.Add(Gift("Philosopher's Stone", stones, Loc.T("recipe.stone.vendor")));
             return n;
         }
 
         /// <summary>
         /// Copper to make one <paramref name="node"/> from its tracked leaves, at buy-order prices: <c>Buy</c> buys every leaf,
         /// <c>Best</c> makes a leaf only when that is a sure gain (<see cref="BuyVsCraft.Pick.Sure"/>, as <see cref="CraftSteps"/> plans it). Untradable leaves are listed in <c>Unpriced</c>.
-        /// With <paramref name="useOwn"/> what is held of each leaf is used first and only the rest is priced.
+        /// With <paramref name="useOwn"/> what is held of each leaf is used first and only the rest is priced; <paramref name="held"/>
+        /// (item id -> count, see <see cref="Walk"/>) also takes the made parts held off the tree.
         /// </summary>
-        public static (double Buy, double Best, HashSet<string> Unpriced) Cost(RecipeNode node, IList<MaterialRow> mats, bool useOwn = false)
+        public static (double Buy, double Best, HashSet<string> Unpriced) Cost(RecipeNode node, IList<MaterialRow> mats, bool useOwn = false, IDictionary<int, long> held = null)
         {
             var unpriced = new HashSet<string>();
             // Leaves add up by key first, so what is held counts once against their total.
             var need = new Dictionary<string, (double Qty, string Name)>();
-            void Walk(RecipeNode n, double mult)
+            void Leaf(RecipeNode n, RecipeNode _, long mult)
             {
-                var parts = n.Made.ToList();
-                if (parts.Count > 0 && (n.Key == null || n.Key == "amalg"))
-                {
-                    foreach (var p in parts) Walk(p, mult * p.Qty);
-                    return;
-                }
                 if (n.Key == null) return;
                 need[n.Key] = ((need.TryGetValue(n.Key, out var o) ? o.Qty : 0) + mult, n.Name);
             }
-            foreach (var p in node.Made) Walk(p, p.Qty);
-            if (node.Key != null && !node.Made.Any()) Walk(node, 1);
+            foreach (var p in node.Made) Walk(p, node, p.Qty, useOwn ? held : null, Leaf);
+            if (node.Key != null && !node.Made.Any()) Leaf(node, null, 1);
 
             double buy = 0, best = 0;
             foreach (var kv in need)
@@ -363,18 +410,36 @@ namespace LLLA.Core
             return (buy, best, unpriced);
         }
 
-        /// <summary>Count of every tracked leaf under one <paramref name="node"/> (material key -> amount).</summary>
-        public static Dictionary<string, long> Leaves(RecipeNode node)
+        /// <summary>Count of every tracked leaf under one <paramref name="node"/> (material key -> amount); with <paramref name="held"/> the made parts held cover their sub-tree (see <see cref="Walk"/>).</summary>
+        public static Dictionary<string, long> Leaves(RecipeNode node, IDictionary<int, long> held = null)
         {
             var d = new Dictionary<string, long>();
-            void Walk(RecipeNode n, long mult)
-            {
-                var parts = n.Made.ToList();
-                if (parts.Count > 0) { foreach (var p in parts) Walk(p, mult * p.Qty); return; }
-                if (n.Key != null) d[n.Key] = (d.TryGetValue(n.Key, out var v) ? v : 0) + mult;
-            }
-            foreach (var p in node.Made) Walk(p, p.Qty);
+            foreach (var p in node.Made)
+                Walk(p, node, p.Qty, held, (n, _, mult) => { if (n.Key != null) d[n.Key] = (d.TryGetValue(n.Key, out var v) ? v : 0) + mult; });
             return d;
+        }
+
+        /// <summary>
+        /// Walks <paramref name="mult"/> of <paramref name="n"/> down to its leaves: <paramref name="leaf"/> gets each leaf with its parent and count,
+        /// <paramref name="made"/> each made part (after its own parts) with the count still to make. With <paramref name="held"/> (item id -> count
+        /// held, see <see cref="Tracker.Held"/>) a made part already held covers that many of its sub-tree, and the held units used are taken out
+        /// of <paramref name="held"/>. A tracked material with parts (Amalgamated Rift Essence) is not taken from it: its holdings count through
+        /// <see cref="Material.Plus"/>.
+        /// </summary>
+        public static void Walk(RecipeNode n, RecipeNode parent, long mult, IDictionary<int, long> held,
+            Action<RecipeNode, RecipeNode, long> leaf, Action<RecipeNode, long> made = null)
+        {
+            var parts = n.Made.ToList();
+            if (parts.Count == 0) { leaf(n, parent, mult); return; }
+            if (held != null && n.Key == null && n.ItemId != 0 && held.TryGetValue(n.ItemId, out var h) && h > 0)
+            {
+                var use = Math.Min(h, mult);
+                held[n.ItemId] = h - use;
+                mult -= use;
+                if (mult == 0) return;
+            }
+            foreach (var p in parts) Walk(p, n, mult * p.Qty, held, leaf, made);
+            made?.Invoke(n, mult);
         }
     }
 }

@@ -253,7 +253,7 @@ namespace LLLA
             _swaps.Add(Swap(4, _pieces.Show));
             _swaps.Add(Swap(6, _history.Show));
             _guides = new GuidesView(bodies[GuidesTab], guideBook, path => ContentsManager.GetTexture(path));
-            _options = new OptionsView(bodies[SettingsTab], _set, _session.Sets, _weight, _suffused, _singlePiece, _stripCfg, _showBanner, _bannerSeconds, _reminders, _weeklyNotices, _readyNotices, _priceDip, _priceDipRate, _showTips, _guideSize, _colors, _shardSilver, _multiSet, _secondSet, _secondWeight, ExportData, ImportData, ImportSource);
+            _options = new OptionsView(bodies[SettingsTab], _set, _session.Sets, _weight, _suffused, _singlePiece, _stripCfg, _showBanner, _bannerSeconds, _reminders, _weeklyNotices, _readyNotices, _priceDip, _priceDipRate, _showTips, _guideSize, _colors, _shardSilver, _priceGreen, _priceRed, _multiSet, _secondSet, _secondWeight, _toggleKey, ExportData, ImportData, ImportSource);
             if (_model != null && _model.Req.Set.Id == _session.Id) _options.Show(_model);   // a rebuilt Settings tab gets the shown model's pieces and materials
             _apiShown = -1; // new views: show the API problems again
             _menuItems[MapGiftsTab].Visible = set.Has("map_gifts");
@@ -295,7 +295,7 @@ namespace LLLA
             var nav = new Panel
             {
                 Parent = _window, Location = new Point(0, 0), Size = new Point(NavW, ch - FooterH),
-                ShowBorder = true, Title = Loc.F("main.nav.title", (_session.Req?.Set ?? SetData.LoadSet(_session.Id)).PieceWord), CanScroll = true,
+                ShowBorder = true, Title = Loc.F("main.nav.title", (_session.Req?.Set ?? SetData.LoadSet(_session.Id)).WordLabel), CanScroll = true,
             };
             var menu = new Menu { Parent = nav, Size = nav.ContentRegion.Size, MenuItemHeight = 40, CanSelect = true };
             for (var i = 0; i < TabNames.Length; i++)
@@ -329,6 +329,9 @@ namespace LLLA
             _updated.Text = _model == null ? Loc.T("main.notRead") : Loc.F("main.updated", Ago(now - _dataUtc), _model.Saved ? Loc.T("main.savedCopy") : RenewText(now));
             _updated.BasicTooltipText = _model == null ? null : Ui.Tip(RenewTooltip(now));
             _spinner.Visible = _loop.Running;
+            if (LayoutCheck.On)
+                foreach (var w in GameService.Graphics.SpriteScreen.Children.OfType<WindowBase2>().Where(w => w.Visible && w.Id != null && w.Id.StartsWith(ModuleIds.Namespace, StringComparison.Ordinal)).ToList())
+                    LayoutCheck.Run(w);
             if (_model == null) return;
             var (pending, now_) = _today.Counts(now);
             var text = pending > 0 ? TabNames[0] + "  (" + pending + ")" : TabNames[0];
@@ -336,8 +339,17 @@ namespace LLLA
             _menuItems[0].TextColor = now_ > 0 ? Theme.Good : (pending > 0 ? Theme.Warn : Theme.Text);
         }
 
-        /// <summary>Toggles the main window.</summary>
-        private void OnCornerIconClick(object sender, MouseEventArgs e) => _window.ToggleWindow();
+        /// <summary>Corner icon clicked: opens or closes the main window.</summary>
+        private void OnCornerIconClick(object sender, MouseEventArgs e) => ToggleMain();
+
+        /// <summary>Opens or closes the main window; opening it also starts an account read, unless one is running.</summary>
+        private void ToggleMain()
+        {
+            if (_window == null) return;
+            var opening = !_window.Visible;
+            _window.ToggleWindow();
+            if (opening) _loop.Start();
+        }
 
         /// <summary>Starts an update of the account data.</summary>
         private void OnRefreshClick(object sender, MouseEventArgs e) => _loop.Start();
@@ -351,7 +363,7 @@ namespace LLLA
             if (_renewals.Count == 0) return "";
             var text = "\n" + RenewLine(_renewals[0], now);
             // Meta tasks on Today are done once their chest is in the map chests list, which the API renews far less often.
-            var chests = _renewals.FirstOrDefault(r => r.Name.Contains("Map chests"));
+            var chests = _renewals.FirstOrDefault(r => r.MapChests);
             if (chests != null && chests != _renewals[0])
                 text += "\n" + Loc.F("main.chests", Math.Max(1, (int)Math.Round(chests.Every.TotalMinutes)));
             return text;

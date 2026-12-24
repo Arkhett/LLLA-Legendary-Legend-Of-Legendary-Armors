@@ -41,6 +41,12 @@ namespace LLLA.Core
             public double Buy, Make;
             /// <summary>The other way to get it: "forge from T5", "forge from T&lt;n&gt;" or "master craftsman vendor".</summary>
             public string How;
+            /// <summary>True when the other way is a Mystic Forge promotion.</summary>
+            public bool Forge => How != null && How.StartsWith("forge", System.StringComparison.Ordinal);
+            /// <summary>The tier the promotion takes ("5" for "forge from T5").</summary>
+            public string FromTier => How.Substring(How.Length - 1);
+            /// <summary><see cref="How"/> in the language in use.</summary>
+            public string HowText => Forge ? Loc.F("buyvscraft.how.forge", FromTier) : Loc.T("buyvscraft.how.vendor");
             /// <summary>The gift that takes this ingredient (e.g. Gift of Blood) and how many it takes; null/0 when no gift does.</summary>
             public string Gift;
             /// <summary>How many of the ingredient the gift takes; 0 when no gift does.</summary>
@@ -51,7 +57,7 @@ namespace LLLA.Core
             /// A sure gain: the vendor (fixed price) is cheaper, or a promotion saves at least <see cref="SureMargin"/> of the buy
             /// price, as its yield is random.
             /// </summary>
-            public bool Sure => MakeIt && (How == null || !How.StartsWith("forge") || Buy - Make >= SureMargin * Buy);
+            public bool Sure => MakeIt && (!Forge || Buy - Make >= SureMargin * Buy);
             /// <summary>A promotion cheaper on average but under the margin: a suggestion, buying stays the plan.</summary>
             public bool Suggest => MakeIt && !Sure;
             /// <summary>Copper saved per gift by taking the cheaper way (0 without a gift).</summary>
@@ -139,18 +145,15 @@ namespace LLLA.Core
             var picks = Picks(mats);
             if (picks.Count == 0) return "";
             return Loc.F("buyvscraft.line", string.Join(", ", picks.Select(p =>
-                p.Mat.Name + " " + (p.MakeIt ? Loc.F("buyvscraft.make", p.How, Ui0(p.Make), Ui0(p.Buy)) : Loc.F("buyvscraft.buy", Ui0(p.Buy), p.How, Ui0(p.Make))))));
+                p.Mat.Name + " " + (p.MakeIt ? Loc.F("buyvscraft.make", p.HowText, Ui0(p.Make), Ui0(p.Buy)) : Loc.F("buyvscraft.buy", Ui0(p.Buy), p.HowText, Ui0(p.Make))))));
         }
 
         /// <summary>Copper as "1g 23s 45c" (zero parts left out).</summary>
         private static string Ui0(double copper)
         {
             var c = (long)System.Math.Round(copper);
-            var parts = new List<string>();
-            if (c >= 10000) parts.Add(Text.N(c / 10000) + "g");
-            if (c % 10000 >= 100) parts.Add(c % 10000 / 100 + "s");
-            if (c % 100 > 0 || parts.Count == 0) parts.Add(c % 100 + "c");
-            return string.Join(" ", parts);
+            long g = c / 10000, s = c / 100 % 100, k = c % 100;
+            return Text.Coins(g > 0 ? Text.N(g) : null, s > 0 ? s : (long?)null, k > 0 || (g == 0 && s == 0) ? k : (long?)null);
         }
     }
 }

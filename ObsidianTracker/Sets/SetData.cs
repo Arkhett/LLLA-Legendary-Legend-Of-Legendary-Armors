@@ -36,7 +36,11 @@ namespace LLLA.Sets
             Req req;
             using (var s = Resource(set, "req.json"))
                 req = s == null ? null : Req.Load(s, weight.ToString());
-            if (req != null) req.Set = LoadSet(set);
+            if (req != null)
+            {
+                req.Set = LoadSet(set);
+                DataText.Translate(req);
+            }
             return req;
         }
 
@@ -46,7 +50,7 @@ namespace LLLA.Sets
             try
             {
                 using (var s = Resource(set, "set.json"))
-                    return s == null ? SetDef.Obsidian() : SetDef.Load(s);
+                    return s == null ? SetDef.Obsidian() : DataText.Translate(SetDef.Load(s));
             }
             catch (Exception ex)
             {
@@ -130,7 +134,7 @@ namespace LLLA.Sets
             try
             {
                 using (var s = Resource(folder, "tips.json"))
-                    return s == null ? new List<Tip>() : Tips.Load(s);
+                    return s == null ? new List<Tip>() : DataText.Translate(Tips.Load(s));
             }
             catch (Exception ex)
             {

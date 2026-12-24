@@ -54,8 +54,8 @@ namespace LLLA.Core
         {
             var open = WeeklyOpen(rows);
             if (open.Count == 0 || !WeeklyWindow(nowUtc)) return null;
-            return "Weekly reset in " + Text.Until((Time.NextWeeklyReset(nowUtc) - nowUtc).TotalMilliseconds) + ", still open: "
-                + string.Join(", ", open.Select(r => r.Task.Task));
+            return Loc.F("notice.weekly", Text.Until((Time.NextWeeklyReset(nowUtc) - nowUtc).TotalMilliseconds),
+                string.Join(", ", open.Select(r => r.Task.Task)));
         }
 
         /// <summary>Reads the tips from a stream holding tips.json; empty when it holds nothing.</summary>
@@ -95,10 +95,10 @@ namespace LLLA.Core
         {
             var f = new TipFacts();
             var ready = Views.Pieces(M).FirstOrDefault(p => !p.Crafted && !p.Omitted && p.Pct >= 1);
-            if (ready != null) f.Set("pieceReady", ("piece", ready.Piece.Slot));
+            if (ready != null) f.Set("pieceReady", ("piece", Words.Slot(ready.Piece.Slot)));
             var o = Views.Overview(M);
             if (o.GoldNeeded > o.WalletGold) f.Set("goldShort", ("goldGap", Text.N((long)Math.Ceiling(o.GoldNeeded - o.WalletGold))));
-            if (o.CraftLevel < CraftMax) f.Set("craftLow", ("craft", o.CraftLevel.ToString()), ("discipline", Views.Craft(M).Discipline ?? "Crafting"));
+            if (o.CraftLevel < CraftMax) f.Set("craftLow", ("craft", o.CraftLevel.ToString()), ("discipline", Words.Craft(Views.Craft(M).Discipline) ?? Loc.Data("Crafting")));
             if (!Views.Timegates(M).BottleneckDays.HasValue) f.Set("noFinishDate");
             var bags = InBags(M);
             if (bags.Count > 0)

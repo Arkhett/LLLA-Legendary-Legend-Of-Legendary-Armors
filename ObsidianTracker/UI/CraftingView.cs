@@ -80,7 +80,7 @@ namespace LLLA.UI
                 var pieceW = System.Math.Min(100, (_pieces.Width - CraftStepsWindow.SwitchesW - 6 * (count + 1)) / count);
                 foreach (var p in model.Req.Pieces.OrderBy(p => p.Order))
                 {
-                    var b = new StandardButton { Parent = _pieces, Text = p.Slot, Width = pieceW, Enabled = p.Slot != _slot, BasicTooltipText = Loc.F("crafting.tree", p.Slot.ToLowerInvariant()) };
+                    var b = new StandardButton { Parent = _pieces, Text = Words.Slot(p.Slot), Width = pieceW, Enabled = p.Slot != _slot, BasicTooltipText = Loc.F("crafting.tree", Loc.Lower(Words.Slot(p.Slot))) };
                     b.Click += (s, e) => { _slot = p.Slot; ResetOpen(); Show(_model); };
                 }
             }
@@ -194,18 +194,18 @@ namespace LLLA.UI
             var url = IconUrl(shown);
             if (url != null) CopyIcon(head, shown, Point.Zero, BigIcon, url);
             var tx = url != null ? BigIcon + 10 : 0;
-            const int StepsW = 120;
+            var stepsW = Ui.FitW(Loc.T("craftsteps.title"), 120);
             var steps = new StandardButton
             {
-                Parent = head, Text = Loc.T("craftsteps.title"), Width = StepsW, Location = new Point(w - StepsW, 0),
+                Parent = head, Text = Loc.T("craftsteps.title"), Width = stepsW, Location = new Point(w - stepsW, 0),
                 BasicTooltipText = Ui.Tip(Loc.T("crafting.steps.tip")),
             };
             steps.Click += (s, e) => _steps.Show(n, url, RecipeTree.WithLowTiers(M.Mats, M.Cat), NameColor(shown), M);
-            new Label { Parent = head, Location = new Point(tx, 0), Size = new Point(w - tx - StepsW - 8, 26), Text = n.Name, Font = Theme.SectionFont, TextColor = n.Alt ? Theme.Info : NameColor(n), ShowShadow = true };
+            new Label { Parent = head, Location = new Point(tx, 0), Size = new Point(w - tx - stepsW - 8, 26), Text = n.Name, Font = Theme.SectionFont, TextColor = n.Alt ? Theme.Info : NameColor(n), ShowShadow = true };
             var have = HaveText(n);
             if (have != "") new Label { Parent = head, Location = new Point(tx, 28), Size = new Point(w - tx, 20), Text = have, Font = Theme.SmallFont, TextColor = HaveColor(n) };
 
-            if (!string.IsNullOrEmpty(n.Where)) Line(w, Loc.F("crafting.madeAt", n.Where), Theme.Accent);
+            if (!string.IsNullOrEmpty(n.Where)) Line(w, Loc.F("crafting.madeAt", Words.Where(n.Where)), Theme.Accent);
             if (!string.IsNullOrEmpty(n.Note)) Line(w, n.Note, Theme.Muted);
             if (n.Key != null && M.ByKey.TryGetValue(n.Key, out var mat) && !string.IsNullOrEmpty(mat.Def.How)) Line(w, mat.Def.How, Theme.Muted);
 
@@ -220,7 +220,7 @@ namespace LLLA.UI
             var mats = RecipeTree.WithLowTiers(M.Mats, M.Cat);
             var own = _own.Value;
             var scratch = RecipeTree.Cost(n, mats);
-            var cost = own ? RecipeTree.Cost(n, mats, useOwn: true) : scratch;
+            var cost = own ? RecipeTree.Cost(n, mats, useOwn: true, held: Tracker.Held(M.Acc)) : scratch;
             if (scratch.Buy > 0 || scratch.Unpriced.Count > 0)
             {
                 Section(w, Loc.T("crafting.gold"));
@@ -232,8 +232,8 @@ namespace LLLA.UI
                 {
                     // One material: its two prices and the saving on one, nothing more.
                     var p = picks[0].Pick;
-                    var forge = p.How.StartsWith("forge");
-                    var way = forge ? Loc.F("crafting.forgeOne", p.How.Substring(6)) : Loc.T("crafting.vendorOne");
+                    var forge = p.Forge;
+                    var way = forge ? Loc.F("crafting.forgeOne", p.FromTier) : Loc.T("crafting.vendorOne");
                     SubHead(w, forge ? Loc.T("crafting.only.forge") : Loc.T("crafting.only.vendor"));
                     CoinLine(w, Loc.F("crafting.buyOne", Prices.Word), p.Buy, p.MakeIt ? Theme.Text : Theme.Good);
                     CoinLine(w, way, p.Make, p.MakeIt ? Theme.Good : Theme.Text);
@@ -270,7 +270,7 @@ namespace LLLA.UI
                         : Loc.T("crafting.sub.item"));
                     // Totals from the same plan as "Step by step", so both windows agree: forge inputs that are held are used
                     // (with the switch ON), promotions chain down the tiers and run in whole forges.
-                    var plan = CraftSteps.For(n, mats, own, _promote.Value);
+                    var plan = CraftSteps.For(n, mats, own, _promote.Value, Tracker.Held(M.Acc));
                     CoinLine(w, recipe ? (own ? Loc.F("crafting.buySubLack", Prices.Words) : Loc.F("crafting.buySubAll", Prices.Words))
                                        : (own ? Loc.F("crafting.buyLack", Prices.Word) : Loc.F("crafting.buyOne", Prices.Word)), plan.BuyAll, Theme.Text);
                     // The saving counts held materials that are forged with at their gold price, so spending less gold but more held material is no gain.
@@ -300,20 +300,20 @@ namespace LLLA.UI
                     Line(w, Loc.F("crafting.unpriced", string.Join(", ", cost.Unpriced.OrderBy(s => s))), Theme.Muted);
                 if (path == "" && !own) Line(w, _model.Req.ArcanumSlots.Count > 0 ? Loc.T("crafting.set.arcanum") : Loc.T("crafting.set"), Theme.Muted);
             }
-            else if (n.Alt && n.Name.StartsWith("Master craftsman")) Line(w, Loc.T("crafting.master"), Theme.Text);
+            else if (n.Craftsman) Line(w, Loc.T("crafting.master"), Theme.Text);
         }
 
         /// <summary>
         /// T6 / reagent leaves under <paramref name="n"/> (or <paramref name="n"/> itself) where buying and making differ, with their amount;
-        /// with <paramref name="useOwn"/> only the missing amount, and leaves with enough held are left out.
+        /// with <paramref name="useOwn"/> only the missing amount (made parts held cover their own parts), and leaves with enough held are left out.
         /// </summary>
         private IEnumerable<(BuyVsCraft.Pick Pick, long Qty)> Picks(RecipeNode n, IList<MaterialRow> mats, bool useOwn)
         {
-            var leaves = n.Parts.Any(p => !p.Alt) ? RecipeTree.Leaves(n) : (n.Key != null ? new Dictionary<string, long> { [n.Key] = 1 } : new Dictionary<string, long>());
+            var leaves = n.Parts.Any(p => !p.Alt) ? RecipeTree.Leaves(n, useOwn ? Tracker.Held(_model.Acc) : null) : (n.Key != null ? new Dictionary<string, long> { [n.Key] = 1 } : new Dictionary<string, long>());
             foreach (var kv in leaves.OrderBy(k => k.Key))
             {
                 var p = BuyVsCraft.PickFor(mats, kv.Key);
-                if (p == null || (!_promote.Value && p.How.StartsWith("forge"))) continue;
+                if (p == null || (!_promote.Value && p.Forge)) continue;
                 var qty = useOwn ? System.Math.Max(0, kv.Value - System.Math.Max(0, p.Mat.Have)) : kv.Value;
                 if (qty > 0) yield return (p, qty);
             }
@@ -324,7 +324,9 @@ namespace LLLA.UI
         /// <summary>Has a priced other way: the reagent vendor, or a T2-T6 promotion (not dust).</summary>
         private static bool Makeable(string k) => k == "thermo" || (k != null && k.Length > 3 && k[0] == 't' && k[2] == '_' && k[1] >= '2' && k[1] <= '6' && !k.EndsWith("_dust"));
 
-        private const int PickColW = 74, PickIcon = 22, PickGap = 6;
+        private const int PickIcon = 22, PickGap = 6;
+        // Other languages have longer column heads ("Schmiede/Händler").
+        private static int PickColW => Loc.Lang == "en" ? 74 : 100;
 
         /// <summary>
         /// The per-material split, one group per cheaper way (forge, vendor, buy), biggest saving first. Each group has a title,
@@ -333,7 +335,7 @@ namespace LLLA.UI
         /// </summary>
         private void PickTable(int w, List<(BuyVsCraft.Pick Pick, long Qty)> picks)
         {
-            string Way(BuyVsCraft.Pick p) => !p.MakeIt ? "buy" : p.Suggest ? "suggest" : p.How.StartsWith("forge") ? "forge" : "vendor";
+            string Way(BuyVsCraft.Pick p) => !p.MakeIt ? "buy" : p.Suggest ? "suggest" : p.Forge ? "forge" : "vendor";
             var groups = new[]
             {
                 ("forge", Loc.T("crafting.group.forge")), ("vendor", Loc.T("crafting.group.vendor")),
@@ -346,7 +348,7 @@ namespace LLLA.UI
                 Ui.SectionLabel(_detail, w, title);
 
                 // Column heads: the cheap way first, then the way it beats.
-                var others = rows.Select(x => x.Pick.MakeIt ? "buy" : (x.Pick.How.StartsWith("forge") ? "forge" : "vendor")).Distinct().ToList();
+                var others = rows.Select(x => x.Pick.MakeIt ? "buy" : (x.Pick.Forge ? "forge" : "vendor")).Distinct().ToList();
                 var other = others.Count == 1 ? others[0] : "forge/vendor";
                 var cols = new FlowPanel { Parent = _detail, Width = w, Height = 18, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(PickGap, 0), OuterControlPadding = new Vector2(4, 0) };
                 var nameW = w - 8 - ItemUi.MarkW - PickIcon - 5 * PickGap - 3 * PickColW;
@@ -479,7 +481,7 @@ namespace LLLA.UI
         {
             if (n.Alt) return "";
             if (n.Key != null && _model.ByKey.TryGetValue(n.Key, out var m))
-                return Loc.F("crafting.have", Text.N(m.Have), Text.N(NeedOf(n) ?? m.Need));
+                return Loc.F("crafting.have", Text.N(m.Got), Text.N(NeedOf(n) ?? m.Full));
             if (n.ItemId == 0) return "";
             var held = _model.Acc.Items.Get(n.ItemId);
             return held > 0 ? Loc.F("crafting.have.held", Text.N(held)) : "";
@@ -488,14 +490,14 @@ namespace LLLA.UI
         private Color HaveColor(RecipeNode n)
         {
             if (n.Key != null && _model.ByKey.TryGetValue(n.Key, out var m))
-                return (NeedOf(n) is long need ? m.Have >= need : m.Left <= 0) ? Theme.Good : Theme.Muted;
+                return (NeedOf(n) is long need ? m.Got >= need : m.Left <= 0) ? Theme.Good : Theme.Muted;
             return Theme.Good;
         }
 
         private string Tip(RecipeNode n)
         {
             var lines = new List<string> { (n.Qty > 1 ? n.Qty.ToString("N0") + " x " : "") + n.Name };
-            if (!string.IsNullOrEmpty(n.Where)) lines.Add(Loc.F("crafting.madeAt", n.Where));
+            if (!string.IsNullOrEmpty(n.Where)) lines.Add(Loc.F("crafting.madeAt", Words.Where(n.Where)));
             if (n.Key != null && _model.ByKey.TryGetValue(n.Key, out var m) && !string.IsNullOrEmpty(m.Def.UsedFor)) lines.Add(Loc.F("item.usedFor", m.Def.UsedFor));
             if (n.Parts.Count > 0) lines.Add(Loc.T("crafting.openTip"));
             return Ui.Tip(string.Join("\n", lines));

@@ -22,6 +22,8 @@ namespace LLLA.Core
         public double SetPct;
         /// <summary>Number of pieces crafted.</summary>
         public int Crafted;
+        /// <summary>Slots of the pieces crafted; null in days saved without it (see <see cref="History.CraftedOf(DaySnapshot)"/>).</summary>
+        public List<string> CraftedSlots;
         /// <summary>Gold in the wallet at the update.</summary>
         public double Gold;
         /// <summary>Piece slot -> progress 0..1.</summary>
@@ -39,7 +41,7 @@ namespace LLLA.Core
         public double Progress;
         /// <summary>Wallet gold change.</summary>
         public double Gold;
-        /// <summary>Change in trading post value of the tracked materials, in copper (count change times the last day's buy-order price).</summary>
+        /// <summary>Change in trading post value of the tracked materials, what went into crafted pieces not a loss, in copper (count change times the last day's buy-order price).</summary>
         public long MaterialsCopper;
         /// <summary>Timegate days crafted and the days a timegate could have been crafted.</summary>
         public int GatesDone, GatesPossible;
@@ -73,16 +75,98 @@ namespace LLLA.Core
             var d = new DaySnapshot
             {
                 Day = M.Day, Weight = M.Req.Weight, T = Time.ToUnixMs(M.NowUtc), SetPct = SetProgress(pieces),
-                Crafted = M.Crafted.Count, Gold = Text.Gold(M.Acc.Wallet.Get(1)),
+                Crafted = M.Crafted.Count, CraftedSlots = M.Crafted.ToList(), Gold = Text.Gold(M.Acc.Wallet.Get(1)),
             };
             foreach (var p in pieces) d.Pieces[p.Piece.Slot] = p.Crafted ? 1 : Math.Min(1, p.Pct);
-            foreach (var m in M.Mats) d.V[m.Key] = m.Have;
+            foreach (var m in M.Mats) d.V[m.Key] = m.Got;   // made parts held included, so making a gift is no drop
             return d;
         }
 
         /// <summary>
+        /// Slots crafted on a stored day. A day saved without them: none when it counted none, else the pieces stored as full when
+        /// their number matches the count (a full piece can also be only ready to craft); null = unknown.
+        /// </summary>
+        public static ICollection<string> CraftedOf(DaySnapshot s)
+        {
+            if (s.CraftedSlots != null) return s.CraftedSlots;
+            var full = s.Pieces.Where(p => p.Value >= 1).Select(p => p.Key).ToList();
+            return s.Crafted == 0 ? new List<string>() : full.Count == s.Crafted ? full : null;
+        }
+
+        /// <summary>Slots of <paramref name="weight"/> crafted at a refresh; an entry saved without them takes the last day stored before it. Null = unknown.</summary>
+        public static ICollection<string> CraftedOf(TrackerState state, HistoryEntry e, string weight)
+        {
+            if (e.Weight != null) return e.Weight == weight ? e.Crafted : null;
+            var day = state.Daily.Where(d => d.Weight == weight && d.T <= e.T).OrderByDescending(d => d.T).FirstOrDefault();
+            return day == null ? null : CraftedOf(day);
+        }
+
+        /// <summary>
+        /// Materials (key -> count) that went into the pieces crafted in <paramref name="now"/> but not in <paramref name="before"/>: their whole
+        /// recipe, the collection unlocks left out (done earlier). A count change adds them back, so crafting a piece is no loss.
+        /// Empty when either side is unknown.
+        /// </summary>
+        public static Dictionary<string, long> Spent(TrackerModel M, ICollection<string> before, ICollection<string> now)
+        {
+            var spent = new Dictionary<string, long>();
+            foreach (var p in CraftedSince(M, before, now))
+                foreach (var x in Tracker.PieceParts(M.Req, p, new[] { p.Slot })) spent[x.Key] = spent.Get(x.Key) + x.Qty;
+            return spent;
+        }
+
+        /// <summary><see cref="Spent(TrackerModel, ICollection{string}, ICollection{string})"/> between two stored days.</summary>
+        public static Dictionary<string, long> Spent(TrackerModel M, DaySnapshot from, DaySnapshot to) => Spent(M, CraftedOf(from), CraftedOf(to));
+
+        /// <summary>The pieces crafted in <paramref name="now"/> but not in <paramref name="before"/>; none when either is unknown.</summary>
+        public static List<Piece> CraftedSince(TrackerModel M, ICollection<string> before, ICollection<string> now) =>
+            before == null || now == null ? new List<Piece>() : M.Req.Pieces.Where(p => now.Contains(p.Slot) && !before.Contains(p.Slot)).ToList();
+
+        /// <summary>
+        /// Look back: a piece crafted just before the last update of a day is seen only the next day. When a piece is new today and the last
+        /// stored day already lacks its materials (over half of its recipe parts fell since the day before that one), it was crafted on that
+        /// day: the day is stored again with the piece crafted. Several pieces: the best match first (same recipe: the piece that was further along), each needing its own share of the drop.
+        /// </summary>
+        public static void LookBack(TrackerModel M, TrackerState state)
+        {
+            var days = Days(state.Daily, M.Req.Weight);
+            var last = Before(days, M.Day);
+            var prev = last == null ? null : Before(days, last.Day);
+            if (prev == null || CraftedOf(last) == null || CraftedOf(prev) == null) return;
+            var open = CraftedSince(M, CraftedOf(last), M.Crafted);
+            var slots = CraftedOf(last).ToList();
+            var taken = Spent(M, prev, last);
+            // share of the recipe parts whose drop, beyond what the pieces already matched took, is at least half the amount used
+            double Match(Piece p)
+            {
+                var use = Spent(M, new string[0], new[] { p.Slot });
+                return use.Count == 0 ? 0 : use.Count(x => 2 * (prev.V.Get(x.Key) - last.V.Get(x.Key) - taken.Get(x.Key)) >= x.Value) / (double)use.Count;
+            }
+            var found = false;
+            while (open.Count > 0)
+            {
+                var best = open.OrderByDescending(Match).ThenByDescending(p => prev.Pieces.Get(p.Slot)).First();
+                if (Match(best) <= 0.5) break;
+                foreach (var x in Spent(M, new string[0], new[] { best.Slot })) taken[x.Key] = taken.Get(x.Key) + x.Value;
+                slots.Add(best.Slot);
+                open.Remove(best);
+                found = true;
+            }
+            if (!found) return;
+            var pieces = new Dictionary<string, double>(last.Pieces);
+            foreach (var s in slots) pieces[s] = 1;
+            var counted = pieces.Where(x => !M.Omitted.Contains(x.Key)).Select(x => x.Value).ToList();
+            state.RecordDay(new DaySnapshot
+            {
+                Day = last.Day, Weight = last.Weight, T = last.T, Gold = last.Gold, V = last.V, Pieces = pieces,
+                Crafted = slots.Count, CraftedSlots = slots, SetPct = counted.Count == 0 ? last.SetPct : counted.Average(),
+            });
+        }
+
+        /// <summary>
         /// "Farm only this piece": the piece's progress on day <paramref name="s"/>, from that day's counts with the piece taking
-        /// materials first (as on Pieces). A piece stored as done stays 100 %. Older days use today's recipe and collections.
+        /// materials first (as on Pieces). A piece stored as done stays 100 %. Older days use today's recipe and collections; the
+        /// day's counts hold the units inside made gifts held (<see cref="MaterialRow.Got"/>), so the piece's whole recipe is measured.
+        /// What later went into another piece was never for this one: it is taken out of the day's counts.
         /// </summary>
         public static double PiecePct(TrackerModel M, Piece piece, DaySnapshot s)
         {
@@ -90,6 +174,7 @@ namespace LLLA.Core
             var parts = Tracker.PieceParts(M.Req, piece, M.CollectionDone);
             if (parts.Count == 0) return 1;
             var pool = new Dictionary<string, long>(s.V);
+            foreach (var x in Spent(M, CraftedOf(s), M.Crafted)) pool[x.Key] = Math.Max(0, pool.Get(x.Key) - x.Value);
             double sum = 0;
             foreach (var part in parts)
             {
@@ -114,7 +199,7 @@ namespace LLLA.Core
 
         /// <summary>A reset day as "Mon 07 Dec 2026".</summary>
         public static string DayLabel(string day, bool year = true) =>
-            DateTime.ParseExact(day, "yyyy-MM-dd", CultureInfo.InvariantCulture).ToString(year ? "ddd dd MMM yyyy" : "ddd dd MMM", CultureInfo.InvariantCulture);
+            Loc.Date(DateTime.ParseExact(day, "yyyy-MM-dd", CultureInfo.InvariantCulture), year ? "ddd dd MMM yyyy" : "ddd dd MMM");
 
         /// <summary>A change of a 0..1 share in percentage points: "+1.2 %", "-0.4 %", "0 %".</summary>
         public static string Delta(double d)
@@ -146,10 +231,11 @@ namespace LLLA.Core
             var w = new WeekSummary { From = from.Day, To = end.Day, Progress = prog(end) - prog(from), Gold = end.Gold - from.Gold };
             Dictionary<string, long> dayPrices = null;
             M.State?.Prices.TryGetValue(end.Day, out dayPrices);
+            var used = Spent(M, from, end);
             foreach (var m in M.Mats)
             {
                 if (m.Def.InfoOnly || !m.Tradable) continue;
-                var change = end.V.Get(m.Key) - from.V.Get(m.Key);
+                var change = end.V.Get(m.Key) + used.Get(m.Key) - from.V.Get(m.Key);
                 if (change == 0) continue;
                 long? price = dayPrices != null && dayPrices.TryGetValue(m.Key, out var p) ? p : (m.Order ?? m.Buy);
                 if (price.HasValue) w.MaterialsCopper += change * price.Value;
@@ -161,13 +247,15 @@ namespace LLLA.Core
             {
                 var prev = all.LastOrDefault(x => string.CompareOrdinal(x.Day, d.Day) < 0);
                 if (prev == null || prev.Day != PreviousDay(d.Day)) continue;
+                var dayUsed = Spent(M, prev, d);
+                var sinceUsed = Spent(M, CraftedOf(prev), M.Crafted);
                 foreach (var tg in M.Req.Timegates)
                 {
                     var m = M.ByKey.Get(tg.Key);
                     if (m == null || !prev.V.ContainsKey(tg.Key) || !d.V.ContainsKey(tg.Key)) continue;
-                    if (prev.V[tg.Key] >= m.SetNeed) continue;
+                    if (prev.V[tg.Key] >= m.SetNeed + m.SetCovered + sinceUsed.Get(tg.Key)) continue;
                     w.GatesPossible++;
-                    if (d.V[tg.Key] > prev.V[tg.Key]) w.GatesDone++;
+                    if (d.V[tg.Key] + dayUsed.Get(tg.Key) > prev.V[tg.Key]) w.GatesDone++;
                 }
             }
             return w;

@@ -23,7 +23,7 @@ namespace LLLA.UI
         private StandardWindow _win;
         private FlowPanel _nav, _body;
         private int _w;
-        private string _group = "All";
+        private string _group = MatGroup.All;
         private readonly SortMode _sort = new SortMode();
         // Every session, newest first (the running one on top); the picked one is shown, found again by its start.
         private IList<(FarmRun Run, bool Live)> _sessions = new List<(FarmRun, bool)>();
@@ -112,7 +112,7 @@ namespace LLLA.UI
             }
             var tz = _model?.Tz ?? TimeZoneInfo.Local;
             var mins = (long)(_run.Hours * 60);
-            var span = (mins / 60) + "h " + (mins % 60).ToString("00") + "m";
+            var span = Text.Hours(mins);
             _win.Subtitle = _live ? Loc.T("farm.running") : Time.Local(Time.FromUnixMs(_run.EndMs), tz, "ddd dd MMM HH:mm");
 
             // Gold block: kept apart from the materials list.
@@ -129,12 +129,13 @@ namespace LLLA.UI
             // Materials block: the Materials tab's filters and sort.
             Ui.Title(_body, Loc.T("farm.gained"), _w);
             // Quantities only: Buy is a plain filter, no price switch.
-            var bar = GroupBar.Create(_body, _w, MaterialsView.Groups, () => _group, g => { _group = g; Redraw(); }, true, prices: false);
+            var bar = GroupBar.Create(_body, _w, MatGroup.Filters, () => _group, g => { _group = g; Redraw(); }, true, prices: false);
             SortButton.Add(bar, _sort, () => Redraw());
 
-            var byName = (_model?.Mats ?? new List<MaterialRow>()).GroupBy(m => m.Name).ToDictionary(x => x.Key, x => x.First());
-            var rows = _run.Gains.Select(g => (Name: g.Key, Gained: g.Value, Mat: byName.TryGetValue(g.Key, out var m) ? m : null))
-                .Where(r => _group == "All" || r.Mat?.Def.Group == _group)
+            var byName = (_model?.Mats ?? new List<MaterialRow>()).GroupBy(m => m.Def.Name).ToDictionary(x => x.Key, x => x.First());
+            var rows = _run.Gains.Select(g => (Mat: byName.TryGetValue(g.Key, out var m) ? m : _model?.Mats.FirstOrDefault(x => x.Name == g.Key), Gained: g.Value, g.Key))
+                .Select(r => (Name: r.Mat?.Name ?? Names.Of(r.Key), r.Gained, r.Mat))
+                .Where(r => MatGroup.Shows(_group, r.Mat?.Def.Group))
                 .OrderBy(r => GroupIndex(r.Mat)).ThenByDescending(r => r.Gained)
                 .ToList();
             rows = _sort.Apply(rows, r => r.Gained, r => Value(r.Gained, r.Mat), r => r.Name);
@@ -210,7 +211,7 @@ namespace LLLA.UI
 
         private static int GroupIndex(MaterialRow m)
         {
-            var i = m == null ? -1 : Array.IndexOf(MaterialsView.Groups, m.Def.Group);
+            var i = m == null ? -1 : Array.IndexOf(MatGroup.Filters, m.Def.Group);
             return i < 0 ? int.MaxValue : i;
         }
 

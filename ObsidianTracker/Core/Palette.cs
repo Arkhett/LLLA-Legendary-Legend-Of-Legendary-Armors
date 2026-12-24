@@ -23,18 +23,23 @@ namespace LLLA.Core
             ["line"] = new[] { 168, 110, 255, 25 },
         };
 
-        /// <summary>The colours the Settings tab lets the user change: key, label, tooltip, and the palette names it sets (the first gives the default).</summary>
-        public static readonly (string Key, string Label, string Tip, string[] Targets)[] Editable =
+        /// <summary>The colours the Settings tab lets the user change: key, and the palette names it sets (the first gives the default). Label and tooltip: <see cref="Label"/>, <see cref="Tip"/>.</summary>
+        public static readonly (string Key, string[] Targets)[] Editable =
         {
-            ("accent", "Headings", "Section headings and highlights.", new[] { "accent" }),
-            ("title", "Titles", "Big titles and item names.", new[] { "title" }),
-            ("text", "Text", "Body text.", new[] { "text" }),
-            ("muted", "Grey text", "Notes and secondary text.", new[] { "muted" }),
-            ("head", "Column titles", "Table column titles.", new[] { "head" }),
-            ("shade", "Window tint", "The tint over the whole window (its see-through amount stays).", new[] { "shade" }),
-            ("card", "Cards", "Card and row backgrounds (their see-through amount stays).", new[] { "card", "row_alt" }),
-            ("glow", "Glow", "Card edges, lines and the hover glow.", new[] { "edge", "line", "hover" }),
+            ("accent", new[] { "accent" }),
+            ("title", new[] { "title" }),
+            ("text", new[] { "text" }),
+            ("muted", new[] { "muted" }),
+            ("head", new[] { "head" }),
+            ("shade", new[] { "shade" }),
+            ("card", new[] { "card", "row_alt" }),
+            ("glow", new[] { "edge", "line", "hover" }),
         };
+
+        /// <summary>The label of an editable colour.</summary>
+        public static string Label(string key) => Loc.T("palette." + key);
+        /// <summary>The tooltip of an editable colour: what it paints.</summary>
+        public static string Tip(string key) => Loc.T("palette." + key + ".tip");
 
         /// <summary>The set's palette with nothing changed: Obsidian values under the set's own.</summary>
         public static Dictionary<string, int[]> Default(SetDef set)

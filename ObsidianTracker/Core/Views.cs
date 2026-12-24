@@ -70,7 +70,7 @@ namespace LLLA.Core
         /// <summary>Text describing what the check found.</summary>
         public string Details;
         /// <summary>Status as an upper-case label.</summary>
-        public string StatusLabel => Done == true ? "DONE" : (Done == false ? "TO DO" : "CHECK");
+        public string StatusLabel => Done == true ? Loc.T("status.badge.done") : (Done == false ? Loc.T("status.badge.todo") : Loc.T("status.badge.check"));
     }
 
     /// <summary>The collection unlock of one piece.</summary>
@@ -119,7 +119,7 @@ namespace LLLA.Core
     {
         /// <summary>The piece definition.</summary>
         public Piece Piece;
-        /// <summary>True when the piece is already in the legendary armory.</summary>
+        /// <summary>True when the piece is already crafted (<see cref="TrackerModel.Crafted"/>).</summary>
         public bool Crafted;
         /// <summary>Ticked "Omit this piece": takes materials only after every other piece and counts nowhere.</summary>
         public bool Omitted;
@@ -142,6 +142,8 @@ namespace LLLA.Core
         public MapGiftMethod Def;
         /// <summary>The status text.</summary>
         public string Status;
+        /// <summary>True when the gift was received this way, or the vendor is open.</summary>
+        [Newtonsoft.Json.JsonIgnore] public bool Ok;
     }
 
     /// <summary>One map gift with its progress, vendor state and methods.</summary>
@@ -153,6 +155,8 @@ namespace LLLA.Core
         public MaterialRow Mat;
         /// <summary>Texts for the lantern progress, the vendor state, the spare currency and the next step.</summary>
         public string Lanterns, Vendor, Spare, Next;
+        /// <summary>True when the vendor sells the gift to this account.</summary>
+        [Newtonsoft.Json.JsonIgnore] public bool VendorOpen;
         /// <summary>Gifts the spare currency can buy from the vendor.</summary>
         public int Affordable;
         /// <summary>The ways to obtain the gift.</summary>
@@ -190,13 +194,13 @@ namespace LLLA.Core
             var since = M.State?.TimegateSince ?? 0;
             double? Measured(string key)
             {
-                var cur = M.ByKey[key].Have;
+                var cur = M.ByKey[key].Got;
                 foreach (var h in M.State.History)
                 {
                     var age = (nowMs - h.T) / 86400000.0;
                     if (age > 14 || h.T < since) continue;
                     if (age < 0.8 || !h.V.ContainsKey(key)) return null;
-                    return (cur - h.V[key]) / age;
+                    return (cur + Core.History.Spent(M, Core.History.CraftedOf(M.State, h, M.Req.Weight), M.Crafted).Get(key) - h.V[key]) / age;   // spent on a crafted piece is no loss
                 }
                 return null;
             }
@@ -268,7 +272,7 @@ namespace LLLA.Core
                 if (kind.StartsWith("aw:", StringComparison.Ordinal))
                     return (M.AstralWardTrained >= int.Parse(kind.Substring(3)), Loc.F("views.astral", M.AstralWardTrained));
                 if (kind == "hoo:5") return (M.HeartOfObscureTrained >= 5, Loc.F("views.hoo", M.HeartOfObscureTrained));
-                if (kind == "craft" || kind == "craft_any") { var (d, t) = Craft(M); return (t >= 500, d + " " + t); }
+                if (kind == "craft" || kind == "craft_any") { var (d, t) = Craft(M); return (t >= 500, Words.Craft(d) + " " + t); }
                 if (kind == "illuminating")
                 {
                     var parts = new[] { "skywatch archipelago", "amnytas", "inner nayos" }.Select(n =>
@@ -276,7 +280,7 @@ namespace LLLA.Core
                         var x = M.GiftAch.Get("illuminating " + n);
                         return (n, ok: x != null && (x.Done || x.Repeated != 0));
                     }).ToList();
-                    return (parts.All(p => p.ok), string.Join(", ", parts.Select(p => p.n + " " + (p.ok ? Loc.T("views.done") : Loc.T("views.no")))));
+                    return (parts.All(p => p.ok), string.Join(", ", parts.Select(p => Loc.Data(p.n) + " " + (p.ok ? Loc.T("views.done") : Loc.T("views.no")))));
                 }
                 if (kind == "ingifts")
                 {
@@ -310,24 +314,34 @@ namespace LLLA.Core
         // --------------------------------------------------------------- pieces ----
         /// <summary>
         /// Materials are assigned to pieces in craft order, with the "farm first" piece (<see cref="TrackerModel.FirstPiece"/>)
-        /// moved to the front: it takes from the pool first. With "Farm a single piece" (<see cref="TrackerModel.SinglePiece"/>)
+        /// moved to the front: it takes from the pool first, made gifts held included (<see cref="Tracker.PieceParts"/>). With "Farm a single piece" (<see cref="TrackerModel.SinglePiece"/>)
         /// the "farm only this piece" piece (<see cref="TrackerModel.OnlyPiece"/>) goes first instead. Omitted pieces take what is left
-        /// after every other piece. Rows come back in craft order.
+        /// after every other piece. Rows come back in craft order. A part a made gift held already holds keeps its full amount, the
+        /// units inside the gift counted as held.
         /// </summary>
         public static List<PieceRow> Pieces(TrackerModel M)
         {
             var pool = M.Mats.ToDictionary(m => m.Key, m => m.Have);
+            var gifts = Tracker.Held(M.Acc);
             var first = M.SinglePiece ? M.OnlyPiece : M.FirstPiece;
             return M.Req.Pieces.OrderBy(p => M.Omitted.Contains(p.Slot) ? 1 : 0).ThenBy(p => p.Slot == first ? 0 : 1).ThenBy(p => p.Order).Select(p =>
             {
                 var o = new PieceRow { Piece = p, Crafted = M.Crafted.Contains(p.Slot), Omitted = M.Omitted.Contains(p.Slot) };
+                var net = o.Crafted ? null : Tracker.PieceParts(M.Req, p, M.CollectionDone, gifts);
                 foreach (var part in Tracker.PieceParts(M.Req, p, M.CollectionDone))
                 {
                     var m = M.ByKey[part.Key];
                     var q = part.Qty;
                     long have;
                     if (o.Crafted) have = q;
-                    else { have = Math.Min(q, Math.Max(0, pool.Get(part.Key))); pool[part.Key] = pool.Get(part.Key) - have; }
+                    else
+                    {
+                        // what is still to make takes from the pool; the rest is inside made gifts held
+                        var make = net.Where(x => x.Gift == part.Gift && x.Key == part.Key && x.Via == part.Via).Sum(x => x.Qty);
+                        var got = Math.Min(make, Math.Max(0, pool.Get(part.Key)));
+                        pool[part.Key] = pool.Get(part.Key) - got;
+                        have = q - make + got;
+                    }
                     var price = m.Buy ?? 0;
                     o.Parts.Add(new PiecePart
                     {
@@ -363,9 +377,6 @@ namespace LLLA.Core
         }
 
         // ------------------------------------------------------------ map gifts ----
-        /// <summary>Map currency kept for the Gift of Persistence.</summary>
-        private static readonly Dictionary<string, long> Persistence = new Dictionary<string, long> { ["static"] = 1500, ["stardust"] = 1500, ["gasp"] = 1500 };
-
         /// <summary>One row per map gift: progress, vendor state, spare currency and the status of each method.</summary>
         public static List<MapGiftRow> MapGifts(TrackerModel M)
         {
@@ -382,12 +393,12 @@ namespace LLLA.Core
                 var ci = M.ByKey[q.CurrencyItem];
                 var spareI = Math.Max(0, ci.Have - ci.SetNeed);   // spare beyond the whole set, also with "farm only this piece"
                 var wl = M.ByKey[q.CurrencyWallet];
-                var spareW = Math.Max(0, wl.Have - Persistence.Get(q.CurrencyWallet));
+                var spareW = Math.Max(0, wl.Have - wl.SetNeed);   // the Gift of Persistence share; 0 once it is held or not needed
                 var vend = q.Methods.First(x => x.Vendor);
                 var aff = (int)Math.Floor((spareI + Math.Floor(spareW / 250.0)) / (vend.Price ?? 1));
                 var oneTimeDone = q.Methods.Where(x => x.AchId.HasValue || !string.IsNullOrEmpty(x.AchName)).All(x => { var a = ByMethod(x); return a != null && a.Done; });
                 var row = new MapGiftRow { Def = q, Mat = m, Affordable = aff };
-                row.Next = m.Left <= 0 ? Loc.F("views.gift.done", m.Need) : (!oneTimeDone ? Loc.T("views.gift.oneTime") :
+                row.Next = m.Left <= 0 ? Loc.F("views.gift.done", m.Full) : (!oneTimeDone ? Loc.T("views.gift.oneTime") :
                     (!illum ? Loc.T("views.gift.once") :
                     (wayfinder && aff >= 1 ? Loc.F("views.gift.buy", Math.Min(aff, m.Left)) : Loc.T("views.gift.repeat"))));
                 var missing = new List<string>();
@@ -396,12 +407,14 @@ namespace LLLA.Core
                 row.Lanterns = la != null
                     ? Loc.F("views.lanterns", la.Done ? la.Max : la.Current, la.Max, la.Repeated + (la.Done && la.Repeated == 0 ? 1 : 0))
                     : Loc.T("views.lanterns.none");
-                row.Vendor = missing.Count > 0 ? Loc.F("views.gift.vendorNo", string.Join(" + ", missing)) : "Yes";
+                row.VendorOpen = missing.Count == 0;
+                row.Vendor = missing.Count > 0 ? Loc.F("views.gift.vendorNo", string.Join(" + ", missing)) : Loc.T("views.gift.vendorYes");
                 row.Spare = aff == 1 ? Loc.F("views.gift.spare.one", spareI, ci.Name, spareW, wl.Name, aff) : Loc.F("views.gift.spare", spareI, ci.Name, spareW, wl.Name, aff);
 
                 foreach (var x in q.Methods)
                 {
                     string st;
+                    var ok = false;
                     if (!string.IsNullOrEmpty(x.Ach))
                     {
                         var l = ga.Get(Text.Lower(x.Ach));
@@ -410,17 +423,19 @@ namespace LLLA.Core
                     else if (x.AchId.HasValue || !string.IsNullOrEmpty(x.AchName))
                     {
                         var a = ByMethod(x);
-                        st = a != null ? (a.Done ? "DONE - gift received" : Loc.F("views.progress", a.Progress)) : Loc.T("views.check");
+                        ok = a != null && a.Done;
+                        st = a != null ? (a.Done ? Loc.T("views.gift.received") : Loc.F("views.progress", a.Progress)) : Loc.T("views.check");
                     }
                     else if (x.Vendor)
                     {
                         var miss = new List<string>();
                         if (!illum) miss.Add(Loc.T("views.miss.illum"));
                         if (!wayfinder) miss.Add(Loc.T("views.miss.wayfinder"));
-                        st = miss.Count > 0 ? Loc.F("views.locked", string.Join(", ", miss)) : "Unlocked";
+                        ok = miss.Count == 0;
+                        st = miss.Count > 0 ? Loc.F("views.locked", string.Join(", ", miss)) : Loc.T("views.unlocked");
                     }
                     else st = Loc.T("views.checkChar");
-                    row.Methods.Add(new MapGiftMethodRow { Def = x, Status = st });
+                    row.Methods.Add(new MapGiftMethodRow { Def = x, Status = st, Ok = ok });
                 }
                 output.Add(row);
             }

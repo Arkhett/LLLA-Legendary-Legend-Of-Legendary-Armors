@@ -79,7 +79,7 @@ namespace LLLA
                         var before = m.State.ReadyShown.Count;
                         var fresh = Announce.NewlyReady(Views.Pieces(m), m.State.ReadyShown, m.Req.Weight);
                         changed |= fresh.Count > 0 || m.State.ReadyShown.Count != before;
-                        if (fresh.Count > 0) texts.Add(Announce.ReadyText(fresh, model.Second != null ? m.Req.Set.Name : null));
+                        if (fresh.Count > 0) texts.Add(Announce.ReadyText(fresh, model.Second != null ? m.Req.Set.Label : null));
                     }
                     if (changed) _session.SaveState();
                 }
@@ -156,10 +156,12 @@ namespace LLLA
             }
             var traded = _session.State.TradesFor(now);
             var vendors = new List<VendorLine>();
+            // vendors spend only what the armor does not need
+            var spare = Tracker.Spare(_model.Acc, _model.Mats);
             // Provisioner Tokens only for sets that need them (Obsidian, Envoy); every set needs Mystic Clovers.
             if (_model.Req.Materials.Any(m => m.Key == "tokens"))
-                vendors.Add(Provisioner.Vendor(_model.Acc.Wallet.Get(Provisioner.Currency), _model.Acc.Items, traded));
-            vendors.Add(Clovers.Vendor(_model.Acc, traded, now));
+                vendors.Add(Provisioner.Vendor(_model.Acc.Wallet.Get(Provisioner.Currency), spare.Items, traded));
+            vendors.Add(Clovers.Vendor(_model.Acc, traded, now, spare));
             _today.SetVendors(vendors);
             _history.SetFarm(FarmLine(now));
             if (_farmWin != null && _farmWin.Visible) _farmWin.Refresh(FarmSessions(now), _model);
@@ -170,7 +172,7 @@ namespace LLLA
         {
             var farm = _session.State.Farm;
             var list = new List<(FarmRun Run, bool Live)>();
-            if (farm.Running) list.Add((farm.Measure(_model.Mats, _model.Acc.Wallet.Get(1), now), true));
+            if (farm.Running) list.Add((farm.Measure(_model.Mats, _model.Acc.Wallet.Get(1), now, farm.Spent(_model)), true));
             list.AddRange(Enumerable.Reverse(farm.Runs).Select(r => (r, false)));
             return list;
         }
@@ -191,7 +193,7 @@ namespace LLLA
             var last = farm.Runs.LastOrDefault();
             return new VendorLine
             {
-                Text = farm.Running ? Loc.F("farm.line.running", farm.Measure(_model.Mats, copper, now).Summary())
+                Text = farm.Running ? Loc.F("farm.line.running", farm.Measure(_model.Mats, copper, now, farm.Spent(_model)).Summary())
                      : last != null ? Loc.T("farm.line.last")
                      : Loc.T("farm.line.none"),
                 Tip = Loc.T("farm.line.tip"),
@@ -211,8 +213,8 @@ namespace LLLA
                 {
                     if (_model != null)
                     {
-                        if (_session.State.Farm.Running) _session.State.Farm.End(_model.Mats, _model.Acc.Wallet.Get(1), now);
-                        else _session.State.Farm.Begin(_model.Mats, _model.Acc.Wallet.Get(1), now);
+                        if (_session.State.Farm.Running) _session.State.Farm.End(_model.Mats, _model.Acc.Wallet.Get(1), now, _session.State.Farm.Spent(_model));
+                        else _session.State.Farm.Begin(_model.Mats, _model.Acc.Wallet.Get(1), now, _model.Req.Weight, _model.Crafted);
                     }
                 }
                 else _session.State.Trade(keys, now);
@@ -281,8 +283,8 @@ namespace LLLA
                 Logger.Warn(ex, "Could not import the progress from " + latest + ".");
                 return Loc.F("options.import.failed", Path.GetFileName(latest));
             }
-            var names = restored.Select(id => _session.Sets.FirstOrDefault(d => d.Id == id)?.Name ?? id);
-            Rebuild(false, Loc.F("settings.loading", _session.Req?.Set.Name));
+            var names = restored.Select(id => _session.Sets.FirstOrDefault(d => d.Id == id)?.Label ?? id);
+            Rebuild(false, Loc.F("settings.loading", _session.Req?.Set.Label));
             return Loc.F("options.import.done", string.Join(", ", names), Path.GetFileName(latest));
         }
 

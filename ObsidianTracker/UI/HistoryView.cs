@@ -20,7 +20,7 @@ namespace LLLA.UI
         private static string SetTip => Loc.T("history.setTip");
 
         private string NeedTip => Only == null ? NeedSetTip
-            : Loc.F("history.needTip.only", Only.Slot);
+            : Loc.F("history.needTip.only", Words.Slot(Only.Slot));
 
         private static string NeedSetTip => Loc.T("history.needTip");
 
@@ -38,7 +38,7 @@ namespace LLLA.UI
         private TrackerModel _model;
         // Picked day; null = today, so the live entry stays picked across updates and resets.
         private string _day;
-        private string _group = "All";
+        private string _group = MatGroup.All;
         private readonly SortMode _sort = new SortMode();
 
         /// <param name="parent">The container the tab fills.</param>
@@ -59,17 +59,18 @@ namespace LLLA.UI
                 Parent = _root, Location = new Point(w / 2, 0), Width = w - w / 2, Height = 26, Font = Theme.BodyFont, TextColor = Theme.Text,
                 HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Middle, Text = "", BasicTooltipText = Ui.Tip(SetTip),
             };
-            _farmBtn = new StandardButton { Parent = _root, Location = new Point(w - 160 - 6 - 170, 34), Width = 160, Text = Loc.T("history.farm"), Visible = false };
+            int farmW = Ui.FitW(Loc.T("history.farm"), 160), lastW = Ui.FitW(Loc.T("history.lastFarm"), 170);
+            _farmBtn = new StandardButton { Parent = _root, Location = new Point(w - farmW - 6 - lastW, 34), Width = farmW, Text = Loc.T("history.farm"), Visible = false };
             _farmBtn.Click += (s, e) => onFarm();
             _lastFarmBtn = new StandardButton
             {
-                Parent = _root, Location = new Point(w - 170, 34), Width = 170, Text = Loc.T("history.lastFarm"), Visible = false,
+                Parent = _root, Location = new Point(w - lastW, 34), Width = lastW, Text = Loc.T("history.lastFarm"), Visible = false,
                 BasicTooltipText = Ui.Tip(Loc.T("history.lastFarm.tip")),
             };
             _lastFarmBtn.Click += (s, e) => onLastFarm();
             _farmText = new Label
             {
-                Parent = _root, Location = new Point(0, 30), Width = w - 346, Height = 40, WrapText = true, Font = Theme.SmallFont, TextColor = Theme.Text,
+                Parent = _root, Location = new Point(0, 30), Width = w - farmW - lastW - 16, Height = 40, WrapText = true, Font = Theme.SmallFont, TextColor = Theme.Text,
                 VerticalAlignment = VerticalAlignment.Middle, Text = "",
             };
             var top = 76;
@@ -140,10 +141,10 @@ namespace LLLA.UI
         }
 
         // "full set" or "Chest"
-        private string Target => Only == null ? Loc.T("history.target.set") : Only.Slot;
+        private string Target => Only == null ? Loc.T("history.target.set") : Words.Slot(Only.Slot);
 
         private string ProgTip => Only == null ? SetTip
-            : Loc.F("history.progTip.only", Only.Slot);
+            : Loc.F("history.progTip.only", Words.Slot(Only.Slot));
 
         private void Redraw() { using (SetSwap.Look(_model)) DrawInLook(); }
 
@@ -181,7 +182,7 @@ namespace LLLA.UI
                 var b = new StandardButton
                 {
                     Parent = _days, Width = ListW - Ui.ScrollW, Text = label, Enabled = s != picked,
-                    BasicTooltipText = Loc.F("history.day.tip", History.DayLabel(s.Day), Only == null ? Loc.T("history.set") : Only.Slot, History.Pct(Prog(s)),
+                    BasicTooltipText = Loc.F("history.day.tip", History.DayLabel(s.Day), Only == null ? Loc.T("history.set") : Words.Slot(Only.Slot), History.Pct(Prog(s)),
                                           before != null ? Loc.F("history.day.delta", History.Delta(Prog(s) - Prog(before))) : ""),
                 };
                 var day = s.Day;
@@ -199,7 +200,7 @@ namespace LLLA.UI
             new Label
             {
                 Parent = _chart, Location = new Point(0, 0), Width = ListW, Height = 16, Font = Theme.SmallFont, TextColor = Theme.Head,
-                Text = Loc.F("history.chart.title", Only == null ? Loc.T("history.set") : Only.Slot), BasicTooltipText = Ui.Tip(ProgTip),
+                Text = Loc.F("history.chart.title", Only == null ? Loc.T("history.set") : Words.Slot(Only.Slot)), BasicTooltipText = Ui.Tip(ProgTip),
             };
             var tips = old.Select(s => History.DayLabel(s.Day) + ": " + History.Pct(Prog(s))).ToList();
             var chart = Ui.Chart(_chart, ListW - 4, ChartH - 18, old.Select(Prog).ToList(), tips, old.IndexOf(picked), Theme.Accent, History.Pct, i => Pick(old[i].Day));
@@ -226,7 +227,7 @@ namespace LLLA.UI
                 FlowDirection = ControlFlowDirection.LeftToRight, ControlPadding = new Vector2(10, 6),
             };
             var p0 = Prog(s);
-            Piece(sum, Only == null ? Loc.T("history.fullSet") : Loc.F("history.only", Only.Slot)).BasicTooltipText = Ui.Tip(ProgTip);
+            Piece(sum, Only == null ? Loc.T("history.fullSet") : Loc.F("history.only", Words.Slot(Only.Slot))).BasicTooltipText = Ui.Tip(ProgTip);
             new Bar(p0, p0 >= 1 ? Theme.Good : Theme.Accent, History.Pct(p0)) { Parent = sum, Width = 260, BasicTooltipText = Ui.Tip(ProgTip) };
             if (prev != null)
             {
@@ -248,23 +249,25 @@ namespace LLLA.UI
             {
                 if (M.Omitted.Contains(p.Slot) || !s.Pieces.TryGetValue(p.Slot, out var pct)) continue;
                 if (p == Only) pct = p0;
-                var label = Loc.F("history.piece", p.Slot, pct >= 1 ? Loc.T("history.done") : History.Pct(pct));
+                var label = Loc.F("history.piece", Words.Slot(p.Slot), pct >= 1 ? Loc.T("history.done") : History.Pct(pct));
                 new Bar(pct, pct >= 1 ? Theme.Good : Theme.Warn, label) { Parent = pieces, Width = pw };
             }
 
             // group filter, as on the Materials tab without Craft; quantities only, so Buy is a plain filter (no price switch)
-            var bar = GroupBar.Create(_detail, _w, MaterialsView.Groups.Where(x => x != "Craft"), () => _group, g => { _group = g; Redraw(); }, true, prices: false);
+            var bar = GroupBar.Create(_detail, _w, MatGroup.Filters.Where(x => x != MatGroup.Craft), () => _group, g => { _group = g; Redraw(); }, true, prices: false);
             SortButton.Add(bar, _sort, Redraw);
 
             // materials: changed ones first (Sort: Groups), or by the Sort button, at this day's amounts
-            var rows = _sort.Apply(M.Mats.Where(m => !m.Def.InfoOnly && s.V.ContainsKey(m.Key) && (_group == "All" || m.Def.Group == _group)).Select(m =>
+            var made = prev == null ? null : History.CraftedSince(M, History.CraftedOf(prev), History.CraftedOf(s));
+            var spent = prev == null ? null : History.Spent(M, prev, s);
+            var rows = _sort.Apply(M.Mats.Where(m => !m.Def.InfoOnly && s.V.ContainsKey(m.Key) && MatGroup.Shows(_group, m.Def.Group)).Select(m =>
             {
                 var have = s.V[m.Key];
-                long? change = prev != null && prev.V.TryGetValue(m.Key, out var ph) ? have - ph : (long?)null;
+                long? change = prev != null && prev.V.TryGetValue(m.Key, out var ph) ? have + spent.Get(m.Key) - ph : (long?)null;
                 return (m, have, change);
             }).OrderByDescending(x => x.change.HasValue && x.change.Value != 0 ? 1 : 0).ThenByDescending(x => Math.Abs(x.change ?? 0)),
-                x => x.m.Need > 0 ? Math.Min(1, (double)x.have / x.m.Need) : 1,
-                x => x.m.Tradable && x.m.Buy.HasValue ? Math.Max(0, x.m.Need - x.have) * (double)x.m.Buy.Value : 0,
+                x => x.m.Full > 0 ? Math.Min(1, (double)x.have / x.m.Full) : 1,
+                x => x.m.Tradable && x.m.Buy.HasValue ? Math.Max(0, x.m.Full - x.have) * (double)x.m.Buy.Value : 0,
                 x => x.m.Name);
 
             var cols = Ui.Columns(_w - 16 - ItemUi.IconCellW - Ui.ColGap, 34, 14, 16, 12);
@@ -272,16 +275,18 @@ namespace LLLA.UI
                 tipOf: i => i >= 3 ? NeedTip : null);
             foreach (var (m, have, change) in rows)
             {
+                var used = spent?.Get(m.Key) ?? 0;
+                var usedTip = used > 0 ? Ui.Tip(Loc.F("history.spent.tip", used.ToString("N0"), string.Join(", ", made.Select(p => Words.Slot(p.Slot))))) : null;
                 var row = Ui.RowCard(_detail, _w, Theme.Group(m.Def.Group));
                 ItemUi.Icon(row, M, m);
                 ItemUi.Name(row, cols[0], M, m);
                 Ui.Cell(row, cols[1], have.ToString("N0"), Theme.TitleC);
                 if (change.HasValue && change.Value != 0)
-                    Ui.Cell(row, cols[2], (change.Value > 0 ? "+" : "") + change.Value.ToString("N0"), change.Value > 0 ? Theme.Good : Theme.Bad);
-                else Ui.Cell(row, cols[2], change.HasValue ? "0" : "-", Theme.Muted);
-                Ui.Cell(row, cols[3], m.Need.ToString("N0"), Theme.Text, NeedTip);
-                var pct = m.Need > 0 ? Math.Min(1, (double)have / m.Need) : 1;
-                Ui.Bar(row, cols[4] - 10, pct, pct >= 1 ? Theme.Good : Theme.Group(m.Def.Group), Ui.Count(have, m.Need));
+                    Ui.Cell(row, cols[2], (change.Value > 0 ? "+" : "") + change.Value.ToString("N0"), change.Value > 0 ? Theme.Good : Theme.Bad, usedTip);
+                else Ui.Cell(row, cols[2], change.HasValue ? "0" : "-", Theme.Muted, usedTip);
+                Ui.Cell(row, cols[3], m.Full.ToString("N0"), Theme.Text, NeedTip);
+                var pct = m.Full > 0 ? Math.Min(1, (double)have / m.Full) : 1;
+                Ui.Bar(row, cols[4] - 10, pct, pct >= 1 ? Theme.Good : Theme.Group(m.Def.Group), Ui.Count(have, m.Full));
             }
         }
 

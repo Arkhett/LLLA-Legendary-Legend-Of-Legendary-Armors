@@ -22,7 +22,9 @@ namespace LLLA.Core
         public List<DaySnapshot> Daily = new List<DaySnapshot>();
         /// <summary>Most day snapshots kept per weight.</summary>
         public const int MaxDays = 366;
-        /// <summary>Task id -> "Done" or "Skip", valid only for <see cref="TicksDay"/>.</summary>
+        /// <summary>The stored tick values. They are in saved files: never translated or renamed.</summary>
+        public const string TickDone = "Done", TickSkip = "Skip";
+        /// <summary>Task id -> <see cref="TickDone"/> or <see cref="TickSkip"/>, valid only for <see cref="TicksDay"/>.</summary>
         public Dictionary<string, string> Ticks = new Dictionary<string, string>();
         /// <summary>UTC day the <see cref="Ticks"/> belong to.</summary>
         public string TicksDay;
@@ -118,7 +120,7 @@ namespace LLLA.Core
         public IDictionary<string, string> TicksFor(string day)
         {
             var ticks = TicksDay == day ? new Dictionary<string, string>(Ticks) : new Dictionary<string, string>();
-            foreach (var id in Skipped ?? new HashSet<string>()) ticks[id] = "Skip";
+            foreach (var id in Skipped ?? new HashSet<string>()) ticks[id] = TickSkip;
             return ticks;
         }
 
@@ -132,19 +134,40 @@ namespace LLLA.Core
             if (Skipped == null) Skipped = new HashSet<string>();
             Ticks.Remove(taskId);
             Skipped.Remove(taskId);
-            if (value == "Skip") Skipped.Add(taskId);
+            if (value == TickSkip) Skipped.Add(taskId);
             else if (!string.IsNullOrEmpty(value)) Ticks[taskId] = value;
+        }
+
+        /// <summary>How long a piece seen outside the armory stays crafted: longer than the hour the API takes to renew the armory answer.</summary>
+        private static readonly TimeSpan PieceMemory = TimeSpan.FromHours(2);
+        /// <summary>"Weight:Slot" -> Unix ms a crafted piece was last seen outside the legendary armory (see <see cref="SeePiece"/>).</summary>
+        public Dictionary<string, long> PieceSeen = new Dictionary<string, long>();
+
+        /// <summary>
+        /// True when the piece is seen outside the armory now, or was within <see cref="PieceMemory"/>: moving it into the armory
+        /// leaves a gap until the API lists it there. Time-limited, so another account's pieces do not stay.
+        /// </summary>
+        public bool SeePiece(string weight, string slot, bool seen, DateTime nowUtc)
+        {
+            var key = weight + ":" + slot;
+            var now = Time.ToUnixMs(nowUtc);
+            if (seen) { PieceSeen[key] = now; return true; }
+            if (!PieceSeen.TryGetValue(key, out var at)) return false;
+            if (now - at <= PieceMemory.TotalMilliseconds) return true;
+            PieceSeen.Remove(key);
+            return false;
         }
 
         /// <summary>
         /// Starts a new day's baseline on the first refresh after reset, and appends this refresh to the history.
         /// </summary>
-        public void Record(string day, IDictionary<string, long> snapshot, IEnumerable<MaterialRow> mats, double gold, DateTime nowUtc)
+        public void Record(string day, IDictionary<string, long> snapshot, IEnumerable<MaterialRow> mats, double gold, DateTime nowUtc,
+            string weight = null, IEnumerable<string> crafted = null)
         {
             if (!Days.ContainsKey(day)) Days = new Dictionary<string, DayState> { [day] = new DayState { Baseline = new Dictionary<string, long>(snapshot) } };
             var v = new Dictionary<string, long>();
-            foreach (var m in mats) v[m.Key] = m.Have;
-            History.Add(new HistoryEntry { T = Time.ToUnixMs(nowUtc), V = v, Gold = gold });
+            foreach (var m in mats) v[m.Key] = m.Got;   // made parts held included (see MaterialRow.Got)
+            History.Add(new HistoryEntry { T = Time.ToUnixMs(nowUtc), V = v, Gold = gold, Weight = weight, Crafted = crafted?.ToList() });
             if (History.Count > MaxHistory) History = History.Skip(History.Count - MaxHistory).ToList();
         }
 
@@ -181,5 +204,9 @@ namespace LLLA.Core
         public Dictionary<string, long> V = new Dictionary<string, long>();
         /// <summary>Gold in the wallet.</summary>
         public double Gold;
+        /// <summary>Armor weight of the refresh and the slots crafted by then; null in entries saved without them.</summary>
+        public string Weight;
+        /// <inheritdoc cref="Weight"/>
+        public List<string> Crafted;
     }
 }

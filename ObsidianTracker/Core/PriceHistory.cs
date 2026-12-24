@@ -10,18 +10,18 @@ namespace LLLA.Core
     {
         /// <summary>Fewer than <see cref="PriceHistory.MinDays"/> + 1 days kept: no verdict yet.</summary>
         NoHistory,
-        /// <summary>At least 10% under the usual price.</summary>
+        /// <summary>At least <see cref="PriceHistory.CheapPercent"/> under the usual price.</summary>
         Cheap,
-        /// <summary>Within 10% of the usual price.</summary>
+        /// <summary>Between the two limits.</summary>
         Average,
-        /// <summary>At least 10% over the usual price.</summary>
+        /// <summary>At least <see cref="PriceHistory.HighPercent"/> over the usual price.</summary>
         High,
     }
 
     /// <summary>
     /// One buy-order price per tradable material per UTC day (the day's last refresh), kept in state.json for
     /// <see cref="MaxDays"/> days: a sparkline per row, and a "cheaper than usual" mark when today's price is
-    /// 10% or more under the median of the days before it.
+    /// <see cref="CheapPercent"/> or more under the median of the days before it.
     /// </summary>
     public static class PriceHistory
     {
@@ -29,8 +29,22 @@ namespace LLLA.Core
         public const int MaxDays = 90;
         /// <summary>Days drawn in a sparkline.</summary>
         public const int SparkDays = 30;
-        /// <summary>A price at or under this share of the median counts as cheap.</summary>
-        public const double CheapRatio = 0.9;
+        /// <summary>The percent under and over the median that both limits start at.</summary>
+        public const int DefaultPercent = 10;
+        /// <summary>The highest percent the Settings sliders offer.</summary>
+        public const int MaxPercent = 50;
+        /// <summary>A price this many percent or more under the median counts as cheap (green); set from Settings.</summary>
+        public static int CheapPercent { get; private set; } = DefaultPercent;
+        /// <summary>A price this many percent or more over the median counts as high (red); set from Settings.</summary>
+        public static int HighPercent { get; private set; } = DefaultPercent;
+
+        /// <summary>Sets both limits, each kept within 1 and <see cref="MaxPercent"/>.</summary>
+        public static void SetLimits(int cheap, int high)
+        {
+            CheapPercent = Math.Max(1, Math.Min(MaxPercent, cheap));
+            HighPercent = Math.Max(1, Math.Min(MaxPercent, high));
+        }
+
         /// <summary>Days of history needed before the cheap mark can show.</summary>
         public const int MinDays = 5;
 
@@ -57,25 +71,21 @@ namespace LLLA.Core
             return s.Count % 2 == 1 ? s[s.Count / 2] : (s[s.Count / 2 - 1] + s[s.Count / 2]) / 2.0;
         }
 
-        /// <summary>True when the last price is at least 10% under the median of the ones before it (at least <see cref="MinDays"/> of them).</summary>
-        public static bool Cheap(IList<long> series)
-        {
-            if (series.Count <= MinDays) return false;
-            var before = series.Take(series.Count - 1).ToList();
-            return series[series.Count - 1] <= CheapRatio * Median(before);
-        }
-
-        /// <summary>A price at or over this share of the median counts as high.</summary>
-        public const double HighRatio = 1.1;
+        /// <summary>True when the last price is at least <see cref="CheapPercent"/> under the median of the ones before it (at least <see cref="MinDays"/> of them).</summary>
+        public static bool Cheap(IList<long> series) => Level(series) == PriceLevel.Cheap;
 
         /// <summary>How the last price compares with the median of the days before it; <see cref="PriceLevel.NoHistory"/> under <see cref="MinDays"/> earlier days.</summary>
-        public static PriceLevel Level(IList<long> series)
+        public static PriceLevel Level(IList<long> series) => Level(series, CheapPercent, HighPercent);
+
+        /// <summary><see cref="Level(IList{long})"/> with its own limits, in percent under and over the median.</summary>
+        public static PriceLevel Level(IList<long> series, int cheapPercent, int highPercent)
         {
             if (series.Count <= MinDays) return PriceLevel.NoHistory;
             var median = Median(series.Take(series.Count - 1).ToList());
             var last = series[series.Count - 1];
-            // A small tolerance so a price exactly 10% over the median counts as high despite rounding (1.1 x 100 = 110.00000000000001).
-            return last <= CheapRatio * median ? PriceLevel.Cheap : last >= HighRatio * median - 1e-6 ? PriceLevel.High : PriceLevel.Average;
+            // Compared times 100, so a price exactly at a limit counts despite rounding (1.1 x 100 = 110.00000000000001).
+            return 100.0 * last <= (100 - cheapPercent) * median ? PriceLevel.Cheap
+                : 100.0 * last >= (100 + highPercent) * median ? PriceLevel.High : PriceLevel.Average;
         }
 
         /// <summary>The price mark's tooltip: the usual buy-order price, its range, and today's price against it.</summary>
@@ -106,7 +116,7 @@ namespace LLLA.Core
         public static string Coin(long c)
         {
             var g = c / 10000; var s = c / 100 % 100; var k = c % 100;
-            return g > 0 ? g + "g " + s + "s " + k + "c" : s > 0 ? s + "s " + k + "c" : k + "c";
+            return Text.Coins(g > 0 ? g.ToString() : null, g > 0 || s > 0 ? s : (long?)null, k);
         }
     }
 }

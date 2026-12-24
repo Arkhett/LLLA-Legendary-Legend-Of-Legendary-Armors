@@ -38,8 +38,13 @@ namespace LLLA.UI
             Prices.Changed += OnPricesChanged;
         }
 
-        /// <summary>Size of the two stacked switches.</summary>
-        public const int SwitchesW = 190, SwitchesH = 86;
+        /// <summary>Height of the two stacked switches.</summary>
+        public const int SwitchesH = 86;
+
+        /// <summary>Width of the two stacked switches: room for the longer text.</summary>
+        public static int SwitchesW => System.Math.Max(SwitchW("craftsteps.own"), SwitchW("craftsteps.promote"));
+
+        private static int SwitchW(string key) => Ui.FitW(Loc.F("craftsteps.switch", Loc.T(key), Loc.T("switch.off")), 190);
 
         /// <summary>The "Use own materials" and "Allow promotion" switches, one under the other, the same in the Craft &amp; Forge tab and this window.</summary>
         public static void Switches(Container parent, SettingEntry<bool> own, SettingEntry<bool> promote)
@@ -84,7 +89,7 @@ namespace LLLA.UI
             if (_win == null) Build();
             _reshow = () => { Prices.Apply(mats); Show(node, iconUrl, mats, nameColor, model); };
             var own = _own.Value;
-            var plan = CraftSteps.For(node, mats, own, _promote.Value);
+            var plan = CraftSteps.For(node, mats, own, _promote.Value, Tracker.Held(model?.Acc));
             var shown = node.Alt && node.For != null ? node.For : node;
             _win.Subtitle = shown.Name;
             _body.ClearChildren();
@@ -120,10 +125,10 @@ namespace LLLA.UI
                 foreach (var s in steps) Step((++n) + ".", text(s), s.Copper, s.Note, kind == CraftStep.Buy ? mats.FirstOrDefault(m => m.Key == s.Key) : null, model);
             }
             Group(Loc.T("craftsteps.group.buy"), CraftStep.Buy, s => Loc.F("craftsteps.buy", Text.N(s.Qty), s.Name));
-            Group(Loc.T("craftsteps.group.vendor"), CraftStep.Vendor, s => Loc.F("craftsteps.buyFrom", Text.N(s.Qty), s.Name, s.Where));
-            Group(Loc.T("craftsteps.group.get"), CraftStep.Get, s => string.IsNullOrEmpty(s.Where) ? Loc.F("craftsteps.get", Text.N(s.Qty), s.Name) : Loc.F("craftsteps.get.where", Text.N(s.Qty), s.Name, s.Where));
+            Group(Loc.T("craftsteps.group.vendor"), CraftStep.Vendor, s => Loc.F("craftsteps.buyFrom", Text.N(s.Qty), s.Name, Words.Where(s.Where)));
+            Group(Loc.T("craftsteps.group.get"), CraftStep.Get, s => string.IsNullOrEmpty(s.Where) ? Loc.F("craftsteps.get", Text.N(s.Qty), s.Name) : Loc.F("craftsteps.get.where", Text.N(s.Qty), s.Name, Words.Where(s.Where)));
             Group(Loc.T("craftsteps.group.promote"), CraftStep.Promote, ForgeText);
-            Group(Loc.T("craftsteps.group.make"), CraftStep.Make, s => string.IsNullOrEmpty(s.Where) ? Loc.F("craftsteps.make", s.Note, Text.N(s.Qty), s.Name) : Loc.F("craftsteps.make.at", s.Note, Text.N(s.Qty), s.Name, s.Where));
+            Group(Loc.T("craftsteps.group.make"), CraftStep.Make, s => string.IsNullOrEmpty(s.Where) ? Loc.F("craftsteps.make", s.Note, Text.N(s.Qty), s.Name) : Loc.F("craftsteps.make.at", s.Note, Text.N(s.Qty), s.Name, Words.Where(s.Where)));
             if (plan.Steps.Any(s => s.Kind == CraftStep.Promote))
                 Line(Loc.T("craftsteps.random"), Theme.Muted);
             if (plan.Suggestions.Count > 0)

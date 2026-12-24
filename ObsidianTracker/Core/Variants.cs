@@ -46,7 +46,7 @@ namespace LLLA.Core
             if (s.Count == Suffused.PiecesPerWeight) return head;
             var missing = Enumerable.Range(0, Suffused.PiecesPerWeight).Where(i => !s.Have[i]).ToList();
             var cost = Cost(s.Def, missing);
-            return head + Loc.F("variants.missing", string.Join(", ", missing.Select(i => Suffused.SlotNames[i]))) + (cost != "" ? Loc.F("variants.cost", cost) : "");
+            return head + Loc.F("variants.missing", string.Join(", ", missing.Select(i => Words.Slot(Suffused.SlotNames[i])))) + (cost != "" ? Loc.F("variants.cost", cost) : "");
         }
 
         /// <summary>The extra skin's line ("Slumbering coat ...: unlocked"); "" when the variant has none.</summary>
@@ -67,7 +67,7 @@ namespace LLLA.Core
                     else sum[k] = new KeyValuePair<string, long>(c.Name, sum[k].Value + c.Qty);
                 }
             }
-            return string.Join(", ", sum.Select(p => Text.N(p.Value) + " " + p.Key));
+            return string.Join(", ", sum.Select(p => Text.N(p.Value) + " " + Names.Of(p.Key)));
         }
     }
 

@@ -34,7 +34,7 @@ namespace LLLA
 
     /// <summary>
     /// Blish HUD entry point: reads the account through Blish HUD's Gw2Sharp client, runs Core and shows the tabs.
-    /// Updates on load, on subtoken change, on the Update button, every 5 minutes while the window is open, and at daily reset.
+    /// Updates on load, on subtoken change, on the Update button, when the corner icon or key opens the window, every 5 minutes whether the window is open or not, and at daily reset.
     /// </summary>
     [Export(typeof(Module))]
     public partial class LLLAModule : Module
@@ -91,8 +91,11 @@ namespace LLLA
         protected override Task LoadAsync()
         {
             // UI strings in Blish HUD's language (English when the module has none for it); the window takes a change at the next load
-            Loc.Use(LangCode(GameService.Overlay.UserLocale.Value));
             _session.Dir = DirectoriesManager.GetFullDirectoryPath(ModuleIds.SaveFolder);
+            var forced = LayoutCheck.ForcedLanguage(_session.Dir);
+            Loc.Use(forced ?? LangCode(GameService.Overlay.UserLocale.Value));
+            LayoutCheck.On = forced != null;
+            Names.Clear();
             _loop.CachePath = Path.Combine(_session.Dir, "cache.json");
             _session.Sets = SetData.AvailableSets();
             var imported = SetSession.ImportObsidian(_session.Dir);
@@ -114,6 +117,10 @@ namespace LLLA
             _singlePiece.SettingChanged += OnSinglePieceChanged;
             _colors.SettingChanged += OnColorsChanged;
             _shardSilver.SettingChanged += OnShardSilverChanged;
+            _priceGreen.SettingChanged += OnPriceLimitChanged;
+            _priceRed.SettingChanged += OnPriceLimitChanged;
+            HookToggleKey(_toggleKey.Value, true);
+            _toggleKey.SettingChanged += OnToggleKeyChanged;
 
             _cornerIcon = new CornerIcon
             {
@@ -149,7 +156,9 @@ namespace LLLA
             if (_loop.PendingFailNotice)
             {
                 _loop.PendingFailNotice = false;
-                ScreenNotification.ShowNotification(Loc.T("module.updateFailed"));
+                // Only with the window open: a background read that fails during an API outage stays quiet instead of
+                // a notice every 5 minutes; the footer's update time and the API warnings show it once the window opens.
+                if (_window.Visible) ScreenNotification.ShowNotification(Loc.T("module.updateFailed"));
             }
 
             var gen = _loop.ApiGen;
@@ -195,7 +204,9 @@ namespace LLLA
 
             // After the daily reset the model's day is stale until a refresh succeeds; retry once a minute, not every second.
             var newDay = _model != null && Time.UtcDay(now) != _model.Day && now - _loop.LastRefreshUtc > RefreshLoop.DayRetry;
-            if (newDay || (_window.Visible && now - _loop.LastRefreshUtc > RefreshLoop.AutoRefresh)) _loop.Start();
+            // The 5-minute pace runs with the window closed too, so the strip and notices stay current; opening the window
+            // starts a read of its own (ToggleMain), and the pace counts from that one.
+            if (newDay || now - _loop.LastRefreshUtc > RefreshLoop.AutoRefresh) _loop.Start();
         }
 
         /// <summary>Stops the refresh loop, unsubscribes every handler and disposes the window, views, strip and corner icon.</summary>
@@ -220,6 +231,9 @@ namespace LLLA
             if (_singlePiece != null) _singlePiece.SettingChanged -= OnSinglePieceChanged;
             if (_colors != null) _colors.SettingChanged -= OnColorsChanged;
             if (_shardSilver != null) _shardSilver.SettingChanged -= OnShardSilverChanged;
+            if (_priceGreen != null) _priceGreen.SettingChanged -= OnPriceLimitChanged;
+            if (_priceRed != null) _priceRed.SettingChanged -= OnPriceLimitChanged;
+            if (_toggleKey != null) { _toggleKey.SettingChanged -= OnToggleKeyChanged; HookToggleKey(_toggleKey.Value, false); }
             _today?.Dispose();
             _timegates?.Dispose();
             _materials?.Dispose();

@@ -13,6 +13,8 @@ namespace LLLA.Core
     /// </summary>
     public class GuideBook
     {
+        /// <summary>Group of the topics that come first, as guides.json names it.</summary>
+        public const string StartGroup = "Start here";
         /// <summary>Text shown at the top of the Guides tab.</summary>
         [JsonProperty("notice")] public string Notice;
         /// <summary>Topics in display order.</summary>

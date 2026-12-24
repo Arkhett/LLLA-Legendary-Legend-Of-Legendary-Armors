@@ -32,14 +32,14 @@ namespace LLLA.Core
         public static string Line(IList<MaterialRow> mats)
         {
             MaterialRow Row(string key) => mats.FirstOrDefault(m => m.Key == key);
-            var rows = Maps.Select(x => (x.Map, x.Item, Cur: Row(x.Key), Got: Row(x.ItemKey))).Where(x => x.Cur != null).ToList();
+            var rows = Maps.Select(x => (Map: Loc.Or("mapcurrency.map." + x.Key, x.Map), x.Item, Cur: Row(x.Key), Got: Row(x.ItemKey))).Where(x => x.Cur != null).ToList();
             if (rows.Count == 0) return "";
             var shorts = rows.Select(x => x.Map + " " + (Short(x.Cur) == 0 ? Loc.T("views.done") : Text.N(Short(x.Cur))));
             var worst = rows.OrderByDescending(x => Short(x.Cur)).First();
             var head = Loc.F("mapcurrency.short", string.Join(", ", shorts));
             var farm = Short(worst.Cur) == 0 ? Loc.T("mapcurrency.covered") : Loc.F("mapcurrency.farm", worst.Map);
             var buys = rows.Where(x => x.Got != null && x.Got.Left > 0 && Spare(x.Cur) >= PerItem)
-                .Select(x => System.Math.Min(x.Got.Left, Spare(x.Cur) / PerItem) + " " + Loc.F("mapcurrency.fromSpare", x.Item, x.Cur.Name)).ToList();
+                .Select(x => System.Math.Min(x.Got.Left, Spare(x.Cur) / PerItem) + " " + Loc.F("mapcurrency.fromSpare", Names.Of(x.Item), x.Cur.Name)).ToList();
             return head + "  |  " + farm + (buys.Count > 0 ? Loc.F("mapcurrency.buy", string.Join(", ", buys)) : "");
         }
     }

@@ -22,6 +22,8 @@ namespace LLLA.Core
         public List<MasteryTotal> MasteryTotals = new List<MasteryTotal>();
         /// <summary>Item ids unlocked in the Legendary Armory.</summary>
         public List<int> ArmoryIds = new List<int>();
+        /// <summary>Item ids worn by any character, every equipment tab included; not in <see cref="Items"/>, so nothing counts them as materials.</summary>
+        public HashSet<int> Equipped = new HashSet<int>();
         /// <summary>Map chests the account has opened (/v2/account/mapchests).</summary>
         public List<string> MapChests = new List<string>();
         /// <summary>Wardrobe skins the account has unlocked (/v2/account/skins).</summary>
@@ -37,6 +39,15 @@ namespace LLLA.Core
             if (place == null || count <= 0) return;
             if (!Where.TryGetValue(id, out var at)) Where[id] = at = new Dictionary<string, long>();
             at[place] = at.Get(place) + count;
+        }
+
+        /// <summary>A copy that shares every field but <see cref="Items"/> and <see cref="Wallet"/>, which take the given counts (see <see cref="Tracker.Spare"/>).</summary>
+        public AccountData WithCounts(Dictionary<int, long> items, Dictionary<int, long> wallet)
+        {
+            var a = (AccountData)MemberwiseClone();
+            a.Items = items;
+            a.Wallet = wallet;
+            return a;
         }
 
         /// <summary>Keeps the highest rating seen for a crafting discipline.</summary>
@@ -87,7 +98,7 @@ namespace LLLA.Core
         public Dictionary<int, Price> Prices = new Dictionary<int, Price>();
         /// <summary>Icon URL per wallet currency id.</summary>
         public Dictionary<int, string> CurrencyIcons = new Dictionary<int, string>();
-        /// <summary>Item and currency names in the client's language for display ("item:id" / "wallet:id" -> name); empty in English.</summary>
+        /// <summary>Item, currency and achievement names in the client's language for display ("item:id" / "wallet:id" / "ach:id" -> name); empty in English.</summary>
         public Dictionary<string, string> LocalNames = new Dictionary<string, string>();
     }
 

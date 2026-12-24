@@ -228,7 +228,7 @@ namespace LLLA.UI
             else new Heading(t.Title, _textW, Theme.Font(ContentService.FontSize.Size22)) { Parent = _content, Color = Theme.TitleC };
             AddLinks(t.Links);
             // The first "Start here" topic says once, on its own, what these guides are.
-            if (topic == _book.Topics.FindIndex(x => x.Group == "Start here"))
+            if (topic == _book.Topics.FindIndex(x => x.Group == GuideBook.StartGroup))
             {
                 Text(_content, _textW, MiniGuideNote, Theme.Head, step: 0);
                 Ui.Separator(_content, _textW);

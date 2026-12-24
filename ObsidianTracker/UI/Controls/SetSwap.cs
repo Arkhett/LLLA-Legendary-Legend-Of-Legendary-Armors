@@ -50,8 +50,8 @@ namespace LLLA.UI
             if (other != null)
             {
                 _btn.Text = Name(shown);
-                _btn.BasicTooltipText = Loc.F("setswap.tip", Name(shown), shown.Req.Weight.ToString().ToLowerInvariant(),
-                    Name(_second ? model : other), (_second ? model : other).Req.Weight.ToString().ToLowerInvariant());
+                _btn.BasicTooltipText = Loc.F("setswap.tip", Name(shown), Words.WeightIn(shown.Req.Weight),
+                    Name(_second ? model : other), Words.WeightIn((_second ? model : other).Req.Weight));
             }
             using (Look(shown))
             {
@@ -61,7 +61,7 @@ namespace LLLA.UI
             }
         }
 
-        private static string Name(TrackerModel m) => m.Req.Set.ShortName;
+        private static string Name(TrackerModel m) => m.Req.Set.ShortLabel;
 
         /// <summary>The colours of a set (its palette with the user's colour picks); the main window sets it.</summary>
         public static Func<SetDef, System.Collections.Generic.IDictionary<string, int[]>> PaletteOf = set => null;

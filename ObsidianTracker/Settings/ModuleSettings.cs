@@ -65,6 +65,10 @@ namespace LLLA
         private SettingEntry<bool> _instantPrices;
         /// <summary>Settings tab "Spirit Shard value", in silver: prices the Philosopher's Stones of promotions (<see cref="Prices.Shard"/>).</summary>
         private SettingEntry<int> _shardSilver;
+        // Percent under / over the usual price at which the "$" mark turns green / red.
+        private SettingEntry<int> _priceGreen, _priceRed;
+        /// <summary>Settings tab "Open/close key": a key or combination that toggles the window, like the corner icon; unbound by default.</summary>
+        private SettingEntry<KeyBinding> _toggleKey;
 
         /// <summary>Defines the module's settings; entries marked hidden are shown by the Settings tab, not by Blish HUD's list.</summary>
         protected override void DefineSettings(SettingCollection settings)
@@ -98,6 +102,11 @@ namespace LLLA
             _shardSilver = crafting.DefineSetting("SpiritShardSilver", 0);
             _shardSilver.SetRange(0, 100);
             Prices.SetShard(100.0 * _shardSilver.Value);
+            _priceGreen = crafting.DefineSetting("PriceGreenPercent", PriceHistory.DefaultPercent);
+            _priceGreen.SetRange(1, PriceHistory.MaxPercent);
+            _priceRed = crafting.DefineSetting("PriceRedPercent", PriceHistory.DefaultPercent);
+            _priceRed.SetRange(1, PriceHistory.MaxPercent);
+            PriceHistory.SetLimits(_priceGreen.Value, _priceRed.Value);
             _showBanner = settings.DefineSetting("ShowMapBanner", true, () => Loc.T("settings.mapBanner.name"),
                 () => Loc.T("settings.mapBanner.desc"));
             _bannerSeconds = settings.DefineSetting("MapBannerSeconds", 5, () => Loc.T("settings.bannerSeconds.name"),
@@ -119,7 +128,34 @@ namespace LLLA
             var oldGuide = settings.DefineSetting("GuideTextSize", GuideTextSize.Medium);
             _guideSize = settings.DefineSetting("GuideTextPt", 14 + 2 * (int)oldGuide.Value, () => Loc.T("settings.guideSize.name"),
                 () => Loc.T("settings.guideSize.desc"));
+            // No key by default, so it never clashes with a game key until the player picks one.
+            _toggleKey = settings.DefineSetting("ToggleWindowKey", new KeyBinding(), () => Loc.T("settings.toggleKey.name"),
+                () => Loc.T("settings.toggleKey.desc"));
         }
+
+        /// <summary>
+        /// Arms the open/close key on the current binding: it fires outside text fields only, and the game still gets the key
+        /// (nothing is blocked or sent). A new binding object (a settings reset) moves the handler over.
+        /// </summary>
+        private void HookToggleKey(KeyBinding key, bool on)
+        {
+            if (key == null) return;
+            key.Activated -= OnToggleKey;
+            key.Enabled = on;
+            if (!on) return;
+            key.IgnoreWhenInTextField = true;
+            key.BlockSequenceFromGw2 = false;
+            key.Activated += OnToggleKey;
+        }
+
+        private void OnToggleKeyChanged(object sender, ValueChangedEventArgs<KeyBinding> e)
+        {
+            HookToggleKey(e.PreviousValue, false);
+            HookToggleKey(e.NewValue, true);
+        }
+
+        /// <summary>Open/close key pressed: the same as a corner icon click.</summary>
+        private void OnToggleKey(object sender, EventArgs e) => ToggleMain();
 
         /// <summary>
         /// Blish HUD's module page shows no settings (only its own API permission boxes): every setting lives in the module
@@ -147,7 +183,7 @@ namespace LLLA
             Interlocked.Increment(ref _session.WeightGen);
             _session.Req = SetData.LoadReq(_session.Id, e.NewValue);
             ApplySecond();
-            Rebuild(_multiSet.Value, Loc.F("settings.loadingWeight", e.NewValue.ToString().ToLowerInvariant()));
+            Rebuild(_multiSet.Value, Loc.F("settings.loadingWeight", Words.WeightIn(e.NewValue.ToString())));
         }
 
         /// <summary>
@@ -168,7 +204,7 @@ namespace LLLA
         private void OnSecondChanged<T>(object sender, ValueChangedEventArgs<T> e)
         {
             ApplySecond();
-            Rebuild(true, Loc.F("settings.loading", _session.Req?.Set.Name));
+            Rebuild(true, Loc.F("settings.loading", _session.Req?.Set.Label));
         }
 
         /// <summary>Guides text size picked: applies it to the Guides tab.</summary>
@@ -190,6 +226,13 @@ namespace LLLA
             if (_model != null) ShowModel(_model);
         }
 
+        /// <summary>Green or red "$" limit changed: the marks and price lines are drawn again.</summary>
+        private void OnPriceLimitChanged(object sender, ValueChangedEventArgs<int> e)
+        {
+            PriceHistory.SetLimits(_priceGreen.Value, _priceRed.Value);
+            if (_model != null) ShowModel(_model);
+        }
+
         /// <summary>Suffused (tier 2) ticked or unticked: show the same model again with or without the tier 2 rows.</summary>
         private void OnSuffusedChanged(object sender, ValueChangedEventArgs<bool> e)
         {
@@ -203,9 +246,13 @@ namespace LLLA
             if (_model != null) ShowModel(_model);
         }
 
-        /// <summary>Pieces tab "Farm only this piece" tick (slot, or "" when unticked): the model's needs are redone for that piece alone.</summary>
+        /// <summary>
+        /// Pieces tab "Farm only this piece" tick (slot, or "" when unticked): the model's needs are redone for that piece alone.
+        /// Ticked on an omitted piece, the piece comes back in first.
+        /// </summary>
         private void OnOnlyPiece(string slot)
         {
+            _omitPieces.Value = OmitList.OnOnlyTick(_omitPieces.Value, OmitList.Key(_session.Id, _weight.Value.ToString()), slot);
             _onlyPiece.Value = slot ?? "";
             if (_model != null) ShowModel(_model);
         }
@@ -213,31 +260,12 @@ namespace LLLA
         /// <summary>Pieces tab "Omit this piece" tick: the slot joins or leaves this armor and weight's omitted list, and every tab follows.</summary>
         private void OnOmitPiece(string slot, bool on)
         {
-            var key = _session.Id + "/" + _weight.Value;
-            var all = ParseOmitted(_omitPieces.Value);
-            var mine = all.TryGetValue(key, out var x) ? x : new HashSet<string>();
-            if (on) mine.Add(slot); else mine.Remove(slot);
-            all[key] = mine;
-            _omitPieces.Value = string.Join(";", all.Where(kv => kv.Value.Count > 0).Select(kv => kv.Key + ":" + string.Join(",", kv.Value.OrderBy(s => s))));
+            _omitPieces.Value = OmitList.Set(_omitPieces.Value, OmitList.Key(_session.Id, _weight.Value.ToString()), slot, on);
             if (_model != null) ShowModel(_model);
         }
 
         /// <summary>Omitted slots of one armor and weight.</summary>
-        private HashSet<string> OmittedFor(string setId, string weight) =>
-            ParseOmitted(_omitPieces.Value).TryGetValue(setId + "/" + weight, out var x) ? x : new HashSet<string>();
-
-        /// <summary>Reads the omitted-pieces setting ("set/Weight:Slot,Slot;...") into slots per "set/Weight" key.</summary>
-        private static Dictionary<string, HashSet<string>> ParseOmitted(string value)
-        {
-            var all = new Dictionary<string, HashSet<string>>();
-            foreach (var entry in (value ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
-            {
-                var i = entry.IndexOf(':');
-                if (i <= 0) continue;
-                all[entry.Substring(0, i)] = new HashSet<string>(entry.Substring(i + 1).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-            }
-            return all;
-        }
+        private HashSet<string> OmittedFor(string setId, string weight) => OmitList.For(_omitPieces.Value, OmitList.Key(setId, weight));
 
         /// <summary>"Farm a single piece" ticked or unticked: the Pieces tab gets or loses its tick, and the numbers follow.</summary>
         private void OnSinglePieceChanged(object sender, ValueChangedEventArgs<bool> e)
@@ -269,7 +297,7 @@ namespace LLLA
             _session.Switch(id);
             _session.Req = SetData.LoadReq(_session.Id, _weight.Value);
             ApplySecond();
-            Rebuild(true, Loc.F("settings.loading", _session.Req?.Set.Name));
+            Rebuild(true, Loc.F("settings.loading", _session.Req?.Set.Label));
         }
 
         /// <summary>

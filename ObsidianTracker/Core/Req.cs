@@ -222,8 +222,10 @@ namespace LLLA.Core
         public string Gift;
         /// <summary>The material key.</summary>
         public string Key;
-        /// <summary>The made part it passes through; null when direct.</summary>
+        /// <summary>The made part it passes through ("2 Purified Rift Essence": how many, then the name); null when direct.</summary>
         public string Via;
+        /// <summary>Item id of <see cref="Via"/> when it can be held ("via_id"): each one held covers its share of the parts. 0 = none ("Gift of ..." parts find theirs in the forge tree).</summary>
+        public int ViaId;
         /// <summary>The amount.</summary>
         public long Qty;
     }
@@ -295,8 +297,12 @@ namespace LLLA.Core
         public string Check;
         /// <summary>Wiki search text for the row's Wiki button; null: taken from <see cref="What"/>; "" hides the button.</summary>
         public string Wiki;
+        /// <summary>"recommended" for an unlock that only saves time or materials; null or anything else: required.</summary>
+        public string Tier;
         /// <summary>True for a note: the API reads nothing and nobody ticks it, so the row shows no status.</summary>
         [JsonIgnore] public bool Info => Check == "none";
+        /// <summary>True when the set can be finished without it: the row goes under "Recommended unlocks".</summary>
+        [JsonIgnore] public bool Recommended => Tier == "recommended";
     }
     /// <summary>A time-gated resource.</summary>
     public class Timegate

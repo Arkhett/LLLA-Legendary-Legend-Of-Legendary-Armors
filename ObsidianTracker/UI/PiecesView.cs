@@ -17,7 +17,10 @@ namespace LLLA.UI
     /// </summary>
     internal sealed class PiecesView
     {
-        private const int FirstW = 110, OnlyW = 165, OmitW = 140;
+        private static int FirstW => Ui.FitCheckW(Loc.T("pieces.first"), 110);
+        private static int OnlyW => Ui.FitCheckW(Loc.T("pieces.only"), 165);
+        private static int OmitW => Ui.FitCheckW(Loc.T("pieces.omit"), 140);
+        private static int PartsW => Math.Max(Ui.FitW(Loc.T("pieces.parts"), 90), Ui.FitW(Loc.T("pieces.hide"), 90));
         private readonly FlowPanel _root;
         private readonly FlowPanel _summary;
         private readonly FlowPanel _list;
@@ -77,13 +80,13 @@ namespace LLLA.UI
             _summary.ClearChildren();
             new Badge(Loc.F("pieces.crafted", crafted, counted.Count, omitted > 0 ? Loc.F("pieces.omitted", omitted) : ""), crafted == counted.Count ? Theme.Good : Theme.Warn) { Parent = _summary };
             var only = pieces.FirstOrDefault(p => p.Piece.Slot == M.OnlyPiece);
-            Ui.SummaryLabel(_summary, only != null ? Loc.F("pieces.goldLeft.slot", only.Piece.Slot) : Loc.T("pieces.goldLeft"));
+            Ui.SummaryLabel(_summary, only != null ? Loc.F("pieces.goldLeft.slot", Words.Slot(only.Piece.Slot)) : Loc.T("pieces.goldLeft"));
             Ui.Coins(_summary, (long)((only != null ? only.LeftGold : counted.Sum(p => p.LeftGold)) * 10000), big: true);
             var first = M.SinglePiece ? null : pieces.FirstOrDefault(p => p.Piece.Slot == M.FirstPiece && !p.Crafted);
             var how = M.IsSecond ? Loc.T("pieces.how.second")
-                : only != null ? Loc.F("pieces.how.only", only.Piece.Slot)
+                : only != null ? Loc.F("pieces.how.only", Words.Slot(only.Piece.Slot))
                 : M.SinglePiece ? Loc.T("pieces.how.single")
-                : first != null ? Loc.F("pieces.how.first", first.Piece.Slot)
+                : first != null ? Loc.F("pieces.how.first", Words.Slot(first.Piece.Slot))
                 : Loc.T("pieces.how.order");
             Ui.Cell(_summary, _w - TabShell.CornerW, how.TrimStart(), Theme.Muted).Font = Theme.SmallFont;
 
@@ -91,7 +94,7 @@ namespace LLLA.UI
             // "Farm a single piece" swaps the Farm first column for the Farm only this piece one.
             var tickW = M.SinglePiece ? OnlyW : FirstW;
             // name, status, bar, gold, farm (the rest): slot names are short, so the bar text and the coins get the room
-            var cols = Ui.Columns(_w - 16 - 90 - tickW - OmitW - 2 * Ui.ColGap, 18, 16, 28, 20);
+            var cols = Ui.Columns(_w - 16 - PartsW - tickW - OmitW - 2 * Ui.ColGap, 18, 16, 28, 20);
             foreach (var p in pieces)
             {
                 var done = p.Crafted || p.Pct >= 1;
@@ -102,7 +105,7 @@ namespace LLLA.UI
                     FlowDirection = ControlFlowDirection.SingleTopToBottom, ControlPadding = new Vector2(0, 4), OuterControlPadding = new Vector2(10, 8),
                 };
                 var head = Ui.Row(card, _w - 20);
-                var name = Ui.Cell(head, cols[0], p.Piece.Slot, Theme.TitleC, p.Piece.Type, big: true);
+                var name = Ui.Cell(head, cols[0], Words.Slot(p.Piece.Slot), Theme.TitleC, Words.PieceType(p.Piece.Type), big: true);
                 name.Font = Theme.SectionFont;
                 name.ShowShadow = true;
                 // The ticks are settings of the first armor: the second armor's cards keep the room empty.
@@ -121,7 +124,7 @@ namespace LLLA.UI
                 Ui.Cell(head, cols[4], p.Crafted || p.Omitted || p.FarmLeft == 0 ? "" : Loc.F("pieces.farmLeft", p.FarmLeft), Theme.Muted);
                 var slot = p.Piece.Slot;
                 var open = _expanded.Contains(slot);
-                var b = new StandardButton { Parent = head, Text = open ? Loc.T("pieces.hide") : Loc.T("pieces.parts"), Width = 90 };
+                var b = new StandardButton { Parent = head, Text = open ? Loc.T("pieces.hide") : Loc.T("pieces.parts"), Width = PartsW };
                 b.Click += (s, e) => { if (!_expanded.Remove(slot)) _expanded.Add(slot); Redraw(); };
                 if (open) AddParts(card, M, p);
             }
@@ -132,7 +135,7 @@ namespace LLLA.UI
             {
                 MoreInfo.Title(more, Loc.T("pieces.map"));
                 MoreInfo.Lines(more, mapLine, Theme.Text,
-                    Loc.F("pieces.map.tip", only != null ? Loc.F("pieces.map.the", only.Piece.Slot) : Loc.T("pieces.map.every")));
+                    Loc.F("pieces.map.tip", only != null ? Loc.F("pieces.map.the", Words.Slot(only.Piece.Slot)) : Loc.T("pieces.map.every")));
             }
             if (M.ShowSuffused && M.Req?.Set.Has("suffused") == true)
             {
@@ -168,11 +171,14 @@ namespace LLLA.UI
             box.CheckedChanged += (s, e) => _onFirst(e.Checked ? slot : "");
         }
 
-        /// <summary>"Farm only this piece" tick: one piece at most; every tab and the HUD strip then count it alone. Crafted pieces get none.</summary>
+        /// <summary>
+        /// "Farm only this piece" tick: one piece at most; every tab and the HUD strip then count it alone. Crafted pieces get none;
+        /// an omitted piece gets one too, and ticking it puts the piece back in.
+        /// </summary>
         private void AddOnly(Container head, PieceRow p, bool on)
         {
             var cell = new Panel { Parent = head, Width = OnlyW, Height = 24 };
-            if (p.Crafted || p.Omitted) return;
+            if (!OmitList.HasOnlyTick(p)) return;
             var slot = p.Piece.Slot;
             var box = new Checkbox
             {
@@ -196,12 +202,11 @@ namespace LLLA.UI
             box.CheckedChanged += (s, e) => _onOmit(slot, e.Checked);
         }
 
-        private const string Gated = "Farm (time-gated)";
         /// <summary>The filter picked in each open piece (slot -> group); none shows every part.</summary>
         private readonly Dictionary<string, string> _filter = new Dictionary<string, string>();
 
-        /// <summary>A part's material group, the same as the Materials and History tabs ("Buy", "Farm", "Farm (time-gated)", "Craft").</summary>
-        private static string KindOf(TrackerModel M, PiecePart part) => M.ByKey.Get(part.Key)?.Def.Group ?? (part.Tradable ? "Buy" : "Farm");
+        /// <summary>A part's material group, the same as the Materials and History tabs (<see cref="MatGroup"/>).</summary>
+        private static string KindOf(TrackerModel M, PiecePart part) => M.ByKey.Get(part.Key)?.Def.Group ?? (part.Tradable ? MatGroup.Buy : MatGroup.Farm);
 
         /// <summary>
         /// The Buy / Farm / Farm (time-gated) buttons on top of an open piece, Craft too when the piece has such parts:
@@ -217,22 +222,23 @@ namespace LLLA.UI
             all.Click += (s, e) => { _filter.Remove(slot); Redraw(); };
             foreach (var (kind, tip) in new[]
             {
-                ("Buy", Loc.T("pieces.kind.buy")),
-                ("Farm", Loc.T("pieces.kind.farm")),
-                (Gated, Loc.T("pieces.kind.gated")),
-                ("Craft", Loc.T("pieces.kind.craft")),
+                (MatGroup.Buy, Loc.T("pieces.kind.buy")),
+                (MatGroup.Farm, Loc.T("pieces.kind.farm")),
+                (MatGroup.Gated, Loc.T("pieces.kind.gated")),
+                (MatGroup.Craft, Loc.T("pieces.kind.craft")),
             })
             {
                 var n = p.Parts.Count(x => KindOf(M, x) == kind);
-                if (kind == "Craft" && n == 0) continue;
-                if (kind == PriceSwitch.BuyGroup)
+                if (kind == MatGroup.Craft && n == 0) continue;
+                if (kind == MatGroup.Buy)
                 {
                     PriceSwitch.AddBuy(bar, 170, () => on == kind, () => { _filter[slot] = kind; Redraw(); }, tip, " (" + n + ")");
                     continue;
                 }
+                var label = MatGroup.Label(kind) + " (" + n + ")";
                 var b = new StandardButton
                 {
-                    Parent = bar, Width = kind == Gated ? 200 : 110, Text = kind + " (" + n + ")", Enabled = kind != on, BasicTooltipText = Ui.Tip(tip),
+                    Parent = bar, Width = Ui.FitW(label, kind == MatGroup.Gated ? 200 : 110), Text = label, Enabled = kind != on, BasicTooltipText = Ui.Tip(tip),
                 };
                 b.Click += (s, e) => { _filter[slot] = kind; Redraw(); };
             }
@@ -262,7 +268,7 @@ namespace LLLA.UI
                 var ok = part.Pct >= 1;
                 var row = Ui.RowCard(card, w, ok ? Theme.Good : null);
                 var m = M.ByKey.Get(part.Key);
-                var sub = string.Join(" / ", new[] { part.Gift, part.Via }.Where(x => !string.IsNullOrEmpty(x)));
+                var sub = string.Join(" / ", new[] { Names.Of(part.Gift), Names.Of(part.Via) }.Where(x => !string.IsNullOrEmpty(x)));
                 var text = part.Name + (sub.Length > 0 ? "  -  " + sub : "");
                 if (m != null) { ItemUi.Icon(row, M, m); ItemUi.Name(row, cols[0], M, m, text); }
                 else { new Panel { Parent = row, Width = ItemUi.IconCellW, Height = 1 }; ItemText.Block(row, cols[0], text, Theme.BodyFont, Theme.Text); }

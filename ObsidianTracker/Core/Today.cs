@@ -60,7 +60,7 @@ namespace LLLA.Core
         public bool Untracked;
 
         /// <summary>Upper-case label of <see cref="Status"/>; "NOT TRACKED" for an untracked task.</summary>
-        public string StatusLabel => Untracked ? "NOT TRACKED" : Today.Label(Status);
+        public string StatusLabel => Untracked ? Loc.T("status.badge.untracked") : Today.Label(Status);
     }
 
     /// <summary>The Today tab: daily and weekly tasks with status and next start.</summary>
@@ -71,10 +71,10 @@ namespace LLLA.Core
         {
             switch (s)
             {
-                case TaskStatus.Pending: return "PENDING";
-                case TaskStatus.Done: return "DONE";
-                case TaskStatus.NotNeeded: return "NOT NEEDED";
-                default: return "CHECK";
+                case TaskStatus.Pending: return Loc.T("status.badge.pending");
+                case TaskStatus.Done: return Loc.T("status.badge.done");
+                case TaskStatus.NotNeeded: return Loc.T("status.badge.notNeeded");
+                default: return Loc.T("status.badge.check");
             }
         }
 
@@ -94,10 +94,10 @@ namespace LLLA.Core
         {
             var row = new TodayRow { Task = t, Mat = M.ByKey.Get(t.Mat ?? "") };
             (row.Status, row.Detail) = StatusOf(M, t, row.Mat);
-            row.Untracked = M.Ticks.Get(t.Id) == "Skip";
+            row.Untracked = M.Ticks.Get(t.Id) == TrackerState.TickSkip;
             var a = t.Auto;
             if (a?.Type == "weekly")
-                foreach (var w in M.Weekly.Where(w => Matches(w, a))) row.Subs.Add(new SubRow { Title = w.Name, Progress = w.Progress, Done = w.Done });
+                foreach (var w in M.Weekly.Where(w => Matches(w, a))) row.Subs.Add(new SubRow { Title = w.Title, Progress = w.Progress, Done = w.Done });
             row.Subs = row.Subs.OrderBy(s => s.Done ? 1 : 0).ToList();
             return row;
         }
@@ -105,12 +105,15 @@ namespace LLLA.Core
         /// <summary>True when the category of weekly achievement <paramref name="w"/> contains a match text of <paramref name="a"/>.</summary>
         private static bool Matches(AchRow w, TaskAuto a) => a.Match.Any(s => Text.Lower(w.Category).Contains(s));
 
+        /// <summary>The detail of a task whose chest is claimed but whose pick has not shown up.</summary>
+        public static string NotPicked(TaskAuto a) => Loc.F("taskstatus.notPicked", Names.Of(a?.Pick) ?? Loc.T("taskstatus.notPicked.item"));
+
         /// <summary>Order: manual tick, tier 2 rows, nothing left to craft, goal reached, then what the API shows for the task type.</summary>
         public static (TaskStatus, string) StatusOf(TrackerModel M, TodayTask t, MaterialRow m)
         {
             var a = t.Auto ?? new TaskAuto();
             var manual = M.Ticks.Get(t.Id);
-            if (!string.IsNullOrEmpty(manual)) return manual == "Done" ? (TaskStatus.Done, "marked Done") : (TaskStatus.NotNeeded, "");
+            if (!string.IsNullOrEmpty(manual)) return manual == TrackerState.TickDone ? (TaskStatus.Done, Loc.T("taskstatus.marked")) : (TaskStatus.NotNeeded, "");
             if (a.Type == "runestone") return Suffused.RunestoneStatus(M.T2);
             if (a.Type == "tincture") return Suffused.TinctureStatus(M.T2);
             if (M.NothingToCraft) return (TaskStatus.NotNeeded, Loc.T("taskstatus.nothing"));
@@ -126,8 +129,8 @@ namespace LLLA.Core
                 var gn = cur - (baseline.TryGetValue(k, out var b) ? b : cur);
                 var min = a.Min is long mn && mn != 0 ? mn : 1;
                 if (chest == true && gn < min)
-                    return (TaskStatus.Done, "chest claimed - but no " + (a.Pick ?? "item") + " yet: if the chest is still in your bags, open it and pick it");
-                if (chest == true) return (TaskStatus.Done, Loc.F("taskstatus.chestGain", gn, a.Pick ?? ""));
+                    return (TaskStatus.Done, NotPicked(a));
+                if (chest == true) return (TaskStatus.Done, Loc.F("taskstatus.chestGain", gn, Names.Of(a.Pick) ?? ""));
                 if (gn >= min) return (TaskStatus.Done, Loc.F("taskstatus.since", gn));
                 return (TaskStatus.Pending, gn > 0 ? Loc.F("taskstatus.since", gn) : "");
             }
@@ -143,7 +146,7 @@ namespace LLLA.Core
             if (a.Type == "gifts")
             {
                 long left = 0, need = 0;
-                foreach (var q in M.Req.MapGifts) { left += M.ByKey[q.Key].Left; need += M.ByKey[q.Key].Need; }
+                foreach (var q in M.Req.MapGifts) { left += M.ByKey[q.Key].Left; need += M.ByKey[q.Key].Full; }
                 return left <= 0 ? (TaskStatus.Done, Loc.T("taskstatus.gifts.all")) : (TaskStatus.Pending, Loc.F("taskstatus.gifts", need - left, need));
             }
             if (a.Type == "weekly")

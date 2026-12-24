@@ -18,6 +18,10 @@ namespace LLLA.Core
         public long StartMs;
         /// <summary>Material key -> count at Start (see <see cref="Counts"/>).</summary>
         public Dictionary<string, long> Start = new Dictionary<string, long>();
+        /// <summary>Armor weight and slots crafted at Start; null in sessions started without them.</summary>
+        public string StartWeight;
+        /// <inheritdoc cref="StartWeight"/>
+        public List<string> StartCrafted;
         /// <summary>Wallet copper at Start.</summary>
         public long StartCopper;
         /// <summary>Finished sessions, oldest first.</summary>
@@ -26,22 +30,24 @@ namespace LLLA.Core
         /// <summary>True while a session runs.</summary>
         public bool Running => StartMs != 0;
 
-        /// <summary>Count per material at a refresh: held plus unopened containers.</summary>
-        public static Dictionary<string, long> Counts(IEnumerable<MaterialRow> mats) => mats.ToDictionary(m => m.Key, m => m.Have + m.Pending);
+        /// <summary>Count per material at a refresh: held (made parts held included, see <see cref="MaterialRow.Got"/>) plus unopened containers.</summary>
+        public static Dictionary<string, long> Counts(IEnumerable<MaterialRow> mats) => mats.ToDictionary(m => m.Key, m => m.Got + m.Pending);
 
         /// <summary>Starts a session: records the material counts and wallet copper at <paramref name="nowUtc"/>.</summary>
-        public void Begin(IEnumerable<MaterialRow> mats, long copper, DateTime nowUtc)
+        public void Begin(IEnumerable<MaterialRow> mats, long copper, DateTime nowUtc, string weight = null, IEnumerable<string> crafted = null)
         {
             StartMs = Time.ToUnixMs(nowUtc);
             Start = Counts(mats);
             StartCopper = copper;
+            StartWeight = weight;
+            StartCrafted = crafted?.ToList();
         }
 
         /// <summary>Ends the session and keeps its summary; null when none was running.</summary>
-        public FarmRun End(IList<MaterialRow> mats, long copper, DateTime nowUtc)
+        public FarmRun End(IList<MaterialRow> mats, long copper, DateTime nowUtc, IDictionary<string, long> spent = null)
         {
             if (!Running) return null;
-            var run = Measure(mats, copper, nowUtc);
+            var run = Measure(mats, copper, nowUtc, spent);
             Runs.Add(run);
             if (Runs.Count > MaxRuns) Runs = Runs.Skip(Runs.Count - MaxRuns).ToList();
             StartMs = 0;
@@ -49,15 +55,18 @@ namespace LLLA.Core
             return run;
         }
 
+        /// <summary>Materials that went into pieces crafted since Start (material key -> count): they stay gains of the session.</summary>
+        public Dictionary<string, long> Spent(TrackerModel M) => History.Spent(M, StartWeight == M.Req.Weight ? StartCrafted : null, M.Crafted);
+
         /// <summary>The running session's gains so far (materials that went up, wallet gold change) and their value.</summary>
-        public FarmRun Measure(IList<MaterialRow> mats, long copper, DateTime nowUtc)
+        public FarmRun Measure(IList<MaterialRow> mats, long copper, DateTime nowUtc, IDictionary<string, long> spent = null)
         {
             var run = new FarmRun { StartMs = StartMs, EndMs = Time.ToUnixMs(nowUtc), Copper = copper - StartCopper };
             foreach (var m in mats)
             {
-                var d = m.Have + m.Pending - (Start.TryGetValue(m.Key, out var s) ? s : m.Have + m.Pending);
+                var d = m.Got + m.Pending - (Start.TryGetValue(m.Key, out var s) ? s : m.Got + m.Pending) + (spent?.Get(m.Key) ?? 0);
                 if (d <= 0) continue;
-                run.Gains[m.Name] = d;
+                run.Gains[m.Def.Name] = d;
                 if (m.Tradable && (m.Order ?? m.Buy) is long o) run.ValueCopper += d * o;
             }
             return run;
@@ -69,7 +78,7 @@ namespace LLLA.Core
     {
         /// <summary>Unix ms of start and end; wallet copper change; buy-order value of the gains in copper.</summary>
         public long StartMs, EndMs, Copper, ValueCopper;
-        /// <summary>Material name -> amount gained.</summary>
+        /// <summary>Material name in English (as in the set data) -> amount gained.</summary>
         public Dictionary<string, long> Gains = new Dictionary<string, long>();
 
         /// <summary>Length of the session in hours.</summary>
@@ -83,10 +92,10 @@ namespace LLLA.Core
         public string Summary(int max = 5)
         {
             var mins = (long)(Hours * 60);
-            var gains = Gains.OrderByDescending(g => g.Value).Take(max).Select(g => "+" + Text.N(g.Value) + " " + g.Key).ToList();
+            var gains = Gains.OrderByDescending(g => g.Value).Take(max).Select(g => "+" + Text.N(g.Value) + " " + Names.Of(g.Key)).ToList();
             if (Gains.Count > max) gains.Add(Loc.F("surplus.more", Gains.Count - max));
-            return (mins / 60) + "h " + (mins % 60).ToString("00") + "m: " + (gains.Count == 0 ? Loc.T("farmsession.none") : string.Join(", ", gains))
-                + "  |  " + Gold.ToString("0.0") + "g, " + GoldPerHour.ToString("0.0") + " g/h";
+            return Text.Hours(mins) + ": " + (gains.Count == 0 ? Loc.T("farmsession.none") : string.Join(", ", gains))
+                + "  |  " + Loc.F("farmsession.gold", Gold.ToString("0.0"), GoldPerHour.ToString("0.0"));
         }
     }
 }

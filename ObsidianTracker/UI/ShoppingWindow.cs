@@ -90,7 +90,7 @@ namespace LLLA.UI
             _list.ClearChildren();
             if (_model == null) return;
             var rows = Views.Shopping(_model);
-            _win.Subtitle = _model.Req.Set.Name + " (" + _model.Req.Weight + ")";
+            _win.Subtitle = _model.Req.Set.Label + " (" + Words.Weight(_model.Req.Weight) + ")";
             var total = new FlowPanel { Parent = _list, Width = _w, HeightSizingMode = SizingMode.AutoSize, FlowDirection = ControlFlowDirection.SingleLeftToRight, ControlPadding = new Vector2(8, 0) };
             Ui.SummaryLabel(total, Loc.F("shopping.total", Prices.Words));
             Ui.Coins(total, (long)(rows.Sum(r => r.Gold) * 10000), big: true);
