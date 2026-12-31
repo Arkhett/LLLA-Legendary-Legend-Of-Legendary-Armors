@@ -1,11 +1,11 @@
 ﻿{
   "name": "Legendary Legend of Legendary Armors",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "namespace": "arkhett.obsidiantracker",
   "package": "LLLA.dll",
   "manifest_version": 1,
 
-  "description": "Aims to gather all the information to farm any legendary armor. Tracks materials, pieces, events, achievements, guides etc... The all in one companion to legendary armor!",
+  "description": "Aims to gather all the information to farm legendary armor, runes, sigils, the relic, trinkets and back items. Tracks materials, pieces, events, achievements, guides etc... The all in one companion to legendary gear!",
   "dependencies": {
     "bh.blishhud": ">=1.3.0"
   },
@@ -21,9 +21,10 @@
     "account":     { "optional": false, "details": "Map chests, masteries and legendary armory." },
     "inventories": { "optional": false, "details": "Counts materials in your bank, material storage and shared slots." },
     "characters":  { "optional": false, "details": "Counts materials in character bags and reads crafting levels." },
-    "progression": { "optional": false, "details": "Reads the achievements and masteries the armor needs." },
+    "progression": { "optional": false, "details": "Reads the achievements and masteries your set needs." },
     "unlocks":     { "optional": false, "details": "Reads your legendary armory to see which pieces are done." },
     "wallet":      { "optional": false, "details": "Reads the currencies the recipes use." },
-    "pvp":         { "optional": true,  "details": "Ardent Glorious only: shows your ranked league pips." }
+    "pvp":         { "optional": true,  "details": "Shows your ranked league pips, for the sets with ranked PvP tasks (Ardent Glorious, Transcendence and The Ascension)." },
+    "tradingpost": { "optional": true,  "details": "Shows your buy orders and the items to pick up next to what is left to buy." }
   }
 }

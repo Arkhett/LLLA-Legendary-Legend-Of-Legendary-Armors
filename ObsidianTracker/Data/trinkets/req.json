@@ -1,0 +1,8406 @@
+{
+ "_about": "Requirements of the Trinkets set. Built from saved GW2 wiki pages and API answers; do not edit by hand.",
+ "weight": "Any",
+ "materials": [
+  {
+   "key": "t6_blood",
+   "name": "Vial of Powerful Blood",
+   "kind": "item",
+   "id": 24295,
+   "need": 2660,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Strategy (20) + Gift of Blood (100) + Mystic Essence of Determination (20)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_blood",
+   "name": "Vial of Potent Blood",
+   "kind": "item",
+   "id": 24294,
+   "need": 6650,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Strategy (50) + Gift of Blood (250) + Mystic Essence of Determination (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "bloodstone",
+   "name": "Pile of Bloodstone Dust",
+   "kind": "item",
+   "id": 46731,
+   "need": 3750,
+   "group": "Farm",
+   "used_for": "Mystic Essence of Strategy (250) + Bloodstone Brick (100) + Mystic Essence of Determination (250)",
+   "how": "Many open-world chests, and mining Bloodstone Crystals. Spare Bloodstone Bricks can be turned back into dust in the Mystic Forge."
+  },
+  {
+   "key": "badges",
+   "name": "Badge of Honor",
+   "kind": "wallet",
+   "id": 15,
+   "need": 3000,
+   "group": "Farm",
+   "used_for": "Essence of Strategy (1,000) + Certificate of Honor (500)",
+   "how": "20 from each Skirmish Chest, 20 from each weekly WvW achievement, and the lords and supervisors of objectives."
+  },
+  {
+   "key": "t6_bone",
+   "name": "Ancient Bone",
+   "kind": "item",
+   "id": 24358,
+   "need": 2660,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Animosity (20) + Gift of Bones (100) + Mystic Essence of Challenge (20)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_bone",
+   "name": "Large Bone",
+   "kind": "item",
+   "id": 24341,
+   "need": 6650,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Animosity (50) + Gift of Bones (250) + Mystic Essence of Challenge (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "empyreal",
+   "name": "Empyreal Fragment",
+   "kind": "item",
+   "id": 46735,
+   "need": 3750,
+   "group": "Farm",
+   "used_for": "Mystic Essence of Animosity (250) + Empyreal Star (100) + Mystic Essence of Challenge (250)",
+   "how": "Open-world chests, jumping puzzles and dungeon paths."
+  },
+  {
+   "key": "castoran",
+   "name": "Testimony of Castoran Heroics",
+   "kind": "wallet",
+   "id": 82,
+   "need": 2500,
+   "group": "Farm",
+   "used_for": "Essence of Animosity (500) + Certificate of Heroics (250) + Gift of the Mist Warrior (500)",
+   "how": "6 from each Skirmish Chest. A Heroics Notary trades Proofs of Heroics and the Desert and Jade testimonies one for one."
+  },
+  {
+   "key": "t6_scale",
+   "name": "Armored Scale",
+   "kind": "item",
+   "id": 24289,
+   "need": 2660,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Carnage (20) + Gift of Scales (100) + Mystic Essence of Discipline (20)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_scale",
+   "name": "Large Scale",
+   "kind": "item",
+   "id": 24288,
+   "need": 6650,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Carnage (50) + Gift of Scales (250) + Mystic Essence of Discipline (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "dragonite",
+   "name": "Dragonite Ore",
+   "kind": "item",
+   "id": 46733,
+   "need": 3750,
+   "group": "Farm",
+   "used_for": "Mystic Essence of Carnage (250) + Dragonite Ingot (100) + Mystic Essence of Discipline (250)",
+   "how": "World boss chests."
+  },
+  {
+   "key": "mob",
+   "name": "Memory of Battle",
+   "kind": "item",
+   "id": 71581,
+   "need": 5750,
+   "group": "Buy",
+   "used_for": "Essence of Carnage (500) + Mist Pearl (250) + Mist-Enhanced Mithril (250) + Gift of War (250) + Gift of War Dedication (250) + Mist Band (Infused) (250) + Gift of Conquering (250)",
+   "how": "Trading post, the skirmish track and WvW reward tracks."
+  },
+  {
+   "key": "t6_claw",
+   "name": "Vicious Claw",
+   "kind": "item",
+   "id": 24351,
+   "need": 2660,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Annihilation (20) + Gift of Claws (100) + Mystic Essence of Success (20)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_claw",
+   "name": "Large Claw",
+   "kind": "item",
+   "id": 24350,
+   "need": 6650,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Annihilation (50) + Gift of Claws (250) + Mystic Essence of Success (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "dark_matter",
+   "name": "Glob of Dark Matter",
+   "kind": "item",
+   "id": 46681,
+   "need": 30,
+   "group": "Farm",
+   "used_for": "Mystic Essence of Annihilation (10) + Mystic Essence of Success (10)",
+   "how": "Salvage exotic gear of level 68 or higher."
+  },
+  {
+   "key": "tickets",
+   "name": "WvW Skirmish Claim Ticket",
+   "kind": "wallet",
+   "id": 26,
+   "need": 4400,
+   "group": "Farm (time-gated)",
+   "used_for": "Essence of Annihilation (350) + Mist Pearl (750) + Mist-Enhanced Mithril (750) + Mist Band (Infused) (350)",
+   "how": "The skirmish track gives up to 365 a week and the weekly WvW achievements 90. Match and skirmish rewards add some more."
+  },
+  {
+   "key": "conqueror",
+   "name": "Emblem of the Conqueror",
+   "kind": "item",
+   "id": 93146,
+   "need": 6,
+   "group": "Farm",
+   "used_for": "War Commendation (1) + Gift of the Mistwalker (2)",
+   "how": "One for every 100 objectives you capture or defend in WvW. Skirmish Supervisors also trade one for 100 Emblems of the Avenger."
+  },
+  {
+   "key": "gift_battle",
+   "name": "Gift of Battle",
+   "kind": "item",
+   "id": 19678,
+   "need": 23,
+   "group": "Farm",
+   "used_for": "Gift of the Mists (1) + Gift of Conquering (4) + Gift of War Prosperity (1)",
+   "how": "Only from the Gift of Battle Item Reward Track (repeatable, WvW), which also gives 25 Memories of Battle."
+  },
+  {
+   "key": "glory",
+   "name": "Shard of Glory",
+   "kind": "item",
+   "id": 70820,
+   "need": 4420,
+   "group": "Buy",
+   "used_for": "Gift of Glory (250) + Essence of Determination (25) + Essence of Challenge (50) + Essence of Discipline (75) + Essence of Success (100) + Mist Diamond (250) + Mist-Enhanced Orichalcum (250) + Jar of Distilled Glory (1,000) + Mist Pendant (170) + Gift of Skirmishing (250)",
+   "how": "Trading post, PvP reward tracks and the PvP league track."
+  },
+  {
+   "key": "dark_ball",
+   "name": "Ball of Dark Energy",
+   "kind": "item",
+   "id": 71994,
+   "need": 15,
+   "group": "Farm",
+   "used_for": "Cube of Stabilized Dark Energy (1) + Gift of Compassion (6)",
+   "how": "Salvage ascended weapons or armor with an ascended salvage kit or tool (guaranteed)."
+  },
+  {
+   "key": "matrix",
+   "name": "Stabilizing Matrix",
+   "kind": "item",
+   "id": 73248,
+   "need": 675,
+   "group": "Buy",
+   "used_for": "Cube of Stabilized Dark Energy (75)",
+   "how": "Trading post, Fractal chests, or salvage ascended trinkets with an ascended salvage kit or tool (rings give the most)."
+  },
+  {
+   "key": "spirit",
+   "name": "Spirit Shard",
+   "kind": "wallet",
+   "id": 23,
+   "need": 1420,
+   "group": "Farm",
+   "used_for": "Glob of Condensed Spirit Energy (100) + Augur's Stone (20) + Bloodstone Shard (200)",
+   "how": "Random drops at level 80, the daily Treasure Mushrooms in Heart of Thorns and Living World Season 3 maps, and one per 254,000 experience once no mastery needs it."
+  },
+  {
+   "key": "icy",
+   "name": "Icy Runestone",
+   "kind": "item",
+   "id": 19676,
+   "need": 400,
+   "group": "Buy",
+   "used_for": "Gift of the World (100) + Gift of Sentience (100) + Gift of Prescience (100)",
+   "how": "1 gold each from Rojan the Penitent in Frostgorge Sound. He is not there on a map that failed the last Claw of Jormag event."
+  },
+  {
+   "key": "t4_blood",
+   "name": "Vial of Thick Blood",
+   "kind": "item",
+   "id": 24293,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Blood (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_blood",
+   "name": "Vial of Blood",
+   "kind": "item",
+   "id": 24292,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Blood (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_venom",
+   "name": "Powerful Venom Sac",
+   "kind": "item",
+   "id": 24283,
+   "need": 2600,
+   "group": "Buy",
+   "used_for": "Gift of Venom (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_venom",
+   "name": "Potent Venom Sac",
+   "kind": "item",
+   "id": 24282,
+   "need": 6500,
+   "group": "Buy",
+   "used_for": "Gift of Venom (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_venom",
+   "name": "Full Venom Sac",
+   "kind": "item",
+   "id": 24281,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Venom (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_venom",
+   "name": "Venom Sac",
+   "kind": "item",
+   "id": 24280,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Venom (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_totem",
+   "name": "Elaborate Totem",
+   "kind": "item",
+   "id": 24300,
+   "need": 2600,
+   "group": "Buy",
+   "used_for": "Gift of Totems (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_totem",
+   "name": "Intricate Totem",
+   "kind": "item",
+   "id": 24299,
+   "need": 6500,
+   "group": "Buy",
+   "used_for": "Gift of Totems (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_totem",
+   "name": "Engraved Totem",
+   "kind": "item",
+   "id": 24363,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Totems (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_totem",
+   "name": "Totem",
+   "kind": "item",
+   "id": 24298,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Totems (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_dust",
+   "name": "Pile of Crystalline Dust",
+   "kind": "item",
+   "id": 24277,
+   "need": 3100,
+   "group": "Buy",
+   "used_for": "Gift of Dust (100) + Gift of Energy (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_dust",
+   "name": "Pile of Incandescent Dust",
+   "kind": "item",
+   "id": 24276,
+   "need": 7000,
+   "group": "Buy",
+   "used_for": "Gift of Dust (250) + Gift of Energy (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_dust",
+   "name": "Pile of Luminous Dust",
+   "kind": "item",
+   "id": 24275,
+   "need": 1800,
+   "group": "Buy",
+   "used_for": "Gift of Dust (50) + Gift of Energy (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_dust",
+   "name": "Pile of Radiant Dust",
+   "kind": "item",
+   "id": 24274,
+   "need": 1800,
+   "group": "Buy",
+   "used_for": "Gift of Dust (50) + Gift of Energy (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_claw",
+   "name": "Sharp Claw",
+   "kind": "item",
+   "id": 24349,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Claws (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_claw",
+   "name": "Claw",
+   "kind": "item",
+   "id": 24348,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Claws (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_scale",
+   "name": "Smooth Scale",
+   "kind": "item",
+   "id": 24287,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Scales (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_scale",
+   "name": "Scale",
+   "kind": "item",
+   "id": 24286,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Scales (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_bone",
+   "name": "Heavy Bone",
+   "kind": "item",
+   "id": 24345,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Bones (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_bone",
+   "name": "Bone",
+   "kind": "item",
+   "id": 24344,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Bones (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_fang",
+   "name": "Vicious Fang",
+   "kind": "item",
+   "id": 24357,
+   "need": 2600,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_fang",
+   "name": "Large Fang",
+   "kind": "item",
+   "id": 24356,
+   "need": 6500,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_fang",
+   "name": "Sharp Fang",
+   "kind": "item",
+   "id": 24355,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_fang",
+   "name": "Fang",
+   "kind": "item",
+   "id": 24354,
+   "need": 1300,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "clover",
+   "name": "Mystic Clover",
+   "kind": "item",
+   "id": 19675,
+   "need": 726,
+   "group": "Farm (time-gated)",
+   "used_for": "Mystic Tribute (77) + Gift of War Prosperity (15) + Purified Rift Essence (1)",
+   "how": "Lyhr in The Wizard's Tower or Ward Crafter Lucirae in Lowland Shore, no limit. Miyani 10/week, raid vendor 15/week, WvW and PvP vendors 5/week, Fractal vendor 10/week, Wizard's Vault 20/season, reward tracks or the Mystic Forge."
+  },
+  {
+   "key": "mystic_coin",
+   "name": "Mystic Coin",
+   "kind": "item",
+   "id": 19976,
+   "need": 2000,
+   "group": "Buy",
+   "used_for": "Mystic Tribute (250)",
+   "how": "Trading post, Wizard's Vault (60 per season), or the Gold and Diamond tiers of the skirmish track."
+  },
+  {
+   "key": "spike",
+   "name": "Legendary Spike",
+   "kind": "item",
+   "id": 81296,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of Conquering (1)",
+   "how": "Random drop from enemy players and NPCs in WvW."
+  },
+  {
+   "key": "obsidian",
+   "name": "Obsidian Shard",
+   "kind": "item",
+   "id": 19925,
+   "need": 1031,
+   "group": "Farm",
+   "used_for": "Bloodstone Brick (2) + Dragonite Ingot (2) + Empyreal Star (2) + Funerary Incense (1) + Fulgurite (1) + Gift of Infused Gems (250)",
+   "how": "Karma from Tactician Deathstrider, Straits of Devastation (2,100 each, after the Temple of Balthazar meta), laurel merchants (3 for 3 Laurels) or a Fractal Reliquary (3 for 25 Fractal Relics, one purchase a day). Account-bound, not on the trading post."
+  },
+  {
+   "key": "thermo",
+   "name": "Thermocatalytic Reagent",
+   "kind": "item",
+   "id": 46747,
+   "need": 1400,
+   "group": "Buy",
+   "used_for": "Bloodstone Brick (10) + Dragonite Ingot (10) + Empyreal Star (10) + Gift of Research (250)",
+   "how": "Master craftsman vendors (cheapest) or trading post."
+  },
+  {
+   "key": "mark_shard",
+   "name": "Grandmaster Mark Shard",
+   "kind": "item",
+   "id": 87557,
+   "need": 100,
+   "group": "Farm (time-gated)",
+   "used_for": "Gift of the Mist Warrior (50)",
+   "how": "3 a week from the Bronze, Silver and Gold tiers of the skirmish track, some large WvW fights, or trade a Box of Grandmaster Marks for 10 at a Skirmish Supervisor."
+  },
+  {
+   "key": "siege",
+   "name": "Pile of Recycled Siege Equipment",
+   "kind": "item",
+   "id": 103913,
+   "need": 50,
+   "group": "Farm",
+   "used_for": "Gift of the Mist Warrior (25)",
+   "how": "Trading post, or trade in 250 siege blueprints of one type at a WvW siege merchant. WvW lords drop it very rarely."
+  },
+  {
+   "key": "avenger",
+   "name": "Emblem of the Avenger",
+   "kind": "item",
+   "id": 93075,
+   "need": 80,
+   "group": "Farm",
+   "used_for": "Gift of the Mistwalker (40)",
+   "how": "One for every 100 players you defeat in WvW. Skirmish Supervisors also give 5 for one Emblem of the Conqueror."
+  },
+  {
+   "key": "mistwalker",
+   "name": "Mistwalker Infusion",
+   "kind": "item",
+   "id": 99784,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of the Mistwalker (1)",
+   "how": "Any of its stats counts. Dugan sells it after Mists Research for 3,000 tickets, 5,000 Badges of Honor, 20 Emblems of the Avenger and 2 of the Conqueror. A Ball of Charged Mists Essence from WvW lords holds one too.",
+   "plus": [
+    {
+     "kind": "item",
+     "id": 99789,
+     "mult": 1
+    },
+    {
+     "kind": "item",
+     "id": 99790,
+     "mult": 1
+    },
+    {
+     "kind": "item",
+     "id": 99809,
+     "mult": 1
+    },
+    {
+     "kind": "item",
+     "id": 99824,
+     "mult": 1
+    },
+    {
+     "kind": "item",
+     "id": 99839,
+     "mult": 1
+    },
+    {
+     "kind": "item",
+     "id": 99848,
+     "mult": 1
+    },
+    {
+     "kind": "item",
+     "id": 99850,
+     "mult": 1
+    }
+   ]
+  },
+  {
+   "key": "warclaw",
+   "name": "Gift of the Warclaw",
+   "kind": "item",
+   "id": 109363,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Strife Unending (1)",
+   "how": "The collection Mists Research: Strife Unending gives 2, enough for both copies."
+  },
+  {
+   "key": "emblem_victory",
+   "name": "Emblem of Victory",
+   "kind": "item",
+   "id": 93022,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Salt-Forged Mist Diamond (1)",
+   "how": "Win 120 ranked matches. They count across seasons."
+  },
+  {
+   "key": "asog",
+   "name": "Ascended Shards of Glory",
+   "kind": "wallet",
+   "id": 33,
+   "need": 1025,
+   "group": "Farm (time-gated)",
+   "used_for": "Mist Diamond (250) + Mist-Enhanced Orichalcum (250) + Star of Glory (400) + Mist Pendant (125)",
+   "how": "Ranked league reward track: 400 a full season, then 100 for each repeat of the Byzantium tier."
+  },
+  {
+   "key": "league_tickets",
+   "name": "PvP League Ticket",
+   "kind": "wallet",
+   "id": 30,
+   "need": 70,
+   "group": "Farm (time-gated)",
+   "used_for": "Mist Diamond (25) + Record of League Participation (20) + Certificate of Support (5)",
+   "how": "Ranked league reward track: 100 a full season, 50 a 2v2 and 35 a 3v3 mini-season. Trading in a Mini Llama you already have adds 10 and a season achievement 10 more, up to 120 a season."
+  },
+  {
+   "key": "orichalcum",
+   "name": "Orichalcum Ingot",
+   "kind": "item",
+   "id": 19685,
+   "need": 1250,
+   "group": "Buy",
+   "used_for": "Mist-Enhanced Orichalcum (250) + Gift of Light (250)",
+   "how": "Trading post, or refine 2 Orichalcum Ore."
+  },
+  {
+   "key": "tome",
+   "name": "Tome of Knowledge",
+   "kind": "item",
+   "id": 43766,
+   "need": 100,
+   "group": "Farm",
+   "used_for": "Tome of the Mists (100)",
+   "how": "PvP and WvW reward tracks, the Wizard's Vault (35 per season), or Miyani for 20 Writs of Experience each."
+  },
+  {
+   "key": "perfect_core",
+   "name": "Perfect Mist Core",
+   "kind": "item",
+   "id": 77520,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Skirmishing (1)",
+   "how": "Double-click 4 Mist Core Fragments. The Glorious Armor Box at the end of the Glorious Reward Track in PvP gives 1, and a second one if you pick it instead of an armor piece."
+  },
+  {
+   "key": "sworl",
+   "name": "Hateful Sworl",
+   "kind": "item",
+   "id": 86104,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Coalescence (1)",
+   "how": "Reward of the collection Coalescence I: Unbridled."
+  },
+  {
+   "key": "patience",
+   "name": "Gift of Patience",
+   "kind": "item",
+   "id": 91193,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Coalescence (1)",
+   "how": "Reward of the collection Coalescence III: Culmination."
+  },
+  {
+   "key": "emotions",
+   "name": "Gift of Complex Emotions",
+   "kind": "item",
+   "id": 88909,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Compassion (1)",
+   "how": "Reward of the collection Coalescence II: The Gift."
+  },
+  {
+   "key": "karma",
+   "name": "Karma",
+   "kind": "wallet",
+   "id": 2,
+   "need": 15300324,
+   "group": "Buy",
+   "used_for": "Gift of the Oasis (23,331) + Gift of the Highlands (23,331) + Gift of the Riverlands (23,331) + Gift of the Desolation (23,331) + Seer Runestone (35,000) + Concentrated Chromatic Sap (300,000) + Patron of the Magical Arts Plaque (300,000) + Radiance of the Sun God (7,000)",
+   "how": "Events, renown hearts, fractals and raid chests."
+  },
+  {
+   "key": "elegy",
+   "name": "Elegy Mosaic",
+   "kind": "wallet",
+   "id": 35,
+   "need": 1350,
+   "group": "Buy",
+   "used_for": "Spirit of the Raptor (75) + Spirit of the Springer (75) + Spirit of the Skimmer (75) + Spirit of the Jackal (75) + Funerary Incense (3)",
+   "how": "Legendary bounty targets in the Path of Fire maps."
+  },
+  {
+   "key": "gemstone",
+   "name": "Amalgamated Gemstone",
+   "kind": "item",
+   "id": 68063,
+   "need": 351,
+   "group": "Buy",
+   "used_for": "Funerary Incense (1) + Crystalline Ingot (1)",
+   "how": "Trading post, or the Mystic Forge: a Pile of Crystalline Dust and 3 stacks of 3 crests, orbs or doubloons."
+  },
+  {
+   "key": "ecto",
+   "name": "Glob of Ectoplasm",
+   "kind": "item",
+   "id": 19721,
+   "need": 4855,
+   "group": "Buy",
+   "used_for": "Funerary Incense (1) + Crystalline Ingot (1) + Seer Runestone (10) + Vision I: Awakening (300) + Glimmering Resin Weapon Collector (204)",
+   "how": "Trading post buy orders, or salvage level 68+ rare and exotic gear.",
+   "plus": [
+    {
+     "kind": "item",
+     "id": 100930,
+     "mult": 50
+    }
+   ]
+  },
+  {
+   "key": "li",
+   "name": "Legendary Insight",
+   "kind": "wallet",
+   "id": 70,
+   "need": 150,
+   "group": "Farm (time-gated)",
+   "used_for": "Gift of Compassion (150)",
+   "how": "Raids: 44 a week from first clears, 28 from daily bounties and 6 from quickplay. Check the Today tab."
+  },
+  {
+   "key": "spark_sentience",
+   "name": "Spark of Sentience",
+   "kind": "item",
+   "id": 81729,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Aurora (1)",
+   "how": "Reward of the collection Aurora II: Empowering."
+  },
+  {
+   "key": "valor",
+   "name": "Gift of Valor",
+   "kind": "item",
+   "id": 82008,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Sentience (1)",
+   "how": "Reward of the collection Aurora: Awakening."
+  },
+  {
+   "key": "crystalline_ore",
+   "name": "Crystalline Ore",
+   "kind": "item",
+   "id": 46682,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Crystalline Ingot (1)",
+   "how": "Noxious Pods in Dragon's Stand, opened with Machetes. The story step Bitter Harvest gives 25. Gharr Leadclaw (The Wizard's Tower, or Pact Base Camp in Dragon's Stand) also trades it for Ley Line Spark (5) + 105 karma, or 5 of another of his materials."
+  },
+  {
+   "key": "airship_oil",
+   "name": "Bottle of Airship Oil",
+   "kind": "item",
+   "id": 69434,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Fulgurite (1)",
+   "how": "Pick it from a Hero's Choice Chest or a Commander's Choice Chest of Verdant Brink or Dragon's Stand."
+  },
+  {
+   "key": "auric_dust",
+   "name": "Pile of Auric Dust",
+   "kind": "item",
+   "id": 69432,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Fulgurite (1)",
+   "how": "Pick it from a Hero's Choice Chest or a Commander's Choice Chest of Auric Basin or Dragon's Stand."
+  },
+  {
+   "key": "ley_spark",
+   "name": "Ley Line Spark",
+   "kind": "item",
+   "id": 69392,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Fulgurite (1)",
+   "how": "Pick it from a Hero's Choice Chest or a Commander's Choice Chest of Tangled Depths or Dragon's Stand."
+  },
+  {
+   "key": "blood_ruby",
+   "name": "Blood Ruby",
+   "kind": "item",
+   "id": 79280,
+   "need": 250,
+   "group": "Farm",
+   "used_for": "Gift of Bloodstone Magic (250)",
+   "how": "Bloodstone Crystals in Bloodstone Fen or a home instance with the node, and the event chests of the map."
+  },
+  {
+   "key": "jade_shard",
+   "name": "Jade Shard",
+   "kind": "item",
+   "id": 80332,
+   "need": 250,
+   "group": "Farm",
+   "used_for": "Gift of Bloodstone Magic (250)",
+   "how": "Jade Fragments in Lake Doric or a home instance with the node, and the event chests of the map."
+  },
+  {
+   "key": "orrian_pearl",
+   "name": "Orrian Pearl",
+   "kind": "item",
+   "id": 81706,
+   "need": 250,
+   "group": "Farm",
+   "used_for": "Gift of Bloodstone Magic (250)",
+   "how": "Orrian Oysters and Waterlogged Chests in Siren's Landing. An oyster in a home instance gives 9."
+  },
+  {
+   "key": "fire_orchid",
+   "name": "Fire Orchid Blossom",
+   "kind": "item",
+   "id": 81127,
+   "need": 250,
+   "group": "Farm",
+   "used_for": "Gift of Dragon Magic (250)",
+   "how": "Primordial Orchids in Draconis Mons or a home instance with the node, and the Ancient Chests of the map."
+  },
+  {
+   "key": "winterberry",
+   "name": "Fresh Winterberry",
+   "kind": "item",
+   "id": 79899,
+   "need": 250,
+   "group": "Farm",
+   "used_for": "Gift of Dragon Magic (250)",
+   "how": "Winterberry Bushes in Bitterfrost Frontier or a home instance with the node."
+  },
+  {
+   "key": "petrified_wood",
+   "name": "Petrified Wood",
+   "kind": "item",
+   "id": 79469,
+   "need": 250,
+   "group": "Farm",
+   "used_for": "Gift of Dragon Magic (250)",
+   "how": "Petrified Stumps in Ember Bay or a home instance with the node, and the Ancient Chests of the map."
+  },
+  {
+   "key": "glimpse",
+   "name": "Glimpse",
+   "kind": "item",
+   "id": 91035,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Vision (1)",
+   "how": "Reward of the collection Vision II: Farsight."
+  },
+  {
+   "key": "prescience_shard",
+   "name": "Shattered Gift of Prescience",
+   "kind": "item",
+   "id": 91010,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Prescience (1)",
+   "how": "Reward of the collection Vision I: Awakening."
+  },
+  {
+   "key": "kralkatite",
+   "name": "Kralkatite Ore",
+   "kind": "item",
+   "id": 86069,
+   "need": 100,
+   "group": "Farm",
+   "used_for": "Gift of Crystalline Magic (100)",
+   "how": "Brandstone Chunks and chests in the Domain of Istan. Each of the 3 heart vendors there sells a bundle of 25 a day for 2,688 karma, once that character has finished the heart. Vendors in Bjora Marches and the Eye of the North also sell 25 at a time for Eternal Ice Shard (75) + 2,688 karma."
+  },
+  {
+   "key": "difluorite",
+   "name": "Difluorite Crystal",
+   "kind": "item",
+   "id": 86977,
+   "need": 100,
+   "group": "Farm",
+   "used_for": "Gift of Crystalline Magic (100)",
+   "how": "Difluorite Crystals in the Sandswept Isles or a home instance with the node, and the event chests of the map. Vendors in Bjora Marches and the Eye of the North also sell 10 at a time for Eternal Ice Shard (75) + 2,688 karma."
+  },
+  {
+   "key": "inscribed",
+   "name": "Inscribed Shard",
+   "kind": "item",
+   "id": 87645,
+   "need": 100,
+   "group": "Farm",
+   "used_for": "Gift of Crystalline Magic (100)",
+   "how": "Kournan Chests and Supply Caches in the Domain of Kourna. You can open 25 caches a day. The cache for a home instance gives 3 more; Nalar in the Allied Encampment sells it. Vendors in Bjora Marches and the Eye of the North also sell 10 at a time for Eternal Ice Shard (75) + 2,688 karma."
+  },
+  {
+   "key": "wine",
+   "name": "Bottle of Elonian Wine",
+   "kind": "item",
+   "id": 19663,
+   "need": 2,
+   "group": "Buy",
+   "used_for": "Gift of Crystalline Magic (1) + Gift of Ephemeral Magic (1)",
+   "how": "25 silver and 4 copper each from Miyani or any Mystic Forge Attendant. Or the trading post."
+  },
+  {
+   "key": "mistonium",
+   "name": "Lump of Mistonium",
+   "kind": "item",
+   "id": 88955,
+   "need": 100,
+   "group": "Farm",
+   "used_for": "Gift of Ephemeral Magic (100)",
+   "how": "Mistonium nodes in Jahai Bluffs, 25 a day, or a home instance with the node. Three heart vendors of the map sell 5 a day each for 455 karma apiece, once you have finished their hearts. Vendors in Bjora Marches and the Eye of the North also sell 10 at a time for Eternal Ice Shard (75) + 2,688 karma."
+  },
+  {
+   "key": "branded_mass",
+   "name": "Branded Mass",
+   "kind": "item",
+   "id": 89537,
+   "need": 100,
+   "group": "Farm",
+   "used_for": "Gift of Ephemeral Magic (100)",
+   "how": "Dragon Crystal Nodes in Thunderhead Peaks, 25 a day, or a home instance with the node. Four heart vendors of the map sell 5 a day each for 455 karma apiece, once you have finished their hearts. Vendors in Bjora Marches and the Eye of the North also sell 10 at a time for Eternal Ice Shard (75) + 2,688 karma."
+  },
+  {
+   "key": "mistborn_mote",
+   "name": "Mistborn Mote",
+   "kind": "item",
+   "id": 90783,
+   "need": 100,
+   "group": "Farm",
+   "used_for": "Gift of Ephemeral Magic (100)",
+   "how": "Mistborn Motes, 50 a day, and Mistborn Coffers in Dragonfall. The node for a home instance, once unlocked, gives 3. Vendors in Bjora Marches and the Eye of the North also sell 10 at a time for Eternal Ice Shard (75) + 2,688 karma."
+  },
+  {
+   "key": "garden_exploration",
+   "name": "Gift of Eternity's Garden Exploration",
+   "kind": "item",
+   "id": 109114,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of Galdra (1)",
+   "how": "Map completion of Eternity's Garden. A character that has it can buy more from Historian Meliza for 50 gold and 300,000 karma each."
+  },
+  {
+   "key": "regrowth",
+   "name": "Gift of Regrowth",
+   "kind": "item",
+   "id": 109361,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of Galdra (1)",
+   "how": "Reward of the achievement Forge Guard's Armor Collection. With it done, Historian Meliza sells more for 25 gold and 300,000 karma each."
+  },
+  {
+   "key": "notes",
+   "name": "Research Note",
+   "kind": "wallet",
+   "id": 61,
+   "need": 110100,
+   "group": "Farm",
+   "used_for": "Hydrocatalytic Reagent (5) + Seer Runestone (250) + Glimmering Resin Weapon Collector (5,100)",
+   "how": "Salvage crafted items with a Research Kit, or tick the option to research crafted items automatically when you craft."
+  },
+  {
+   "key": "eol",
+   "name": "Exotic Essence of Luck",
+   "kind": "item",
+   "id": 45178,
+   "need": 500,
+   "group": "Farm",
+   "used_for": "Gift of Research (250)",
+   "how": "Salvage gear, or combine lower Essences of Luck as an Artificer. Using an exotic one up for luck consumes it."
+  },
+  {
+   "key": "eidolon_hide",
+   "name": "Preserved Eidolon Hide",
+   "kind": "item",
+   "id": 109141,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of Galdra (1)",
+   "how": "Reward of the achievement Eternity's Garden Mastery for 36 map achievements. With it done, Historian Meliza sells more for 50 gold and 300,000 karma each."
+  },
+  {
+   "key": "restoration",
+   "name": "Gift of Restoration",
+   "kind": "item",
+   "id": 109489,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of Shadowstones (1)",
+   "how": "Reward of the achievement Glimmering Resin Weapon Collector. With it done, Historian Meliza sells more for 25 gold and 300,000 karma each."
+  },
+  {
+   "key": "mystic_runestone",
+   "name": "Mystic Runestone",
+   "kind": "item",
+   "id": 79418,
+   "need": 600,
+   "group": "Buy",
+   "used_for": "Seer Runestone (1) + Gift of Infused Gems (100)",
+   "how": "1 gold each. Historian Meliza or Steward Brizio in Eternity's Garden and Astral Ward Agent Snarlcrow in Leyspring Hollows sell it once their heart is complete; Miyani and Acolyte of Balance Dexx (Visions of Eternity) in Leyspring Hollows with the Scholar of Secrets mastery."
+  },
+  {
+   "key": "silk",
+   "name": "Bolt of Silk",
+   "kind": "item",
+   "id": 19747,
+   "need": 5000,
+   "group": "Buy",
+   "used_for": "Shadowstone Containment Frame (2,500)",
+   "how": "Trading post, or refine 3 Silk Scraps."
+  },
+  {
+   "key": "thick_leather",
+   "name": "Cured Thick Leather Square",
+   "kind": "item",
+   "id": 19735,
+   "need": 5000,
+   "group": "Buy",
+   "used_for": "Shadowstone Containment Frame (2,500)",
+   "how": "Trading post, or refine 4 Thick Leather Sections."
+  },
+  {
+   "key": "elder_wood",
+   "name": "Elder Wood Plank",
+   "kind": "item",
+   "id": 19709,
+   "need": 5000,
+   "group": "Buy",
+   "used_for": "Shadowstone Containment Frame (2,500)",
+   "how": "Trading post, or refine 3 Elder Wood Logs."
+  },
+  {
+   "key": "mithril",
+   "name": "Mithril Ingot",
+   "kind": "item",
+   "id": 19684,
+   "need": 5000,
+   "group": "Buy",
+   "used_for": "Shadowstone Containment Frame (2,500)",
+   "how": "Trading post, or refine 2 Mithril Ore."
+  },
+  {
+   "key": "shadowstone",
+   "name": "Shadowstone Fragment",
+   "kind": "item",
+   "id": 109459,
+   "need": 1102,
+   "group": "Farm",
+   "used_for": "Shadowstone Orb (500) + Glimmering Resin Weapon Collector (102)",
+   "how": "Events in Eternity's Garden, and its obscured chests with the Obscured Riches mastery. The meta event Shackles of the Ancients gives 5 per run and 5 more once a day, or 10 each time with the Prosperity Unending mastery. Historian Meliza sells one for 10 Chromatic Sap."
+  },
+  {
+   "key": "liquid_shadowstone",
+   "name": "Vial of Liquid Shadowstone",
+   "kind": "item",
+   "id": 109391,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Stella Radians (1)",
+   "how": "Reward of the story step So It Is Written. After that, Historian Meliza and other vendors in Castora sell one for 25 gold and 250 Shadowstone Fragments."
+  },
+  {
+   "key": "dungeon_tales",
+   "name": "Tales of Dungeon Delving",
+   "kind": "wallet",
+   "id": 69,
+   "need": 2000,
+   "group": "Farm",
+   "used_for": "Gift of Ascalon (500)",
+   "how": "Explorable dungeon paths: 100 for the first run of a path each day and 20 for a repeat. Every 8 different paths give 150 more, and a dungeon reward track gives 240. The vendors of the Gift of Ascalon also ask for 5 explorable runs of Ascalonian Catacombs."
+  },
+  {
+   "key": "hardened_leather",
+   "name": "Cured Hardened Leather Square",
+   "kind": "item",
+   "id": 19737,
+   "need": 1000,
+   "group": "Buy",
+   "used_for": "Gift of Light (250)",
+   "how": "Trading post, or refine 3 Hardened Leather Sections as an Armorsmith, Huntsman, Leatherworker, Scribe or Tailor at 400."
+  },
+  {
+   "key": "charged_lodestone",
+   "name": "Charged Lodestone",
+   "kind": "item",
+   "id": 24305,
+   "need": 400,
+   "group": "Buy",
+   "used_for": "Gift of Light (100)",
+   "how": "Trading post. It also drops by chance from Sparks and Air Elementals and from chests in the Fractals of the Mists."
+  },
+  {
+   "key": "sun_bead",
+   "name": "Sun Bead",
+   "kind": "item",
+   "id": 19717,
+   "need": 500,
+   "group": "Farm",
+   "used_for": "Gift of the Sun (250)",
+   "how": "Cuadinti in Sparkfly Fen sells one for 21 karma or 25 for 525, once that character has finished the heart Help Cuadinti Prepare Southwatch Post."
+  },
+  {
+   "key": "coarse_sand",
+   "name": "Pile of Coarse Sand",
+   "kind": "item",
+   "id": 71641,
+   "need": 500,
+   "group": "Buy",
+   "used_for": "Gift of the Beach (250)",
+   "how": "Trading post. It also comes by chance from Piles of Silky Sand and from Dust Mites in the Crystal Desert."
+  },
+  {
+   "key": "ley_sand",
+   "name": "Ley-Infused Sand",
+   "kind": "item",
+   "id": 83284,
+   "need": 200,
+   "group": "Buy",
+   "used_for": "Gift of the Beach (100)",
+   "how": "Trading post, or bounties in the Crystal Desert, which give 2 to 6 each."
+  },
+  {
+   "key": "coral",
+   "name": "Coral Orb",
+   "kind": "item",
+   "id": 24510,
+   "need": 500,
+   "group": "Buy",
+   "used_for": "Gift of the Beach (250)",
+   "how": "Trading post, or craft it as a Jeweler at 350 from 5 Piles of Incandescent Dust and 2 Coral Tentacles."
+  },
+  {
+   "key": "relic_sunless",
+   "name": "Relic of the Sunless",
+   "kind": "item",
+   "id": 100400,
+   "need": 2,
+   "group": "Buy",
+   "used_for": "Gift of the Beach (1)",
+   "how": "Trading post, or pick it from a Core Relic Chest. An Armorsmith, Leatherworker or Tailor at 400 can also craft it with the recipe sheet."
+  },
+  {
+   "key": "beryl",
+   "name": "Beryl Orb",
+   "kind": "item",
+   "id": 24520,
+   "need": 500,
+   "group": "Buy",
+   "used_for": "Gift of Infused Gems (250)",
+   "how": "Trading post. The Gift of Infused Gems takes 250 of any one of these: Beryl, Chrysocola, Emerald, Opal, Ruby or Sapphire Orbs. Buy the cheapest; the totals count Beryl Orbs."
+  },
+  {
+   "key": "amalg",
+   "name": "Amalgamated Rift Essence",
+   "kind": "item",
+   "id": 100930,
+   "need": 20,
+   "group": "Craft",
+   "used_for": "Purified Rift Essence (1)",
+   "how": "Any crafting discipline at 400 with the recipe sheet (50 silver from Lyhr): 250 Fine, 100 Masterwork and 50 Rare Rift Essences and 50 ectos. Lyhr in The Wizard's Tower also sells it for the same essences and 60 ectos."
+  },
+  {
+   "key": "aether_sap",
+   "name": "Aether-Rich Sap",
+   "kind": "wallet",
+   "id": 83,
+   "need": 1000,
+   "group": "Farm",
+   "used_for": "Gift of the Survivors (500)",
+   "how": "Events in Shipwreck Strand and some hearts of Castora. Consuming a Chromatic Sap gives 5."
+  },
+  {
+   "key": "chromatic_sap",
+   "name": "Chromatic Sap",
+   "kind": "item",
+   "id": 106385,
+   "need": 1000,
+   "group": "Farm",
+   "used_for": "Concentrated Chromatic Sap (500)",
+   "how": "Obscured chests in Shipwreck Strand with the Obscured Riches mastery, the meta event Hammerhart Rumble! and some other events. Heart vendors in Castora sell one for 5 Aether-Rich Sap, without a limit."
+  },
+  {
+   "key": "strand_exploration",
+   "name": "Gift of Shipwreck Strand Exploration",
+   "kind": "item",
+   "id": 106467,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of the Survivors (1)",
+   "how": "Map completion of Shipwreck Strand. A character that has it can buy more from Castaway Agnes or Canach for 50 gold and 300,000 karma each."
+  },
+  {
+   "key": "compass",
+   "name": "Survivor's Enchanted Compass",
+   "kind": "item",
+   "id": 106370,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of the Survivors (1)",
+   "how": "Reward of the achievement Shipwreck Strand Mastery for 36 map achievements. With it done, Castaway Agnes or Canach sells more for 50 gold and 300,000 karma each."
+  },
+  {
+   "key": "ducat",
+   "name": "Antiquated Ducat",
+   "kind": "wallet",
+   "id": 81,
+   "need": 1000,
+   "group": "Farm",
+   "used_for": "Gift of the People (500)",
+   "how": "Events in Starlit Weald and some hearts of Castora. Consuming a Raw Enchanting Stone gives 5."
+  },
+  {
+   "key": "weald_exploration",
+   "name": "Gift of Starlit Weald Exploration",
+   "kind": "item",
+   "id": 106672,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of the People (1)",
+   "how": "Map completion of Starlit Weald. A character that has it can buy more from Castaway Agnes or Canach for 50 gold and 300,000 karma each."
+  },
+  {
+   "key": "enchanting_stone",
+   "name": "Raw Enchanting Stone",
+   "kind": "item",
+   "id": 105686,
+   "need": 1000,
+   "group": "Farm",
+   "used_for": "Patron of the Magical Arts Plaque (500)",
+   "how": "Obscured chests in Starlit Weald with the Obscured Riches mastery, the meta event Secrets of the Weald and some other events. Heart vendors in Castora sell one for 5 Antiquated Ducats, without a limit."
+  },
+  {
+   "key": "wreath",
+   "name": "Seer Wreath of Service",
+   "kind": "item",
+   "id": 106627,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Gift of the People (1)",
+   "how": "Reward of the achievement Starlit Weald Mastery for 36 map achievements. With it done, Castaway Agnes or Canach sells more for 50 gold and 300,000 karma each."
+  },
+  {
+   "key": "hylek",
+   "name": "Gift of the Hylek",
+   "kind": "item",
+   "id": 106986,
+   "need": 2,
+   "group": "Farm",
+   "used_for": "Endless Summer (1)",
+   "how": "Reward of the achievement Radiance of the Sun God. With it done, Shaman Palak in Shipwreck Strand sells more for 200 gold, 250 Sun Beads and 300,000 karma each."
+  },
+  {
+   "key": "magnetite",
+   "name": "Magnetite Shard",
+   "kind": "wallet",
+   "id": 28,
+   "need": 100,
+   "group": "Farm (time-gated)",
+   "used_for": "Coalescence II: The Gift (100)",
+   "how": "Raid encounters, up to 800 a week."
+  },
+  {
+   "key": "unbound",
+   "name": "Unbound Magic",
+   "kind": "wallet",
+   "id": 32,
+   "need": 1000,
+   "group": "Farm",
+   "used_for": "Aurora: Awakening (1,000)",
+   "how": "Activities in the six Living World Season 3 maps, from Bloodstone Fen to Siren's Landing. To gather it from nodes and orbs, one character must have finished the story chapter Reaper of Magic, or you must have bought an Ancient Mursaat Relic or an Unbound Magic Gatherer."
+  },
+  {
+   "key": "electrum",
+   "name": "Xunlai Electrum Ingot",
+   "kind": "item",
+   "id": 46743,
+   "need": 39,
+   "group": "Buy",
+   "used_for": "Aurora II: Empowering (21) + Vision I: Awakening (18)",
+   "how": "Trading post, or refine it as a Jeweler at 400."
+  }
+ ],
+ "pieces": [
+  {
+   "order": 1,
+   "slot": "Ring: Conflux 1",
+   "group": "Ring: Conflux",
+   "name": "Conflux",
+   "item_id": 93105,
+   "nth": 1
+  },
+  {
+   "order": 2,
+   "slot": "Ring: Conflux 2",
+   "group": "Ring: Conflux",
+   "name": "Conflux",
+   "item_id": 93105,
+   "nth": 2
+  },
+  {
+   "order": 3,
+   "slot": "Accessory: Strife Unending 1",
+   "group": "Accessory: Strife Unending",
+   "name": "Strife Unending",
+   "item_id": 109012,
+   "nth": 1,
+   "where": "Dugan, World vs. World"
+  },
+  {
+   "order": 4,
+   "slot": "Accessory: Strife Unending 2",
+   "group": "Accessory: Strife Unending",
+   "name": "Strife Unending",
+   "item_id": 109012,
+   "nth": 2,
+   "where": "Dugan, World vs. World"
+  },
+  {
+   "order": 5,
+   "slot": "Amulet: Transcendence",
+   "group": "Amulet: Transcendence",
+   "name": "Transcendence",
+   "item_id": 92991
+  },
+  {
+   "order": 6,
+   "slot": "Ring: Coalescence",
+   "group": "Ring: Coalescence",
+   "name": "Coalescence",
+   "item_id": 91234
+  },
+  {
+   "order": 7,
+   "slot": "Accessory: Aurora",
+   "group": "Accessory: Aurora",
+   "name": "Aurora",
+   "item_id": 81908
+  },
+  {
+   "order": 8,
+   "slot": "Accessory: Vision",
+   "group": "Accessory: Vision",
+   "name": "Vision",
+   "item_id": 91048
+  },
+  {
+   "order": 9,
+   "slot": "Accessory: Stella Radians 1",
+   "group": "Accessory: Stella Radians",
+   "name": "Stella Radians",
+   "item_id": 109070,
+   "nth": 1
+  },
+  {
+   "order": 10,
+   "slot": "Accessory: Stella Radians 2",
+   "group": "Accessory: Stella Radians",
+   "name": "Stella Radians",
+   "item_id": 109070,
+   "nth": 2
+  },
+  {
+   "order": 11,
+   "slot": "Ring: Endless Summer 1",
+   "group": "Ring: Endless Summer",
+   "name": "Endless Summer",
+   "item_id": 107022,
+   "nth": 1
+  },
+  {
+   "order": 12,
+   "slot": "Ring: Endless Summer 2",
+   "group": "Ring: Endless Summer",
+   "name": "Endless Summer",
+   "item_id": 107022,
+   "nth": 2
+  },
+  {
+   "order": 13,
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "group": "Amulet: Prismatic Champion's Regalia",
+   "name": "Prismatic Champion's Regalia",
+   "item_id": 95380,
+   "where": "The achievement Seasons of the Dragons",
+   "note": "It has no recipe. The last tier of the achievement gives it."
+  }
+ ],
+ "forge": [
+  {
+   "slot": "Ring: Conflux",
+   "name": "Gift of the World",
+   "item_id": 93190,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "War Commendation",
+     "item_id": 93101,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Warfare",
+       "item_id": 81478,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Mystic Essence of Strategy",
+         "item_id": 81319,
+         "where": "Mystic Forge",
+         "parts": [
+          {
+           "key": "t6_blood",
+           "qty": 20
+          },
+          {
+           "key": "t5_blood",
+           "qty": 50
+          },
+          {
+           "key": "bloodstone",
+           "qty": 250
+          },
+          {
+           "name": "Essence of Strategy",
+           "item_id": 81326,
+           "where": "Vendor: 1,000 Badges of Honor",
+           "parts": [
+            {
+             "key": "badges",
+             "qty": 1000
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Mystic Essence of Animosity",
+         "item_id": 81494,
+         "where": "Mystic Forge",
+         "parts": [
+          {
+           "key": "t6_bone",
+           "qty": 20
+          },
+          {
+           "key": "t5_bone",
+           "qty": 50
+          },
+          {
+           "key": "empyreal",
+           "qty": 250
+          },
+          {
+           "name": "Essence of Animosity",
+           "item_id": 81522,
+           "where": "Vendor: 500 Testimonies of Castoran Heroics",
+           "parts": [
+            {
+             "key": "castoran",
+             "qty": 500
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Mystic Essence of Carnage",
+         "item_id": 81449,
+         "where": "Mystic Forge",
+         "parts": [
+          {
+           "key": "t6_scale",
+           "qty": 20
+          },
+          {
+           "key": "t5_scale",
+           "qty": 50
+          },
+          {
+           "key": "dragonite",
+           "qty": 250
+          },
+          {
+           "name": "Essence of Carnage",
+           "item_id": 81469,
+           "where": "Vendor: 500 Memories of Battle",
+           "parts": [
+            {
+             "key": "mob",
+             "qty": 500
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Mystic Essence of Annihilation",
+         "item_id": 81407,
+         "where": "Mystic Forge",
+         "parts": [
+          {
+           "key": "t6_claw",
+           "qty": 20
+          },
+          {
+           "key": "t5_claw",
+           "qty": 50
+          },
+          {
+           "key": "dark_matter",
+           "qty": 10
+          },
+          {
+           "name": "Essence of Annihilation",
+           "item_id": 81320,
+           "where": "Vendor: 350 WvW Skirmish Claim Tickets",
+           "parts": [
+            {
+             "key": "tickets",
+             "qty": 350
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "key": "conqueror",
+       "qty": 1
+      },
+      {
+       "name": "Mist Pearl",
+       "item_id": 93147,
+       "where": "Vendor: 250 Memories of Battle + 750 WvW Skirmish Claim Tickets",
+       "parts": [
+        {
+         "key": "mob",
+         "qty": 250
+        },
+        {
+         "key": "tickets",
+         "qty": 750
+        }
+       ]
+      },
+      {
+       "name": "Mist-Enhanced Mithril",
+       "item_id": 93248,
+       "where": "Vendor: 250 Memories of Battle + 750 WvW Skirmish Claim Tickets",
+       "parts": [
+        {
+         "key": "mob",
+         "qty": 250
+        },
+        {
+         "key": "tickets",
+         "qty": 750
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of the Mists",
+     "item_id": 76427,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "gift_battle",
+       "qty": 1
+      },
+      {
+       "name": "Gift of Glory",
+       "item_id": 70528,
+       "where": "Vendor: 250 Shards of Glory",
+       "parts": [
+        {
+         "key": "glory",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Gift of War",
+       "item_id": 71008,
+       "where": "Vendor: 250 Memories of Battle",
+       "parts": [
+        {
+         "key": "mob",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Cube of Stabilized Dark Energy",
+       "item_id": 73137,
+       "where": "Crafting station (rating 500)",
+       "parts": [
+        {
+         "key": "dark_ball",
+         "qty": 1
+        },
+        {
+         "key": "matrix",
+         "qty": 75
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of War Dedication",
+     "item_id": 83259,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Certificate of Honor",
+       "item_id": 83620,
+       "where": "Vendor: 500 Badges of Honor",
+       "parts": [
+        {
+         "key": "badges",
+         "qty": 500
+        }
+       ]
+      },
+      {
+       "name": "Certificate of Heroics",
+       "item_id": 84099,
+       "where": "Vendor: 250 Testimonies of Castoran Heroics",
+       "parts": [
+        {
+         "key": "castoran",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Glob of Condensed Spirit Energy",
+       "item_id": 83082,
+       "where": "Vendor: 100 Spirit Shards",
+       "parts": [
+        {
+         "key": "spirit",
+         "qty": 100
+        }
+       ]
+      },
+      {
+       "key": "mob",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "key": "icy",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "slot": "Ring: Conflux",
+   "name": "Mist Band (Infused)",
+   "item_id": 80058,
+   "where": "Vendor: 250 Memories of Battle + 350 WvW Skirmish Claim Tickets",
+   "parts": [
+    {
+     "key": "mob",
+     "qty": 250
+    },
+    {
+     "key": "tickets",
+     "qty": 350
+    }
+   ]
+  },
+  {
+   "slot": "Ring: Conflux",
+   "name": "Mystic Tribute",
+   "item_id": 71820,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Condensed Magic",
+     "item_id": 76530,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Blood",
+       "item_id": 71655,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_blood",
+         "qty": 100
+        },
+        {
+         "key": "t5_blood",
+         "qty": 250
+        },
+        {
+         "key": "t4_blood",
+         "qty": 50
+        },
+        {
+         "key": "t3_blood",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Venom",
+       "item_id": 71787,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_venom",
+         "qty": 100
+        },
+        {
+         "key": "t5_venom",
+         "qty": 250
+        },
+        {
+         "key": "t4_venom",
+         "qty": 50
+        },
+        {
+         "key": "t3_venom",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Totems",
+       "item_id": 73236,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_totem",
+         "qty": 100
+        },
+        {
+         "key": "t5_totem",
+         "qty": 250
+        },
+        {
+         "key": "t4_totem",
+         "qty": 50
+        },
+        {
+         "key": "t3_totem",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Dust",
+       "item_id": 73196,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_dust",
+         "qty": 100
+        },
+        {
+         "key": "t5_dust",
+         "qty": 250
+        },
+        {
+         "key": "t4_dust",
+         "qty": 50
+        },
+        {
+         "key": "t3_dust",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of Condensed Might",
+     "item_id": 70867,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Claws",
+       "item_id": 70801,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_claw",
+         "qty": 100
+        },
+        {
+         "key": "t5_claw",
+         "qty": 250
+        },
+        {
+         "key": "t4_claw",
+         "qty": 50
+        },
+        {
+         "key": "t3_claw",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Scales",
+       "item_id": 75299,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_scale",
+         "qty": 100
+        },
+        {
+         "key": "t5_scale",
+         "qty": 250
+        },
+        {
+         "key": "t4_scale",
+         "qty": 50
+        },
+        {
+         "key": "t3_scale",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Bones",
+       "item_id": 71123,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_bone",
+         "qty": 100
+        },
+        {
+         "key": "t5_bone",
+         "qty": 250
+        },
+        {
+         "key": "t4_bone",
+         "qty": 50
+        },
+        {
+         "key": "t3_bone",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Fangs",
+       "item_id": 75744,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_fang",
+         "qty": 100
+        },
+        {
+         "key": "t5_fang",
+         "qty": 250
+        },
+        {
+         "key": "t4_fang",
+         "qty": 50
+        },
+        {
+         "key": "t3_fang",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "clover",
+     "qty": 77
+    },
+    {
+     "key": "mystic_coin",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "slot": "Ring: Conflux",
+   "name": "Gift of Conquering",
+   "item_id": 81371,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "key": "spike",
+     "qty": 1
+    },
+    {
+     "key": "gift_battle",
+     "qty": 4
+    },
+    {
+     "key": "mob",
+     "qty": 250
+    },
+    {
+     "name": "Vision Crystal",
+     "item_id": 46746,
+     "qty": 2,
+     "where": "Crafting station (rating 500)",
+     "parts": [
+      {
+       "name": "Bloodstone Brick",
+       "item_id": 46730,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "bloodstone",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Dragonite Ingot",
+       "item_id": 46732,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "dragonite",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Empyreal Star",
+       "item_id": 46734,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "empyreal",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Augur's Stone",
+       "item_id": 46752,
+       "where": "Vendor: 20 Spirit Shards",
+       "parts": [
+        {
+         "key": "spirit",
+         "qty": 20
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Strife Unending",
+   "name": "Gift of the Mist Warrior",
+   "item_id": 109686,
+   "where": "Vendor: 3 Gifts of War Prosperity + 50 Grandmaster Mark Shards + 25 Piles of Recycled Siege Equipment + 500 Testimonies of Castoran Heroics",
+   "parts": [
+    {
+     "name": "Gift of War Prosperity",
+     "item_id": 82746,
+     "qty": 3,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "gift_battle",
+       "qty": 1
+      },
+      {
+       "key": "clover",
+       "qty": 15
+      },
+      {
+       "name": "Gift of Condensed Might",
+       "item_id": 70867,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Gift of Claws",
+         "item_id": 70801,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_claw",
+           "qty": 100
+          },
+          {
+           "key": "t5_claw",
+           "qty": 250
+          },
+          {
+           "key": "t4_claw",
+           "qty": 50
+          },
+          {
+           "key": "t3_claw",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Scales",
+         "item_id": 75299,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_scale",
+           "qty": 100
+          },
+          {
+           "key": "t5_scale",
+           "qty": 250
+          },
+          {
+           "key": "t4_scale",
+           "qty": 50
+          },
+          {
+           "key": "t3_scale",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Bones",
+         "item_id": 71123,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_bone",
+           "qty": 100
+          },
+          {
+           "key": "t5_bone",
+           "qty": 250
+          },
+          {
+           "key": "t4_bone",
+           "qty": 50
+          },
+          {
+           "key": "t3_bone",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Fangs",
+         "item_id": 75744,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_fang",
+           "qty": 100
+          },
+          {
+           "key": "t5_fang",
+           "qty": 250
+          },
+          {
+           "key": "t4_fang",
+           "qty": 50
+          },
+          {
+           "key": "t3_fang",
+           "qty": 50
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Gift of Condensed Magic",
+       "item_id": 76530,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Gift of Blood",
+         "item_id": 71655,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_blood",
+           "qty": 100
+          },
+          {
+           "key": "t5_blood",
+           "qty": 250
+          },
+          {
+           "key": "t4_blood",
+           "qty": 50
+          },
+          {
+           "key": "t3_blood",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Venom",
+         "item_id": 71787,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_venom",
+           "qty": 100
+          },
+          {
+           "key": "t5_venom",
+           "qty": 250
+          },
+          {
+           "key": "t4_venom",
+           "qty": 50
+          },
+          {
+           "key": "t3_venom",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Totems",
+         "item_id": 73236,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_totem",
+           "qty": 100
+          },
+          {
+           "key": "t5_totem",
+           "qty": 250
+          },
+          {
+           "key": "t4_totem",
+           "qty": 50
+          },
+          {
+           "key": "t3_totem",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Dust",
+         "item_id": 73196,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_dust",
+           "qty": 100
+          },
+          {
+           "key": "t5_dust",
+           "qty": 250
+          },
+          {
+           "key": "t4_dust",
+           "qty": 50
+          },
+          {
+           "key": "t3_dust",
+           "qty": 50
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "mark_shard",
+     "qty": 50
+    },
+    {
+     "key": "siege",
+     "qty": 25
+    },
+    {
+     "key": "castoran",
+     "qty": 500
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Strife Unending",
+   "name": "Gift of the Mistwalker",
+   "item_id": 109618,
+   "where": "Vendor: 40 Emblems of the Avenger + 2 Emblems of the Conqueror + 2 Gifts of the Mists + 1 Mistwalker Infusion",
+   "parts": [
+    {
+     "key": "avenger",
+     "qty": 40
+    },
+    {
+     "key": "conqueror",
+     "qty": 2
+    },
+    {
+     "name": "Gift of the Mists",
+     "item_id": 76427,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "gift_battle",
+       "qty": 1
+      },
+      {
+       "name": "Gift of Glory",
+       "item_id": 70528,
+       "where": "Vendor: 250 Shards of Glory",
+       "parts": [
+        {
+         "key": "glory",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Gift of War",
+       "item_id": 71008,
+       "where": "Vendor: 250 Memories of Battle",
+       "parts": [
+        {
+         "key": "mob",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Cube of Stabilized Dark Energy",
+       "item_id": 73137,
+       "where": "Crafting station (rating 500)",
+       "parts": [
+        {
+         "key": "dark_ball",
+         "qty": 1
+        },
+        {
+         "key": "matrix",
+         "qty": 75
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "mistwalker",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Strife Unending",
+   "key": "warclaw",
+   "qty": 1
+  },
+  {
+   "slot": "Amulet: Transcendence",
+   "name": "Gift of the Champion",
+   "item_id": 93036,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Salt-Forged Mist Diamond",
+     "item_id": 93016,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Vial of Salt",
+       "item_id": 77482,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Mystic Essence of Determination",
+         "item_id": 77479,
+         "where": "Mystic Forge",
+         "parts": [
+          {
+           "name": "Essence of Determination",
+           "item_id": 77552,
+           "where": "Vendor: 25 Shards of Glory",
+           "parts": [
+            {
+             "key": "glory",
+             "qty": 25
+            }
+           ]
+          },
+          {
+           "key": "t6_blood",
+           "qty": 20
+          },
+          {
+           "key": "t5_blood",
+           "qty": 50
+          },
+          {
+           "key": "bloodstone",
+           "qty": 250
+          }
+         ]
+        },
+        {
+         "name": "Mystic Essence of Challenge",
+         "item_id": 77492,
+         "where": "Mystic Forge",
+         "parts": [
+          {
+           "name": "Essence of Challenge",
+           "item_id": 77488,
+           "where": "Vendor: 50 Shards of Glory",
+           "parts": [
+            {
+             "key": "glory",
+             "qty": 50
+            }
+           ]
+          },
+          {
+           "key": "t6_bone",
+           "qty": 20
+          },
+          {
+           "key": "t5_bone",
+           "qty": 50
+          },
+          {
+           "key": "empyreal",
+           "qty": 250
+          }
+         ]
+        },
+        {
+         "name": "Mystic Essence of Discipline",
+         "item_id": 77510,
+         "where": "Mystic Forge",
+         "parts": [
+          {
+           "name": "Essence of Discipline",
+           "item_id": 77541,
+           "where": "Vendor: 75 Shards of Glory",
+           "parts": [
+            {
+             "key": "glory",
+             "qty": 75
+            }
+           ]
+          },
+          {
+           "key": "t6_scale",
+           "qty": 20
+          },
+          {
+           "key": "t5_scale",
+           "qty": 50
+          },
+          {
+           "key": "dragonite",
+           "qty": 250
+          }
+         ]
+        },
+        {
+         "name": "Mystic Essence of Success",
+         "item_id": 77519,
+         "where": "Mystic Forge",
+         "parts": [
+          {
+           "name": "Essence of Success",
+           "item_id": 77535,
+           "where": "Vendor: 100 Shards of Glory",
+           "parts": [
+            {
+             "key": "glory",
+             "qty": 100
+            }
+           ]
+          },
+          {
+           "key": "t6_claw",
+           "qty": 20
+          },
+          {
+           "key": "t5_claw",
+           "qty": 50
+          },
+          {
+           "key": "dark_matter",
+           "qty": 10
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "key": "emblem_victory",
+       "qty": 1
+      },
+      {
+       "name": "Mist Diamond",
+       "item_id": 93034,
+       "where": "Vendor: 250 Ascended Shards of Glory + 25 PvP League Tickets + 250 Shards of Glory",
+       "parts": [
+        {
+         "key": "asog",
+         "qty": 250
+        },
+        {
+         "key": "league_tickets",
+         "qty": 25
+        },
+        {
+         "key": "glory",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Mist-Enhanced Orichalcum",
+       "item_id": 93151,
+       "where": "Vendor: 250 Ascended Shards of Glory + 250 Orichalcum Ingots + 250 Shards of Glory",
+       "parts": [
+        {
+         "key": "asog",
+         "qty": 250
+        },
+        {
+         "key": "orichalcum",
+         "qty": 250
+        },
+        {
+         "key": "glory",
+         "qty": 250
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of the Mists",
+     "item_id": 76427,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "gift_battle",
+       "qty": 1
+      },
+      {
+       "name": "Gift of Glory",
+       "item_id": 70528,
+       "where": "Vendor: 250 Shards of Glory",
+       "parts": [
+        {
+         "key": "glory",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Gift of War",
+       "item_id": 71008,
+       "where": "Vendor: 250 Memories of Battle",
+       "parts": [
+        {
+         "key": "mob",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Cube of Stabilized Dark Energy",
+       "item_id": 73137,
+       "where": "Crafting station (rating 500)",
+       "parts": [
+        {
+         "key": "dark_ball",
+         "qty": 1
+        },
+        {
+         "key": "matrix",
+         "qty": 75
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of Competitive Dedication",
+     "item_id": 84203,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Record of League Participation",
+       "item_id": 82471,
+       "where": "Vendor: 20 PvP League Tickets",
+       "parts": [
+        {
+         "key": "league_tickets",
+         "qty": 20
+        }
+       ]
+      },
+      {
+       "name": "Star of Glory",
+       "item_id": 83872,
+       "where": "Vendor: 400 Ascended Shards of Glory",
+       "parts": [
+        {
+         "key": "asog",
+         "qty": 400
+        }
+       ]
+      },
+      {
+       "name": "Glob of Condensed Spirit Energy",
+       "item_id": 83082,
+       "where": "Vendor: 100 Spirit Shards",
+       "parts": [
+        {
+         "key": "spirit",
+         "qty": 100
+        }
+       ]
+      },
+      {
+       "name": "Jar of Distilled Glory",
+       "item_id": 82926,
+       "where": "Vendor: 1,000 Shards of Glory",
+       "parts": [
+        {
+         "key": "glory",
+         "qty": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tome of the Mists",
+     "item_id": 93284,
+     "where": "Vendor: 100 Tomes of Knowledge",
+     "parts": [
+      {
+       "key": "tome",
+       "qty": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Amulet: Transcendence",
+   "name": "Mist Pendant",
+   "item_id": 79980,
+   "where": "Vendor: 125 Ascended Shards of Glory + 170 Shards of Glory",
+   "parts": [
+    {
+     "key": "asog",
+     "qty": 125
+    },
+    {
+     "key": "glory",
+     "qty": 170
+    }
+   ]
+  },
+  {
+   "slot": "Amulet: Transcendence",
+   "name": "Mystic Tribute",
+   "item_id": 71820,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Condensed Magic",
+     "item_id": 76530,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Blood",
+       "item_id": 71655,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_blood",
+         "qty": 100
+        },
+        {
+         "key": "t5_blood",
+         "qty": 250
+        },
+        {
+         "key": "t4_blood",
+         "qty": 50
+        },
+        {
+         "key": "t3_blood",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Venom",
+       "item_id": 71787,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_venom",
+         "qty": 100
+        },
+        {
+         "key": "t5_venom",
+         "qty": 250
+        },
+        {
+         "key": "t4_venom",
+         "qty": 50
+        },
+        {
+         "key": "t3_venom",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Totems",
+       "item_id": 73236,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_totem",
+         "qty": 100
+        },
+        {
+         "key": "t5_totem",
+         "qty": 250
+        },
+        {
+         "key": "t4_totem",
+         "qty": 50
+        },
+        {
+         "key": "t3_totem",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Dust",
+       "item_id": 73196,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_dust",
+         "qty": 100
+        },
+        {
+         "key": "t5_dust",
+         "qty": 250
+        },
+        {
+         "key": "t4_dust",
+         "qty": 50
+        },
+        {
+         "key": "t3_dust",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of Condensed Might",
+     "item_id": 70867,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Claws",
+       "item_id": 70801,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_claw",
+         "qty": 100
+        },
+        {
+         "key": "t5_claw",
+         "qty": 250
+        },
+        {
+         "key": "t4_claw",
+         "qty": 50
+        },
+        {
+         "key": "t3_claw",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Scales",
+       "item_id": 75299,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_scale",
+         "qty": 100
+        },
+        {
+         "key": "t5_scale",
+         "qty": 250
+        },
+        {
+         "key": "t4_scale",
+         "qty": 50
+        },
+        {
+         "key": "t3_scale",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Bones",
+       "item_id": 71123,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_bone",
+         "qty": 100
+        },
+        {
+         "key": "t5_bone",
+         "qty": 250
+        },
+        {
+         "key": "t4_bone",
+         "qty": 50
+        },
+        {
+         "key": "t3_bone",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Fangs",
+       "item_id": 75744,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_fang",
+         "qty": 100
+        },
+        {
+         "key": "t5_fang",
+         "qty": 250
+        },
+        {
+         "key": "t4_fang",
+         "qty": 50
+        },
+        {
+         "key": "t3_fang",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "clover",
+     "qty": 77
+    },
+    {
+     "key": "mystic_coin",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "slot": "Amulet: Transcendence",
+   "name": "Gift of Skirmishing",
+   "item_id": 77485,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Vision Crystal",
+     "item_id": 46746,
+     "qty": 2,
+     "where": "Crafting station (rating 500)",
+     "parts": [
+      {
+       "name": "Bloodstone Brick",
+       "item_id": 46730,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "bloodstone",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Dragonite Ingot",
+       "item_id": 46732,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "dragonite",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Empyreal Star",
+       "item_id": 46734,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "empyreal",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Augur's Stone",
+       "item_id": 46752,
+       "where": "Vendor: 20 Spirit Shards",
+       "parts": [
+        {
+         "key": "spirit",
+         "qty": 20
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "glory",
+     "qty": 250
+    },
+    {
+     "name": "Certificate of Support",
+     "item_id": 77486,
+     "qty": 5,
+     "where": "Vendor: 5 PvP League Tickets",
+     "parts": [
+      {
+       "key": "league_tickets",
+       "qty": 5
+      }
+     ]
+    },
+    {
+     "key": "perfect_core",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "slot": "Ring: Coalescence",
+   "key": "sworl",
+   "qty": 1
+  },
+  {
+   "slot": "Ring: Coalescence",
+   "key": "patience",
+   "qty": 1
+  },
+  {
+   "slot": "Ring: Coalescence",
+   "name": "Mystic Tribute",
+   "item_id": 71820,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Condensed Magic",
+     "item_id": 76530,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Blood",
+       "item_id": 71655,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_blood",
+         "qty": 100
+        },
+        {
+         "key": "t5_blood",
+         "qty": 250
+        },
+        {
+         "key": "t4_blood",
+         "qty": 50
+        },
+        {
+         "key": "t3_blood",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Venom",
+       "item_id": 71787,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_venom",
+         "qty": 100
+        },
+        {
+         "key": "t5_venom",
+         "qty": 250
+        },
+        {
+         "key": "t4_venom",
+         "qty": 50
+        },
+        {
+         "key": "t3_venom",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Totems",
+       "item_id": 73236,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_totem",
+         "qty": 100
+        },
+        {
+         "key": "t5_totem",
+         "qty": 250
+        },
+        {
+         "key": "t4_totem",
+         "qty": 50
+        },
+        {
+         "key": "t3_totem",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Dust",
+       "item_id": 73196,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_dust",
+         "qty": 100
+        },
+        {
+         "key": "t5_dust",
+         "qty": 250
+        },
+        {
+         "key": "t4_dust",
+         "qty": 50
+        },
+        {
+         "key": "t3_dust",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of Condensed Might",
+     "item_id": 70867,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Claws",
+       "item_id": 70801,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_claw",
+         "qty": 100
+        },
+        {
+         "key": "t5_claw",
+         "qty": 250
+        },
+        {
+         "key": "t4_claw",
+         "qty": 50
+        },
+        {
+         "key": "t3_claw",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Scales",
+       "item_id": 75299,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_scale",
+         "qty": 100
+        },
+        {
+         "key": "t5_scale",
+         "qty": 250
+        },
+        {
+         "key": "t4_scale",
+         "qty": 50
+        },
+        {
+         "key": "t3_scale",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Bones",
+       "item_id": 71123,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_bone",
+         "qty": 100
+        },
+        {
+         "key": "t5_bone",
+         "qty": 250
+        },
+        {
+         "key": "t4_bone",
+         "qty": 50
+        },
+        {
+         "key": "t3_bone",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Fangs",
+       "item_id": 75744,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_fang",
+         "qty": 100
+        },
+        {
+         "key": "t5_fang",
+         "qty": 250
+        },
+        {
+         "key": "t4_fang",
+         "qty": 50
+        },
+        {
+         "key": "t3_fang",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "clover",
+     "qty": 77
+    },
+    {
+     "key": "mystic_coin",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "slot": "Ring: Coalescence",
+   "name": "Gift of Compassion",
+   "item_id": 91225,
+   "where": "Vendor: 6 Balls of Dark Energy + 1 Gift of Complex Emotions + 1 Gift of Desert Mastery + 150 Legendary Insights",
+   "parts": [
+    {
+     "key": "dark_ball",
+     "qty": 6
+    },
+    {
+     "key": "emotions",
+     "qty": 1
+    },
+    {
+     "name": "Gift of Desert Mastery",
+     "item_id": 86036,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of the Desert",
+       "item_id": 85631,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Gift of the Oasis",
+         "item_id": 85961,
+         "where": "Vendor: 23,331 Karma",
+         "parts": [
+          {
+           "key": "karma",
+           "qty": 23331
+          }
+         ]
+        },
+        {
+         "name": "Gift of the Highlands",
+         "item_id": 86018,
+         "where": "Vendor: 23,331 Karma",
+         "parts": [
+          {
+           "key": "karma",
+           "qty": 23331
+          }
+         ]
+        },
+        {
+         "name": "Gift of the Riverlands",
+         "item_id": 86241,
+         "where": "Vendor: 23,331 Karma",
+         "parts": [
+          {
+           "key": "karma",
+           "qty": 23331
+          }
+         ]
+        },
+        {
+         "name": "Gift of the Desolation",
+         "item_id": 86010,
+         "where": "Vendor: 23,331 Karma",
+         "parts": [
+          {
+           "key": "karma",
+           "qty": 23331
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Gift of the Rider",
+       "item_id": 86330,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Spirit of the Raptor",
+         "item_id": 85707,
+         "where": "Vendor: 75 Elegy Mosaics",
+         "parts": [
+          {
+           "key": "elegy",
+           "qty": 75
+          }
+         ]
+        },
+        {
+         "name": "Spirit of the Springer",
+         "item_id": 85681,
+         "where": "Vendor: 75 Elegy Mosaics",
+         "parts": [
+          {
+           "key": "elegy",
+           "qty": 75
+          }
+         ]
+        },
+        {
+         "name": "Spirit of the Skimmer",
+         "item_id": 86115,
+         "where": "Vendor: 75 Elegy Mosaics",
+         "parts": [
+          {
+           "key": "elegy",
+           "qty": 75
+          }
+         ]
+        },
+        {
+         "name": "Spirit of the Jackal",
+         "item_id": 86177,
+         "where": "Vendor: 75 Elegy Mosaics",
+         "parts": [
+          {
+           "key": "elegy",
+           "qty": 75
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Bloodstone Shard",
+       "item_id": 20797,
+       "where": "Vendor: 200 Spirit Shards",
+       "parts": [
+        {
+         "key": "spirit",
+         "qty": 200
+        }
+       ]
+      },
+      {
+       "name": "Funerary Incense",
+       "item_id": 86093,
+       "qty": 250,
+       "where": "Vendor: 1 Amalgamated Gemstone + 3 Elegy Mosaics + 1 Glob of Ectoplasm + 1 Obsidian Shard",
+       "parts": [
+        {
+         "key": "gemstone",
+         "qty": 1
+        },
+        {
+         "key": "elegy",
+         "qty": 3
+        },
+        {
+         "key": "ecto",
+         "qty": 1
+        },
+        {
+         "key": "obsidian",
+         "qty": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "li",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Aurora",
+   "key": "spark_sentience",
+   "qty": 1
+  },
+  {
+   "slot": "Accessory: Aurora",
+   "name": "Mystic Tribute",
+   "item_id": 71820,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Condensed Magic",
+     "item_id": 76530,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Blood",
+       "item_id": 71655,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_blood",
+         "qty": 100
+        },
+        {
+         "key": "t5_blood",
+         "qty": 250
+        },
+        {
+         "key": "t4_blood",
+         "qty": 50
+        },
+        {
+         "key": "t3_blood",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Venom",
+       "item_id": 71787,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_venom",
+         "qty": 100
+        },
+        {
+         "key": "t5_venom",
+         "qty": 250
+        },
+        {
+         "key": "t4_venom",
+         "qty": 50
+        },
+        {
+         "key": "t3_venom",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Totems",
+       "item_id": 73236,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_totem",
+         "qty": 100
+        },
+        {
+         "key": "t5_totem",
+         "qty": 250
+        },
+        {
+         "key": "t4_totem",
+         "qty": 50
+        },
+        {
+         "key": "t3_totem",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Dust",
+       "item_id": 73196,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_dust",
+         "qty": 100
+        },
+        {
+         "key": "t5_dust",
+         "qty": 250
+        },
+        {
+         "key": "t4_dust",
+         "qty": 50
+        },
+        {
+         "key": "t3_dust",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of Condensed Might",
+     "item_id": 70867,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Claws",
+       "item_id": 70801,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_claw",
+         "qty": 100
+        },
+        {
+         "key": "t5_claw",
+         "qty": 250
+        },
+        {
+         "key": "t4_claw",
+         "qty": 50
+        },
+        {
+         "key": "t3_claw",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Scales",
+       "item_id": 75299,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_scale",
+         "qty": 100
+        },
+        {
+         "key": "t5_scale",
+         "qty": 250
+        },
+        {
+         "key": "t4_scale",
+         "qty": 50
+        },
+        {
+         "key": "t3_scale",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Bones",
+       "item_id": 71123,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_bone",
+         "qty": 100
+        },
+        {
+         "key": "t5_bone",
+         "qty": 250
+        },
+        {
+         "key": "t4_bone",
+         "qty": 50
+        },
+        {
+         "key": "t3_bone",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Fangs",
+       "item_id": 75744,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_fang",
+         "qty": 100
+        },
+        {
+         "key": "t5_fang",
+         "qty": 250
+        },
+        {
+         "key": "t4_fang",
+         "qty": 50
+        },
+        {
+         "key": "t3_fang",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "clover",
+     "qty": 77
+    },
+    {
+     "key": "mystic_coin",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Aurora",
+   "name": "Gift of Sentience",
+   "item_id": 81796,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Energy",
+     "item_id": 19623,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t3_dust",
+       "qty": 250
+      },
+      {
+       "key": "t4_dust",
+       "qty": 250
+      },
+      {
+       "key": "t5_dust",
+       "qty": 250
+      },
+      {
+       "key": "t6_dust",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "name": "Gift of the Mists",
+     "item_id": 76427,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "gift_battle",
+       "qty": 1
+      },
+      {
+       "name": "Gift of Glory",
+       "item_id": 70528,
+       "where": "Vendor: 250 Shards of Glory",
+       "parts": [
+        {
+         "key": "glory",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Gift of War",
+       "item_id": 71008,
+       "where": "Vendor: 250 Memories of Battle",
+       "parts": [
+        {
+         "key": "mob",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Cube of Stabilized Dark Energy",
+       "item_id": 73137,
+       "where": "Crafting station (rating 500)",
+       "parts": [
+        {
+         "key": "dark_ball",
+         "qty": 1
+        },
+        {
+         "key": "matrix",
+         "qty": 75
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "icy",
+     "qty": 100
+    },
+    {
+     "key": "valor",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Aurora",
+   "name": "Gift of Draconic Mastery",
+   "item_id": 81861,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Crystalline Ingot",
+     "item_id": 46683,
+     "where": "Crafting station (rating 500)",
+     "parts": [
+      {
+       "key": "crystalline_ore",
+       "qty": 1
+      },
+      {
+       "name": "Fulgurite",
+       "item_id": 76933,
+       "where": "Crafting station (rating 500)",
+       "parts": [
+        {
+         "key": "obsidian",
+         "qty": 1
+        },
+        {
+         "key": "airship_oil",
+         "qty": 1
+        },
+        {
+         "key": "auric_dust",
+         "qty": 1
+        },
+        {
+         "key": "ley_spark",
+         "qty": 1
+        }
+       ]
+      },
+      {
+       "key": "ecto",
+       "qty": 1
+      },
+      {
+       "key": "gemstone",
+       "qty": 1
+      }
+     ]
+    },
+    {
+     "name": "Bloodstone Shard",
+     "item_id": 20797,
+     "where": "Vendor: 200 Spirit Shards",
+     "parts": [
+      {
+       "key": "spirit",
+       "qty": 200
+      }
+     ]
+    },
+    {
+     "name": "Gift of Bloodstone Magic",
+     "item_id": 81815,
+     "where": "Vendor: 250 Blood Rubies + 250 Jade Shards + 250 Orrian Pearls",
+     "parts": [
+      {
+       "key": "blood_ruby",
+       "qty": 250
+      },
+      {
+       "key": "jade_shard",
+       "qty": 250
+      },
+      {
+       "key": "orrian_pearl",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "name": "Gift of Dragon Magic",
+     "item_id": 82036,
+     "where": "Vendor: 250 Fire Orchid Blossoms + 250 Fresh Winterberries + 250 Petrified Wood",
+     "parts": [
+      {
+       "key": "fire_orchid",
+       "qty": 250
+      },
+      {
+       "key": "winterberry",
+       "qty": 250
+      },
+      {
+       "key": "petrified_wood",
+       "qty": 250
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Vision",
+   "key": "glimpse",
+   "qty": 1
+  },
+  {
+   "slot": "Accessory: Vision",
+   "name": "Mystic Tribute",
+   "item_id": 71820,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Condensed Magic",
+     "item_id": 76530,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Blood",
+       "item_id": 71655,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_blood",
+         "qty": 100
+        },
+        {
+         "key": "t5_blood",
+         "qty": 250
+        },
+        {
+         "key": "t4_blood",
+         "qty": 50
+        },
+        {
+         "key": "t3_blood",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Venom",
+       "item_id": 71787,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_venom",
+         "qty": 100
+        },
+        {
+         "key": "t5_venom",
+         "qty": 250
+        },
+        {
+         "key": "t4_venom",
+         "qty": 50
+        },
+        {
+         "key": "t3_venom",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Totems",
+       "item_id": 73236,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_totem",
+         "qty": 100
+        },
+        {
+         "key": "t5_totem",
+         "qty": 250
+        },
+        {
+         "key": "t4_totem",
+         "qty": 50
+        },
+        {
+         "key": "t3_totem",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Dust",
+       "item_id": 73196,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_dust",
+         "qty": 100
+        },
+        {
+         "key": "t5_dust",
+         "qty": 250
+        },
+        {
+         "key": "t4_dust",
+         "qty": 50
+        },
+        {
+         "key": "t3_dust",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of Condensed Might",
+     "item_id": 70867,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Claws",
+       "item_id": 70801,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_claw",
+         "qty": 100
+        },
+        {
+         "key": "t5_claw",
+         "qty": 250
+        },
+        {
+         "key": "t4_claw",
+         "qty": 50
+        },
+        {
+         "key": "t3_claw",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Scales",
+       "item_id": 75299,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_scale",
+         "qty": 100
+        },
+        {
+         "key": "t5_scale",
+         "qty": 250
+        },
+        {
+         "key": "t4_scale",
+         "qty": 50
+        },
+        {
+         "key": "t3_scale",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Bones",
+       "item_id": 71123,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_bone",
+         "qty": 100
+        },
+        {
+         "key": "t5_bone",
+         "qty": 250
+        },
+        {
+         "key": "t4_bone",
+         "qty": 50
+        },
+        {
+         "key": "t3_bone",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Fangs",
+       "item_id": 75744,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_fang",
+         "qty": 100
+        },
+        {
+         "key": "t5_fang",
+         "qty": 250
+        },
+        {
+         "key": "t4_fang",
+         "qty": 50
+        },
+        {
+         "key": "t3_fang",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "clover",
+     "qty": 77
+    },
+    {
+     "key": "mystic_coin",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Vision",
+   "name": "Gift of Prescience",
+   "item_id": 90985,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Energy",
+     "item_id": 19623,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t3_dust",
+       "qty": 250
+      },
+      {
+       "key": "t4_dust",
+       "qty": 250
+      },
+      {
+       "key": "t5_dust",
+       "qty": 250
+      },
+      {
+       "key": "t6_dust",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "name": "Gift of the Mists",
+     "item_id": 76427,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "gift_battle",
+       "qty": 1
+      },
+      {
+       "name": "Gift of Glory",
+       "item_id": 70528,
+       "where": "Vendor: 250 Shards of Glory",
+       "parts": [
+        {
+         "key": "glory",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Gift of War",
+       "item_id": 71008,
+       "where": "Vendor: 250 Memories of Battle",
+       "parts": [
+        {
+         "key": "mob",
+         "qty": 250
+        }
+       ]
+      },
+      {
+       "name": "Cube of Stabilized Dark Energy",
+       "item_id": 73137,
+       "where": "Crafting station (rating 500)",
+       "parts": [
+        {
+         "key": "dark_ball",
+         "qty": 1
+        },
+        {
+         "key": "matrix",
+         "qty": 75
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "icy",
+     "qty": 100
+    },
+    {
+     "key": "prescience_shard",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Vision",
+   "name": "Gift of Arid Mastery",
+   "item_id": 91041,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Funerary Incense",
+     "item_id": 86093,
+     "qty": 100,
+     "where": "Vendor: 1 Amalgamated Gemstone + 3 Elegy Mosaics + 1 Glob of Ectoplasm + 1 Obsidian Shard",
+     "parts": [
+      {
+       "key": "gemstone",
+       "qty": 1
+      },
+      {
+       "key": "elegy",
+       "qty": 3
+      },
+      {
+       "key": "ecto",
+       "qty": 1
+      },
+      {
+       "key": "obsidian",
+       "qty": 1
+      }
+     ]
+    },
+    {
+     "name": "Bloodstone Shard",
+     "item_id": 20797,
+     "where": "Vendor: 200 Spirit Shards",
+     "parts": [
+      {
+       "key": "spirit",
+       "qty": 200
+      }
+     ]
+    },
+    {
+     "name": "Gift of Crystalline Magic",
+     "item_id": 91124,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "kralkatite",
+       "qty": 100
+      },
+      {
+       "key": "difluorite",
+       "qty": 100
+      },
+      {
+       "key": "inscribed",
+       "qty": 100
+      },
+      {
+       "key": "wine",
+       "qty": 1
+      }
+     ]
+    },
+    {
+     "name": "Gift of Ephemeral Magic",
+     "item_id": 91112,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "mistonium",
+       "qty": 100
+      },
+      {
+       "key": "branded_mass",
+       "qty": 100
+      },
+      {
+       "key": "mistborn_mote",
+       "qty": 100
+      },
+      {
+       "key": "wine",
+       "qty": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Stella Radians",
+   "name": "Mystic Tribute",
+   "item_id": 71820,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Condensed Magic",
+     "item_id": 76530,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Blood",
+       "item_id": 71655,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_blood",
+         "qty": 100
+        },
+        {
+         "key": "t5_blood",
+         "qty": 250
+        },
+        {
+         "key": "t4_blood",
+         "qty": 50
+        },
+        {
+         "key": "t3_blood",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Venom",
+       "item_id": 71787,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_venom",
+         "qty": 100
+        },
+        {
+         "key": "t5_venom",
+         "qty": 250
+        },
+        {
+         "key": "t4_venom",
+         "qty": 50
+        },
+        {
+         "key": "t3_venom",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Totems",
+       "item_id": 73236,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_totem",
+         "qty": 100
+        },
+        {
+         "key": "t5_totem",
+         "qty": 250
+        },
+        {
+         "key": "t4_totem",
+         "qty": 50
+        },
+        {
+         "key": "t3_totem",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Dust",
+       "item_id": 73196,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_dust",
+         "qty": 100
+        },
+        {
+         "key": "t5_dust",
+         "qty": 250
+        },
+        {
+         "key": "t4_dust",
+         "qty": 50
+        },
+        {
+         "key": "t3_dust",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of Condensed Might",
+     "item_id": 70867,
+     "qty": 2,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Claws",
+       "item_id": 70801,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_claw",
+         "qty": 100
+        },
+        {
+         "key": "t5_claw",
+         "qty": 250
+        },
+        {
+         "key": "t4_claw",
+         "qty": 50
+        },
+        {
+         "key": "t3_claw",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Scales",
+       "item_id": 75299,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_scale",
+         "qty": 100
+        },
+        {
+         "key": "t5_scale",
+         "qty": 250
+        },
+        {
+         "key": "t4_scale",
+         "qty": 50
+        },
+        {
+         "key": "t3_scale",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Bones",
+       "item_id": 71123,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_bone",
+         "qty": 100
+        },
+        {
+         "key": "t5_bone",
+         "qty": 250
+        },
+        {
+         "key": "t4_bone",
+         "qty": 50
+        },
+        {
+         "key": "t3_bone",
+         "qty": 50
+        }
+       ]
+      },
+      {
+       "name": "Gift of Fangs",
+       "item_id": 75744,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "t6_fang",
+         "qty": 100
+        },
+        {
+         "key": "t5_fang",
+         "qty": 250
+        },
+        {
+         "key": "t4_fang",
+         "qty": 50
+        },
+        {
+         "key": "t3_fang",
+         "qty": 50
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "clover",
+     "qty": 77
+    },
+    {
+     "key": "mystic_coin",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Stella Radians",
+   "name": "Gift of Galdra",
+   "item_id": 109469,
+   "where": "Vendor: 1 Gift of Eternity's Garden Exploration + 1 Gift of Regrowth + 1 Gift of Research + 1 Preserved Eidolon Hide",
+   "parts": [
+    {
+     "key": "garden_exploration",
+     "qty": 1
+    },
+    {
+     "key": "regrowth",
+     "qty": 1
+    },
+    {
+     "name": "Gift of Research",
+     "item_id": 97655,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "thermo",
+       "qty": 250
+      },
+      {
+       "name": "Hydrocatalytic Reagent",
+       "item_id": 95813,
+       "qty": 500,
+       "where": "Vendor: 10 for 50 Research Notes",
+       "parts": [
+        {
+         "key": "notes",
+         "qty": 5
+        }
+       ]
+      },
+      {
+       "key": "eol",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "key": "eidolon_hide",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Stella Radians",
+   "name": "Gift of Shadowstones",
+   "item_id": 109161,
+   "where": "Vendor: 1 Gift of Restoration + 200 Seer Runestones + 1 Shadowstone Containment Frame + 1 Shadowstone Orb",
+   "parts": [
+    {
+     "key": "restoration",
+     "qty": 1
+    },
+    {
+     "name": "Seer Runestone",
+     "item_id": 109666,
+     "qty": 200,
+     "where": "Vendor: 10 Globs of Ectoplasm + 35,000 Karma + 1 Mystic Runestone + 250 Research Notes",
+     "parts": [
+      {
+       "key": "ecto",
+       "qty": 10
+      },
+      {
+       "key": "karma",
+       "qty": 35000
+      },
+      {
+       "key": "mystic_runestone",
+       "qty": 1
+      },
+      {
+       "key": "notes",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "name": "Shadowstone Containment Frame",
+     "item_id": 109715,
+     "where": "Vendor: 2,500 Bolts of Silk + 2,500 Cured Thick Leather Squares + 2,500 Elder Wood Planks + 2,500 Mithril Ingots",
+     "parts": [
+      {
+       "key": "silk",
+       "qty": 2500
+      },
+      {
+       "key": "thick_leather",
+       "qty": 2500
+      },
+      {
+       "key": "elder_wood",
+       "qty": 2500
+      },
+      {
+       "key": "mithril",
+       "qty": 2500
+      }
+     ]
+    },
+    {
+     "name": "Shadowstone Orb",
+     "item_id": 109274,
+     "where": "Vendor: 500 Shadowstone Fragments",
+     "parts": [
+      {
+       "key": "shadowstone",
+       "qty": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Accessory: Stella Radians",
+   "key": "liquid_shadowstone",
+   "qty": 1
+  },
+  {
+   "slot": "Ring: Endless Summer",
+   "name": "Gift of Rays",
+   "item_id": 107040,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of the Sun",
+     "item_id": 107136,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Light",
+       "item_id": 19632,
+       "qty": 2,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "name": "Gift of Ascalon",
+         "item_id": 19664,
+         "where": "Vendor: 500 Tales of Dungeon Delving",
+         "parts": [
+          {
+           "key": "dungeon_tales",
+           "qty": 500
+          }
+         ]
+        },
+        {
+         "key": "orichalcum",
+         "qty": 250
+        },
+        {
+         "key": "hardened_leather",
+         "qty": 250
+        },
+        {
+         "key": "charged_lodestone",
+         "qty": 100
+        }
+       ]
+      },
+      {
+       "name": "Gift of Condensed Might",
+       "item_id": 70867,
+       "qty": 2,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Gift of Claws",
+         "item_id": 70801,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_claw",
+           "qty": 100
+          },
+          {
+           "key": "t5_claw",
+           "qty": 250
+          },
+          {
+           "key": "t4_claw",
+           "qty": 50
+          },
+          {
+           "key": "t3_claw",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Scales",
+         "item_id": 75299,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_scale",
+           "qty": 100
+          },
+          {
+           "key": "t5_scale",
+           "qty": 250
+          },
+          {
+           "key": "t4_scale",
+           "qty": 50
+          },
+          {
+           "key": "t3_scale",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Bones",
+         "item_id": 71123,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_bone",
+           "qty": 100
+          },
+          {
+           "key": "t5_bone",
+           "qty": 250
+          },
+          {
+           "key": "t4_bone",
+           "qty": 50
+          },
+          {
+           "key": "t3_bone",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Fangs",
+         "item_id": 75744,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_fang",
+           "qty": 100
+          },
+          {
+           "key": "t5_fang",
+           "qty": 250
+          },
+          {
+           "key": "t4_fang",
+           "qty": 50
+          },
+          {
+           "key": "t3_fang",
+           "qty": 50
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Gift of Condensed Magic",
+       "item_id": 76530,
+       "qty": 2,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Gift of Blood",
+         "item_id": 71655,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_blood",
+           "qty": 100
+          },
+          {
+           "key": "t5_blood",
+           "qty": 250
+          },
+          {
+           "key": "t4_blood",
+           "qty": 50
+          },
+          {
+           "key": "t3_blood",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Venom",
+         "item_id": 71787,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_venom",
+           "qty": 100
+          },
+          {
+           "key": "t5_venom",
+           "qty": 250
+          },
+          {
+           "key": "t4_venom",
+           "qty": 50
+          },
+          {
+           "key": "t3_venom",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Totems",
+         "item_id": 73236,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_totem",
+           "qty": 100
+          },
+          {
+           "key": "t5_totem",
+           "qty": 250
+          },
+          {
+           "key": "t4_totem",
+           "qty": 50
+          },
+          {
+           "key": "t3_totem",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Dust",
+         "item_id": 73196,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_dust",
+           "qty": 100
+          },
+          {
+           "key": "t5_dust",
+           "qty": 250
+          },
+          {
+           "key": "t4_dust",
+           "qty": 50
+          },
+          {
+           "key": "t3_dust",
+           "qty": 50
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "key": "sun_bead",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "name": "Gift of the Beach",
+     "item_id": 107201,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "coarse_sand",
+       "qty": 250
+      },
+      {
+       "key": "ley_sand",
+       "qty": 100
+      },
+      {
+       "key": "coral",
+       "qty": 250
+      },
+      {
+       "key": "relic_sunless",
+       "qty": 1
+      }
+     ]
+    },
+    {
+     "name": "Gift of Infused Gems",
+     "item_id": 106975,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "obsidian",
+       "qty": 250
+      },
+      {
+       "key": "beryl",
+       "qty": 250
+      },
+      {
+       "name": "Bloodstone Shard",
+       "item_id": 20797,
+       "where": "Vendor: 200 Spirit Shards",
+       "parts": [
+        {
+         "key": "spirit",
+         "qty": 200
+        }
+       ]
+      },
+      {
+       "key": "mystic_runestone",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "name": "Purified Rift Essence",
+     "item_id": 100569,
+     "qty": 10,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "amalg",
+       "qty": 1
+      },
+      {
+       "key": "clover",
+       "qty": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Ring: Endless Summer",
+   "name": "Gift of the Survivors",
+   "item_id": 106712,
+   "where": "Vendor: 500 Aether-Rich Sap + 1 Concentrated Chromatic Sap + 1 Gift of Shipwreck Strand Exploration + 1 Survivor's Enchanted Compass",
+   "parts": [
+    {
+     "key": "aether_sap",
+     "qty": 500
+    },
+    {
+     "name": "Concentrated Chromatic Sap",
+     "item_id": 105848,
+     "where": "Vendor: 500 Chromatic Sap + 250 gold + 300,000 Karma",
+     "parts": [
+      {
+       "key": "chromatic_sap",
+       "qty": 500
+      },
+      {
+       "key": "karma",
+       "qty": 300000
+      }
+     ]
+    },
+    {
+     "key": "strand_exploration",
+     "qty": 1
+    },
+    {
+     "key": "compass",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "slot": "Ring: Endless Summer",
+   "name": "Gift of the People",
+   "item_id": 105804,
+   "where": "Vendor: 500 Antiquated Ducats + 1 Gift of Starlit Weald Exploration + 1 Patron of the Magical Arts Plaque + 1 Seer Wreath of Service",
+   "parts": [
+    {
+     "key": "ducat",
+     "qty": 500
+    },
+    {
+     "key": "weald_exploration",
+     "qty": 1
+    },
+    {
+     "name": "Patron of the Magical Arts Plaque",
+     "item_id": 105933,
+     "where": "Vendor: 250 gold + 300,000 Karma + 500 Raw Enchanting Stones",
+     "parts": [
+      {
+       "key": "karma",
+       "qty": 300000
+      },
+      {
+       "key": "enchanting_stone",
+       "qty": 500
+      }
+     ]
+    },
+    {
+     "key": "wreath",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "slot": "Ring: Endless Summer",
+   "key": "hylek",
+   "qty": 1
+  }
+ ],
+ "today": [
+  {
+   "id": "w_skirmish",
+   "link": "https://wiki.guildwars2.com/wiki/Skirmish_reward_track",
+   "period": "Weekly",
+   "task": "Skirmish track to Diamond (1450 pips)",
+   "mat": "tickets",
+   "reward": "365 Skirmish Claim Tickets and 104 Memories of Battle",
+   "need_all": "YES: the track gives most of the weekly tickets (365 of 455).",
+   "where": "Eternal Battlegrounds or a borderland (not Edge of the Mists). Join from the WvW panel (B).",
+   "maps": [
+    38,
+    95,
+    96,
+    1099
+   ],
+   "how": "Pips come every 5 minutes at participation tier 3 or higher. The track resets with the weekly WvW reset. The API does not show pips: mark it when the Diamond chest is done.",
+   "time_note": "Resets Fri 18:00 UTC (EU) / Sat 02:00 UTC (NA)",
+   "also": [
+    "mark_shard"
+   ],
+   "get": "365 Skirmish Claim Tickets and 104 Memories of Battle"
+  },
+  {
+   "id": "w_achievements",
+   "link": "https://wiki.guildwars2.com/wiki/World_versus_World",
+   "period": "Weekly",
+   "task": "9 weekly WvW achievements",
+   "mat": "tickets",
+   "reward": "A Transcendent Chest each: 10 tickets and 20 Badges of Honor (90 tickets a week)",
+   "need_all": "NO: each achievement gives its own chest; the row ticks when all 9 are done.",
+   "where": "Any WvW map.",
+   "maps": [
+    38,
+    95,
+    96,
+    1099
+   ],
+   "how": "Camps, towers, keeps, Stonemist, ruins, dolyaks, defending and kills. Ticks itself when all 9 are done.",
+   "time_note": "Resets Monday 07:30 UTC",
+   "auto": {
+    "type": "achievements",
+    "ids": [
+     6827,
+     6828,
+     6833,
+     6834,
+     6835,
+     6836,
+     6838,
+     8477,
+     8508
+    ],
+    "min": 9
+   },
+   "get": "A Transcendent Chest each: 10 tickets and 20 Badges of Honor (90 tickets a week)"
+  },
+  {
+   "id": "w_match",
+   "link": "https://wiki.guildwars2.com/wiki/Skirmish",
+   "period": "Weekly",
+   "task": "Match reward (Platinum, 595 pips)",
+   "mat": "tickets",
+   "reward": "150/125/100 tickets for 1st/2nd/3rd, gold and reward track progress",
+   "need_all": "NO, but worth it: 100 to 150 tickets a week once you reach Platinum.",
+   "where": "Arrives when you enter WvW after the match reset.",
+   "maps": [
+    38,
+    95,
+    96,
+    1099
+   ],
+   "how": "Reach Platinum on the skirmish track during the match. Mark it when the reward arrives.",
+   "time_note": "After the WvW reset: Fri 18:00 UTC (EU) / Sat 02:00 UTC (NA)",
+   "get": "150/125/100 tickets for 1st/2nd/3rd, gold and reward track progress"
+  },
+  {
+   "id": "w_battle",
+   "link": "https://wiki.guildwars2.com/wiki/Gift_of_Battle",
+   "period": "Repeatable",
+   "task": "Gift of Battle reward track",
+   "mat": "gift_battle",
+   "reward": "1 Gift of Battle and 25 Memories of Battle per run",
+   "need_all": "YES: the track is the only source of the Gift of Battle.",
+   "where": "Any WvW map with the Gift of Battle track selected.",
+   "maps": [
+    38,
+    95,
+    96,
+    1099
+   ],
+   "how": "Select the Gift of Battle Item Reward Track in the WvW panel. Repeatable.",
+   "time_note": "Any time",
+   "auto": {
+    "type": "gain",
+    "kind": "item",
+    "id": 19678,
+    "min": 1,
+    "pick": "Gift of Battle"
+   },
+   "get": "Gift of Battle"
+  },
+  {
+   "id": "d_ranked",
+   "link": "https://wiki.guildwars2.com/wiki/PvP_League",
+   "period": "Daily",
+   "maps": [
+    350
+   ],
+   "takes": "~15 min a game",
+   "auto": {
+    "type": "league"
+   },
+   "also": [
+    "asog",
+    "emblem_victory"
+   ],
+   "task": "Ranked matches in PvP",
+   "mat": "league_tickets",
+   "need_all": "YES: the league track pays most of the tickets and Ascended Shards of Glory.",
+   "reward": "Progress on the league reward track: tickets and Ascended Shards of Glory",
+   "where": "Heart of the Mists: queue ranked from the PvP panel.",
+   "how": "A win gives 10 pips, a loss 3, plus 1 for top stats and 2 for a near win. The 6 tier chests (670 pips) pay 100 tickets and 400 shards; then each Byzantium repeat (180 pips) pays 100 shards. Needs PvP rank 20 and a running ranked season.",
+   "time_note": "During a season",
+   "get": "Progress on the league reward track: tickets and Ascended Shards of Glory"
+  },
+  {
+   "id": "d_bounties",
+   "link": "https://wiki.guildwars2.com/wiki/Daily_Raid_Bounties",
+   "period": "Daily",
+   "maps": [
+    1155
+   ],
+   "auto": {
+    "type": "category",
+    "id": 475,
+    "min": 4
+   },
+   "wp": "[&BCAJAAA=]",
+   "wp_name": "Aerodrome Waypoint",
+   "need_all": "NO: each bounty gives its own Legendary Insight; the row ticks when all four are done.",
+   "task": "Daily Raid Bounties (4 a day)",
+   "mat": "li",
+   "reward": "28 Legendary Insights a week if you do all four every day",
+   "where": "The raid encounters named in the Raid Bounties category.",
+   "how": "Today's four bounties are listed in the Raid Bounties category in game. Kill each named boss once; the module reads the list live. Quickplay does not count for a bounty.",
+   "time_note": "Any time",
+   "get": "28 Legendary Insights a week if you do all four every day"
+  },
+  {
+   "id": "w_encounters",
+   "link": "https://wiki.guildwars2.com/wiki/Weekly_Raids",
+   "period": "Weekly",
+   "maps": [
+    1155
+   ],
+   "auto": {
+    "type": "achievements",
+    "ids": [
+     9125
+    ]
+   },
+   "wp": "[&BCAJAAA=]",
+   "wp_name": "Aerodrome Waypoint",
+   "need_all": "NO: 13 of the 14 encounters complete the achievement, and each coffer gives its Legendary Insight on its own.",
+   "task": "Weekly Raid Encounters (13 of 14)",
+   "mat": "li",
+   "reward": "1 Legendary Insight per encounter coffer, plus 20 Magnetite Shards",
+   "where": "Eye of the North (Icebrood Saga), Arborstone (End of Dragons), The Wizard's Tower, the open-world portals in Visions of Eternity, and the scrying stone in Lion's Arch or Arborstone (Old Lion's Court). The combined raid portal in Lion's Arch Aerodrome and the raid join window reach every encounter.",
+   "how": "Clear the single-boss encounters once each this week; each coffer gives 1 Legendary Insight. The achievement lists 14 of them and needs 13.",
+   "time_note": "Any time",
+   "get": "1 Legendary Insight per encounter coffer, plus 20 Magnetite Shards"
+  },
+  {
+   "id": "w_quickplay",
+   "link": "https://wiki.guildwars2.com/wiki/Quickplay",
+   "period": "Weekly",
+   "maps": [
+    1155
+   ],
+   "auto": {
+    "type": "achievements",
+    "ids": [
+     9123
+    ]
+   },
+   "wp": "[&BCAJAAA=]",
+   "wp_name": "Aerodrome Waypoint",
+   "need_all": "NO, optional: 6 Legendary Insights a week; the raid clears and bounties give more.",
+   "task": "Weekly Quickplay Raid Encounters",
+   "mat": "li",
+   "reward": "3 Legendary Insights at 5 clears, 3 more at 10",
+   "where": "Looking for Group: Raids (Training), solo or party.",
+   "how": "Finish 10 quickplay raids (queuing is not enough; the pool is 8 encounters). Quickplay does not count for Daily Raid Bounties, Weekly Raid Encounters, collections or the Vigil Emissary Chest.",
+   "time_note": "Any time",
+   "get": "3 Legendary Insights at 5 clears, 3 more at 10"
+  },
+  {
+   "id": "d_hammerhart",
+   "link": "https://wiki.guildwars2.com/wiki/Hammerhart_Rumble!",
+   "period": "Daily",
+   "task": "Hammerhart Rumble!",
+   "mat": "chromatic_sap",
+   "reward": "25 Chromatic Sap from the daily choice chest; every run gives 1, doubled with the Prosperity Unending mastery",
+   "where": "Shipwreck Strand: the meta event.",
+   "how": "Starts every 2 hours. Once a day, pick the sap from the Castora: Hero's Choice Chest. Can be repeated. Mark it yourself.",
+   "wp": "[&BJEPAAA=]",
+   "wp_name": "Pub Canach Waypoint",
+   "maps": [
+    1595
+   ],
+   "schedule": [
+    {
+     "name": "",
+     "start": "00:40",
+     "every": 120,
+     "window": 20
+    }
+   ],
+   "get": "25 Chromatic Sap from the daily choice chest; every run gives 1, doubled with the Prosperity Unending mastery"
+  },
+  {
+   "id": "d_weald",
+   "link": "https://wiki.guildwars2.com/wiki/Secrets_of_the_Weald",
+   "period": "Daily",
+   "task": "Secrets of the Weald",
+   "mat": "enchanting_stone",
+   "reward": "25 Raw Enchanting Stones from the daily choice chest; every run gives 1-2",
+   "where": "Starlit Weald: the meta event.",
+   "how": "Once a day, pick the stones from the Castora: Hero's Choice Chest. Can be repeated. Mark it yourself.",
+   "wp": "[&BJ4PAAA=]",
+   "wp_name": "Priory Expedition Waypoint",
+   "maps": [
+    1593
+   ],
+   "schedule": [
+    {
+     "name": "",
+     "start": "01:40",
+     "every": 120,
+     "window": 35
+    }
+   ],
+   "get": "25 Raw Enchanting Stones from the daily choice chest; every run gives 1-2"
+  },
+  {
+   "id": "d_shackles",
+   "link": "https://wiki.guildwars2.com/wiki/Shackles_of_the_Ancients",
+   "period": "Daily",
+   "task": "Shackles of the Ancients",
+   "mat": "shadowstone",
+   "reward": "5 Shadowstone Fragments a run and 5 more once a day, twice as many with the Prosperity Unending mastery",
+   "where": "Eternity's Garden: the meta event.",
+   "how": "Look for it at Pilgrim's Rest: the module knows no reliable start time. Mark it yourself.",
+   "wp": "[&BPwPAAA=]",
+   "wp_name": "Pilgrim's Rest Waypoint",
+   "maps": [
+    1622
+   ],
+   "time_note": "Any time",
+   "get": "5 Shadowstone Fragments a run and 5 more once a day, twice as many with the Prosperity Unending mastery"
+  }
+ ],
+ "timegates": [
+  {
+   "key": "tickets",
+   "gate": "At most 365 a week from the skirmish track and 90 from the weekly achievements, plus match and skirmish rewards",
+   "per_day": 65,
+   "extra": "At 455 a week, every 1,000 tickets take a little over 2 weeks. Match and skirmish rewards shorten it. The API does not show skirmish pips, so the weekly cap is marked by hand.",
+   "competes": ""
+  },
+  {
+   "key": "mark_shard",
+   "gate": "3 a week from the skirmish track; Boxes of Grandmaster Marks give 10 each",
+   "per_day": null,
+   "extra": "A copy of Strife Unending takes 50: about 17 weeks from the track alone, or 5 boxes.",
+   "competes": ""
+  },
+  {
+   "key": "clover",
+   "gate": "Most vendors sell a few a week; Lyhr and Ward Crafter Lucirae have no weekly limit",
+   "per_day": null,
+   "extra": "Weekly limits: 10 from Miyani and the Mystic Forge Attendants, 10 from BUY-4373, 15 from Manfred Njallson, 5 from the PvP League Vendor and 5 from Dugan.",
+   "competes": ""
+  },
+  {
+   "key": "league_tickets",
+   "gate": "120 a ranked season at most, 50 and 35 in the mini-seasons",
+   "per_day": 1.32,
+   "extra": "There are about four ranked seasons a year, with short mini-seasons between them.",
+   "competes": ""
+  },
+  {
+   "key": "asog",
+   "gate": "400 a ranked season, then 100 per repeat of the last tier",
+   "per_day": 4.4,
+   "extra": "Each repeat of the Byzantium tier takes 180 pips and gives 100 more, which removes most of the gate.",
+   "competes": ""
+  },
+  {
+   "key": "li",
+   "gate": "At most 78 a week",
+   "per_day": 11.14,
+   "extra": "78 a week at most: 44 clears, 28 bounties, 6 quickplay. Banked in the wallet, no loss between weeks.",
+   "competes": ""
+  },
+  {
+   "key": "magnetite",
+   "gate": "At most 800 a week from raid encounters",
+   "per_day": 114.3,
+   "extra": "The need is small: one full raid week gives far more than Coalescence takes.",
+   "competes": ""
+  }
+ ],
+ "required_unlocks": [
+  {
+   "what": "Heart of Thorns for Conflux and Transcendence",
+   "check": "none",
+   "wiki": "Guild Wars 2: Heart of Thorns",
+   "pieces": [
+    "Ring: Conflux",
+    "Amulet: Transcendence"
+   ]
+  },
+  {
+   "what": "Path of Fire for Coalescence",
+   "check": "none",
+   "wiki": "Guild Wars 2: Path of Fire",
+   "pieces": [
+    "Ring: Coalescence"
+   ]
+  },
+  {
+   "what": "Visions of Eternity for Strife Unending, Stella Radians and Endless Summer",
+   "check": "none",
+   "wiki": "Guild Wars 2: Visions of Eternity",
+   "pieces": [
+    "Accessory: Strife Unending",
+    "Accessory: Stella Radians",
+    "Ring: Endless Summer"
+   ]
+  },
+  {
+   "what": "Heart of Thorns and all six episodes of Living World Season 3 for Aurora",
+   "check": "none",
+   "wiki": "Living World Season 3",
+   "pieces": [
+    "Accessory: Aurora"
+   ]
+  },
+  {
+   "what": "Path of Fire and all six episodes of Living World Season 4 for Vision",
+   "check": "none",
+   "wiki": "Living World Season 4",
+   "pieces": [
+    "Accessory: Vision"
+   ]
+  },
+  {
+   "what": "The skyscale and its Rift Repair mastery for the Vision collections",
+   "check": "none",
+   "wiki": "Rift Repair",
+   "pieces": [
+    "Accessory: Vision"
+   ]
+  },
+  {
+   "what": "The Visions of Eternity story up to So It Is Written for Stella Radians",
+   "check": "none",
+   "wiki": "So It Is Written",
+   "pieces": [
+    "Accessory: Stella Radians"
+   ]
+  },
+  {
+   "what": "Artificer, Huntsman or Weaponsmith at 400 and eight recipe sheets from Miyani: crafts the parts of Condensed Might and Condensed Magic. Or buy them from Lyhr in the Wizard's Tower or Ward Crafter Lucirae in Lowland Shore, for the same trophies and extra Globs of Ectoplasm",
+   "check": "craft:400:Artificer|Huntsman|Weaponsmith",
+   "tier": "recommended",
+   "wiki": "Gift of Condensed Might",
+   "pieces": [
+    "Ring: Conflux",
+    "Accessory: Strife Unending",
+    "Amulet: Transcendence",
+    "Ring: Coalescence",
+    "Accessory: Aurora",
+    "Accessory: Vision",
+    "Accessory: Stella Radians",
+    "Ring: Endless Summer"
+   ]
+  },
+  {
+   "what": "Armorsmith at 400 and the recipe sheet from Miyani: crafts the Gift of Light for Endless Summer",
+   "check": "craft:400:Armorsmith",
+   "wiki": "Gift of Light",
+   "pieces": [
+    "Ring: Endless Summer"
+   ]
+  },
+  {
+   "what": "Any weapon or armor crafting discipline at 500: crafts the Vision Crystals and the Cubes of Stabilized Dark Energy",
+   "check": "craft_any",
+   "tier": "recommended",
+   "wiki": "Vision Crystal",
+   "pieces": [
+    "Ring: Conflux",
+    "Accessory: Strife Unending",
+    "Amulet: Transcendence",
+    "Accessory: Aurora",
+    "Accessory: Vision"
+   ]
+  },
+  {
+   "what": "Any weapon or armor crafting discipline at 500: crafts the Crystalline Ingot for Aurora",
+   "check": "craft_any",
+   "wiki": "Crystalline Ingot",
+   "pieces": [
+    "Accessory: Aurora"
+   ]
+  },
+  {
+   "what": "Artificer at 400 and the recipe sheet from a Mystic Forge vendor: crafts the Gift of Energy for Aurora and Vision",
+   "check": "craft:400:Artificer",
+   "wiki": "Gift of Energy",
+   "pieces": [
+    "Accessory: Aurora",
+    "Accessory: Vision"
+   ]
+  },
+  {
+   "what": "PvP rank 20 for Transcendence: opens ranked matches",
+   "check": "none",
+   "wiki": "PvP League",
+   "pieces": [
+    "Amulet: Transcendence"
+   ]
+  },
+  {
+   "what": "Crystal Oasis, Desert Highlands, Elon Riverlands and The Desolation complete on the map, for Coalescence",
+   "check": "manual",
+   "wiki": "Gift of the Desert",
+   "pieces": [
+    "Ring: Coalescence"
+   ]
+  },
+  {
+   "what": "The Raptor, Springer and Jackal masteries at maximum and the Skimmer mastery Nimble Benevolence, for Coalescence",
+   "check": "none",
+   "wiki": "Gift of the Rider",
+   "pieces": [
+    "Ring: Coalescence"
+   ]
+  },
+  {
+   "what": "Eternity's Garden complete on the map and the achievement Eternity's Garden Mastery, for Stella Radians",
+   "check": "manual",
+   "wiki": "Stella Radians",
+   "pieces": [
+    "Accessory: Stella Radians"
+   ]
+  },
+  {
+   "what": "Shipwreck Strand and Starlit Weald complete on the map and the achievements Shipwreck Strand Mastery and Starlit Weald Mastery, for Endless Summer",
+   "check": "manual",
+   "wiki": "Endless Summer",
+   "pieces": [
+    "Ring: Endless Summer"
+   ]
+  },
+  {
+   "what": "Armorsmith, Leatherworker or Tailor at 500 and the recipe sheet from Lady Camilla: crafts the Banner of the Commander for Vision",
+   "check": "craft:500:Armorsmith|Leatherworker|Tailor",
+   "wiki": "Banner of the Commander",
+   "pieces": [
+    "Accessory: Vision"
+   ]
+  },
+  {
+   "what": "Huntsman or Weaponsmith at 400 and the recipe sheets: crafts six Astral and six Dragonsblood weapons for Vision",
+   "check": "craft:400:Huntsman|Weaponsmith",
+   "wiki": "Astral weapons",
+   "pieces": [
+    "Accessory: Vision"
+   ]
+  },
+  {
+   "what": "Heart of Thorns, Path of Fire, The Icebrood Saga and every episode of Living World Season 2, Season 3 and Season 4 for Prismatic Champion's Regalia. Owners of End of Dragons have The Icebrood Saga for free",
+   "check": "none",
+   "wiki": "The Icebrood Saga",
+   "pieces": [
+    "Amulet: Prismatic Champion's Regalia"
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "id": 6933,
+   "name": "Mists Research",
+   "slot": "Accessory: Strife Unending",
+   "where": "Dugan, at every team's spawn in WvW",
+   "topic": "strife-collection",
+   "parts": []
+  },
+  {
+   "id": 9244,
+   "name": "Mists Research: Strife Unending",
+   "slot": "Accessory: Strife Unending",
+   "where": "Dugan, after Mists Research",
+   "topic": "strife-collection",
+   "parts": []
+  },
+  {
+   "id": 4035,
+   "name": "Coalescence I: Unbridled",
+   "slot": "Ring: Coalescence",
+   "where": "Opens with the victory chest of any raid encounter",
+   "topic": "coalescence-collection",
+   "parts": []
+  },
+  {
+   "id": 4412,
+   "name": "Coalescence II: The Gift",
+   "slot": "Ring: Coalescence",
+   "where": "Scholar Glenna in the raid Mythwright Gambit",
+   "topic": "coalescence-collection",
+   "parts": [
+    {
+     "key": "magnetite",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "id": 4805,
+   "name": "Coalescence III: Culmination",
+   "slot": "Ring: Coalescence",
+   "where": "The raid The Key of Ahdashim",
+   "topic": "coalescence-collection",
+   "parts": []
+  },
+  {
+   "id": 3522,
+   "name": "Aurora: Awakening",
+   "slot": "Accessory: Aurora",
+   "where": "Buy the Sentient Seed from the Gleam of Sentience",
+   "topic": "aurora-collection",
+   "parts": [
+    {
+     "key": "unbound",
+     "qty": 1000
+    }
+   ]
+  },
+  {
+   "id": 3500,
+   "name": "Bloodstone Fen Master",
+   "slot": "Accessory: Aurora",
+   "where": "Bloodstone Fen",
+   "topic": "aurora-collection",
+   "parts": []
+  },
+  {
+   "id": 3529,
+   "name": "Ember Bay Master",
+   "slot": "Accessory: Aurora",
+   "where": "Ember Bay",
+   "topic": "aurora-collection",
+   "parts": []
+  },
+  {
+   "id": 3499,
+   "name": "Bitterfrost Frontier Master",
+   "slot": "Accessory: Aurora",
+   "where": "Bitterfrost Frontier",
+   "topic": "aurora-collection",
+   "parts": []
+  },
+  {
+   "id": 3491,
+   "name": "Lake Doric Master",
+   "slot": "Accessory: Aurora",
+   "where": "Lake Doric",
+   "topic": "aurora-collection",
+   "parts": []
+  },
+  {
+   "id": 3547,
+   "name": "Draconis Mons Master",
+   "slot": "Accessory: Aurora",
+   "where": "Draconis Mons",
+   "topic": "aurora-collection",
+   "parts": []
+  },
+  {
+   "id": 3495,
+   "name": "Siren's Landing Master",
+   "slot": "Accessory: Aurora",
+   "where": "Siren's Landing",
+   "topic": "aurora-collection",
+   "parts": []
+  },
+  {
+   "id": 3489,
+   "name": "Aurora II: Empowering",
+   "slot": "Accessory: Aurora",
+   "where": "Mastery Insights in 21 places",
+   "topic": "aurora-collection",
+   "parts": [
+    {
+     "key": "electrum",
+     "qty": 21
+    }
+   ]
+  },
+  {
+   "id": 4762,
+   "name": "Vision I: Awakening",
+   "slot": "Accessory: Vision",
+   "where": "Buy the Trance Stone from a Volatile Magic vendor",
+   "topic": "vision-collection",
+   "parts": [
+    {
+     "key": "ecto",
+     "qty": 300
+    },
+    {
+     "key": "electrum",
+     "qty": 18
+    }
+   ]
+  },
+  {
+   "id": 4765,
+   "name": "Visions of Istan",
+   "slot": "Accessory: Vision",
+   "where": "Domain of Istan",
+   "topic": "vision-collection",
+   "parts": []
+  },
+  {
+   "id": 4774,
+   "name": "Visions of Sandswept Isles",
+   "slot": "Accessory: Vision",
+   "where": "Sandswept Isles",
+   "topic": "vision-collection",
+   "parts": []
+  },
+  {
+   "id": 4760,
+   "name": "Visions of Kourna",
+   "slot": "Accessory: Vision",
+   "where": "Domain of Kourna",
+   "topic": "vision-collection",
+   "parts": []
+  },
+  {
+   "id": 4770,
+   "name": "Visions of Jahai",
+   "slot": "Accessory: Vision",
+   "where": "Jahai Bluffs",
+   "topic": "vision-collection",
+   "parts": []
+  },
+  {
+   "id": 4764,
+   "name": "Visions of Thunderhead Peaks",
+   "slot": "Accessory: Vision",
+   "where": "Thunderhead Peaks",
+   "topic": "vision-collection",
+   "parts": []
+  },
+  {
+   "id": 4757,
+   "name": "Visions of Dragonfall",
+   "slot": "Accessory: Vision",
+   "where": "Dragonfall",
+   "topic": "vision-collection",
+   "parts": []
+  },
+  {
+   "id": 4771,
+   "name": "Vision II: Farsight",
+   "slot": "Accessory: Vision",
+   "where": "Kneel at 20 Season 4 Mastery Insights",
+   "topic": "vision-collection",
+   "parts": []
+  },
+  {
+   "id": 9344,
+   "name": "Glimmering Resin Weapon Collector",
+   "slot": "Accessory: Stella Radians",
+   "where": "Historian Meliza and Steward Brizio in Eternity's Garden",
+   "topic": "stella",
+   "parts": [
+    {
+     "key": "ecto",
+     "qty": 204
+    },
+    {
+     "key": "notes",
+     "qty": 5100
+    },
+    {
+     "key": "shadowstone",
+     "qty": 102
+    }
+   ]
+  },
+  {
+   "id": 9265,
+   "name": "Eternity's Garden Mastery",
+   "slot": "Accessory: Stella Radians",
+   "where": "36 map achievements in Eternity's Garden",
+   "topic": "stella",
+   "parts": []
+  },
+  {
+   "id": 9183,
+   "name": "Radiance of the Sun God",
+   "slot": "Ring: Endless Summer",
+   "where": "Shaman Palak in Hullgarden, Shipwreck Strand",
+   "topic": "endless-summer",
+   "parts": [
+    {
+     "key": "karma",
+     "qty": 7000
+    }
+   ]
+  },
+  {
+   "id": 8880,
+   "name": "Shipwreck Strand Mastery",
+   "slot": "Ring: Endless Summer",
+   "where": "36 map achievements in Shipwreck Strand",
+   "topic": "endless-summer",
+   "parts": []
+  },
+  {
+   "id": 9057,
+   "name": "Starlit Weald Mastery",
+   "slot": "Ring: Endless Summer",
+   "where": "36 map achievements in Starlit Weald",
+   "topic": "endless-summer",
+   "parts": []
+  },
+  {
+   "id": 5790,
+   "name": "Seasons of the Dragons",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "All 24 Return achievements",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5773,
+   "name": "Return to Dry Top 1",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "12 achievements of Return to Gates of Maguuma and Entanglement",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5804,
+   "name": "Return to Dry Top 2",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "9 achievements of Return to The Dragon's Reach",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5829,
+   "name": "Return to Silverwastes 1",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "10 achievements of Return to Echoes of the Past and Tangled Paths",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5758,
+   "name": "Return to Silverwastes 2",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "9 achievements of Return to Seeds of Truth and Point of No Return",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5742,
+   "name": "Return to Bloodstone Fen",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "11 achievements of Return to Out of the Shadows",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5743,
+   "name": "Return to Ember Bay",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "8 achievements of Return to Rising Flames",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5779,
+   "name": "Return to Bitterfrost Frontier",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "8 achievements of Return to A Crack in the Ice",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5756,
+   "name": "Return to Lake Doric",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "9 achievements of Return to The Head of the Snake",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5751,
+   "name": "Return to Draconis Mons",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "9 achievements of Return to Flashpoint",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5748,
+   "name": "Return to Siren's Landing",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "9 achievements of Return to One Path Ends",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5948,
+   "name": "Return to the Domain of Istan",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "15 achievements of Return to Daybreak",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5884,
+   "name": "Return to the Sandswept Isles",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "14 achievements of Return to A Bug in the System",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 6005,
+   "name": "Return to the Domain of Kourna",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "10 achievements of Return to Long Live the Lich",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5901,
+   "name": "Return to Jahai Bluffs",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "14 achievements of Return to A Star to Guide Us",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 6023,
+   "name": "Return to Thunderhead Peaks",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "12 achievements of Return to All or Nothing",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5995,
+   "name": "Return to Dragonfall",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "8 achievements of Return to War Eternal",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5888,
+   "name": "Return to Grothmar Valley",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "15 achievements of Return to Bound by Blood",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5991,
+   "name": "Return to Bjora Marches 1",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "8 achievements of Return to Whisper in the Dark",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 6024,
+   "name": "Return to Bjora Marches 2",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "6 achievements of Return to Shadow in the Ice",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5886,
+   "name": "Return to the Eye of the North",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "8 achievements of Return to Steel and Fire",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5869,
+   "name": "Return to Drizzlewood Coast 1",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "9 achievements of Return to No Quarter",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5926,
+   "name": "Return to Drizzlewood Coast 2",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "9 achievements of Return to Jormag Rising",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5861,
+   "name": "Return to the Dragonstorm",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "15 achievements of Return to Champions",
+   "topic": "regalia",
+   "parts": []
+  },
+  {
+   "id": 5960,
+   "name": "End Conjecture",
+   "slot": "Amulet: Prismatic Champion's Regalia",
+   "where": "Taimi and Gorrik in the Eye of the North, after Return to the Dragonstorm",
+   "topic": "regalia",
+   "parts": []
+  }
+ ],
+ "daily_steps": [
+  {
+   "key": "5786",
+   "ach": 5786,
+   "parent": 5742,
+   "kind": "meta",
+   "name": "Hablion's Revenge",
+   "how": "Defeat the Ghostly Justiciar in the Colosseum of the Faithful, located above Bloodstone Fen.",
+   "where": "Bloodstone Fen",
+   "maps": [
+    1165
+   ],
+   "dailies": [
+    3083
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Out_of_the_Shadows",
+   "wp": "[&BE4JAAA=]",
+   "wp_name": "Zealot's Overlook Waypoint"
+  },
+  {
+   "key": "5800",
+   "ach": 5800,
+   "parent": 5751,
+   "kind": "solo",
+   "name": "Second Dive: Hot Splashes",
+   "how": "Acquire diving goggles near the gate of fire, and dive into the bucket floating in the boiling sea.",
+   "where": "Draconis Mons",
+   "maps": [
+    1195
+   ],
+   "dailies": [
+    3417
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Flashpoint"
+  },
+  {
+   "key": "5718",
+   "ach": 5718,
+   "parent": 5756,
+   "kind": "solo",
+   "name": "Revisiting the Hidden Grove",
+   "how": "Reach the peach grove and consume its fruit.",
+   "where": "Lake Doric",
+   "maps": [
+    1185
+   ],
+   "dailies": [
+    3339
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_The_Head_of_the_Snake"
+  },
+  {
+   "key": "5806",
+   "ach": 5806,
+   "parent": 5751,
+   "kind": "event",
+   "name": "Local Response: Draconis Mons",
+   "how": "Complete 15 events in Draconis Mons.",
+   "where": "Draconis Mons",
+   "maps": [
+    1195
+   ],
+   "dailies": [
+    3413
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Flashpoint"
+  },
+  {
+   "key": "5783",
+   "ach": 5783,
+   "parent": 5743,
+   "kind": "event",
+   "name": "Revenge of Vermignus",
+   "how": "Slay the lava wurm Vermignus near Fractured Caldera.",
+   "where": "Ember Bay",
+   "maps": [
+    1175
+   ],
+   "dailies": [
+    3135
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Daily_Living_World_Season_3",
+   "wp": "[&BGAJAAA=]",
+   "wp_name": "Crumbling Trail Waypoint"
+  },
+  {
+   "key": "5781",
+   "ach": 5781,
+   "parent": 5756,
+   "kind": "meta",
+   "name": "Revenge of the High Sage",
+   "how": "Defeat the Harathi High Sage and the massive earth elemental it summons.",
+   "where": "Lake Doric",
+   "maps": [
+    1185
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Daily_Living_World_Season_3"
+  },
+  {
+   "key": "5815",
+   "ach": 5815,
+   "parent": 5748,
+   "kind": "solo",
+   "name": "Treasure Hunter: Abaddon's Reliquary",
+   "how": "Open 3 chests in Abaddon's Reliquary.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "dailies": [
+    3514
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Hidden_Reliquary_Chest"
+  },
+  {
+   "key": "6000",
+   "ach": 6000,
+   "parent": 5948,
+   "kind": "event",
+   "name": "Bounty Hunter: Domain of Istan",
+   "how": "Complete 5 bounties within the Domain of Istan.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "dailies": [
+    3957
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Daybreak"
+  },
+  {
+   "key": "5890",
+   "ach": 5890,
+   "parent": 5948,
+   "kind": "solo",
+   "name": "Adventurous Spirit: Domain of Istan",
+   "how": "Complete any adventure in the Domain of Istan.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "dailies": [
+    3974
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Daybreak"
+  },
+  {
+   "key": "5916",
+   "ach": 5916,
+   "parent": 5948,
+   "kind": "solo",
+   "name": "Course Favorite: Domain of Istan",
+   "how": "Complete any race event in the Domain of Istan.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "dailies": [
+    4005
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Daybreak"
+  },
+  {
+   "key": "5862",
+   "ach": 5862,
+   "parent": 5948,
+   "kind": "solo",
+   "name": "Treasure Hunter: Domain of Istan",
+   "how": "Open 3 hidden stashes within the Domain of Istan.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "dailies": [
+    4017
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Daybreak"
+  },
+  {
+   "key": "5912",
+   "ach": 5912,
+   "parent": 5948,
+   "kind": "solo",
+   "name": "Renowned Hero: Domain of Istan",
+   "how": "Complete 3 renown hearts in the Domain of Istan.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "dailies": [
+    3963
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Daybreak"
+  },
+  {
+   "key": "5969",
+   "ach": 5969,
+   "parent": 5884,
+   "kind": "solo",
+   "name": "Adventurous Spirit: Sandswept Isles",
+   "how": "Complete any adventure in the Sandswept Isles.",
+   "where": "Sandswept Isles",
+   "maps": [
+    1271
+   ],
+   "dailies": [
+    4094
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Bug_in_the_System"
+  },
+  {
+   "key": "5896",
+   "ach": 5896,
+   "parent": 5884,
+   "kind": "event",
+   "name": "Bounty Hunter: Sandswept Isles",
+   "how": "Complete 12 bounties within the Sandswept Isles.",
+   "where": "Sandswept Isles",
+   "maps": [
+    1271
+   ],
+   "dailies": [
+    4118
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Bug_in_the_System"
+  },
+  {
+   "key": "5919",
+   "ach": 5919,
+   "parent": 5884,
+   "kind": "solo",
+   "name": "Course Favorite: Sandswept Isles",
+   "how": "Complete any race event in the Sandswept Isles.",
+   "where": "Sandswept Isles",
+   "maps": [
+    1271
+   ],
+   "dailies": [
+    4116
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Bug_in_the_System"
+  },
+  {
+   "key": "5918",
+   "ach": 5918,
+   "parent": 5884,
+   "kind": "solo",
+   "name": "Renowned Hero: Sandswept Isles",
+   "how": "Complete 4 renown hearts in the Sandswept Isles.",
+   "where": "Sandswept Isles",
+   "maps": [
+    1271
+   ],
+   "dailies": [
+    4138
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Bug_in_the_System"
+  },
+  {
+   "key": "5875",
+   "ach": 5875,
+   "parent": 6005,
+   "kind": "event",
+   "name": "Revenge of the Pestilent Golem",
+   "how": "Destroy the plague experiments in the Inquest lab.",
+   "where": "Domain of Kourna",
+   "maps": [
+    1288
+   ],
+   "dailies": [
+    4239
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Long_Live_the_Lich"
+  },
+  {
+   "key": "5927",
+   "ach": 5927,
+   "parent": 5901,
+   "kind": "meta",
+   "name": "Revenge of the Death-Branded Shatterer",
+   "how": "Participate in the Death-Branded Shatterer event.",
+   "where": "Jahai Bluffs",
+   "maps": [
+    1301
+   ],
+   "dailies": [
+    4410
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Star_to_Guide_Us",
+   "wp": "[&BJMLAAA=]",
+   "wp_name": "Venta Pass Waypoint",
+   "schedule": [
+    {
+     "start": "01:15",
+     "every": 120,
+     "window": 15
+    }
+   ]
+  },
+  {
+   "key": "5988",
+   "ach": 5988,
+   "parent": 5901,
+   "kind": "event",
+   "name": "Bounty Hunter: Jahai Bluffs",
+   "how": "Complete 4 bounties within the Jahai Bluffs.",
+   "where": "Jahai Bluffs",
+   "maps": [
+    1301
+   ],
+   "dailies": [
+    4431
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Star_to_Guide_Us"
+  },
+  {
+   "key": "5933",
+   "ach": 5933,
+   "parent": 5901,
+   "kind": "solo",
+   "name": "Reconquer the Displaced Tower",
+   "how": "Complete the displaced tower jumping puzzle in Jahai Bluffs.",
+   "where": "Jahai Bluffs",
+   "maps": [
+    1301
+   ],
+   "dailies": [
+    4382
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Star_to_Guide_Us"
+  },
+  {
+   "key": "5898",
+   "ach": 5898,
+   "parent": 5901,
+   "kind": "solo",
+   "name": "Inner Keep Rerunner",
+   "how": "Complete the Inner Keep run in Jahai Fortress.",
+   "where": "Jahai Bluffs",
+   "maps": [
+    1301
+   ],
+   "dailies": [
+    4391
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Star_to_Guide_Us"
+  },
+  {
+   "key": "5873",
+   "ach": 5873,
+   "parent": 6023,
+   "kind": "meta",
+   "name": "Revenge of Sulypix",
+   "how": "Slay Sulypix during the Oil Floes meta-event.",
+   "where": "Thunderhead Peaks",
+   "maps": [
+    1310
+   ],
+   "dailies": [
+    4571
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_All_or_Nothing",
+   "wp": "[&BKYLAAA=]",
+   "wp_name": "Revolution's Heart Waypoint",
+   "schedule": [
+    {
+     "start": "00:45",
+     "every": 120,
+     "window": 15
+    }
+   ]
+  },
+  {
+   "key": "5909",
+   "ach": 5909,
+   "parent": 6023,
+   "kind": "meta",
+   "name": "Revenge of the Wrathbringer",
+   "how": "Defeat the Wrathbringer during the Thunderhead Keep meta-event.",
+   "where": "Thunderhead Peaks",
+   "maps": [
+    1310
+   ],
+   "dailies": [
+    4571
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_All_or_Nothing",
+   "wp": "[&BLsLAAA=]",
+   "wp_name": "History's End Waypoint",
+   "schedule": [
+    {
+     "start": "01:45",
+     "every": 120,
+     "window": 20
+    }
+   ]
+  },
+  {
+   "key": "6017",
+   "ach": 6017,
+   "parent": 6023,
+   "kind": "solo",
+   "name": "Adventurous Spirit: Thunderhead Peaks",
+   "how": "Complete any adventure in Thunderhead Peaks.",
+   "where": "Thunderhead Peaks",
+   "maps": [
+    1310
+   ],
+   "dailies": [
+    4565
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_All_or_Nothing"
+  },
+  {
+   "key": "5979",
+   "ach": 5979,
+   "parent": 6023,
+   "kind": "solo",
+   "name": "Treasure Hunter: Thunderhead Peaks",
+   "how": "Open 3 dwarven chests within Thunderhead Peaks.",
+   "where": "Thunderhead Peaks",
+   "maps": [
+    1310
+   ],
+   "dailies": [
+    4602
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_All_or_Nothing"
+  },
+  {
+   "key": "5959",
+   "ach": 5959,
+   "parent": 6023,
+   "kind": "solo",
+   "name": "Renowned Hero: Thunderhead Peaks",
+   "how": "Complete 4 renown hearts in Thunderhead Peaks.",
+   "where": "Thunderhead Peaks",
+   "maps": [
+    1310
+   ],
+   "dailies": [
+    4603
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_All_or_Nothing"
+  },
+  {
+   "key": "5997",
+   "ach": 5997,
+   "parent": 5995,
+   "kind": "event",
+   "name": "Revenge of the Champions: Dragonfall",
+   "how": "Defeat 3 champion-level creatures in Dragonfall.",
+   "where": "Dragonfall",
+   "maps": [
+    1317
+   ],
+   "dailies": [
+    4683
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_War_Eternal"
+  },
+  {
+   "key": "5939",
+   "ach": 5939,
+   "parent": 5995,
+   "kind": "event",
+   "name": "Local Response: Dragonfall",
+   "how": "Complete 30 events in Dragonfall.",
+   "where": "Dragonfall",
+   "maps": [
+    1317
+   ],
+   "dailies": [
+    4706
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_War_Eternal"
+  },
+  {
+   "key": "6003",
+   "ach": 6003,
+   "parent": 5995,
+   "kind": "meta",
+   "name": "Revenge of Kralkatorrik",
+   "how": "Claim victory in the Battle of Dragonfall.",
+   "where": "Dragonfall",
+   "maps": [
+    1317
+   ],
+   "dailies": [
+    4696,
+    4727
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Daily_Living_World_Season_4"
+  },
+  {
+   "key": "6020",
+   "ach": 6020,
+   "parent": 5888,
+   "kind": "meta",
+   "name": "Revenge of Murakai",
+   "how": "Complete the Doomlore meta-event.",
+   "where": "Grothmar Valley",
+   "maps": [
+    1330
+   ],
+   "dailies": [
+    4977
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Bound_by_Blood",
+   "wp": "[&BA4MAAA=]",
+   "wp_name": "Dalada Forest Waypoint",
+   "schedule": [
+    {
+     "start": "00:38",
+     "every": 120,
+     "window": 22
+    }
+   ]
+  },
+  {
+   "key": "5968",
+   "ach": 5968,
+   "parent": 5888,
+   "kind": "meta",
+   "name": "Revenge of the Metal Legion",
+   "how": "Complete the Metal Legion Concert meta-event in Grothmar Valley.",
+   "where": "Grothmar Valley",
+   "maps": [
+    1330
+   ],
+   "dailies": [
+    4907
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Bound_by_Blood",
+   "wp": "[&BPgLAAA=]",
+   "wp_name": "Wardowns Waypoint",
+   "schedule": [
+    {
+     "start": "01:40",
+     "every": 120,
+     "window": 15
+    }
+   ]
+  },
+  {
+   "key": "5962",
+   "ach": 5962,
+   "parent": 5888,
+   "kind": "meta",
+   "name": "Revenge of the Flame Effigy",
+   "how": "Complete the Charr Effigy meta-event.",
+   "where": "Grothmar Valley",
+   "maps": [
+    1330
+   ],
+   "dailies": [
+    4945
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Bound_by_Blood",
+   "wp": "[&BA4MAAA=]",
+   "wp_name": "Dalada Forest Waypoint",
+   "schedule": [
+    {
+     "start": "00:10",
+     "every": 120,
+     "window": 15
+    }
+   ]
+  },
+  {
+   "key": "6012",
+   "ach": 6012,
+   "parent": 5888,
+   "kind": "meta",
+   "name": "Revenge of the Ooze",
+   "how": "Defeat the grand champion in the Ooze Pit.",
+   "where": "Grothmar Valley",
+   "maps": [
+    1330
+   ],
+   "dailies": [
+    4934
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Bound_by_Blood",
+   "wp": "[&BPgLAAA=]",
+   "wp_name": "Wardowns Waypoint",
+   "schedule": [
+    {
+     "start": "01:05",
+     "every": 120,
+     "window": 20
+    }
+   ]
+  },
+  {
+   "key": "5946",
+   "ach": 5946,
+   "parent": 5888,
+   "kind": "solo",
+   "name": "Gauntlet Reclaimer",
+   "how": "Complete the Gauntlet of the Khan-Ur jumping puzzle in Grothmar Valley.",
+   "where": "Grothmar Valley",
+   "maps": [
+    1330
+   ],
+   "dailies": [
+    4924
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Bound_by_Blood",
+   "wp": "[&BA4MAAA=]",
+   "wp_name": "Dalada Forest Waypoint"
+  },
+  {
+   "key": "5978",
+   "ach": 5978,
+   "parent": 5888,
+   "kind": "solo",
+   "name": "Practiced Seeker",
+   "how": "Play a game of hide-and-seek with the charr cub in the Blood Keep...and win.",
+   "where": "Grothmar Valley",
+   "maps": [
+    1330
+   ],
+   "dailies": [
+    4937
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Bound_by_Blood"
+  },
+  {
+   "key": "5943",
+   "ach": 5943,
+   "parent": 5888,
+   "kind": "solo",
+   "name": "Course Favorite: Grothmar Valley",
+   "how": "Complete the Grothmar Grand Tour or Crater Circuit races or adventures.",
+   "where": "Grothmar Valley",
+   "maps": [
+    1330
+   ],
+   "dailies": [
+    4976
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Bound_by_Blood"
+  },
+  {
+   "key": "5903",
+   "ach": 5903,
+   "parent": 5991,
+   "kind": "meta",
+   "name": "Revenge of the Icebrood Construct",
+   "how": "Participate in the successful completion of Storms of Winter in Bjora Marches.",
+   "where": "Bjora Marches",
+   "maps": [
+    1343
+   ],
+   "dailies": [
+    5047
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Whisper_in_the_Dark",
+   "wp": "[&BCcMAAA=]",
+   "wp_name": "Jora's Keep Waypoint",
+   "schedule": [
+    {
+     "start": "01:45",
+     "every": 120,
+     "window": 35
+    }
+   ]
+  },
+  {
+   "key": "5999",
+   "ach": 5999,
+   "parent": 6024,
+   "kind": "solo",
+   "name": "Puzzle Resolver",
+   "how": "Complete 10 puzzles in Bjora Marches.",
+   "where": "Bjora Marches",
+   "maps": [
+    1343
+   ],
+   "dailies": [
+    5049
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Shadow_in_the_Ice"
+  },
+  {
+   "key": "5986",
+   "ach": 5986,
+   "parent": 6024,
+   "kind": "solo",
+   "name": "Treasure Hunter: Bjora Marches",
+   "how": "Loot 12 essence chests in Bjora Marches.",
+   "where": "Bjora Marches",
+   "maps": [
+    1343
+   ],
+   "dailies": [
+    5084
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Shadow_in_the_Ice"
+  },
+  {
+   "key": "5956",
+   "ach": 5956,
+   "parent": 5991,
+   "kind": "event",
+   "name": "Local Response: Bjora Marches 1",
+   "how": "Complete 20 events in Bjora Marches.",
+   "where": "Bjora Marches",
+   "maps": [
+    1343
+   ],
+   "dailies": [
+    5037
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Whisper_in_the_Dark"
+  },
+  {
+   "key": "5929",
+   "ach": 5929,
+   "parent": 6024,
+   "kind": "event",
+   "name": "Local Response: Bjora Marches 2",
+   "how": "Complete 20 events in Bjora Marches.",
+   "where": "Bjora Marches",
+   "maps": [
+    1343
+   ],
+   "dailies": [
+    5037
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Shadow_in_the_Ice"
+  },
+  {
+   "key": "6022",
+   "ach": 6022,
+   "parent": 5869,
+   "kind": "meta",
+   "name": "Revenge at Wolf's Crossing",
+   "how": "Participate in a successful siege of Wolf's Crossing.",
+   "where": "Drizzlewood Coast",
+   "maps": [
+    1371
+   ],
+   "dailies": [
+    5296,
+    5404
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_No_Quarter"
+  },
+  {
+   "key": "5970",
+   "ach": 5970,
+   "parent": 5926,
+   "kind": "meta",
+   "name": "Revenge of the Claw of Jormag",
+   "how": "Participate in a successful siege of the Frost Citadel.",
+   "where": "Drizzlewood Coast",
+   "maps": [
+    1371
+   ],
+   "dailies": [
+    5360,
+    5404
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Jormag_Rising"
+  },
+  {
+   "key": "6006",
+   "ach": 6006,
+   "parent": 5869,
+   "kind": "event",
+   "name": "Treasure Hunter: Drizzlewood Coast",
+   "how": "Defeat 12 cache keepers in Drizzlewood Coast.",
+   "where": "Drizzlewood Coast",
+   "maps": [
+    1371
+   ],
+   "dailies": [
+    5321
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_No_Quarter"
+  },
+  {
+   "key": "5996",
+   "ach": 5996,
+   "parent": 5926,
+   "kind": "solo",
+   "name": "Adventurous Spirit: Arena of the Wolverine",
+   "how": "Complete the Arena of the Wolverine adventure in Northern Drizzlewood Coast.",
+   "where": "Drizzlewood Coast",
+   "maps": [
+    1371
+   ],
+   "dailies": [
+    5425
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Jormag_Rising"
+  },
+  {
+   "key": "5972",
+   "ach": 5972,
+   "parent": 5926,
+   "kind": "solo",
+   "name": "Adventurous Spirit: Flight of the Eagle Spirit",
+   "how": "Complete the Flight of the Eagle Spirit adventure in Northern Drizzlewood Coast.",
+   "where": "Drizzlewood Coast",
+   "maps": [
+    1371
+   ],
+   "dailies": [
+    5355
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Jormag_Rising",
+   "wp": "[&BHIMAAA=]",
+   "wp_name": "Forward Camp Waypoint"
+  },
+  {
+   "key": "5984",
+   "ach": 5984,
+   "parent": 5926,
+   "kind": "solo",
+   "name": "Adventurous Spirit: The Ox's Yoke",
+   "how": "Complete the Ox's Yoke adventure in Northern Drizzlewood Coast.",
+   "where": "Drizzlewood Coast",
+   "maps": [
+    1371
+   ],
+   "dailies": [
+    5370
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Jormag_Rising",
+   "wp": "[&BHIMAAA=]",
+   "wp_name": "Forward Camp Waypoint"
+  },
+  {
+   "key": "5952",
+   "ach": 5952,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Bloodtide Coast",
+   "how": "Complete the Bloodtide Coast Dragon Response Mission.",
+   "dailies": [
+    5649,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "5967",
+   "ach": 5967,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Brisban Wildlands",
+   "how": "Complete the Brisban Wildlands Dragon Response Mission.",
+   "dailies": [
+    5497,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "5944",
+   "ach": 5944,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Caledon Forest",
+   "how": "Complete the Caledon Forest Dragon Response Mission.",
+   "dailies": [
+    5630,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "5920",
+   "ach": 5920,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Fields of Ruin",
+   "how": "Complete the Fields of Ruin Dragon Response Mission.",
+   "dailies": [
+    5571,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "6025",
+   "ach": 6025,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Fireheart Rise",
+   "how": "Complete the Fireheart Rise Dragon Response Mission.",
+   "dailies": [
+    5646,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "5892",
+   "ach": 5892,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Gendarran Fields",
+   "how": "Complete the Gendarran Fields Dragon Response Mission.",
+   "dailies": [
+    5526,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "6010",
+   "ach": 6010,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Lake Doric",
+   "how": "Complete the Lake Doric Dragon Response Mission.",
+   "dailies": [
+    5588,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "5980",
+   "ach": 5980,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Metrica Province",
+   "how": "Complete the Metrica Province Dragon Response Mission.",
+   "dailies": [
+    5481,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "5951",
+   "ach": 5951,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Snowden Drifts",
+   "how": "Complete the Snowden Drifts Dragon Response Mission.",
+   "dailies": [
+    5574,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "5982",
+   "ach": 5982,
+   "parent": 5861,
+   "kind": "event",
+   "name": "Second Response: Thunderhead Keep",
+   "how": "Complete the Thunderhead Keep Dragon Response Mission.",
+   "dailies": [
+    5599,
+    5482
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Champions",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "5872",
+   "ach": 5872,
+   "parent": 5888,
+   "kind": "raid",
+   "name": "(Bonus) Strike Back: Shiverpeaks Pass",
+   "how": "Complete the Shiverpeaks Pass raid encounter.",
+   "dailies": [
+    9121
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Bound_by_Blood",
+   "wp": "[&BBsMAAA=]",
+   "wp_name": "Blood Keep Waypoint"
+  },
+  {
+   "key": "5925",
+   "ach": 5925,
+   "parent": 5869,
+   "kind": "raid",
+   "name": "(Bonus) Strike Back: Cold War",
+   "how": "Complete the Cold War raid encounter.",
+   "dailies": [
+    9115,
+    5299
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_No_Quarter",
+   "wp": "[&BGQMAAA=]",
+   "wp_name": "Base Camp Waypoint"
+  },
+  {
+   "key": "5879",
+   "ach": 5879,
+   "parent": 6024,
+   "kind": "raid",
+   "name": "(Bonus) Strike Back: Whisper of Jormag",
+   "how": "Complete the Whisper of Jormag raid encounter.",
+   "dailies": [
+    9131
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Shadow_in_the_Ice",
+   "wp": "[&BDkMAAA=]",
+   "wp_name": "Still Waters Speaking Waypoint"
+  },
+  {
+   "key": "5957",
+   "ach": 5957,
+   "parent": 5886,
+   "kind": "raid",
+   "name": "(Bonus) Strike Back: Rally at the Eye",
+   "how": "Complete 3 Icebrood Saga raid encounters.",
+   "dailies": [
+    9121,
+    9115,
+    9131,
+    9139,
+    9175,
+    9197,
+    5299
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Raid",
+   "wp": "[&BAkMAAA=]",
+   "wp_name": "Eye of the North Waypoint"
+  },
+  {
+   "key": "3500_2",
+   "ach": 3500,
+   "bit": 2,
+   "item": 82025,
+   "parent": 3500,
+   "kind": "meta",
+   "name": "Hablion's Dignity",
+   "how": "Defeat the ghostly Justiciar Hablion.",
+   "where": "Bloodstone Fen",
+   "maps": [
+    1165
+   ],
+   "dailies": [
+    3083
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bloodstone_Fen_Master",
+   "wp": "[&BE4JAAA=]",
+   "wp_name": "Zealot's Overlook Waypoint"
+  },
+  {
+   "key": "3500_9",
+   "ach": 3500,
+   "bit": 9,
+   "item": 81882,
+   "parent": 3500,
+   "kind": "solo",
+   "name": "Aerial Assault",
+   "how": "Kill enemies with gliding skills in Bloodstone Fen.",
+   "where": "Bloodstone Fen",
+   "maps": [
+    1165
+   ],
+   "dailies": [
+    3052
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bloodstone_Fen_Master"
+  },
+  {
+   "key": "3500_10",
+   "ach": 3500,
+   "bit": 10,
+   "item": 81938,
+   "parent": 3500,
+   "kind": "event",
+   "name": "Rift Residue",
+   "how": "Kill enemies near unstable rifts.",
+   "where": "Bloodstone Fen",
+   "maps": [
+    1165
+   ],
+   "dailies": [
+    3055
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bloodstone_Fen_Master"
+  },
+  {
+   "key": "3500_8",
+   "ach": 3500,
+   "bit": 8,
+   "item": 81929,
+   "parent": 3500,
+   "kind": "solo",
+   "name": "Strange Residue",
+   "how": "Gather unbound magic in Bloodstone Fen.",
+   "where": "Bloodstone Fen",
+   "maps": [
+    1165
+   ],
+   "dailies": [
+    3068
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Strange_Residue"
+  },
+  {
+   "key": "3529_2",
+   "ach": 3529,
+   "bit": 2,
+   "item": 81671,
+   "parent": 3529,
+   "kind": "event",
+   "name": "Pyroclastic Core",
+   "how": "Defeat the pyroclastic jade construct.",
+   "where": "Ember Bay",
+   "maps": [
+    1175
+   ],
+   "dailies": [
+    3108
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ember_Bay_Master"
+  },
+  {
+   "key": "3529_13",
+   "ach": 3529,
+   "bit": 13,
+   "item": 81760,
+   "parent": 3529,
+   "kind": "event",
+   "name": "Slubling Tail",
+   "how": "Defeat the sloth queen.",
+   "where": "Ember Bay",
+   "maps": [
+    1175
+   ],
+   "dailies": [
+    3106
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ember_Bay_Master"
+  },
+  {
+   "key": "3529_11",
+   "ach": 3529,
+   "bit": 11,
+   "item": 82058,
+   "parent": 3529,
+   "kind": "event",
+   "name": "Volcanic Scale",
+   "how": "Defeat Vermignus.",
+   "where": "Ember Bay",
+   "maps": [
+    1175
+   ],
+   "dailies": [
+    3135
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Daily_Living_World_Season_3",
+   "wp": "[&BGAJAAA=]",
+   "wp_name": "Crumbling Trail Waypoint"
+  },
+  {
+   "key": "3529_14",
+   "ach": 3529,
+   "bit": 14,
+   "item": 81652,
+   "parent": 3529,
+   "kind": "event",
+   "name": "Molten Domination",
+   "how": "Defeat the molten dominator.",
+   "where": "Ember Bay",
+   "maps": [
+    1175
+   ],
+   "dailies": [
+    3135
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Daily_Living_World_Season_3"
+  },
+  {
+   "key": "3499_1",
+   "ach": 3499,
+   "bit": 1,
+   "item": 81772,
+   "parent": 3499,
+   "kind": "solo",
+   "name": "Plump Winterberry",
+   "how": "Gather winterberries.",
+   "where": "Bitterfrost Frontier",
+   "maps": [
+    1178
+   ],
+   "dailies": [
+    3197
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bitterfrost_Frontier_Master"
+  },
+  {
+   "key": "3491_11",
+   "ach": 3491,
+   "bit": 11,
+   "item": 81817,
+   "parent": 3491,
+   "kind": "event",
+   "name": "Jade Cannon Controller",
+   "how": "Kill White Mantle that defend the jade cannons.",
+   "where": "Lake Doric",
+   "maps": [
+    1185
+   ],
+   "dailies": [
+    3353
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Jade_Cannon_Controller"
+  },
+  {
+   "key": "3491_9",
+   "ach": 3491,
+   "bit": 9,
+   "item": 82021,
+   "parent": 3491,
+   "kind": "meta",
+   "name": "Immelhoof's Heart",
+   "how": "Defeat Siegemaster Immelhoof.",
+   "where": "Lake Doric",
+   "maps": [
+    1185
+   ],
+   "dailies": [
+    3346
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Daily_Living_World_Season_3"
+  },
+  {
+   "key": "3547_11",
+   "ach": 3547,
+   "bit": 11,
+   "item": 81891,
+   "parent": 3547,
+   "kind": "event",
+   "name": "Bloodstone-Charged Lava Wurm Scale",
+   "how": "Defeat the bloodstone-charged lava wurm.",
+   "where": "Draconis Mons",
+   "maps": [
+    1195
+   ],
+   "dailies": [
+    3426
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Draconis_Mons_Master",
+   "wp": "[&BM0JAAA=]",
+   "wp_name": "Heathen's Hold Waypoint"
+  },
+  {
+   "key": "3547_12",
+   "ach": 3547,
+   "bit": 12,
+   "item": 81763,
+   "parent": 3547,
+   "kind": "event",
+   "name": "Spirit Bough",
+   "how": "Defeat the greater spirit of nature.",
+   "where": "Draconis Mons",
+   "maps": [
+    1195
+   ],
+   "dailies": [
+    3438
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Draconis_Mons_Master"
+  },
+  {
+   "key": "3495_3",
+   "ach": 3495,
+   "bit": 3,
+   "item": 81949,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Favor of Balthazar",
+   "how": "Free the magic flow in Balthazar's reliquary.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "dailies": [
+    3466
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Reclaim_Balthazar's_reliquary"
+  },
+  {
+   "key": "3495_4",
+   "ach": 3495,
+   "bit": 4,
+   "item": 82047,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Favor of Grenth",
+   "how": "Free the magic flow in Grenth's reliquary.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "dailies": [
+    3466
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Reclaim_Grenth's_reliquary"
+  },
+  {
+   "key": "3495_5",
+   "ach": 3495,
+   "bit": 5,
+   "item": 81771,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Favor of Melandru",
+   "how": "Free the magic flow in Melandru's reliquary.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "dailies": [
+    3466
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Reclaim_Melandru's_reliquary"
+  },
+  {
+   "key": "3495_6",
+   "ach": 3495,
+   "bit": 6,
+   "item": 81795,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Favor of Lyssa",
+   "how": "Free the magic flow in Lyssa's reliquary.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "dailies": [
+    3466
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Reclaim_Lyssa's_reliquary"
+  },
+  {
+   "key": "3495_7",
+   "ach": 3495,
+   "bit": 7,
+   "parent": 3495,
+   "kind": "solo",
+   "name": "Ancient Cipher",
+   "how": "Open chests in Abaddon's Reliquary. To get in, gain all five effects from the map's renown hearts.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "dailies": [
+    3514
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Siren's_Landing_Master"
+  },
+  {
+   "key": "3495_11",
+   "ach": 3495,
+   "bit": 11,
+   "item": 81964,
+   "parent": 3495,
+   "kind": "solo",
+   "name": "Orrian Nacre",
+   "how": "Gather Orrian oysters in Siren's Landing.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "dailies": [
+    3492
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Orrian_Oyster"
+  },
+  {
+   "key": "4770_3",
+   "ach": 4770,
+   "bit": 3,
+   "item": 91126,
+   "parent": 4770,
+   "kind": "meta",
+   "name": "Vision of Enemies: Death-Branded Shatterer",
+   "how": "Defeat the Death-Branded Shatterer within Jahai Bluffs while holding a Memory Essence Encapsulator in your inventory.",
+   "where": "Jahai Bluffs",
+   "maps": [
+    1301
+   ],
+   "dailies": [
+    4410
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Memory_Essence_Encapsulator",
+   "wp": "[&BJMLAAA=]",
+   "wp_name": "Venta Pass Waypoint",
+   "schedule": [
+    {
+     "start": "01:15",
+     "every": 120,
+     "window": 15
+    }
+   ]
+  },
+  {
+   "key": "4764_3",
+   "ach": 4764,
+   "bit": 3,
+   "item": 91132,
+   "parent": 4764,
+   "kind": "meta",
+   "name": "Vision of Enemies: Wrathbringer",
+   "how": "Defeat the Wrathbringer in Thunderhead Keep while holding a Memory Essence Encapsulator in your inventory.",
+   "where": "Thunderhead Peaks",
+   "maps": [
+    1310
+   ],
+   "dailies": [
+    4571
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Memory_Essence_Encapsulator",
+   "wp": "[&BLsLAAA=]",
+   "wp_name": "History's End Waypoint",
+   "schedule": [
+    {
+     "start": "01:45",
+     "every": 120,
+     "window": 20
+    }
+   ]
+  },
+  {
+   "key": "4765_6",
+   "ach": 4765,
+   "bit": 6,
+   "item": 91042,
+   "parent": 4765,
+   "kind": "event",
+   "name": "Vision of Action: Domain of Istan",
+   "how": "Intercept a corpse caravan while the Sunspear Uprising still has Mordant Crescent forces left.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "dailies": [
+    3987
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Vision_of_Action:_Domain_of_Istan"
+  },
+  {
+   "key": "4757_3",
+   "ach": 4757,
+   "bit": 3,
+   "item": 91071,
+   "parent": 4757,
+   "kind": "meta",
+   "name": "Vision of Enemies: Ley-Infused Enemy",
+   "how": "Defeat a ley-infused enemy while holding a Memory Essence Encapsulator in your inventory.",
+   "where": "Dragonfall",
+   "maps": [
+    1317
+   ],
+   "dailies": [
+    4696,
+    4727
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Vision_of_Enemies:_Ley-Infused_Enemy"
+  },
+  {
+   "key": "4035_0",
+   "ach": 4035,
+   "bit": 0,
+   "item": 85852,
+   "parent": 4035,
+   "kind": "raid",
+   "name": "Transcendental Binding",
+   "how": "Defeat Soulless Horror, then open the hidden chest on the hill north of Desmina's platform.",
+   "dailies": [
+    9146
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Coalescence_I:_Unbridled"
+  },
+  {
+   "key": "4035_2",
+   "ach": 4035,
+   "bit": 2,
+   "item": 85855,
+   "parent": 4035,
+   "kind": "raid",
+   "name": "Transcendental Parchment",
+   "how": "Defeat Dhuum, then open the hidden chest behind the throne.",
+   "dailies": [
+    9191
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Coalescence_I:_Unbridled"
+  },
+  {
+   "key": "4412_5",
+   "ach": 4412,
+   "bit": 5,
+   "item": 88662,
+   "parent": 4412,
+   "kind": "raid",
+   "name": "Bottle of Surprise (Empty)",
+   "how": "Defeat Qadim, then open the third small chest of the raid.",
+   "dailies": [
+    9201
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Coalescence_II:_The_Gift"
+  },
+  {
+   "key": "4805_0",
+   "ach": 4805,
+   "bit": 0,
+   "item": 91242,
+   "parent": 4805,
+   "kind": "raid",
+   "name": "Twisted Essence of Generosity",
+   "how": "To acquire, defeat Cardinal Adina in the Key of Ahdashim raid.",
+   "dailies": [
+    9145
+   ],
+   "auto": {
+    "type": "raid",
+    "raid": "adina"
+   },
+   "link": "https://wiki.guildwars2.com/wiki/Coalescence_III:_Culmination"
+  },
+  {
+   "key": "4805_1",
+   "ach": 4805,
+   "bit": 1,
+   "item": 91258,
+   "parent": 4805,
+   "kind": "raid",
+   "name": "Twisted Essence of Resolve",
+   "how": "To acquire, defeat Cardinal Sabir in the Key of Ahdashim raid.",
+   "dailies": [
+    9127
+   ],
+   "auto": {
+    "type": "raid",
+    "raid": "sabir"
+   },
+   "link": "https://wiki.guildwars2.com/wiki/Coalescence_III:_Culmination"
+  },
+  {
+   "key": "4805_2",
+   "ach": 4805,
+   "bit": 2,
+   "item": 91256,
+   "parent": 4805,
+   "kind": "raid",
+   "name": "Twisted Essence of Trust",
+   "how": "To acquire, defeat Qadim the Peerless in the Key of Ahdashim raid.",
+   "dailies": [
+    9124
+   ],
+   "auto": {
+    "type": "raid",
+    "raid": "qadim_the_peerless"
+   },
+   "link": "https://wiki.guildwars2.com/wiki/Coalescence_III:_Culmination"
+  },
+  {
+   "key": "5766",
+   "ach": 5766,
+   "parent": 5742,
+   "kind": "meta",
+   "name": "Unbound Guardian's Revenge",
+   "how": "Defeat the Unbound Guardian deep within the Cavern of Unseen Lights.",
+   "where": "Bloodstone Fen",
+   "maps": [
+    1165
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Out_of_the_Shadows",
+   "wp": "[&BD8JAAA=]",
+   "wp_name": "Depths of the Maw Waypoint"
+  },
+  {
+   "key": "3500_11",
+   "ach": 3500,
+   "bit": 11,
+   "item": 81890,
+   "parent": 3500,
+   "kind": "meta",
+   "name": "Shattered Guardian Binding",
+   "how": "Defeat the Unbound Guardian.",
+   "where": "Bloodstone Fen",
+   "maps": [
+    1165
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bloodstone_Fen_Master",
+   "wp": "[&BD8JAAA=]",
+   "wp_name": "Depths of the Maw Waypoint"
+  },
+  {
+   "key": "5839",
+   "ach": 5839,
+   "parent": 5751,
+   "kind": "meta",
+   "name": "Revenge of the Destroyer Twins",
+   "how": "Slay either the legendary Destroyer Aestus or the legendary Destroyer Ignis near the Boiling Sea.",
+   "where": "Draconis Mons",
+   "maps": [
+    1195
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Flashpoint"
+  },
+  {
+   "key": "3547_9",
+   "ach": 3547,
+   "bit": 9,
+   "item": 81627,
+   "parent": 3547,
+   "kind": "meta",
+   "name": "Ignis Heart",
+   "how": "Defeat the legendary destroyer Ignis.",
+   "where": "Draconis Mons",
+   "maps": [
+    1195
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Draconis_Mons_Master"
+  },
+  {
+   "key": "3547_10",
+   "ach": 3547,
+   "bit": 10,
+   "item": 81843,
+   "parent": 3547,
+   "kind": "meta",
+   "name": "Aestus Heart",
+   "how": "Defeat the legendary destroyer Aestus.",
+   "where": "Draconis Mons",
+   "maps": [
+    1195
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Draconis_Mons_Master"
+  },
+  {
+   "key": "5880",
+   "ach": 5880,
+   "parent": 5948,
+   "kind": "meta",
+   "name": "Revenge of Archon Iberu",
+   "how": "Kill Archon Iberu during the raid on Palawadan.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Daybreak",
+   "wp": "[&BAkLAAA=]",
+   "wp_name": "Chalon Docks Waypoint",
+   "schedule": [
+    {
+     "start": "01:45",
+     "every": 120,
+     "window": 30
+    }
+   ]
+  },
+  {
+   "key": "5891",
+   "ach": 5891,
+   "parent": 5948,
+   "kind": "meta",
+   "name": "Revenge of Warden Amala",
+   "how": "Defeat Warden Amala during the Sunspear Uprising meta-event.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Daybreak"
+  },
+  {
+   "key": "4765_3",
+   "ach": 4765,
+   "bit": 3,
+   "item": 91052,
+   "parent": 4765,
+   "kind": "meta",
+   "name": "Vision of Enemies: Warden Amala",
+   "how": "Defeat Warden Amala in the Mordant Crescent Great Hall while holding a Memory Essence Encapsulator in your inventory.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Memory_Essence_Encapsulator"
+  },
+  {
+   "key": "5917",
+   "ach": 5917,
+   "parent": 5884,
+   "kind": "meta",
+   "name": "Revenge of Kuda",
+   "how": "Defeat the Inquest's champions in the Specimen Chamber.",
+   "where": "Sandswept Isles",
+   "maps": [
+    1271
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Bug_in_the_System"
+  },
+  {
+   "key": "4774_3",
+   "ach": 4774,
+   "bit": 3,
+   "item": 91003,
+   "parent": 4774,
+   "kind": "meta",
+   "name": "Vision of Enemies: Kuda's Subjects",
+   "how": "Defeat Kuda's test subjects within the Specimen Chamber while holding a Memory Essence Encapsulator in your inventory.",
+   "where": "Sandswept Isles",
+   "maps": [
+    1271
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Memory_Essence_Encapsulator"
+  },
+  {
+   "key": "5910",
+   "ach": 5910,
+   "parent": 5884,
+   "kind": "meta",
+   "name": "Revenge of Zohaqan",
+   "how": "Defeat the champion djinn in a cavern beneath the Ruined Paths.",
+   "where": "Sandswept Isles",
+   "maps": [
+    1271
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Bug_in_the_System"
+  },
+  {
+   "key": "5963",
+   "ach": 5963,
+   "parent": 5901,
+   "kind": "meta",
+   "name": "Revenge of Vemyen",
+   "how": "Defeat the legendary Branded djinn in Jahai Bluffs.",
+   "where": "Jahai Bluffs",
+   "maps": [
+    1301
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Star_to_Guide_Us"
+  },
+  {
+   "key": "4760_3",
+   "ach": 4760,
+   "bit": 3,
+   "item": 91068,
+   "parent": 4760,
+   "kind": "meta",
+   "name": "Vision of Enemies: Olori Ogun",
+   "how": "Defeat Troopmarshal Olori Ogun in the Domain of Kourna while holding a Memory Essence Encapsulator in your inventory.",
+   "where": "Domain of Kourna",
+   "maps": [
+    1288
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Vision_of_Enemies:_Olori_Ogun",
+   "wp": "[&BFcLAAA=]",
+   "wp_name": "Allied Encampment Waypoint"
+  },
+  {
+   "key": "5908",
+   "ach": 5908,
+   "parent": 6024,
+   "kind": "meta",
+   "name": "Revenge of Drakkar",
+   "how": "Prevent Drakkar from becoming more powerful by aiding Jhavi in her attack.",
+   "where": "Bjora Marches",
+   "maps": [
+    1343
+   ],
+   "dailies": [
+    5025
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Shadow_in_the_Ice",
+   "wp": "[&BDkMAAA=]",
+   "wp_name": "Still Waters Speaking Waypoint",
+   "schedule": [
+    {
+     "start": "01:05",
+     "every": 120,
+     "window": 35
+    }
+   ]
+  },
+  {
+   "key": "5874",
+   "ach": 5874,
+   "parent": 5926,
+   "kind": "meta",
+   "name": "Revenge of the Ruinbringer",
+   "how": "Participate in bringing down the Frost Legion's powerful Ruinbringer tank.",
+   "where": "Drizzlewood Coast",
+   "maps": [
+    1371
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Jormag_Rising"
+  },
+  {
+   "key": "3499_8",
+   "ach": 3499,
+   "bit": 8,
+   "item": 81710,
+   "parent": 3499,
+   "kind": "meta",
+   "name": "Corrupted Griffon Talon",
+   "how": "Defeat the corrupted griffon.",
+   "where": "Bitterfrost Frontier",
+   "maps": [
+    1178
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bitterfrost_Frontier_Master"
+  },
+  {
+   "key": "3499_9",
+   "ach": 3499,
+   "bit": 9,
+   "item": 81649,
+   "parent": 3499,
+   "kind": "meta",
+   "name": "Corrupted Wolfmaster Whistle",
+   "how": "Defeat the corrupted wolfmaster.",
+   "where": "Bitterfrost Frontier",
+   "maps": [
+    1178
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bitterfrost_Frontier_Master"
+  },
+  {
+   "key": "3499_10",
+   "ach": 3499,
+   "bit": 10,
+   "item": 81694,
+   "parent": 3499,
+   "kind": "meta",
+   "name": "Icebrood Goliath Sinew",
+   "how": "Defeat the champion icebrood goliath.",
+   "where": "Bitterfrost Frontier",
+   "maps": [
+    1178
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bitterfrost_Frontier_Master"
+  },
+  {
+   "key": "3499_11",
+   "ach": 3499,
+   "bit": 11,
+   "item": 81657,
+   "parent": 3499,
+   "kind": "meta",
+   "name": "Icebrood Norn Pauldrons",
+   "how": "Defeat the champion icebrood norn.",
+   "where": "Bitterfrost Frontier",
+   "maps": [
+    1178
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bitterfrost_Frontier_Master"
+  },
+  {
+   "key": "3499_12",
+   "ach": 3499,
+   "bit": 12,
+   "item": 81648,
+   "parent": 3499,
+   "kind": "meta",
+   "name": "Icebrood Troll Tooth",
+   "how": "Defeat the champion icebrood troll.",
+   "where": "Bitterfrost Frontier",
+   "maps": [
+    1178
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Bitterfrost_Frontier_Master"
+  },
+  {
+   "key": "4764_6",
+   "ach": 4764,
+   "bit": 6,
+   "item": 91036,
+   "parent": 4764,
+   "kind": "event",
+   "name": "Vision of Action: Thunderhead Peaks",
+   "how": "Defend the Zephyrites from the Branded.",
+   "where": "Thunderhead Peaks",
+   "maps": [
+    1310
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Vision_of_Action:_Thunderhead_Peaks",
+   "wp": "[&BLoLAAA=]",
+   "wp_name": "Moorage Waypoint"
+  },
+  {
+   "key": "4770_6",
+   "ach": 4770,
+   "bit": 6,
+   "item": 90973,
+   "parent": 4770,
+   "kind": "event",
+   "name": "Vision of Action: Jahai Bluffs",
+   "how": "Stop \"Joko\" from recruiting the Awakened.",
+   "where": "Jahai Bluffs",
+   "maps": [
+    1301
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Vision_of_Action:_Jahai_Bluffs"
+  },
+  {
+   "key": "4774_6",
+   "ach": 4774,
+   "bit": 6,
+   "item": 91072,
+   "parent": 4774,
+   "kind": "event",
+   "name": "Vision of Action: Sandswept Isles",
+   "how": "Catch as many fish as you can.",
+   "where": "Sandswept Isles",
+   "maps": [
+    1271
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Vision_of_Action:_Sandswept_Isles"
+  },
+  {
+   "key": "4760_6",
+   "ach": 4760,
+   "bit": 6,
+   "item": 91105,
+   "parent": 4760,
+   "kind": "event",
+   "name": "Vision of Action: Domain of Kourna",
+   "how": "Dance with the choya to assist Tebb's research.",
+   "where": "Domain of Kourna",
+   "maps": [
+    1288
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Vision_of_Action:_Domain_of_Kourna"
+  },
+  {
+   "key": "4757_6",
+   "ach": 4757,
+   "bit": 6,
+   "item": 91009,
+   "parent": 4757,
+   "kind": "event",
+   "name": "Vision of Action: Dragonfall",
+   "how": "Finish a group event that collects embers, tears or soul binders.",
+   "where": "Dragonfall",
+   "maps": [
+    1317
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Vision_of_Action:_Dragonfall"
+  },
+  {
+   "key": "3529_12",
+   "ach": 3529,
+   "bit": 12,
+   "item": 81609,
+   "parent": 3529,
+   "kind": "event",
+   "name": "Bottle of Skritt Spirits",
+   "how": "Defeat Pirate Captain Huuhes.",
+   "where": "Ember Bay",
+   "maps": [
+    1175
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ember_Bay_Master",
+   "wp": "[&BFUJAAA=]",
+   "wp_name": "Scratch Gate Waypoint"
+  },
+  {
+   "key": "3495_8",
+   "ach": 3495,
+   "bit": 8,
+   "item": 81844,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Unchained Heart",
+   "how": "Defeat the unchained wyvern.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Siren's_Landing_Master"
+  },
+  {
+   "key": "3495_9",
+   "ach": 3495,
+   "bit": 9,
+   "item": 82020,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Horrid Residue",
+   "how": "Defeat the horrid illusion.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Siren's_Landing_Master"
+  },
+  {
+   "key": "3495_12",
+   "ach": 3495,
+   "bit": 12,
+   "item": 81695,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Orrian Gorilla Sinew",
+   "how": "Defeat the champion Risen gorilla. It attacks the northwest shrine.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Rotted_Silverback"
+  },
+  {
+   "key": "3495_13",
+   "ach": 3495,
+   "bit": 13,
+   "item": 81668,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Orrian Venom Glands",
+   "how": "Defeat the champion Risen spider. It attacks the northeast shrine.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Spider_Queen_(Siren's_Landing)"
+  },
+  {
+   "key": "3495_14",
+   "ach": 3495,
+   "bit": 14,
+   "item": 81907,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Orrian Wraith Bindings",
+   "how": "Defeat the champion Risen wraith. It attacks the southwest shrine.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Spectre_of_Wrath"
+  },
+  {
+   "key": "3495_15",
+   "ach": 3495,
+   "bit": 15,
+   "item": 82024,
+   "parent": 3495,
+   "kind": "event",
+   "name": "Orrian Drake Scale",
+   "how": "Defeat the champion Risen drake. It attacks the southeast shrine.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Putrid_Broodmother"
+  },
+  {
+   "key": "3547_7",
+   "ach": 3547,
+   "bit": 7,
+   "item": 81698,
+   "parent": 3547,
+   "kind": "event",
+   "name": "Ancient Asuran Wrench",
+   "how": "Defeat the devourer champion in the Burial Chamber.",
+   "where": "Draconis Mons",
+   "maps": [
+    1195
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Draconis_Mons_Master"
+  },
+  {
+   "key": "5739",
+   "ach": 5739,
+   "parent": 5748,
+   "kind": "event",
+   "name": "Local Response: Siren's Landing",
+   "how": "Complete 15 events in Siren's Landing.",
+   "where": "Siren's Landing",
+   "maps": [
+    1203
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_One_Path_Ends"
+  },
+  {
+   "key": "5755",
+   "ach": 5755,
+   "parent": 5743,
+   "kind": "event",
+   "name": "Local Response: Ember Bay",
+   "how": "Complete 15 events in Ember Bay.",
+   "where": "Ember Bay",
+   "maps": [
+    1175
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Rising_Flames"
+  },
+  {
+   "key": "5759",
+   "ach": 5759,
+   "parent": 5742,
+   "kind": "event",
+   "name": "Local Response: Bloodstone Fen",
+   "how": "Complete 15 events in Bloodstone Fen.",
+   "where": "Bloodstone Fen",
+   "maps": [
+    1165
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Out_of_the_Shadows"
+  },
+  {
+   "key": "5780",
+   "ach": 5780,
+   "parent": 5779,
+   "kind": "event",
+   "name": "Local Response: Bitterfrost Frontier",
+   "how": "Complete 15 events in Bitterfrost Frontier.",
+   "where": "Bitterfrost Frontier",
+   "maps": [
+    1178
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Crack_in_the_Ice"
+  },
+  {
+   "key": "5836",
+   "ach": 5836,
+   "parent": 5756,
+   "kind": "event",
+   "name": "Local Response: Lake Doric",
+   "how": "Complete 15 events in Lake Doric.",
+   "where": "Lake Doric",
+   "maps": [
+    1185
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_The_Head_of_the_Snake"
+  },
+  {
+   "key": "5867",
+   "ach": 5867,
+   "parent": 5884,
+   "kind": "event",
+   "name": "Local Response: Sandswept Isles",
+   "how": "Complete 20 events in the Sandswept Isles.",
+   "where": "Sandswept Isles",
+   "maps": [
+    1271
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Bug_in_the_System"
+  },
+  {
+   "key": "5885",
+   "ach": 5885,
+   "parent": 5869,
+   "kind": "event",
+   "name": "Local Response: Drizzlewood Coast 1",
+   "how": "Complete 20 events in Drizzlewood Coast.",
+   "where": "Drizzlewood Coast",
+   "maps": [
+    1371
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_No_Quarter"
+  },
+  {
+   "key": "5894",
+   "ach": 5894,
+   "parent": 5901,
+   "kind": "event",
+   "name": "Local Response: Jahai Bluffs",
+   "how": "Complete 20 events in Jahai Bluffs.",
+   "where": "Jahai Bluffs",
+   "maps": [
+    1301
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Star_to_Guide_Us"
+  },
+  {
+   "key": "5897",
+   "ach": 5897,
+   "parent": 5888,
+   "kind": "event",
+   "name": "Local Response: Grothmar Valley",
+   "how": "Complete 20 events in Grothmar Valley.",
+   "where": "Grothmar Valley",
+   "maps": [
+    1330
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Bound_by_Blood"
+  },
+  {
+   "key": "5932",
+   "ach": 5932,
+   "parent": 6005,
+   "kind": "event",
+   "name": "Local Response: Domain of Kourna",
+   "how": "Complete 20 events in the Domain of Kourna.",
+   "where": "Domain of Kourna",
+   "maps": [
+    1288
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Long_Live_the_Lich"
+  },
+  {
+   "key": "5947",
+   "ach": 5947,
+   "parent": 6005,
+   "kind": "solo",
+   "name": "Renowned Hero: Domain of Kourna",
+   "how": "Complete 5 renown hearts in the Domain of Kourna.",
+   "where": "Domain of Kourna",
+   "maps": [
+    1288
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Long_Live_the_Lich"
+  },
+  {
+   "key": "5949",
+   "ach": 5949,
+   "parent": 5901,
+   "kind": "solo",
+   "name": "Renowned Hero: Jahai Bluffs",
+   "how": "Complete 3 renown hearts in Jahai Bluffs.",
+   "where": "Jahai Bluffs",
+   "maps": [
+    1301
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_A_Star_to_Guide_Us"
+  },
+  {
+   "key": "5955",
+   "ach": 5955,
+   "parent": 6023,
+   "kind": "event",
+   "name": "Local Response: Thunderhead Peaks",
+   "how": "Complete 20 events in Thunderhead Peaks.",
+   "where": "Thunderhead Peaks",
+   "maps": [
+    1310
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_All_or_Nothing"
+  },
+  {
+   "key": "5998",
+   "ach": 5998,
+   "parent": 5926,
+   "kind": "event",
+   "name": "Local Response: Drizzlewood Coast 2",
+   "how": "Complete 20 events in Drizzlewood Coast.",
+   "where": "Drizzlewood Coast",
+   "maps": [
+    1371
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Jormag_Rising"
+  },
+  {
+   "key": "6019",
+   "ach": 6019,
+   "parent": 5948,
+   "kind": "event",
+   "name": "Local Response: Domain of Istan",
+   "how": "Complete 20 events in the Domain of Istan.",
+   "where": "Domain of Istan",
+   "maps": [
+    1263
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Daybreak"
+  },
+  {
+   "key": "6026",
+   "ach": 6026,
+   "parent": 6005,
+   "kind": "event",
+   "name": "Bounty Hunter: Domain of Kourna",
+   "how": "Complete 5 bounties within the Domain of Kourna.",
+   "where": "Domain of Kourna",
+   "maps": [
+    1288
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Long_Live_the_Lich"
+  },
+  {
+   "key": "5942",
+   "ach": 5942,
+   "parent": 5991,
+   "kind": "meta",
+   "name": "(Bonus) Strike Back: Raven Sanctum",
+   "how": "Defeat a legendary creature in the Raven Sanctum.",
+   "where": "Bjora Marches",
+   "maps": [
+    1343
+   ],
+   "dailies": [
+    5009
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Return_to_Whisper_in_the_Dark"
+  }
+ ],
+ "daily_maps": [
+  {
+   "maps": [
+    1165
+   ],
+   "dailies": [
+    3052,
+    3055,
+    3068,
+    3083
+   ]
+  },
+  {
+   "maps": [
+    1175
+   ],
+   "dailies": [
+    3106,
+    3108,
+    3132,
+    3135,
+    3151
+   ]
+  },
+  {
+   "maps": [
+    1178
+   ],
+   "dailies": [
+    3176,
+    3197,
+    3220,
+    3226
+   ]
+  },
+  {
+   "maps": [
+    1185
+   ],
+   "dailies": [
+    3305,
+    3337,
+    3339,
+    3346,
+    3353
+   ]
+  },
+  {
+   "maps": [
+    1195
+   ],
+   "dailies": [
+    3409,
+    3413,
+    3415,
+    3416,
+    3417,
+    3419,
+    3426,
+    3432,
+    3438
+   ]
+  },
+  {
+   "maps": [
+    1203
+   ],
+   "dailies": [
+    3466,
+    3479,
+    3483,
+    3488,
+    3492,
+    3514
+   ]
+  },
+  {
+   "maps": [
+    1263
+   ],
+   "dailies": [
+    3957,
+    3963,
+    3966,
+    3974,
+    3987,
+    4005,
+    4017,
+    4025
+   ]
+  },
+  {
+   "maps": [
+    1271
+   ],
+   "dailies": [
+    4094,
+    4113,
+    4116,
+    4118,
+    4128,
+    4138
+   ]
+  },
+  {
+   "maps": [
+    1288
+   ],
+   "dailies": [
+    4183,
+    4189,
+    4239,
+    4249,
+    4260,
+    4267
+   ]
+  },
+  {
+   "maps": [
+    1301
+   ],
+   "dailies": [
+    4367,
+    4382,
+    4391,
+    4399,
+    4410,
+    4422,
+    4431
+   ]
+  },
+  {
+   "maps": [
+    1310
+   ],
+   "dailies": [
+    4541,
+    4552,
+    4554,
+    4565,
+    4571,
+    4575,
+    4602,
+    4603
+   ]
+  },
+  {
+   "maps": [
+    1317
+   ],
+   "dailies": [
+    4679,
+    4683,
+    4696,
+    4698,
+    4702,
+    4703,
+    4706,
+    4720,
+    4727,
+    4732,
+    4739,
+    4743,
+    4749,
+    4751
+   ]
+  },
+  {
+   "maps": [
+    1330
+   ],
+   "dailies": [
+    4906,
+    4907,
+    4913,
+    4924,
+    4930,
+    4934,
+    4937,
+    4945,
+    4952,
+    4953,
+    4969,
+    4976,
+    4977
+   ]
+  },
+  {
+   "maps": [
+    1343
+   ],
+   "dailies": [
+    5007,
+    5008,
+    5009,
+    5013,
+    5015,
+    5021,
+    5022,
+    5024,
+    5025,
+    5032,
+    5033,
+    5037,
+    5045,
+    5047,
+    5049,
+    5059,
+    5064,
+    5084,
+    5114
+   ]
+  },
+  {
+   "maps": [
+    1371
+   ],
+   "dailies": [
+    5251,
+    5256,
+    5257,
+    5265,
+    5270,
+    5276,
+    5279,
+    5283,
+    5295,
+    5296,
+    5299,
+    5310,
+    5321,
+    5330,
+    5355,
+    5360,
+    5370,
+    5371,
+    5388,
+    5400,
+    5404,
+    5425
+   ]
+  }
+ ],
+ "daily_categories": [
+  238,
+  243,
+  330,
+  475
+ ]
+}

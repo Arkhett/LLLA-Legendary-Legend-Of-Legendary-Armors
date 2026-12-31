@@ -4,7 +4,7 @@
  "topics": [
   {
    "id": "overview",
-   "title": "Start here: Triumphant Hero's",
+   "title": "Triumphant Hero's armor",
    "group": "Start here",
    "summary": "Triumphant Hero's is the legendary armor you earn in World vs. World (WvW). It has six pieces (helm, shoulders, coat, gloves, leggings and boots) in each of three weights. Each legendary piece is made in the Mystic Forge from one ascended Hero's piece and three War gifts. The slow part is the Skirmish Claim Tickets, which you earn week by week.",
    "items": [
@@ -88,32 +88,35 @@
        ]
       },
       {
-       "title": "What you need per weight",
-       "text": "For all six pieces of one weight you need 7,880 Skirmish Claim Tickets (1,310 for the Hero's pieces and 6,570 for the six Legendary War Insights), 3,000 Memories of Battle, 3,000 Badges of Honor, 1,500 Testimonies of Castoran Heroics and 6 Gifts of Battle. The Hero's pieces also cost about 13 gold and 20 Grandmaster Marks.",
-       "items": [
-        {
-         "id": 26,
-         "kind": "currency"
-        },
-        {
-         "id": 71581
-        },
-        {
-         "id": 15,
-         "kind": "currency"
-        },
-        {
-         "id": 82,
-         "kind": "currency"
-        },
-        {
-         "id": 19678
-        }
+       "title": "How long it takes",
+       "text": "At 455 tickets a week, one weight takes about 17 weeks. The other parts come faster or can be bought, so tickets set the pace. See the Skirmish track and weekly tickets guide and the Weekly achievements, match and skirmish rewards guide."
+      }
+     ]
+    },
+    {
+     "title": "Daily & weekly",
+     "sections": [
+      {
+       "title": "The loop",
+       "text": "Fill the skirmish track every week: a week I do not play is lost. WvW weekly reset: Friday 18:00 UTC (EU), Saturday 02:00 UTC (NA).",
+       "image": "guides/triumphant/diag_daily_weekly_triumphant.png",
+       "image_note": "Daily and weekly loop."
+      },
+      {
+       "title": "Daily",
+       "steps": [
+        "Skirmish rewards every 2 hours: 15, 10 or 5 tickets (1st, 2nd or 3rd) and 2 Skirmish Chests, with full participation when the skirmish ends.",
+        "Gift of Battle reward track: select it in the WvW panel. Each run gives 1 Gift of Battle and 25 Memories of Battle."
        ]
       },
       {
-       "title": "How long it takes",
-       "text": "At about 400 tickets a week, one weight takes about 20 weeks. The other parts come faster or can be bought, so tickets set the pace. See the Skirmish track and weekly tickets guide and the Weekly achievements, match and skirmish rewards guide."
+       "title": "Weekly",
+       "steps": [
+        "Skirmish track to Diamond (1,450 pips): 365 WvW Skirmish Claim Tickets and 104 Memories of Battle. Pips come every 5 minutes at participation tier 3 or higher, in Eternal Battlegrounds or a borderland.",
+        "9 weekly WvW achievements: a Transcendent Chest each, with 10 tickets and 20 Badges of Honor (90 tickets a week).",
+        "Match reward: reach Platinum (595 pips) during the match for 150, 125 or 100 tickets (1st, 2nd or 3rd).",
+        "Dugan: 5 Mystic Clovers a week."
+       ]
       }
      ]
     },
@@ -138,6 +141,39 @@
        ]
       },
       {
+       "title": "Mistforged is optional",
+       "text": "Mistforged pieces only change the look. See the Triumphant, Hero's and Mistforged pieces guide."
+      }
+     ]
+    },
+    {
+     "title": "Totals",
+     "sections": [
+      {
+       "title": "What you need per weight",
+       "text": "For all six pieces of one weight you need 7,880 Skirmish Claim Tickets (1,310 for the Hero's pieces and 6,570 for the six Legendary War Insights), 3,000 Memories of Battle, 3,000 Badges of Honor, 1,500 Testimonies of Castoran Heroics and 6 Gifts of Battle. The Hero's pieces also cost about 13 gold and 20 Grandmaster Marks.",
+       "items": [
+        {
+         "id": 26,
+         "kind": "currency"
+        },
+        {
+         "id": 71581
+        },
+        {
+         "id": 15,
+         "kind": "currency"
+        },
+        {
+         "id": 82,
+         "kind": "currency"
+        },
+        {
+         "id": 19678
+        }
+       ]
+      },
+      {
        "title": "Per weight (6 pieces)",
        "text": "For one weight (six pieces) you need: 6 of each gift, 6 Gifts of Battle, 90 Mystic Clovers, 6 Gifts of Condensed Might, 6 Gifts of Condensed Magic, 6 Legendary War Insights (6,570 tickets), 6 Eldritch Scrolls, 300 Obsidian Shards, 6 Cubes of Stabilized Dark Energy, 6 Certificates of Honor (3,000 Badges), 6 Certificates of Heroics (1,500 Castoran Heroics) and 6 Globs of Condensed Spirit Energy (600 Spirit Shards). The Dedication gifts also use 1,500 Memories of Battle.",
        "collapsed": true,
@@ -150,15 +186,10 @@
          "kind": "currency"
         }
        ]
-      },
-      {
-       "title": "Mistforged is optional",
-       "text": "Mistforged pieces only change the look. See the Triumphant, Hero's and Mistforged pieces guide."
       }
      ]
     }
-   ],
-   "menu": "Start here"
+   ]
   },
   {
    "id": "wvw_start",
@@ -207,7 +238,7 @@
        "title": "Armistice Bastion",
        "text": "The Bastion is the WvW hub. It has vendors, the Mystic Forge and portals to every map. You need an Armistice Bastion Pass from the gem store to enter. Without one, the same vendors stand in your team's spawn area on every WvW map. Waypoint chat links do not work from inside the Bastion, so use the portals.",
        "image": "guides/triumphant/bastion_overview.jpg",
-       "image_note": "1 is the Mist Portals, 2 is the Gladiator Pits and 3 is the Lounge Atrium.",
+       "image_note": "1 is the Mist Portals Waypoint, 2 is the Gladiator Pits Waypoint and 3 is the Lounge Atrium Waypoint.",
        "map_image": {
         "file": "guides/triumphant/bastion_overview.jpg",
         "map": 1315,
@@ -223,15 +254,18 @@
        "wps": [
         {
          "n": 1,
-         "name": "Mist Portals"
+         "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]"
         },
         {
          "n": 2,
-         "name": "Gladiator Pits"
+         "name": "Gladiator Pits Waypoint",
+         "code": "[&BMYLAAA=]"
         },
         {
          "n": 3,
-         "name": "Lounge Atrium"
+         "name": "Lounge Atrium Waypoint",
+         "code": "[&BMcLAAA=]"
         }
        ]
       },
@@ -407,11 +441,11 @@
       },
       {
        "title": "Do not change the stats",
-       "text": "Never change the stats of the ascended precursor in the Mystic Forge. It turns generic and can no longer be used for the legendary. An exotic Hero's piece cannot be a precursor either. It only unlocks the skin."
+       "text": "Never change the stats of the ascended precursor in the Mystic Forge. It turns generic and cannot be used for the legendary. An exotic Hero's piece cannot be a precursor either. It only unlocks the skin."
       },
       {
        "title": "Hero's or Mistforged",
-       "text": "Mistforged only changes the look. It costs twice the tickets and Memories, and it needs rank 500. GuildJen lists Mistforged as an alternative that needs the Hero's skin first. So do the Hero's piece first, and do Mistforged only if you want the look."
+       "text": "Mistforged only changes the look. It costs twice the tickets and Memories, it needs rank 500, and the matching Triumphant Hero's skin must be unlocked first. So I do the Hero's piece first, and Mistforged only if I want the look."
       }
      ]
     },
@@ -510,7 +544,7 @@
       },
       {
        "title": "Cost on top",
-       "text": "Mistforged adds 2,620 tickets and 3,000 Memories to a weight. That is about 7 more weeks at about 400 tickets a week. A weight then needs 10,500 tickets in all."
+       "text": "Mistforged adds 2,620 tickets and 3,000 Memories to a weight. That is about 6 more weeks at 455 tickets a week. A weight then needs 10,500 tickets in all."
       }
      ]
     },
@@ -538,12 +572,14 @@
        "wps": [
         {
          "n": 1,
-         "name": "Mist Portals Waypoint"
+         "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]"
         },
         {
          "n": 2,
          "npc": "Mercenary",
-         "name": "Mercenary (Hero's pieces)",
+         "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]",
          "coord": [
           14633,
           9383
@@ -552,7 +588,9 @@
         {
          "n": 3,
          "npc": "Legendary Retired Commander Burn Razor",
-         "name": "Burn Razor (War Insight, certificates, Glob)",
+         "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]",
+         "cost": "War Insight, certificates, Glob",
          "coord": [
           14632,
           9398
@@ -561,7 +599,8 @@
         {
          "n": 4,
          "npc": "Heroics Notary",
-         "name": "Heroics Notary",
+         "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]",
          "coord": [
           14624,
           9391
@@ -570,7 +609,8 @@
         {
          "n": 5,
          "npc": "Mystic Forge Attendant",
-         "name": "Mystic Forge Attendant",
+         "name": "Lounge Atrium Waypoint",
+         "code": "[&BMcLAAA=]",
          "coord": [
           14699,
           9436
@@ -579,7 +619,8 @@
         {
          "n": 6,
          "npc": "Portal Officer Lashclaw",
-         "name": "Cities and previous map",
+         "name": "Lounge Atrium Waypoint",
+         "code": "[&BMcLAAA=]",
          "coord": [
           14713,
           9479
@@ -642,7 +683,7 @@
       },
       {
        "title": "Tickets for three weights",
-       "text": "Three weights need 23,640 tickets, which is 7,880 for each weight. At about 400 tickets a week, that takes about 59 weeks. If you also make every weight Mistforged, you need 31,500 tickets, which takes about 79 weeks.",
+       "text": "Three weights need 23,640 tickets, which is 7,880 for each weight. At 455 tickets a week, that takes about 52 weeks. If you also make every weight Mistforged, you need 31,500 tickets, which takes about 69 weeks.",
        "items": [
         {
          "id": 26,
@@ -728,7 +769,7 @@
    "id": "skirmish",
    "title": "Skirmish track and weekly tickets",
    "group": "Time-gated",
-   "summary": "The Skirmish reward track is your main source of tickets. It gives up to 365 Skirmish Claim Tickets a week. The weekly achievements and match rewards add more, for about 400 a week in all. The track belongs to your account and is always on. Just play Eternal Battlegrounds or a borderland.",
+   "summary": "The Skirmish reward track is your main source of tickets. It gives up to 365 Skirmish Claim Tickets a week. The weekly achievements add 90, for 455 a week. Match and skirmish rewards add some more. The track belongs to your account and is always on. Just play Eternal Battlegrounds or a borderland.",
    "items": [
     {
      "id": 26,
@@ -779,7 +820,8 @@
         "Mithril: 300 pips and 83 tickets.",
         "Diamond: 330 pips and 90 tickets."
        ],
-       "image": "guides/triumphant/diag_skirmish_track.png"
+       "image": "guides/triumphant/diag_skirmish_track.png",
+       "image_note": "Pips and tickets per tier of the weekly track."
       },
       {
        "title": "Past Diamond",
@@ -936,7 +978,7 @@
       },
       {
        "title": "How the weekly sources add up",
-       "text": "The Skirmish track gives up to 365 tickets a week. The nine weekly achievements (90) and the match reward (100 to 150, from Platinum) add more in the weeks you do them. Measured in game, a normal week gives about 400. The Skirmish track and weekly tickets guide has the track itself."
+       "text": "The Skirmish track gives up to 365 tickets a week. The nine weekly achievements add 90, for 455 a week. The match reward (100 to 150, from Platinum) comes on top in the weeks you earn it. The Skirmish track and weekly tickets guide has the track itself."
       }
      ]
     }
@@ -1019,7 +1061,7 @@
      "sections": [
       {
        "title": "Triumphant Armor track",
-       "text": "Run this track once, because it can no longer be repeated. Its last reward is a Triumphant Armor Box. It holds one exotic Triumphant piece of your choice (any weight, any slot, any stat), plus 50 Dragonite, 50 Empyreal Fragments, 8 Obsidian Shards and 2 Mystic Clovers. The track also gives 15 Memories of Battle on the way."
+       "text": "Run this track once, because it cannot be repeated. Its last reward is a Triumphant Armor Box. It holds one exotic Triumphant piece of your choice (any weight, any slot, any stat), plus 50 Dragonite, 50 Empyreal Fragments, 8 Obsidian Shards and 2 Mystic Clovers. The track also gives 15 Memories of Battle on the way."
       },
       {
        "title": "WvW Exclusives track",
@@ -1150,12 +1192,15 @@
        "wps": [
         {
          "n": 1,
-         "name": "Mist Portals Waypoint"
+         "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]"
         },
         {
          "n": 2,
-         "npc": "Burn Razor",
-         "name": "Burn Razor (War Insight, certificates, Glob)",
+         "npc": "Legendary Retired Commander Burn Razor",
+         "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]",
+         "cost": "War Insight, certificates, Glob",
          "coord": [
           14632,
           9398
@@ -1193,12 +1238,14 @@
        "wps": [
         {
          "n": 1,
-         "name": "Mist Portals Waypoint"
+         "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]"
         },
         {
          "n": 2,
          "npc": "Heroics Notary",
-         "name": "Heroics Notary",
+         "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]",
          "coord": [
           14624,
           9391
@@ -1208,7 +1255,7 @@
       },
       {
        "title": "How many chests",
-       "text": "One weight is about 400 chests of your choice (150 for Badges and 250 for Heroics), less the 180 Badges a week from the weekly chests. By my arithmetic, the 42 track chests plus the 2 per skirmish reward cover that within the ticket time gate. This is not measured in game."
+       "text": "One weight is about 400 chests of your choice (150 for Badges and 250 for Heroics), less the 180 Badges a week from the weekly chests. By my count, the 42 track chests plus the 2 per skirmish reward cover that within the ticket time gate."
       }
      ]
     }
@@ -1330,6 +1377,26 @@
         {
          "id": 19675
         }
+       ],
+       "wps": [
+        {
+         "n": 0,
+         "name": "Trader's Forum Waypoint",
+         "code": "[&BBAEAAA=]",
+         "npc": "Miyani",
+         "cost": "3 Mystic Coin + 3 Obsidian Shard + 3 Spirit Shard + 5 ecto",
+         "limit": "10/week (shared with Attendants)",
+         "map": 50
+        },
+        {
+         "n": 0,
+         "name": "Tower Courtyard Waypoint",
+         "code": "[&BB8OAAA=]",
+         "npc": "Lyhr",
+         "cost": "3 Mystic Coin + 3 Obsidian Shard + 3 Spirit Shard + 5 ecto",
+         "limit": "None",
+         "map": 1509
+        }
        ]
       }
      ]
@@ -1378,7 +1445,17 @@
          "id": 73196
         }
        ],
-       "collapsed": true
+       "collapsed": true,
+       "wps": [
+        {
+         "n": 0,
+         "name": "Trader's Forum Waypoint",
+         "code": "[&BBAEAAA=]",
+         "npc": "Miyani",
+         "cost": "Recipe sheets, 10 gold each",
+         "map": 50
+        }
+       ]
       },
       {
        "title": "Plan the total",
@@ -1466,7 +1543,7 @@
       },
       {
        "title": "How long",
-       "text": "At about 400 tickets a week, one Insight takes under 3 weeks. The tickets for the Hero's pieces come from the same pool, so plan the two together. See the Skirmish track and weekly tickets guide."
+       "text": "At 455 tickets a week, one Insight takes about 2.5 weeks. The tickets for the Hero's pieces come from the same pool, so plan the two together. See the Skirmish track and weekly tickets guide."
       }
      ]
     },
@@ -1489,6 +1566,7 @@
         {
          "n": 1,
          "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]",
          "npc": "Legendary Retired Commander Burn Razor",
          "note": "Armistice Bastion. Burn Razor stands near the portals and sells the same stock as the War Razor in the spawns. Needs an Armistice Bastion Pass; the War Razor in any WvW spawn is free."
         }
@@ -1498,7 +1576,7 @@
       },
       {
        "title": "Where the tickets come from",
-       "text": "The skirmish track gives up to 365 tickets a week, and the weekly achievements and the skirmish and match rewards add more: about 400 in a normal week. See the Skirmish track and weekly tickets guide and the Weekly achievements, match and skirmish rewards guide."
+       "text": "The skirmish track gives up to 365 tickets a week, and the weekly achievements add 90. The skirmish and match rewards add some more. See the Skirmish track and weekly tickets guide and the Weekly achievements, match and skirmish rewards guide."
       }
      ]
     },
@@ -1648,6 +1726,7 @@
         {
          "n": 1,
          "name": "Mist Portals Waypoint",
+         "code": "[&BMULAAA=]",
          "npc": "Legendary Retired Commander Burn Razor",
          "note": "Armistice Bastion. Burn Razor stands near the portals and sells the same stock as the War Razor in the spawns. Needs an Armistice Bastion Pass; the War Razor in any WvW spawn is free."
         }
@@ -1755,6 +1834,12 @@
    ]
   },
   {
+   "id": 81346,
+   "forms": [
+    "Boxes of Grandmaster Marks"
+   ]
+  },
+  {
    "id": 84099,
    "forms": [
     "Certificate of Heroics",
@@ -1766,12 +1851,6 @@
    "forms": [
     "Certificate of Honor",
     "Certificates of Honor"
-   ]
-  },
-  {
-   "id": 49960,
-   "forms": [
-    "Chests of the Mists"
    ]
   },
   {
@@ -1804,6 +1883,18 @@
    "id": 24363,
    "forms": [
     "Engraved Totem"
+   ]
+  },
+  {
+   "id": 38022,
+   "forms": [
+    "Fractal Relics"
+   ]
+  },
+  {
+   "id": 72606,
+   "forms": [
+    "Fractal Reliquary"
    ]
   },
   {
@@ -1882,12 +1973,6 @@
    ]
   },
   {
-   "id": 71008,
-   "forms": [
-    "Gift of War"
-   ]
-  },
-  {
    "id": 83259,
    "forms": [
     "Gift of War Dedication"
@@ -1910,6 +1995,13 @@
    "forms": [
     "Glob of Condensed Spirit Energy",
     "Globs of Condensed Spirit Energy"
+   ]
+  },
+  {
+   "id": 19721,
+   "forms": [
+    "ectoplasm",
+    "ecto"
    ]
   },
   {
@@ -2024,6 +2116,12 @@
    ]
   },
   {
+   "id": 19976,
+   "forms": [
+    "Mystic Coin"
+   ]
+  },
+  {
    "id": 19925,
    "forms": [
     "Obsidian Shard",
@@ -2033,8 +2131,7 @@
   {
    "id": 24277,
    "forms": [
-    "Pile of Crystalline Dust",
-    "Crystalline Dust"
+    "Pile of Crystalline Dust"
    ]
   },
   {
@@ -2102,7 +2199,6 @@
   {
    "id": 26,
    "forms": [
-    "Skirmish Claim Ticket",
     "Skirmish Claim Tickets"
    ],
    "kind": "currency"
@@ -2326,7 +2422,7 @@
    "id": 26,
    "forms": [
     "WvW Skirmish Claim Ticket",
-    "Skirmish Claim Ticket",
+    "WvW Skirmish Claim Tickets",
     "Skirmish Claim Tickets"
    ],
    "kind": "currency"

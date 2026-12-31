@@ -6,6 +6,8 @@
     <RootNamespace>LLLA</RootNamespace>
     <AssemblyName>LLLA</AssemblyName>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The .dll names its .pdb and source files by their full path: keep the local folders out of it. -->
+    <PathMap>$(MSBuildProjectDirectory)=/_/LLLA</PathMap>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,6 +19,8 @@
     <!-- Blish HUD provides these at runtime; only the build targets (which pack the .bhm) are used. -->
     <PackageReference Include="BlishHUD" Version="1.3.0" ExcludeAssets="runtime;contentFiles;analyzers" />
     <PackageReference Include="System.ComponentModel.Composition" Version="6.0.0" />
+    <!-- Part of .NET Framework, not packed: the DataWars2 price history fill (Api/DataWars2.cs). -->
+    <Reference Include="System.Net.Http" />
   </ItemGroup>
 
   <!-- Blish HUD's packing target copies ref\ into the output folder but never removes old files, so renamed or deleted

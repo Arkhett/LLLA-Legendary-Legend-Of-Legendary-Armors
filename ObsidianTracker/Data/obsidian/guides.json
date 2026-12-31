@@ -70,7 +70,7 @@
         "Arcanum of Astral <slot>: one per piece, bought from Lyhr for 1 Lesser Vision Crystal after that slot's legendary collection. Only the Astral Ward and Oneiros-Spun skin unlocks are once per slot.",
         "Gift of Expertise: 12 Amalgamated Rift Essence, Eldritch Scroll, 50 Obsidian Shard, Cube of Stabilized Dark Energy.",
         "Gift of Stormy Skies: Gift of the Astral Ward + 5 Case of Captured Lightning + 5 Pouch of Stardust + 5 Clot of Congealed Screams.",
-        "Gift of Prosperity: 9 Mystic Clover, Gift of Craftsmanship (50 Provisioner Tokens), Gift of Research, Gift of Condensed Might or Magic."
+        "Gift of Prosperity: 9 Mystic Clovers, Gift of Craftsmanship (50 Provisioner Tokens), Gift of Research, Gift of Condensed Might or Magic."
        ],
        "items": [
         {
@@ -169,7 +169,7 @@
           24091,
           22379
          ],
-         "note": "Outer Ring; wiki coord"
+         "note": "Outer Ring"
         },
         {
          "n": 2,
@@ -188,7 +188,7 @@
        "title": "Ward Crafter Lucirae",
        "text": "Sells Mystic Clovers (5 ecto, same as Lyhr) and crafts gifts for a little extra ecto: 5 on Gift of Expertise, Gift of Research and the Cube of Stabilized Dark Energy, 6 on Gift of Condensed Might or Magic, 1 on the base gifts, 10 on Amalgamated Rift Essence (same as Lyhr). She does not sell the Prosperity, Stormy Skies, Astral Ward or Persistence gifts, the Arcanum or armor. Moon Camp Covert in Lowland Shore (Astral Ward Moon Camp waypoint).",
        "image": "guides/shared/clovers_lowland.jpg",
-       "image_note": "1 = Moon Camp waypoint (NPC is beside it).",
+       "image_note": "1 = Ward Crafter Lucirae.",
        "map_image": {
         "file": "guides/shared/clovers_lowland.jpg",
         "map": 1550,
@@ -200,7 +200,11 @@
          "name": "Astral Ward Moon Camp Waypoint",
          "code": "[&BCcPAAA=]",
          "npc": "Ward Crafter Lucirae",
-         "note": "Moon Camp Covert"
+         "note": "Moon Camp Covert",
+         "coord": [
+          43036.5,
+          23617.2
+         ]
         }
        ]
       }
@@ -214,7 +218,7 @@
        "steps": [
         "Map currencies: 9,000 each of Static Charge, Pinch of Stardust and Calcified Gasp (this already covers the Cases, Pouches and Clots). Ancient Coin: 1,500.",
         "Amalgamated Rift Essence: 72 = 18,000 Fine, 7,200 Masterwork, 3,600 Rare, 3,600 ecto. The skin unlocks add 12 Purified Rift Essence, once (84 in all: 21,000 Fine, 8,400 Masterwork, 4,200 Rare, 4,200 ecto).",
-        "Provisioner Tokens: 300. Obsidian Shard: 300. Mystic Clover: 54 (GuildJen: 66, counting the Arcanum).",
+        "Provisioner Tokens: 300. Obsidian Shard: 300. Mystic Clover: 54.",
         "Research Notes: 15,000 + 6,000 for Arcanum. Exotic Essence of Luck: 1,500.",
         "Ball of Dark Energy: 6. Stabilizing Matrix: 450.",
         "T6 materials: 300 of each of the 8 types (3 pieces take the Might gift, 3 the Magic gift)."
@@ -403,7 +407,7 @@
      "sections": [
       {
        "title": "Skywatch Archipelago: Static Charge",
-       "text": "250 Static Charge = 1 Case of Captured Lightning at any of 5 vendors (3 marked here; also Zaishen Warrior in Skyward Marches and Kestrel Watchkeeper in Jade Mech Habitation Zone 03). Greater chests also sit at Droknar's Light and Rata Novus (by vendors 2 and 3), plus Wizard's Ascent, Stargaze Ridge, Skyward Marches, Shattered Atoll, Southern Wizard's Tower, Primal Maguuma and Jade Mech Habitation Zone 03 (not marked here: no waypoint codes). Tekkit's All-in-One marker pack in the Blish HUD Pathing module marks Arcane Chests (its author says a few are still missing).",
+       "text": "250 Static Charge = 1 Case of Captured Lightning at any of these 5 vendors. The 11 Greater Arcane Chests are on the map in Ancient Coin > Maps. Tekkit's All-in-One marker pack in the Blish HUD Pathing module marks Arcane Chests (its author says a few are still missing).",
        "items": [
         {
          "id": 72,
@@ -417,7 +421,7 @@
         }
        ],
        "image": "guides/obsidian/mapgifts_skywatch.jpg",
-       "image_note": "1-3 = vendors, 4 = Greater chest at Garenhoff.",
+       "image_note": "1-5 = vendors.",
        "map_image": {
         "file": "guides/obsidian/mapgifts_skywatch.jpg",
         "map": 1510,
@@ -463,10 +467,29 @@
         },
         {
          "n": 4,
-         "name": "Garenhoff Refugee Camp Waypoint",
-         "code": "[&BBUOAAA=]",
-         "note": "Greater Arcane Chest (Devastated Garenhoff)",
-         "limit": "1/day per chest"
+         "name": "Astral Ward Encampment Waypoint",
+         "code": "[&BA4OAAA=]",
+         "npc": "Zaishen Warrior",
+         "cost": "250 Static Charge: 1 Case of Captured Lightning",
+         "limit": "None",
+         "coord": [
+          25490,
+          24405
+         ],
+         "note": "Skyward Marches, a short walk from the waypoint"
+        },
+        {
+         "n": 5,
+         "name": "Kestrel's Vow Waypoint",
+         "code": "[&BD8OAAA=]",
+         "npc": "Kestrel Watchkeeper",
+         "cost": "250 Static Charge: 1 Case of Captured Lightning",
+         "limit": "None",
+         "coord": [
+          25372,
+          23890
+         ],
+         "note": "Jade Mech Habitation Zone 03"
         }
        ]
       }
@@ -477,7 +500,7 @@
      "sections": [
       {
        "title": "Amnytas: Pinch of Stardust",
-       "text": "250 Pinch = 1 Pouch of Stardust at 5 vendors (2 marked here; also the Mage at Bastion of the Natural, the Protector at Bastion of the Obscure and a Skirmisher at Bastion of Strength). Greater chests: Bastion of Balance (by vendor 1), Strength and Celestial; each is one chest with several spawn spots.",
+       "text": "250 Pinch = 1 Pouch of Stardust at any of these 5 vendors. The 3 Greater Arcane Chests and their spawn spots are on the map in Ancient Coin > Maps.",
        "items": [
         {
          "id": 73,
@@ -491,7 +514,7 @@
         }
        ],
        "image": "guides/obsidian/mapgifts_amnytas.jpg",
-       "image_note": "1-2 = vendors, 3-4 = Greater chests.",
+       "image_note": "1-5 = vendors.",
        "map_image": {
         "file": "guides/obsidian/mapgifts_amnytas.jpg",
         "map": 1517,
@@ -524,17 +547,39 @@
         },
         {
          "n": 3,
-         "name": "Bastion of Strength Waypoint",
-         "code": "[&BNMNAAA=]",
-         "note": "Greater Arcane Chest",
-         "limit": "1/day per chest"
+         "name": "Bastion of the Natural Waypoint",
+         "code": "[&BDQOAAA=]",
+         "npc": "Astral Ward Mage",
+         "cost": "250 Pinch of Stardust: 1 Pouch of Stardust",
+         "limit": "None",
+         "coord": [
+          23867,
+          21109
+         ]
         },
         {
          "n": 4,
-         "name": "Bastion of the Celestial Waypoint",
-         "code": "[&BAoOAAA=]",
-         "note": "Greater Arcane Chest",
-         "limit": "1/day per chest"
+         "name": "Bastion of the Obscure Waypoint",
+         "code": "[&BEcOAAA=]",
+         "npc": "Astral Ward Protector",
+         "cost": "250 Pinch of Stardust: 1 Pouch of Stardust",
+         "limit": "None",
+         "coord": [
+          23090,
+          20562
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Bastion of Strength Waypoint",
+         "code": "[&BNMNAAA=]",
+         "npc": "Astral Ward Skirmisher",
+         "cost": "250 Pinch of Stardust: 1 Pouch of Stardust",
+         "limit": "None",
+         "coord": [
+          25164,
+          20189
+         ]
         }
        ]
       }
@@ -545,7 +590,7 @@
      "sections": [
       {
        "title": "Inner Nayos: Calcified Gasp",
-       "text": "250 Gasp = 1 Clot of Congealed Screams at 2 vendors. Greater chests: The Bleeding Wastes, Defiled Cradle, Nyedra, The Commons and The Old Settlement (not marked here: no waypoint codes). Tekkit's All-in-One marker pack in the Blish HUD Pathing module marks Arcane Chests (its author says a few are still missing).",
+       "text": "250 Gasp = 1 Clot of Congealed Screams at 2 vendors. The Greater Arcane Chests are on the map in Ancient Coin > Maps. Tekkit's All-in-One marker pack in the Blish HUD Pathing module marks Arcane Chests (its author says a few are still missing).",
        "items": [
         {
          "id": 75,
@@ -662,7 +707,7 @@
      "sections": [
       {
        "title": "43-lantern route",
-       "text": "The wiki's order, from Forward Bivouac round the map. Light them in number order; each name is the nearest landmark. 21 is by the Astral Ward Camp Waypoint, 22 inside the camp. Easier with markers: in Blish HUD, install the Pathing module, then download Tekkit's All-in-One marker pack from Pathing's marker pack list. It shows the lanterns in the world and on the map.",
+       "text": "In order from Forward Bivouac round the map. Light them in number order; each name is the nearest landmark. 21 is by the Astral Ward Camp Waypoint, 22 inside the camp. Easier with markers: in Blish HUD, install the Pathing module, then download Tekkit's All-in-One marker pack from Pathing's marker pack list. It shows the lanterns in the world and on the map.",
        "image": "guides/obsidian/mapgifts_nayos_lanterns.jpg",
        "image_note": "Lines follow 1 to 43.",
        "map_image": {
@@ -961,7 +1006,7 @@
    "title": "Rift essences and convergences",
    "menu": "Rift essences",
    "group": "Time-gated",
-   "summary": "72 Amalgamated Rift Essences for the set, 84 with the 12 Purified for the one-time skin unlocks: 84 need 21,000 Fine, 8,400 Masterwork, 4,200 Rare. Best routine (the GuildJen guide above advises the same): one convergence a day, always with a motivation and the Extractor buff.",
+   "summary": "72 Amalgamated Rift Essences for the set, 84 with the 12 Purified for the one-time skin unlocks: 84 need 21,000 Fine, 8,400 Masterwork, 4,200 Rare. Best routine: one convergence a day, always with a motivation and the Extractor buff.",
    "items": [
     {
      "id": 78,
@@ -1055,7 +1100,7 @@
        "steps": [
         "Rift pre-event: 3-7 essence.",
         "Rift boss, no motivation: 3-7 (6-14 with Rift Mastery).",
-        "Rift boss with a motivation: 25-42; 42-55 with the Extractor buff (GuildJen says 17-32).",
+        "Rift boss with a motivation: 25-42; 42-55 with the Extractor buff.",
         "Convergence: 12-25 Fine, 5-10 Masterwork, 2-5 Rare (doubled by mastery).",
         "Daily convergence choice chest: 100 Fine, or 40 Masterwork, or 20 Rare (1 a day per account).",
         "Weekly Convergence Extraction (3 per weekly Convergences achievement, up to 9 a week) and Rift Extraction (4-8 each of two of the three essence types).",
@@ -1125,7 +1170,7 @@
        "title": "Outer Nayos (Secrets of the Obscure)",
        "text": "Portal in the Rift Hunter Lounge, 2nd floor of the Wizard's Tower. 01:30, 04:30, 07:30, 10:30, 13:30, 16:30, 19:30, 22:30 UTC (every 3 h at :30). Weekly bosses alternate: Dreadwing, Hell Sister, Umbriel one week; Demon Knight, Sorrow, Umbriel the next (the switch happens Tuesday between 00:10 and 01:30 UTC).",
        "image": "guides/obsidian/rifts_conv_nayos.jpg",
-       "image_note": "1 = portal (wiki coord), next to Tower Courtyard.",
+       "image_note": "1 = portal, next to Tower Courtyard.",
        "map_image": {
         "file": "guides/obsidian/rifts_conv_nayos.jpg",
         "map": 1509,
@@ -1174,8 +1219,8 @@
        ]
       },
       {
-       "title": "Nexus of Eternity (Visions of Eternity, since 2026-09-15)",
-       "text": "Portal south of the Cannulae in the Rooted Sanctuary, Leyspring Hollows. 01:00, 04:00, 07:00, 10:00, 13:00, 16:00, 19:00, 22:00 UTC. Nearest waypoint: Doyen's Adytum (about 980 units away); Hall of Assemblage [&BDYQAAA=] is about 1,300.",
+       "title": "Nexus of Eternity (Visions of Eternity)",
+       "text": "Portal south of the Cannulae in the Rooted Sanctuary, Leyspring Hollows. 01:00, 04:00, 07:00, 10:00, 13:00, 16:00, 19:00, 22:00 UTC. Nearest waypoint: Doyen's Adytum; Hall of Assemblage is a bit further.",
        "image": "guides/obsidian/rifts_conv_nexus.jpg",
        "image_note": "1 = portal; 2 = Doyen's Adytum waypoint.",
        "map_image": {
@@ -1204,7 +1249,14 @@
           58080.6
          ],
          "map": 1633,
-         "note": "Nearest waypoint, about 980 units west of the portal"
+         "note": "Nearest waypoint, west of the portal"
+        },
+        {
+         "n": 0,
+         "name": "Hall of Assemblage Waypoint",
+         "code": "[&BDYQAAA=]",
+         "map": 1633,
+         "note": "A bit further, south of the portal"
         }
        ]
       }
@@ -1370,11 +1422,14 @@
       {
        "title": "Chests that pay coins",
        "steps": [
-        "Greater Arcane Chest (Horn): 7-10. Lesser Arcane Chest: 4-6.",
+        "Greater Arcane Chest (Horn): 7-10, once a day each, needs the Greater Arcane Treasures mastery. Lesser Arcane Chest: 4-6.",
         "Wizard's Trial Magnificent Chest: 7.",
         "Cantha: Cantha Darkness Magnificent Chest 7-10, Echovald Wilds Magnificent Chest 4-10; Old Kaineng Vault: 7-10.",
         "Janthir: Kodan Caches: 2-20 (more with Lowland Expertise stacks).",
-        "Skywatch has 10 Greater chests, Amnytas 3, Inner Nayos 5: 18 in all, so 126-180 coins a day if you open them all."
+        "Mistburned Barrens: Mursaat Ruins Cache 9-13, once a day per chest, up to 8 a day. Needs Kodan Cache Keys; the 4 static ones need the Mursaat Mirror and Movement mastery.",
+        "Silent Sands (Howling Caves), adventure chest: 16-18, once a day. Collect all four orbs.",
+        "Dragon's End, Trial of the Elders (Frozen Sea Waypoint): 7-10. Needs the Energy Efficiency mastery.",
+        "Skywatch has 11 Greater chests, Amnytas 3, Inner Nayos 5: 19 in all, so 133-190 coins a day if you open them all. The Maps tab shows where they are."
        ],
        "items": [
         {
@@ -1385,7 +1440,7 @@
       },
       {
        "title": "Unusual Coin (Castora)",
-       "text": "Obscured Riches chests in Castora pay Unusual Coin (1-10 each; needs the Obscured Riches mastery). The vendors below trade 1 Unusual Coin for 1 Ancient Coin. An expansion can change this, so check the vendor.",
+       "text": "Obscured Riches chests in Castora pay Unusual Coin (1-10 each; needs the Obscured Riches mastery). Trade them 1:1 for Ancient Coin with Lyhr or Rend Scorchmaul (Wizard's Tower), with four of the Skywatch vendors (Astral Ward Protector, Deldrimor Dwarf, Researcher, Zaishen Warrior), or in Castora (see Maps). An expansion can change this, so check the vendor.",
        "items": [
         {
          "id": 62,
@@ -1403,10 +1458,10 @@
      "title": "Maps",
      "sections": [
       {
-       "title": "Skywatch Greater chests",
-       "text": "7-10 coins each, once a day per chest. Marked are the three chest areas with a waypoint code; the rest are Wizard's Ascent, Stargaze Ridge, Skyward Marches, Shattered Atoll, Southern Wizard's Tower, Primal Maguuma and Jade Mech Habitation Zone 03.",
+       "title": "Skywatch: 11 Greater chests",
+       "text": "7-10 coins each, once a day per chest; needs the Greater Arcane Treasures mastery. The numbers follow one route. Each button copies the waypoint to start from, and the marker shows the chest.",
        "image": "guides/obsidian/ancient_skywatch_chests.jpg",
-       "image_note": "Markers = chest areas at waypoints.",
+       "image_note": "1-11 = Greater Arcane Chests.",
        "map_image": {
         "file": "guides/obsidian/ancient_skywatch_chests.jpg",
         "map": 1510,
@@ -1415,55 +1470,419 @@
        "wps": [
         {
          "n": 1,
-         "name": "Droknar's Light Waypoint",
-         "code": "[&BL4NAAA=]",
-         "note": "Greater Arcane Chest",
-         "limit": "1/day per chest"
+         "name": "Beacon of Ages Waypoint",
+         "code": "[&BCsOAAA=]",
+         "npc": "Wizard's Ascent",
+         "limit": "1/day",
+         "note": "Northwest of the waypoint.",
+         "coord": [
+          26273,
+          24544
+         ]
         },
         {
          "n": 2,
-         "name": "Rata Novus Promenade Waypoint",
-         "code": "[&BOANAAA=]",
-         "note": "Greater Arcane Chest",
-         "limit": "1/day per chest"
+         "name": "Observation Camp Waypoint",
+         "code": "[&BEYOAAA=]",
+         "npc": "Primal Maguuma",
+         "limit": "1/day",
+         "note": "South of the waypoint, behind the waterfall.",
+         "coord": [
+          25391,
+          23147
+         ]
         },
         {
          "n": 3,
-         "name": "Garenhoff Refugee Camp Waypoint",
-         "code": "[&BBUOAAA=]",
-         "note": "Greater Arcane Chest",
-         "limit": "1/day per chest"
+         "name": "Rata Novus Promenade Waypoint",
+         "code": "[&BOANAAA=]",
+         "npc": "Devastated Garenhoff",
+         "limit": "1/day",
+         "note": "At the Abandoned Lab; glide or fly over from chest 2.",
+         "coord": [
+          26203,
+          23841
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Rata Novus Promenade Waypoint",
+         "code": "[&BOANAAA=]",
+         "npc": "Rata Novus Promenade",
+         "limit": "1/day",
+         "note": "Directly below the waypoint.",
+         "coord": [
+          26333,
+          23067
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Rata Novus Promenade Waypoint",
+         "code": "[&BOANAAA=]",
+         "npc": "Stargaze Ridge",
+         "limit": "1/day",
+         "note": "Below Dagda's Perception; fly over from chest 4.",
+         "coord": [
+          27093,
+          23221
+         ]
+        },
+        {
+         "n": 6,
+         "name": "Droknar's Light Waypoint",
+         "code": "[&BL4NAAA=]",
+         "npc": "Droknar's Light",
+         "limit": "1/day",
+         "note": "Inside the Hall of Deldrimor, west of the waypoint.",
+         "coord": [
+          23918,
+          23637
+         ]
+        },
+        {
+         "n": 7,
+         "name": "Droknar's Light Waypoint",
+         "code": "[&BL4NAAA=]",
+         "npc": "Shattered Atoll",
+         "limit": "1/day",
+         "note": "On the small island next to Mabon's Resolve.",
+         "coord": [
+          24237,
+          24240
+         ]
+        },
+        {
+         "n": 8,
+         "name": "Kestrel's Vow Waypoint",
+         "code": "[&BD8OAAA=]",
+         "npc": "The Soaring Aerie",
+         "limit": "1/day",
+         "note": "At Vass's Compassion, high up; use the Updraft Generator or a flying mount.",
+         "coord": [
+          25540,
+          23720
+         ]
+        },
+        {
+         "n": 9,
+         "name": "Kestrel's Vow Waypoint",
+         "code": "[&BD8OAAA=]",
+         "npc": "Jade Mech Habitation Zone 03",
+         "limit": "1/day",
+         "note": "At Kestrel's Vow.",
+         "coord": [
+          25511,
+          23867
+         ]
+        },
+        {
+         "n": 10,
+         "name": "Kestrel's Vow Waypoint",
+         "code": "[&BD8OAAA=]",
+         "npc": "Skyward Marches",
+         "limit": "1/day",
+         "note": "Behind Aanisah's Windmill, south of chest 9.",
+         "coord": [
+          25400,
+          24710
+         ]
+        },
+        {
+         "n": 11,
+         "name": "Droknar's Light Waypoint",
+         "code": "[&BL4NAAA=]",
+         "npc": "Southern Wizard's Tower",
+         "limit": "1/day",
+         "note": "Only reachable after the Unlocking the Wizard's Tower meta.",
+         "coord": [
+          24157,
+          22975
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Amnytas: 3 Greater chests",
+       "text": "One chest in each of three bastions. Each chest appears at one of its marked spots, so check every spot with the same number.",
+       "image": "guides/obsidian/ancient_amnytas_chests.jpg",
+       "image_note": "Same number = spots of the same chest.",
+       "map_image": {
+        "file": "guides/obsidian/ancient_amnytas_chests.jpg",
+        "map": 1517,
+        "bounds": "map",
+        "spots": [
+         [
+          1,
+          23133,
+          19410
+         ],
+         [
+          1,
+          23150,
+          19232
+         ],
+         [
+          2,
+          24640,
+          19780
+         ],
+         [
+          3,
+          24150,
+          20665
+         ],
+         [
+          3,
+          24133,
+          20838
+         ],
+         [
+          3,
+          24040,
+          20813
+         ]
+        ]
+       },
+       "wps": [
+        {
+         "n": 1,
+         "name": "Bastion of Balance Waypoint",
+         "code": "[&BD0OAAA=]",
+         "npc": "Bastion of Balance",
+         "limit": "1/day",
+         "note": "Great Debate Hall, 3 spots",
+         "coord": [
+          23110,
+          19290
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Bastion of Strength Waypoint",
+         "code": "[&BNMNAAA=]",
+         "npc": "Bastion of Strength",
+         "limit": "1/day",
+         "note": "Crystal Pool, 2 spots",
+         "coord": [
+          24700,
+          19780
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Bastion of the Natural Waypoint",
+         "code": "[&BDQOAAA=]",
+         "npc": "Bastion of the Celestial",
+         "limit": "1/day",
+         "note": "Celestial Control Ring, 4 spots; this is the nearest waypoint",
+         "coord": [
+          24035,
+          20665
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Inner Nayos: Greater chests",
+       "text": "Chests 1-5 are numbered by area. Same number = spots in the same area. Number 6 is not on this map: it is in the Citadel of Zakiros, open during and after the Into the Spider's Lair meta. Forward Bivouac is the nearest waypoint to all of them.",
+       "image": "guides/obsidian/ancient_nayos_chests.jpg",
+       "image_note": "Same number = spots in the same area.",
+       "map_image": {
+        "file": "guides/obsidian/ancient_nayos_chests.jpg",
+        "map": 1526,
+        "bounds": "map",
+        "spots": [
+         [
+          1,
+          22741,
+          22420
+         ],
+         [
+          1,
+          22798,
+          22549
+         ],
+         [
+          4,
+          20954,
+          23857
+         ]
+        ]
+       },
+       "wps": [
+        {
+         "n": 1,
+         "name": "Forward Bivouac Waypoint",
+         "code": "[&BHYOAAA=]",
+         "npc": "The Bleeding Wastes",
+         "limit": "1/day",
+         "note": "Around The Rot; one chest, 3 spots",
+         "coord": [
+          22804,
+          22459
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Forward Bivouac Waypoint",
+         "code": "[&BHYOAAA=]",
+         "npc": "Defiled Cradle",
+         "limit": "1/day",
+         "note": "Nearest landmark: Eventide's March",
+         "coord": [
+          21268,
+          22129
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Forward Bivouac Waypoint",
+         "code": "[&BHYOAAA=]",
+         "npc": "Nyedra, Dreamer's Sanctum",
+         "limit": "1/day",
+         "note": "Near The Burrows",
+         "coord": [
+          20937,
+          23163
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Forward Bivouac Waypoint",
+         "code": "[&BHYOAAA=]",
+         "npc": "The Old Settlement",
+         "limit": "1/day",
+         "note": "At the Fortress of the Founding, or near Isolated Grasslands",
+         "coord": [
+          21394,
+          23313
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Forward Bivouac Waypoint",
+         "code": "[&BHYOAAA=]",
+         "npc": "The Commons",
+         "limit": "1/day",
+         "note": "At the Bridge of Sighs",
+         "coord": [
+          21483,
+          23087
+         ]
+        },
+        {
+         "n": 6,
+         "name": "Forward Bivouac Waypoint",
+         "code": "[&BHYOAAA=]",
+         "npc": "Spire of Redemption",
+         "limit": "1/day",
+         "note": "At the Balcony of Redemption",
+         "coord": [
+          19933,
+          22772
+         ]
         }
        ]
       },
       {
        "title": "Castora: Alliance Field Quartermaster",
-       "text": "Unusual Coin to Ancient Coin, 1:1. Quartermasters stand by waypoints in all four Castora maps; codes found only for Leyspring Hollows.",
+       "text": "1 Unusual Coin: 1 Ancient Coin. One stands near each of these 12 waypoints. Only Shipwreck Strand and Starlit Weald are on the image, because the official map has no detail for the other two.",
        "image": "guides/obsidian/ancient_castora.jpg",
-       "image_note": "Waypoints in Leyspring Hollows with a quartermaster.",
+       "image_note": "1-3 = Shipwreck Strand, 4-6 = Starlit Weald (waypoints; the quartermaster is near each).",
        "map_image": {
         "file": "guides/obsidian/ancient_castora.jpg",
-        "map": 1633,
-        "bounds": "map"
+        "map": 1593,
+        "bounds": "map",
+        "overview": [
+         1593,
+         1595
+        ]
        },
        "wps": [
         {
          "n": 1,
-         "name": "Doyen's Adytum Waypoint",
-         "code": "[&BB8QAAA=]",
-         "npc": "Alliance Field Quartermaster",
-         "cost": "1 Unusual Coin: 1 Ancient Coin",
-         "limit": "None",
-         "map": 1633
+         "name": "Pub Canach Waypoint",
+         "code": "[&BJEPAAA=]",
+         "map": 1595,
+         "note": "Shipwreck Strand"
         },
         {
          "n": 2,
+         "name": "Hullgarden Pier Waypoint",
+         "code": "[&BMwPAAA=]",
+         "map": 1595,
+         "note": "Shipwreck Strand"
+        },
+        {
+         "n": 3,
+         "name": "Dark Leviathan Waypoint",
+         "code": "[&BJwPAAA=]",
+         "map": 1595,
+         "note": "Shipwreck Strand"
+        },
+        {
+         "n": 4,
+         "name": "Priory Expedition Waypoint",
+         "code": "[&BJ4PAAA=]",
+         "map": 1593,
+         "note": "Starlit Weald"
+        },
+        {
+         "n": 5,
+         "name": "Foothold Bivouac Waypoint",
+         "code": "[&BMAPAAA=]",
+         "map": 1593,
+         "note": "Starlit Weald"
+        },
+        {
+         "n": 6,
+         "name": "Hunter's Camp Waypoint",
+         "code": "[&BIoPAAA=]",
+         "map": 1593,
+         "note": "Starlit Weald"
+        },
+        {
+         "n": 0,
+         "name": "Pilgrim's Rest Waypoint",
+         "code": "[&BPwPAAA=]",
+         "map": 1622,
+         "note": "Eternity's Garden"
+        },
+        {
+         "n": 0,
+         "name": "Temple of Abnegation Waypoint",
+         "code": "[&BPoPAAA=]",
+         "map": 1622,
+         "note": "Eternity's Garden"
+        },
+        {
+         "n": 0,
+         "name": "Deepwood Outpost Waypoint",
+         "code": "[&BOQPAAA=]",
+         "map": 1622,
+         "note": "Eternity's Garden"
+        },
+        {
+         "n": 0,
+         "name": "Doyen's Adytum Waypoint",
+         "code": "[&BB8QAAA=]",
+         "map": 1633,
+         "note": "Leyspring Hollows"
+        },
+        {
+         "n": 0,
          "name": "Hall of Assemblage Waypoint",
          "code": "[&BDYQAAA=]",
-         "npc": "Alliance Field Quartermaster",
-         "cost": "1 Unusual Coin: 1 Ancient Coin",
-         "limit": "None",
-         "map": 1633
+         "map": 1633,
+         "note": "Leyspring Hollows"
+        },
+        {
+         "n": 0,
+         "name": "Sealed Vestibule Waypoint",
+         "code": "[&BBYQAAA=]",
+         "map": 1633,
+         "note": "Leyspring Hollows"
         }
        ]
       }
@@ -1476,8 +1895,8 @@
        "title": "Other 1:1 vendors",
        "steps": [
         "Skywatch: Astral Ward Protector (Beacon of Ages), Deldrimor Dwarf (Droknar's Light), Researcher (Rata Novus Promenade), Zaishen Warrior (Astral Ward Encampment). Same NPCs as the Provisioner Tokens guide.",
-        "Wizard's Tower: Lyhr and Rend Scorchmaul at the Tower Courtyard Waypoint [&BB8OAAA=].",
-        "Seitung Province: Chin-Hwa in Daigo Ward (no waypoint code listed)."
+        "Wizard's Tower: Lyhr and Rend Scorchmaul at the Tower Courtyard Waypoint.",
+        "Seitung Province: Chin-Hwa in Daigo Ward."
        ]
       }
      ]
@@ -1537,7 +1956,11 @@
          "code": "[&BCAJAAA=]",
          "npc": "Manfred Njallson",
          "cost": "1 Spirit Shard + 10 Magnetite Shard",
-         "limit": "10/week"
+         "limit": "10/week",
+         "coord": [
+          49260.5,
+          32165.3
+         ]
         },
         {
          "n": 0,
@@ -1598,7 +2021,7 @@
        "text": "Wizard's Vault Bag of Laurels: 10 Astral Acclaim for the bag, 150 laurels per season. Achievement point reward chests: 1-10 each.",
        "steps": [
         "Spend at a city or lounge Laurel Merchant (map below).",
-        "Other merchants: Azarr Softhoof (Dry Top), Youngblood (Lion's Arch), Hilina (Thunderhead Peaks): no codes found."
+        "Other merchants: Azarr Softhoof (Dry Top), Youngblood (Lion's Arch), Hilina (Thunderhead Peaks)."
        ]
       },
       {
@@ -1630,19 +2053,19 @@
         },
         {
          "n": 3,
-         "name": "Trade Commons Waypoint",
-         "code": "[&BIYDAAA=]",
+         "name": "Great Lodge Waypoint",
+         "code": "[&BNUDAAA=]",
          "npc": "Laurel Merchant",
          "map": 326,
-         "note": "Hoelbrak"
+         "note": "Hoelbrak, in the Great Lodge"
         },
         {
          "n": 4,
-         "name": "Accountancy Waypoint",
-         "code": "[&BLYEAAA=]",
+         "name": "Magustan Court Waypoint",
+         "code": "[&BBQEAAA=]",
          "npc": "Laurel Merchant",
          "map": 139,
-         "note": "Rata Sum"
+         "note": "Rata Sum, southeast of the waypoint"
         }
        ]
       }
@@ -1840,7 +2263,7 @@
         }
        ],
        "image": "guides/shared/clovers_la.jpg",
-       "image_note": "1 = Trader's Forum waypoint (Miyani is beside it).",
+       "image_note": "1 = Miyani, Trader's Forum.",
        "map_image": {
         "file": "guides/shared/clovers_la.jpg",
         "map": 50,
@@ -1853,7 +2276,11 @@
          "code": "[&BBAEAAA=]",
          "npc": "Miyani",
          "cost": "20 Spirit Shards: 1 Augur's Stone",
-         "note": "Waypoint name inferred from the clover vendor notes"
+         "note": "Lion's Arch",
+         "coord": [
+          49044.8,
+          30891.9
+         ]
         }
        ]
       }
@@ -1940,7 +2367,7 @@
       {
        "title": "Sources of notes",
        "steps": [
-        "Crafting: turn on auto-research in the crafting window (no kit needed). Stat-changed items give no notes since 2026-02-24.",
+        "Crafting: turn on auto-research in the crafting window (no kit needed). Stat-changed items give no notes.",
         "Ascended crafting (500): the wiki's salvage tables give 213-500 notes per item (armor up to 500, weapons 240-345, chests 275). Exotic level 80 (400): mostly 75-100, a few weapons only 40-50. A Research Kit also salvages crafted ascended gear (it destroys the runes and sigils in it).",
         "Peer Reviewed Research: 150 notes, instant. Recipe: 40 Thick Leather Section, 20 Mithril Ore, 30 Silk Scrap, 1 Amalgamated Gemstone (or 30 Elder Wood Log instead of the leather).",
         "Rend Scorchmaul: 300 notes = 1 Provisioner Token (no limit)."
@@ -2083,7 +2510,7 @@
       },
       {
        "title": "Buy it",
-       "text": "Lyhr and Ward Crafter Lucirae sell 50 Exotic for 100 Rare Essence + 1 ecto, no limit. Wizard's Vault: Legendary Essence of Luck (500 luck) for 20 Astral Acclaim each, no limit.",
+       "text": "Lyhr and Ward Crafter Lucirae sell 50 Exotic for 100 Rare Essence + 1 ecto. Wizard's Vault: Legendary Essence of Luck (500 luck) for 20 Astral Acclaim each.",
        "items": [
         {
          "id": 45179
@@ -2100,7 +2527,7 @@
      "sections": [
       {
        "title": "Lyhr",
-       "text": "Forge of Timelessness [&BA8OAAA=], in the Outer Ring of the Wizard's Tower, behind the staircase just south of Empyrean Plaza.",
+       "text": "Forge of Timelessness, in the Outer Ring of the Wizard's Tower, behind the staircase just south of Empyrean Plaza.",
        "image": "guides/shared/clovers_tower.jpg",
        "image_note": "1 = Lyhr.",
        "map_image": {
@@ -2120,16 +2547,15 @@
           24091,
           22379
          ],
-         "map": 1509,
-         "note": "wiki coord"
+         "map": 1509
         }
        ]
       },
       {
        "title": "Ward Crafter Lucirae",
-       "text": "Moon Camp Covert, Lowland Shore, beside the Moon Camp waypoint (the GuildJen guide above lists [&BBEPAAA=]; the API says this one).",
+       "text": "Moon Camp Covert, Lowland Shore, beside the Moon Camp waypoint.",
        "image": "guides/shared/clovers_lowland.jpg",
-       "image_note": "1 = Moon Camp waypoint; Lucirae is beside it.",
+       "image_note": "1 = Ward Crafter Lucirae.",
        "map_image": {
         "file": "guides/shared/clovers_lowland.jpg",
         "map": 1550,
@@ -2144,7 +2570,11 @@
          "cost": "100 Rare Essence of Luck + 1 ecto: 50 Exotic",
          "limit": "None",
          "map": 1550,
-         "note": "Moon Camp Covert"
+         "note": "Moon Camp Covert",
+         "coord": [
+          43036.5,
+          23617.2
+         ]
         }
        ]
       }
@@ -2186,7 +2616,7 @@
       {
        "title": "Overview",
        "text": "Ecto only comes from salvage and a few chests.",
-       "image": "guides/obsidian/diag_ecto.png",
+       "image": "guides/shared/diag_ecto.png",
        "image_note": "Where ecto comes from."
       },
       {
@@ -2445,6 +2875,18 @@
    ]
   },
   {
+   "id": 38022,
+   "forms": [
+    "Fractal Relics"
+   ]
+  },
+  {
+   "id": 72606,
+   "forms": [
+    "Fractal Reliquary"
+   ]
+  },
+  {
    "id": 24281,
    "forms": [
     "Full Venom Sac"
@@ -2592,7 +3034,9 @@
    "id": 19721,
    "forms": [
     "Glob of Ectoplasm",
+    "Globs of Ectoplasm",
     "ectoplasm",
+    "ectos",
     "ecto"
    ]
   },
@@ -2622,6 +3066,12 @@
    ]
   },
   {
+   "id": 103530,
+   "forms": [
+    "Kodan Cache Keys"
+   ]
+  },
+  {
    "id": 24341,
    "forms": [
     "Large Bone"
@@ -2643,6 +3093,12 @@
    "id": 24288,
    "forms": [
     "Large Scale"
+   ]
+  },
+  {
+   "id": 24366,
+   "forms": [
+    "Large Skulls"
    ]
   },
   {
@@ -2745,12 +3201,6 @@
    ]
   },
   {
-   "id": 36061,
-   "forms": [
-    "Nougat Center"
-   ]
-  },
-  {
    "id": 19925,
    "forms": [
     "Obsidian Shard",
@@ -2780,8 +3230,7 @@
   {
    "id": 24277,
    "forms": [
-    "Pile of Crystalline Dust",
-    "Crystalline Dust"
+    "Pile of Crystalline Dust"
    ]
   },
   {
@@ -2846,12 +3295,6 @@
    "kind": "currency"
   },
   {
-   "id": 36059,
-   "forms": [
-    "Plastic Fangs"
-   ]
-  },
-  {
    "id": 101771,
    "forms": [
     "Portable Wizard's Tower Exchange"
@@ -2898,7 +3341,8 @@
   {
    "id": 79,
    "forms": [
-    "Rare Rift Essence"
+    "Rare Rift Essence",
+    "Rare Rift Essences"
    ],
    "kind": "currency"
   },
@@ -2983,8 +3427,7 @@
   {
    "id": 19729,
    "forms": [
-    "Thick Leather Section",
-    "Thick Leather"
+    "Thick Leather Section"
    ]
   },
   {
@@ -2997,6 +3440,18 @@
    "id": 102923,
    "forms": [
     "Tier 3"
+   ]
+  },
+  {
+   "id": 101859,
+   "forms": [
+    "Tincture of Distilled Convergences"
+   ]
+  },
+  {
+   "id": 101728,
+   "forms": [
+    "Tincture of Distilled World Bosses"
    ]
   },
   {
@@ -3065,12 +3520,6 @@
    "id": 24357,
    "forms": [
     "Vicious Fang"
-   ]
-  },
-  {
-   "id": 46746,
-   "forms": [
-    "Vision Crystal"
    ]
   }
  ]

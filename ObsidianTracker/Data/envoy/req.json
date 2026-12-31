@@ -23,7 +23,7 @@
    "need": 150,
    "group": "Farm (time-gated)",
    "used_for": "Gift of Prowess (25 per piece, 150 per weight). Each extra weight also pays 25 per Envoy Insignia (25 LI + 5 gold each, sold by Glenna after the last boss of wings 1-4), so 300 LI per extra weight; the first weight's precursors are free",
-   "how": "Raid encounters: weekly clears, the 4 daily bounties and the weekly quickplay achievement, up to 78 a week. Check the Today tab."
+   "how": "Raids: 44 a week from first clears, 28 from daily bounties and 6 from quickplay. Check the Today tab."
   },
   {
    "key": "tokens",
@@ -33,7 +33,7 @@
    "need": 300,
    "group": "Farm (time-gated)",
    "used_for": "Gift of Craftsmanship (50 per piece)",
-   "how": "Faction provisioners trade items for tokens: 7 trades a week per tab in cities and Heart of Maguuma, 1 a day per tab in Horn of Maguuma and Janthir (5 tokens per weapon or armor piece there). Some trades need several items (20 Large Skulls, 5 Globs of Ectoplasm). Unlimited: Charged Quartz, Elder Spirit Residue, Mithrillium, Elonian Cord and Research Notes. Spread the trades over many vendors."
+   "how": "Faction Provisioners trade items for tokens: 7 trades a week per item in the major cities and per vendor tab in the Heart of Maguuma, 1 a day per vendor tab in the Horn of Maguuma, Inner Nayos and Janthir, 7 a week at Ward Member Bones (5 tokens per weapon or armor piece). Some trades need several items (20 Large Skulls, 5 Globs of Ectoplasm). No limit: Charged Quartz, Elder Spirit Residue, Mithrillium and Elonian Cord at their city vendor or at Rend Scorchmaul in The Wizard's Tower, who also takes 300 Research Notes."
   },
   {
    "key": "clover",
@@ -43,7 +43,7 @@
    "need": 90,
    "group": "Farm (time-gated)",
    "used_for": "Gift of Prosperity (15 per piece)",
-   "how": "Weekly vendors (raid, fractal, Miyani, PvP, WvW), Wizard's Vault, or the Mystic Forge gamble. Lyhr sells them with no weekly cap."
+   "how": "Lyhr in The Wizard's Tower or Ward Crafter Lucirae in Lowland Shore, no limit. Miyani 10/week, raid vendor 15/week, WvW and PvP vendors 5/week, Fractal vendor 10/week, Wizard's Vault 20/season, reward tracks or the Mystic Forge."
   },
   {
    "key": "spirit",
@@ -53,7 +53,7 @@
    "need": 300,
    "group": "Farm",
    "used_for": "Eldritch Scroll (50 per piece)",
-   "how": "Level-ups after 80 (254,000 XP each, no mastery XP to gain), random level-80 drops and a daily Treasure Mushroom (Heart of Thorns and Living World 3 maps). The scroll costs 50 shards at Miyani or a Mystic Forge Attendant."
+   "how": "Random drops at level 80, the daily Treasure Mushrooms in Heart of Thorns and Living World Season 3 maps, and one per 254,000 experience once no mastery needs it."
   },
   {
    "key": "obsidian",
@@ -63,7 +63,7 @@
    "need": 300,
    "group": "Farm",
    "used_for": "Gift of Prowess (50 per piece)",
-   "how": "Laurel vendors (1 Laurel each), Fractal Reliquary, or Karma vendors. Account-bound, not on the trading post."
+   "how": "Karma from Tactician Deathstrider, Straits of Devastation (2,100 each, after the Temple of Balthazar meta), laurel merchants (3 for 3 Laurels) or a Fractal Reliquary (3 for 25 Fractal Relics, one purchase a day). Account-bound, not on the trading post."
   },
   {
    "key": "dark_ball",
@@ -73,7 +73,7 @@
    "need": 6,
    "group": "Farm",
    "used_for": "Cube of Stabilized Dark Energy (1 per piece)",
-   "how": "Salvage ascended gear with an ascended salvage tool."
+   "how": "Salvage ascended weapons or armor with an ascended salvage kit or tool (guaranteed)."
   },
   {
    "key": "matrix",
@@ -83,7 +83,7 @@
    "need": 450,
    "group": "Buy",
    "used_for": "Cube of Stabilized Dark Energy (75 per piece)",
-   "how": "Trading post, or from Chests of the Mists and ring salvage."
+   "how": "Trading post, Fractal chests, or salvage ascended trinkets with an ascended salvage kit or tool (rings give the most)."
   },
   {
    "key": "ingot",
@@ -874,7 +874,7 @@
    "name": "Gift of Prowess",
    "item_id": 78989,
    "where": "Vendor: Scholar Glenna (raid wing lobbies) or a Magnetite Shard Exchange",
-   "note": "Bought, no longer forged. Inputs as the wiki lists them. Glenna asks for the same four inputs the old Mystic Forge recipe used.",
+   "note": "Glenna sells it for these four items.",
    "parts": [
     {
      "key": "li",
@@ -957,15 +957,17 @@
    "link": "https://wiki.guildwars2.com/wiki/Daily_Raid_Bounties",
    "period": "Daily",
    "task": "Daily Raid Bounties (4 a day)",
-   "reward": "4 coffers, 1 Legendary Insight each",
-   "where": "Any raid encounter or wing; portals at the Lion's Arch Aerodrome.",
+   "reward": "28 Legendary Insights a week if you do all four every day",
+   "get": "28 Legendary Insights a week if you do all four every day",
+   "need_all": "NO: each bounty gives its own Legendary Insight; the row ticks when all four are done.",
+   "where": "The raid encounters named in the Raid Bounties category.",
    "wp": "[&BCAJAAA=]",
-   "wp_name": "Lion's Arch Aerodrome",
+   "wp_name": "Aerodrome Waypoint",
    "maps": [
     1155
    ],
    "mat": "li",
-   "how": "Today's four bounties are listed in the Raid Bounties category in game. Kill each named boss once; the module reads the list live.",
+   "how": "Today's four bounties are listed in the Raid Bounties category in game. Kill each named boss once; the module reads the list live. Quickplay does not count for a bounty.",
    "time_note": "Any time",
    "auto": {
     "type": "category",
@@ -978,15 +980,17 @@
    "link": "https://wiki.guildwars2.com/wiki/Weekly_Raids",
    "period": "Weekly",
    "task": "Weekly Raid Encounters (13 of 14)",
-   "reward": "1 Legendary Insight per encounter coffer, plus 20 Magnetite",
-   "where": "Eye of the North (Icebrood), Arborstone (End of Dragons), Wizard's Tower, Aerodrome, Visions of Eternity open-world portals, Old Lion's Court scrying stone in Lion's Arch (south of Trader's Forum WP) and Arborstone, Kela at the Aerodrome. You can join any encounter from the raid join UI.",
+   "reward": "1 Legendary Insight per encounter coffer, plus 20 Magnetite Shards",
+   "get": "1 Legendary Insight per encounter coffer, plus 20 Magnetite Shards",
+   "need_all": "NO: 13 of the 14 encounters complete the achievement, and each coffer gives its Legendary Insight on its own.",
+   "where": "Eye of the North (Icebrood Saga), Arborstone (End of Dragons), The Wizard's Tower, the open-world portals in Visions of Eternity, and the scrying stone in Lion's Arch or Arborstone (Old Lion's Court). The combined raid portal in Lion's Arch Aerodrome and the raid join window reach every encounter.",
    "wp": "[&BCAJAAA=]",
    "wp_name": "Aerodrome Waypoint",
    "maps": [
     1155
    ],
    "mat": "li",
-   "how": "Clear the single-boss encounters once each this week; each coffer gives 1 Legendary Insight. The achievement tracks 13 of the 14.",
+   "how": "Clear the single-boss encounters once each this week; each coffer gives 1 Legendary Insight. The achievement lists 14 of them and needs 13.",
    "time_note": "Any time",
    "auto": {
     "type": "achievements",
@@ -1000,12 +1004,17 @@
    "link": "https://wiki.guildwars2.com/wiki/Quickplay",
    "period": "Weekly",
    "task": "Weekly Quickplay Raid Encounters",
-   "reward": "3 Legendary Insight at 5 clears, 3 more at 10",
-   "where": "Group finder: Raids (Training), solo or party.",
+   "reward": "3 Legendary Insights at 5 clears, 3 more at 10",
+   "get": "3 Legendary Insights at 5 clears, 3 more at 10",
+   "need_all": "NO, optional: 6 Legendary Insights a week; the raid clears and bounties give more.",
+   "where": "Looking for Group: Raids (Training), solo or party.",
    "wp": "[&BCAJAAA=]",
-   "wp_name": "Lion's Arch Aerodrome",
+   "wp_name": "Aerodrome Waypoint",
+   "maps": [
+    1155
+   ],
    "mat": "li",
-   "how": "Finish 10 quickplay raids (queuing is not enough; the pool is 8 encounters). Quickplay does not count for bounties, Weekly Raid Encounters, collections or the Vigil Emissary Chest, only for this achievement, which pays caches plus 3 LI at 5 and at 10 clears.",
+   "how": "Finish 10 quickplay raids (queuing is not enough; the pool is 8 encounters). Quickplay does not count for Daily Raid Bounties, Weekly Raid Encounters, collections or the Vigil Emissary Chest.",
    "time_note": "Any time",
    "auto": {
     "type": "achievements",
@@ -1020,9 +1029,11 @@
    "period": "Weekly",
    "task": "Weekly wing achievements (8 wings)",
    "reward": "Magnetite Shards (not Legendary Insight)",
+   "get": "Magnetite Shards (not Legendary Insight)",
+   "need_all": "NO, optional: only Magnetite Shards, no Legendary Insight.",
    "where": "Raid wings 1-8, via the Aerodrome portals.",
    "wp": "[&BCAJAAA=]",
-   "wp_name": "Lion's Arch Aerodrome",
+   "wp_name": "Aerodrome Waypoint",
    "maps": [
     1155
    ],
@@ -1044,15 +1055,25 @@
   },
   {
    "id": "w_thread",
+   "auto": {
+    "type": "raid",
+    "raid": "gorseval"
+   },
    "link": "https://wiki.guildwars2.com/wiki/Spirit_Thread",
    "period": "Weekly",
    "task": "Gorseval: Spirit Thread",
    "reward": "1 Spirit Thread (5 needed for the first weight)",
+   "get": "1 Spirit Thread (5 needed for the first weight)",
+   "need_all": "YES for the first weight: 5 threads at one a week. Later weights do not need it.",
    "where": "Spirit Vale (wing 1), entered from Verdant Brink.",
    "wp": "[&BN4HAAA=]",
    "wp_name": "Shipwreck Peak WP (Spirit Vale portal)",
+   "maps": [
+    1052,
+    1062
+   ],
    "mat": "thread",
-   "how": "Kill Gorseval once a week while the Envoy Armor I collection is not complete; it drops one thread. Tick this by hand, the API does not show it. Infuse each thread on its own Legendary Chak Gerent death in Tangled Depths (the meta need not succeed; switch lanes to hit several), or on the Champion Ley Colossal in Leyspring Hollows.",
+   "how": "Kill Gorseval once a week while the Envoy Armor I collection is not complete; it drops one thread. The module reads this week's kill, not whether you got the thread. Infuse each thread on its own Legendary Chak Gerent death in Tangled Depths (the meta need not succeed; switch lanes to hit several), or on the Champion Ley Colossal in Leyspring Hollows.",
    "time_note": "Any time"
   },
   {
@@ -1065,9 +1086,21 @@
    "where": "Verdant Brink canopy, night bosses. Nearest waypoint depends on the boss: Pact Encampment (Wyvern Matriarch), Faren's Flyer (Gwyllion), Jaka Itzel (Cotoni and Huetzi), Mellaggan's Valor (tetrad), Shipwreck Peak (Wyvern Patriarch). Reach the canopy by Pact Chopper from secured rally points.",
    "wp": "[&BAgIAAA=]",
    "wp_name": "Pact Encampment WP (Wyvern Matriarch only)",
+   "maps": [
+    1052
+   ],
    "get": "Reclaimed Metal Plate",
+   "need_all": "YES: one chest a day is the steady source of plates; salvaging Reclaimed weapons also gives them.",
    "how": "Kill any one of the five canopy night bosses (they appear about 25 min into the night), open the Hero's Choice chest and pick the Reclaimed Metal Plate. One chest per account per day.",
    "time_note": "Night bosses window 20 min, even UTC hours :10 to :30",
+   "schedule": [
+    {
+     "name": "",
+     "start": "00:10",
+     "every": 120,
+     "window": 20
+    }
+   ],
    "takes": "20 min window",
    "auto": {
     "type": "gain",
@@ -1087,9 +1120,22 @@
    "where": "Tangled Depths, Ley-Line Confluence area.",
    "wp": "[&BPUHAAA=]",
    "wp_name": "Ley-Line Confluence WP",
+   "maps": [
+    1045
+   ],
    "get": "Chak Egg",
+   "need_all": "YES: one chest a day is the steady source of eggs; Chak Gerent and Veteran Chak caches also give them.",
    "how": "Finish the Tangled Depths meta (King of the Jungle), open the Hero's Choice chest and pick the Chak Egg. One chest per account per day.",
    "time_note": "King of the Jungle every 2 hours at :30 of even UTC hours (prep :25), 20 min long",
+   "schedule": [
+    {
+     "name": "",
+     "start": "00:30",
+     "every": 120,
+     "window": 20
+    }
+   ],
+   "takes": "~20 min",
    "auto": {
     "type": "gain",
     "kind": "item",
@@ -1097,6 +1143,26 @@
     "min": 1,
     "pick": "Chak Egg"
    }
+  },
+  {
+   "id": "d_tokens",
+   "period": "Daily",
+   "task": "Provisioner Tokens",
+   "mat": "tokens",
+   "get": "1 Provisioner Token per material, 5 per weapon or armor piece in the Horn of Maguuma, Inner Nayos and Janthir",
+   "reward": "1 Provisioner Token per material, 5 per weapon or armor piece in the Horn of Maguuma, Inner Nayos and Janthir",
+   "need_all": "NO: any vendors you like.",
+   "where": "Faction Provisioners in the Horn of Maguuma, Inner Nayos and Janthir (one trade a day per vendor tab; Ward Member Bones 7 a week), in the major cities (7 a week per item) and the Heart of Maguuma (7 a week per vendor tab), and Rend Scorchmaul in The Wizard's Tower.",
+   "how": "Hand in one item a provisioner asks for. In Skywatch Archipelago, Amnytas and Inner Nayos there are 3 materials a day, and one trade locks that provisioner until the daily reset.",
+   "link": "https://wiki.guildwars2.com/wiki/Faction_Provisioner",
+   "auto": {
+    "type": "gain",
+    "kind": "wallet",
+    "id": 29,
+    "min": 1
+   },
+   "time_note": "Any time",
+   "takes": "~1 min per vendor"
   }
  ],
  "map_gift_categories": [],
@@ -1116,18 +1182,19 @@
   {
    "what": {
     "$weight": {
-     "light": "Tailor 500 (crafts the light Refined pieces of a second or third weight, and the Cube; Lyhr also sells the Cube)",
-     "medium": "Leatherworker 500 (crafts the medium Refined pieces of a second or third weight, and the Cube; Lyhr also sells the Cube)",
-     "heavy": "Armorsmith 500 (crafts the heavy Refined pieces of a second or third weight, and the Cube; Lyhr also sells the Cube)"
+     "light": "Tailor 500 (crafts the light Refined pieces of a second or third weight, and the Cube; Lyhr and Ward Crafter Lucirae also sell the Cube)",
+     "medium": "Leatherworker 500 (crafts the medium Refined pieces of a second or third weight, and the Cube; Lyhr and Ward Crafter Lucirae also sell the Cube)",
+     "heavy": "Armorsmith 500 (crafts the heavy Refined pieces of a second or third weight, and the Cube; Lyhr and Ward Crafter Lucirae also sell the Cube)"
     }
    },
-   "check": "craft"
+   "check": "craft",
+   "tier": "recommended"
   }
  ],
  "timegates": [
   {
    "key": "li",
-   "gate": "Weekly raid clears, bounties, quickplay",
+   "gate": "At most 78 a week",
    "per_day": 11.14,
    "extra": "78 a week at most: 44 clears, 28 bounties, 6 quickplay. Banked in the wallet, no loss between weeks."
   },
@@ -1148,6 +1215,70 @@
    "gate": "1/day (Tangled Depths Hero's Choice chest - pick it)",
    "per_day": 1,
    "extra": "Also from Chak Gerent and Veteran Chak caches."
+  },
+  {
+   "key": "tokens",
+   "gate": "Daily: 17, one trade a day per provisioner in the Horn of Maguuma, Inner Nayos and Janthir, a token for a material. An exotic weapon or armor gives 5 (85 a day) but costs far more. Weekly tabs in the cities, the Heart of Maguuma, Dugan, and the League Vendor add more. Rend Scorchmaul has no limit.",
+   "per_day": 17,
+   "per_week": null,
+   "extra": "Efficient trading on the Today tab lists the cheapest trades.",
+   "competes": ""
+  },
+  {
+   "key": "clover",
+   "gate": "Most vendors sell a few a week; Lyhr and Ward Crafter Lucirae have no weekly limit",
+   "per_day": null,
+   "extra": "Weekly limits: 10 from Miyani and the Mystic Forge Attendants, 10 from BUY-4373, 15 from Manfred Njallson, 5 from the PvP League Vendor and 5 from Dugan.",
+   "competes": ""
+  },
+  {
+   "key": "dark_ball",
+   "gate": "Salvage ascended gear",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "obsidian",
+   "gate": "Karma vendor, laurel merchants or a Fractal Reliquary",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "spirit",
+   "gate": "Level-ups at 80",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "airship",
+   "gate": "Verdant Brink events and chests",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "ley",
+   "gate": "Tangled Depths events and chests",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "aurillium",
+   "gate": "Auric Basin events and chests",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "ingot",
+   "gate": "Crafted from Auric Dust and Auric Slivers; also from Exalted chests",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
   }
  ],
  "slot_words": {

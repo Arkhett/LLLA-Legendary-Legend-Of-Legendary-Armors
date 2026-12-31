@@ -69,12 +69,13 @@ namespace LLLA.Api
             Id = x.Id, Name = x.Name,
             Flags = x.Flags?.List.Select(f => f.RawValue).ToList() ?? new List<string>(),
             LastTierCount = x.Tiers != null && x.Tiers.Count > 0 ? (int?)x.Tiers[x.Tiers.Count - 1].Count : null,
+            Prerequisites = x.Prerequisites?.ToList(), LockedText = x.LockedText,
         };
 
         /// <summary>The account's progress on one achievement.</summary>
         public static AchProgress Progress(AccountAchievement x) => new AchProgress
         {
-            Current = x.Current, Max = x.Max, Done = x.Done, Repeated = x.Repeated ?? 0,
+            Current = x.Current, Max = x.Max, Done = x.Done, Repeated = x.Repeated ?? 0, Bits = x.Bits?.ToList(), Unlocked = x.Unlocked,
         };
 
         /// <summary>Item details: name, armor weight class, icon, rarity and chat link.</summary>
@@ -85,7 +86,7 @@ namespace LLLA.Api
         };
 
         /// <summary>Trading post unit prices: highest buy order and lowest sell listing, null when there is none.</summary>
-        public static Price Price(CommercePrices x) => new Price { Buy = x.Buys?.UnitPrice, Sell = x.Sells?.UnitPrice };
+        public static Price Price(CommercePrices x) => new Price { Buy = Prices.Unit(x.Buys?.UnitPrice), Sell = Prices.Unit(x.Sells?.UnitPrice) };
 
         /// <summary>Absolute URL of a render service image, or null.</summary>
         public static string Url(RenderUrl u) => u.Url?.AbsoluteUri;

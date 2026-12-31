@@ -1,0 +1,82 @@
+{
+ "id": "upgrades",
+ "name": "Runes, Sigils & Relic",
+ "short": "Upgrades",
+ "piece_word": "Legendary",
+ "piece_where": "Mystic Forge",
+ "piece_note": "The Mystic Forge makes each copy from its four gifts.",
+ "weightless": true,
+ "pick_pieces": true,
+ "features": [
+  "api_today"
+ ],
+ "palette": {
+  "accent": [
+   90,
+   205,
+   190
+  ],
+  "title": [
+   190,
+   245,
+   235
+  ],
+  "text": [
+   222,
+   238,
+   235
+  ],
+  "muted": [
+   125,
+   165,
+   160
+  ],
+  "head": [
+   95,
+   200,
+   185
+  ],
+  "shade": [
+   2,
+   22,
+   22,
+   62
+  ],
+  "card": [
+   8,
+   38,
+   38,
+   70
+  ],
+  "row_alt": [
+   6,
+   31,
+   31,
+   55
+  ],
+  "hover": [
+   90,
+   205,
+   190,
+   12
+  ],
+  "edge": [
+   95,
+   200,
+   185,
+   28
+  ],
+  "track": [
+   1,
+   12,
+   12,
+   80
+  ],
+  "line": [
+   95,
+   200,
+   185,
+   25
+  ]
+ }
+}

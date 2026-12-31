@@ -1,0 +1,82 @@
+{
+ "id": "back",
+ "name": "Legendary Back Items",
+ "short": "Back Items",
+ "piece_word": "Legendary",
+ "piece_where": "Mystic Forge",
+ "piece_note": "Each back item has its own recipe.",
+ "weightless": true,
+ "pick_pieces": true,
+ "features": [
+  "api_today"
+ ],
+ "palette": {
+  "accent": [
+   120,
+   190,
+   200
+  ],
+  "title": [
+   215,
+   240,
+   243
+  ],
+  "text": [
+   222,
+   234,
+   236
+  ],
+  "muted": [
+   128,
+   156,
+   162
+  ],
+  "head": [
+   115,
+   185,
+   195
+  ],
+  "shade": [
+   4,
+   18,
+   22,
+   62
+  ],
+  "card": [
+   10,
+   32,
+   38,
+   70
+  ],
+  "row_alt": [
+   8,
+   26,
+   31,
+   55
+  ],
+  "hover": [
+   120,
+   190,
+   200,
+   12
+  ],
+  "edge": [
+   115,
+   185,
+   195,
+   28
+  ],
+  "track": [
+   2,
+   10,
+   12,
+   80
+  ],
+  "line": [
+   115,
+   185,
+   195,
+   25
+  ]
+ }
+}

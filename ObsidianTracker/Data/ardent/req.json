@@ -23,7 +23,7 @@
    "need": 300,
    "group": "Farm (time-gated)",
    "used_for": "Records of League Victories (30) and Participation (20), 50 per piece",
-   "how": "Ranked league tier chests: up to 120 a 5v5 season (100 from the chests, 10 from the Llama Mini Choice Box, 10 from the League Participator achievement). 2v2 mini-seasons give 50, 3v3 give 35."
+   "how": "Ranked league reward track: 100 a full season, 50 a 2v2 and 35 a 3v3 mini-season. Trading in a Mini Llama you already have adds 10 and a season achievement 10 more, up to 120 a season."
   },
   {
    "key": "asog",
@@ -33,7 +33,7 @@
    "need": 2400,
    "group": "Farm (time-gated)",
    "used_for": "Star of Glory (400 per piece)",
-   "how": "Ranked league tier chests: 400 a 5v5 season, plus 100 from each repeat of the Byzantium chest. The Ardent pieces cost 800 more for the set."
+   "how": "Ranked league reward track: 400 a full season, then 100 for each repeat of the Byzantium tier."
   },
   {
    "key": "glory",
@@ -43,7 +43,7 @@
    "need": 6000,
    "group": "Buy",
    "used_for": "Jar of Distilled Glory (1000 per piece)",
-   "how": "Trading post, or from PvP reward tracks and league chests. The Ardent pieces cost 1500 more for the set."
+   "how": "Trading post, PvP reward tracks and the PvP league track."
   },
   {
    "key": "mist_core",
@@ -63,7 +63,7 @@
    "need": 90,
    "group": "Farm (time-gated)",
    "used_for": "Gift of Competitive Prosperity (15 per piece)",
-   "how": "Weekly vendors (raid, fractal, Miyani, PvP, WvW), Wizard's Vault, or the Mystic Forge gamble. Lyhr sells them with no weekly cap."
+   "how": "Lyhr in The Wizard's Tower or Ward Crafter Lucirae in Lowland Shore, no limit. Miyani 10/week, raid vendor 15/week, WvW and PvP vendors 5/week, Fractal vendor 10/week, Wizard's Vault 20/season, reward tracks or the Mystic Forge."
   },
   {
    "key": "spirit",
@@ -73,7 +73,7 @@
    "need": 900,
    "group": "Farm",
    "used_for": "Eldritch Scroll (50) and Glob of Condensed Spirit Energy (100), 150 per piece",
-   "how": "Level-ups after 80. Miyani sells the scroll; the Ascended Armor League Vendor sells the glob for 100 shards."
+   "how": "Random drops at level 80, the daily Treasure Mushrooms in Heart of Thorns and Living World Season 3 maps, and one per 254,000 experience once no mastery needs it."
   },
   {
    "key": "obsidian",
@@ -83,7 +83,7 @@
    "need": 300,
    "group": "Farm",
    "used_for": "Gift of Competitive Prowess (50 per piece)",
-   "how": "Laurel vendors (1 Laurel each), Fractal Reliquary, or Karma vendors. Account-bound, not on the trading post."
+   "how": "Karma from Tactician Deathstrider, Straits of Devastation (2,100 each, after the Temple of Balthazar meta), laurel merchants (3 for 3 Laurels) or a Fractal Reliquary (3 for 25 Fractal Relics, one purchase a day). Account-bound, not on the trading post."
   },
   {
    "key": "dark_ball",
@@ -93,7 +93,7 @@
    "need": 6,
    "group": "Farm",
    "used_for": "Cube of Stabilized Dark Energy (1 per piece)",
-   "how": "Salvage ascended gear with an ascended salvage tool."
+   "how": "Salvage ascended weapons or armor with an ascended salvage kit or tool (guaranteed)."
   },
   {
    "key": "matrix",
@@ -103,7 +103,7 @@
    "need": 450,
    "group": "Buy",
    "used_for": "Cube of Stabilized Dark Energy (75 per piece)",
-   "how": "Trading post, or from Chests of the Mists and ring salvage."
+   "how": "Trading post, Fractal chests, or salvage ascended trinkets with an ascended salvage kit or tool (rings give the most)."
   },
   {
    "key": "t6_fang",
@@ -910,11 +910,19 @@
    "id": "d_ranked",
    "link": "https://wiki.guildwars2.com/wiki/PvP_League",
    "period": "Daily",
-   "task": "Ranked PvP games",
+   "task": "Ranked matches in PvP",
    "mat": "tickets",
-   "reward": "Pips toward the league tier chests (tickets and Ascended Shards of Glory)",
+   "also": [
+    "asog"
+   ],
+   "reward": "Progress on the league reward track: tickets and Ascended Shards of Glory",
+   "get": "Progress on the league reward track: tickets and Ascended Shards of Glory",
+   "need_all": "YES: the league track pays most of the tickets and Ascended Shards of Glory.",
    "where": "Heart of the Mists: queue ranked from the PvP panel.",
-   "how": "A win gives 10 pips, a loss 3, plus 1 for top stats and 2 for a near win. The 6 tier chests (670 pips) pay 100 tickets and 400 shards; then each Byzantium repeat (180 pips) pays 100 shards. Only while a ranked season is running.",
+   "maps": [
+    350
+   ],
+   "how": "A win gives 10 pips, a loss 3, plus 1 for top stats and 2 for a near win. The 6 tier chests (670 pips) pay 100 tickets and 400 shards; then each Byzantium repeat (180 pips) pays 100 shards. Needs PvP rank 20 and a running ranked season.",
    "time_note": "During a season",
    "takes": "~15 min a game",
    "auto": {
@@ -924,13 +932,17 @@
   {
    "id": "w_track",
    "link": "https://wiki.guildwars2.com/wiki/Glorious_Reward_Track",
-   "period": "Weekly",
+   "period": "Repeatable",
    "task": "Glorious Reward Track",
    "mat": "mist_core",
    "reward": "1-2 Mist Core Fragments per run",
    "get": "Mist Core Fragment",
+   "need_all": "YES: 6 Mist Core Fragments, 1-2 per run.",
    "where": "Any PvP game (ranked or unranked) with the Glorious track selected. WvW does not advance it.",
-   "how": "Select the Glorious Reward Track: 20,000 points, a win gives 700 and a loss 350 (about 29 wins). Its Glorious Armor Box gives 1 fragment plus a choice of a second. 6 are needed, so 3-6 runs. Not limited per week.",
+   "maps": [
+    350
+   ],
+   "how": "Select the Glorious Reward Track: 20,000 points, a win gives 700 and a loss 350 (about 29 wins). Its Glorious Armor Box gives 1 fragment plus a choice of a second. 6 are needed, so 3-6 runs. Repeatable.",
    "time_note": "Any time",
    "auto": {
     "type": "gain",
@@ -944,10 +956,15 @@
    "id": "w_emblem",
    "link": "https://wiki.guildwars2.com/wiki/Emblem_of_Victory",
    "period": "Weekly",
-   "task": "Emblem of Victory (120 ranked wins a season)",
+   "task": "Emblem of Victory (120 ranked wins, across seasons)",
    "reward": "A season reward item (not tickets)",
+   "get": "A season reward item (not tickets)",
+   "need_all": "NO, optional: a long goal; the wins count across seasons.",
    "where": "Ranked PvP, Heart of the Mists.",
-   "how": "Optional: a season-long goal; the wins also fill the tier chests. Ticks itself when the achievement is done.",
+   "maps": [
+    350
+   ],
+   "how": "Optional: a long goal, the wins count across seasons; they also fill the tier chests. Ticks itself when the achievement is done.",
    "time_note": "During a season",
    "auto": {
     "type": "achievements",
@@ -962,8 +979,13 @@
    "period": "Weekly",
    "task": "Automated tournaments",
    "reward": "Ascended Shards of Glory and League Tickets (weekly), PvP Tournament Vouchers (monthly)",
+   "get": "Ascended Shards of Glory and League Tickets (weekly), PvP Tournament Vouchers (monthly)",
+   "need_all": "NO, optional: a few shards and tickets a week, and vouchers for another precursor.",
    "where": "Heart of the Mists, Tournaments panel.",
-   "how": "Optional. Weekly tournament (Sundays): 10 Ascended Shards of Glory for joining, a box with 50 shards and 5 tickets for the top 16. Monthly: Kormir's Clash (5v5, 4th Saturday) pays 30/20/10 vouchers to the top places; the variety tournament (2nd Saturday) 5 to the top 16. 10 vouchers buy a Glorious Hero's piece, another precursor for the same legendary.",
+   "maps": [
+    350
+   ],
+   "how": "Optional. Weekly tournament (Sundays): 10 Ascended Shards of Glory for joining, a box with 50 shards and 5 tickets for the top 16. Monthly: Kormir's Clash (5v5, 4th Saturday) pays 30/20/10 vouchers to the top places; the variety tournament (2nd Saturday) 5 to the top 16. Tournament of Legends (3rd Saturday of March and September): 5 vouchers for joining, up to 30 for the best places. 10 vouchers buy a Glorious Hero's piece, another precursor for the same legendary.",
    "time_note": "Sundays; 2nd and 4th Saturday 19:00 UTC"
   }
  ],
@@ -973,13 +995,19 @@
  "required_unlocks": [
   {
    "what": "Heart of Thorns (the Records, Star, Glob and Jar come from it)",
-   "check": "none"
+   "check": "none",
+   "wiki": "Guild Wars 2: Heart of Thorns"
   },
   {
    "what": "A crafting discipline at 500 - crafts the Cube (Lyhr and Ward Crafter Lucirae also sell it, for extra Ectoplasm); the weight's own discipline also crafts the Grandmaster Marks (Boxes of Grandmaster Marks give them too)",
    "check": "craft_any",
    "tier": "recommended",
    "wiki": "Crafting"
+  },
+  {
+   "what": "PvP rank 20: opens ranked matches",
+   "check": "none",
+   "wiki": "PvP League"
   },
   {
    "what": {
@@ -996,15 +1024,57 @@
  "timegates": [
   {
    "key": "tickets",
-   "gate": "120 a 5v5 season (ranked tier chests)",
+   "gate": "120 a ranked season at most, 50 and 35 in the mini-seasons",
    "per_day": 1.32,
-   "extra": "4 seasons a year: 12 weeks of 5v5, then a 1-week Push, 2v2 or 3v3 mini-season (35-50 more). 120 every 13 weeks is about 1.3 a day, so a weight takes about 3 seasons. The API lists the active season."
+   "extra": "There are about four ranked seasons a year, with short mini-seasons between them."
   },
   {
    "key": "asog",
-   "gate": "400 a season, then 100 per repeat chest",
+   "gate": "400 a ranked season, then 100 per repeat of the last tier",
    "per_day": 4.4,
-   "extra": "400 a season every 13 weeks is about 4.4 a day. Repeat Byzantium chests (180 pips each) remove most of the gate."
+   "extra": "Each repeat of the Byzantium tier takes 180 pips and gives 100 more, which removes most of the gate."
+  },
+  {
+   "key": "clover",
+   "gate": "Most vendors sell a few a week; Lyhr and Ward Crafter Lucirae have no weekly limit",
+   "per_day": null,
+   "extra": "Weekly limits: 10 from Miyani and the Mystic Forge Attendants, 10 from BUY-4373, 15 from Manfred Njallson, 5 from the PvP League Vendor and 5 from Dugan.",
+   "competes": ""
+  },
+  {
+   "key": "dark_ball",
+   "gate": "Salvage ascended gear",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "obsidian",
+   "gate": "Karma vendor, laurel merchants or a Fractal Reliquary",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "spirit",
+   "gate": "Level-ups at 80",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "glory",
+   "gate": "PvP reward tracks and the league track; also on the trading post",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
+  },
+  {
+   "key": "mist_core",
+   "gate": "Glorious Reward Track (repeatable), 1-2 per run",
+   "per_day": null,
+   "extra": "",
+   "competes": ""
   }
  ],
  "slot_words": {

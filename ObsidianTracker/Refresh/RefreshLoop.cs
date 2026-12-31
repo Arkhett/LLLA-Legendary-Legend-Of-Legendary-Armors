@@ -10,7 +10,6 @@ using Gw2Sharp.WebApi.V2.Models;
 using LLLA.Api;
 using LLLA.Core;
 using LLLA.Sets;
-using Newtonsoft.Json;
 
 namespace LLLA.Refresh
 {
@@ -18,7 +17,7 @@ namespace LLLA.Refresh
     /// One account read at a time: checks the key, reads the account, builds the model and saves progress, all on a worker
     /// thread. The UI thread picks the results up from the Pending properties and clears them; nothing here touches a control.
     /// </summary>
-    internal sealed class RefreshLoop
+    internal sealed partial class RefreshLoop
     {
         private static readonly Logger Logger = Logger.GetLogger(typeof(RefreshLoop));
 
@@ -26,7 +25,7 @@ namespace LLLA.Refresh
         public static readonly TimeSpan AutoRefresh = TimeSpan.FromMinutes(5);
         /// <summary>Retry pace right after the daily reset, until the API shows the new day.</summary>
         public static readonly TimeSpan DayRetry = TimeSpan.FromMinutes(1);
-        /// <summary>The API permissions a read needs (PvP is optional and asked for separately).</summary>
+        /// <summary>The API permissions a read needs (PvP and trading post are optional and asked for separately).</summary>
         public static readonly TokenPermission[] Needed =
         {
             TokenPermission.Account, TokenPermission.Inventories, TokenPermission.Characters,
@@ -38,14 +37,14 @@ namespace LLLA.Refresh
         private readonly Func<bool> _hasModel;
         private readonly Func<ArmorWeight> _weight;
         private readonly Func<string> _firstPiece;
-        private readonly Func<string, string, HashSet<string>> _omitted;
+        private readonly Func<Req, HashSet<string>> _omitted;
 
         /// <summary>
         /// A loop over <paramref name="session"/>'s set. The functions give the UI-side choices a read needs: whether a model
         /// is shown, the picked weight, the "Farm first" slot and the omitted slots of a set and weight.
         /// </summary>
         public RefreshLoop(SetSession session, Gw2ApiManager api, Func<bool> hasModel, Func<ArmorWeight> weight,
-            Func<string> firstPiece, Func<string, string, HashSet<string>> omitted)
+            Func<string> firstPiece, Func<Req, HashSet<string>> omitted)
         {
             _session = session;
             _api = api;
@@ -59,8 +58,8 @@ namespace LLLA.Refresh
         public string CachePath;
 
         private volatile bool _stopped;
-        // Blish's blocked-web-access notice was shown: once per session, not on every 5-minute retry.
-        private bool _httpNoticeShown;
+        // Blish's blocked-web-access and blocked-saving notices were shown: once per session, not on every 5-minute retry.
+        private bool _httpNoticeShown, _saveNoticeShown;
         private int _running, _rerun;
         private long _lastRunTicks = DateTime.MinValue.Ticks;
 
@@ -128,12 +127,12 @@ namespace LLLA.Refresh
 
         private async Task RunAsync()
         {
-            var facts = new ApiHealth.Facts { ReadsPvp = _session.Req?.ReadsPvp ?? false };
+            var facts = new ApiHealth.Facts { ReadsPvp = new[] { _session.Req }.Concat(_session.More).Any(r => r != null && Today.ReadsPvp(r, _omitted(r))) };
             if (!_api.HasPermissions(new[] { TokenPermission.Account }))
             {
                 facts.NoKey = true;
                 SetApiFacts(facts);
-                PendingMessage = Loc.T("refresh.noAccess");
+                PendingMessage = ApiHealth.ReadingText;
                 return;
             }
             facts.Missing = Needed.Where(p => !_api.HasPermissions(new[] { p })).Select(p => p.ToString().ToLowerInvariant()).ToList();
@@ -146,33 +145,35 @@ namespace LLLA.Refresh
 
             var gen = Volatile.Read(ref _session.WeightGen);
             var req = _session.Req;
-            var second = _session.SecondReq;
+            var reqs = new[] { req }.Concat(_session.More).ToList();
             if (req == null)
             {
                 PendingMessage = _session.MissingText(_weight());
                 return;
             }
 
+            StaticCache cache = null;
             try
             {
-                if (!_hasModel())
-                    PendingMessage = Loc.F("refresh.reading", Words.WeightIn(req.Weight));
-                var cache = StaticCache.Load(CachePath, DateTime.UtcNow);
-                var pvp = (req.ReadsPvp || second?.ReadsPvp == true) && _api.HasPermissions(new[] { TokenPermission.Pvp });
+                if (!_hasModel()) PendingMessage = ApiHealth.ReadingText;
+                cache = StaticCache.Load(CachePath, DateTime.UtcNow);
+                var pvp = reqs.Any(r => r.ReadsPvp) && _api.HasPermissions(new[] { TokenPermission.Pvp });
                 facts.PvpAllowed = pvp;
-                var snap = await new AccountReader(_api.Gw2ApiClient, cache).ReadAsync(req, pvp, second);
+                var snap = await new AccountReader(_api.Gw2ApiClient, cache).ReadAsync(reqs, pvp, _api.HasPermissions(new[] { TokenPermission.Tradingpost }));
                 if (_stopped) return;
                 facts.PvpFailed = snap.Account?.Pvp?.Failed == true;
+                facts.OldPricesUtc = snap.Catalog.OldPricesUtc;
                 SetApiFacts(facts);
-                cache.Save();
 
                 TrackerModel model;
                 lock (_session.Lock)
                 {
                     // The set changed while this ran: _session.State belongs to the other set; leave it alone.
                     if (gen != Volatile.Read(ref _session.WeightGen)) return;
-                    model = Tracker.Build(req, snap.Account, snap.Catalog, snap.Plan, _session.State, DateTime.UtcNow, TimeZoneInfo.Local, _firstPiece(), _omitted(req.Set.Id, req.Weight));
-                    if (second != null && snap.Plan2 != null) model.Second = BuildSecond(model, second, snap);
+                    _session.ReloadUnreadable();
+                    // A finished price history download goes into the live store only (never a saved-data view's copy), then is saved below.
+                    PriceFill.Apply(_session.Shared, Time.UtcDay(DateTime.UtcNow));
+                    model = Tracker.BuildAll(reqs.Zip(snap.Plans, (r, p) => (r, p)).ToList(), snap.Account, snap.Catalog, _session.StateOf, DateTime.UtcNow, TimeZoneInfo.Local, _firstPiece(), _omitted);
                     _session.SaveState();
                 }
                 LastRefreshUtc = DateTime.UtcNow;
@@ -180,13 +181,14 @@ namespace LLLA.Refresh
                 if (gen != Volatile.Read(ref _session.WeightGen)) return;
                 PendingTimes = snap;
                 PendingModel = model;
-                SaveRead(req, snap);
+                SaveRead(reqs, snap);
+                // Once a day, on its own thread: the past days the price history lacks; a refresh then merges and saves them.
+                DataWars2.StartIfDue(model, () => Start(rerun: true));
             }
             catch (UnauthorizedAccessException ex)
             {
-                // Security software can block writes to the module folder; Blish tells the user how to allow it.
-                Logger.Warn(ex, "Could not save cache.json or state.json.");
-                Blish_HUD.Debug.Contingency.NotifyFileSaveAccessDenied(_session.StateFile, Loc.T("refresh.blish.saving"));
+                Logger.Warn(ex, "Could not save state.json.");
+                NotifySaveBlocked(_session.StateFileOf(_session.Id));
                 PendingMessage = Loc.T("refresh.saveBlocked");
             }
             catch (Exception ex)
@@ -208,6 +210,31 @@ namespace LLLA.Refresh
                     : Loc.T("refresh.failed");
                 if (_hasModel()) PendingFailNotice = true;
             }
+            finally
+            {
+                // After a failed read too: the definitions it did fetch are not asked again.
+                if (!_stopped) SaveCache(cache);
+            }
+        }
+
+        /// <summary>Writes cache.json. A failed write only costs a slower next read, so it never fails this one.</summary>
+        private void SaveCache(StaticCache cache)
+        {
+            if (cache == null) return;
+            try { cache.Save(); }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex, "Could not save cache.json.");
+                if (ex is UnauthorizedAccessException) NotifySaveBlocked(CachePath);
+            }
+        }
+
+        /// <summary>Security software can block writes to the module folder: Blish tells the user how to allow it, once per session.</summary>
+        private void NotifySaveBlocked(string path)
+        {
+            if (_saveNoticeShown) return;
+            _saveNoticeShown = true;
+            Blish_HUD.Debug.Contingency.NotifyFileSaveAccessDenied(path, Loc.T("refresh.blish.saving"));
         }
 
         /// <summary>
@@ -223,73 +250,6 @@ namespace LLLA.Refresh
                 if (e is AggregateException agg && agg.InnerExceptions.Any(HttpBlocked)) return true;
             }
             return false;
-        }
-
-        /// <summary>Worker thread, after a good read: keep it for the next start or switch. A failed write only costs that.</summary>
-        private void SaveRead(Req req, AccountSnapshot snap)
-        {
-            try
-            {
-                var saved = new SavedAccount { Set = req.Set.Id, Weight = req.Weight, DataUtc = snap.DataUtc, Account = snap.Account, Catalog = snap.Catalog, Plan = snap.Plan };
-                StateStore.WriteAtomic(_session.SavedPath(req.Set.Id, req.Weight), saved.ToJson());
-            }
-            catch (Exception ex)
-            {
-                Logger.Warn(ex, "Could not save the account read.");
-            }
-        }
-
-        /// <summary>
-        /// "Farm more than one legendary armor": the second armor's model from the same read, built from what the first armor
-        /// leaves (<see cref="Tracker.Reserve"/>). The same set in another weight shares one state.json: its model is built on a
-        /// copy, so the first armor's day baselines stay as they are, and only its day of History is written back. Call under the lock.
-        /// </summary>
-        private TrackerModel BuildSecond(TrackerModel first, Req second, AccountSnapshot snap)
-        {
-            Tracker.Focus(first, null);
-            var acc = Tracker.Reserve(snap.Account, first);
-            var shared = _session.SecondShared;
-            var state = shared ? JsonConvert.DeserializeObject<TrackerState>(JsonConvert.SerializeObject(_session.State, Req.JsonSettings), Req.JsonSettings) : _session.SecondState;
-            var model = Tracker.Build(second, acc, snap.Catalog, snap.Plan2, state, DateTime.UtcNow, TimeZoneInfo.Local, null, _omitted(second.Set.Id, second.Weight));
-            Tracker.Focus(model, null);
-            model.IsSecond = true;
-            if (shared)
-            {
-                _session.State.RecordDay(History.Snapshot(model));
-                model.Days = History.Days(_session.State.Daily, second.Weight);
-            }
-            return model;
-        }
-
-        /// <summary>
-        /// With no model yet: builds one from the saved read and hands it over, so the tabs fill at once while the API is
-        /// read again. It is built on a copy of the progress, so saved numbers never reach the history or the since-reset
-        /// baseline; the live model replaces it when the read ends.
-        /// </summary>
-        public void ShowSaved()
-        {
-            var req = _session.Req;
-            if (req == null || _hasModel()) return;
-            try
-            {
-                var path = _session.SavedPath(_session.Id, req.Weight);
-                if (!System.IO.File.Exists(path)) return;
-                var saved = SavedAccount.FromJson(System.IO.File.ReadAllText(path), _session.Id, req.Weight);
-                if (saved == null) return;
-                TrackerModel model;
-                lock (_session.Lock)
-                {
-                    var copy = JsonConvert.DeserializeObject<TrackerState>(JsonConvert.SerializeObject(_session.State, Req.JsonSettings), Req.JsonSettings);
-                    model = Tracker.Build(req, saved.Account, saved.Catalog, saved.Plan, copy, DateTime.UtcNow, TimeZoneInfo.Local, _firstPiece(), _omitted(req.Set.Id, req.Weight));
-                }
-                model.Saved = true;
-                PendingTimes = new AccountSnapshot { DataUtc = saved.DataUtc };
-                PendingModel = model;
-            }
-            catch (Exception ex)
-            {
-                Logger.Warn(ex, "Could not show the saved account read.");
-            }
         }
     }
 }

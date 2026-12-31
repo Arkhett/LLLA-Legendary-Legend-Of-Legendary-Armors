@@ -1,5 +1,5 @@
 // Small-caption head row shown above a table of item rows.
-// Used by the tabs with item row tables, such as History and the Farm window.
+// Used by the History, Materials and Timegate tabs and the Farm and Shopping list windows.
 using System;
 using Blish_HUD.Controls;
 

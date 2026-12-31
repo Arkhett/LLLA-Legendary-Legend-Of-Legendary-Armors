@@ -1,5 +1,5 @@
 // Row of group filter buttons shown above a material table.
-// Used by the tabs with a material table, such as History and the Farm window.
+// Used by the Materials and History tabs and the Farm window.
 using LLLA.Core;
 using System;
 using System.Collections.Generic;

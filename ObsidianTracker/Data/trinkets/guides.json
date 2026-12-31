@@ -1,0 +1,5124 @@
+{
+ "_about": "Guides for the Legendary Trinkets set. The text is our own summary of the linked sources; items are listed by id and their names, icons and details come from shared/items.json. Topics shared by every set live in shared/guides.json, and a set topic with the same id wins.",
+ "topics": [
+  {
+   "id": "overview",
+   "title": "Legendary Trinkets",
+   "group": "Start here",
+   "summary": "Rings, accessories and amulets, each made in its own way. Pick the ones you want in the Settings tab.",
+   "items": [
+    {
+     "id": 93105
+    },
+    {
+     "id": 109012
+    },
+    {
+     "id": 92991
+    },
+    {
+     "id": 91234
+    },
+    {
+     "id": 81908
+    },
+    {
+     "id": 91048
+    },
+    {
+     "id": 109070
+    },
+    {
+     "id": 107022
+    },
+    {
+     "id": 95380
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Prismatic Champion's Regalia",
+     "url": "https://wiki.guildwars2.com/wiki/Prismatic_Champion's_Regalia"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Endless Summer",
+     "url": "https://wiki.guildwars2.com/wiki/Endless_Summer"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Stella Radians",
+     "url": "https://wiki.guildwars2.com/wiki/Stella_Radians"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Armory",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Armory"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Conflux",
+     "url": "https://wiki.guildwars2.com/wiki/Conflux"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Strife Unending",
+     "url": "https://wiki.guildwars2.com/wiki/Strife_Unending"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Transcendence",
+     "url": "https://wiki.guildwars2.com/wiki/Transcendence"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Coalescence",
+     "url": "https://wiki.guildwars2.com/wiki/Coalescence"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Aurora",
+     "url": "https://wiki.guildwars2.com/wiki/Aurora"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Vision",
+     "url": "https://wiki.guildwars2.com/wiki/Vision"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Which one first",
+       "text": "Conflux (ring) and Strife Unending (accessory) come from WvW. You can own two of each. Transcendence (amulet) comes from ranked PvP, plus a Gift of Battle from WvW, and Coalescence (ring) from raids; you can own one of each. Aurora and Vision (accessories) come mostly from the maps of Living World Season 3 and Season 4, and each also needs a Gift of Battle from WvW. Stella Radians (accessory, up to two) comes from the Visions of Eternity map Eternity's Garden. Endless Summer (ring, up to two) comes from the maps Shipwreck Strand and Starlit Weald, a hunt across older maps and dungeon runs. Prismatic Champion's Regalia (amulet, one) takes no materials at all: it is the reward for replaying the stories of Living World Season 2, 3, 4 and The Icebrood Saga and doing tasks on their maps."
+      },
+      {
+       "title": "Step by step",
+       "steps": [
+        "Pick the copies you want in the Settings tab. Every tab counts only those.",
+        "Look at the Timegate Plan: weekly tickets, league seasons and raid clears take longer than the gold.",
+        "Start the two Dugan collections early if you want Strife Unending."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Daily & weekly",
+     "sections": [
+      {
+       "title": "The loop",
+       "text": "WvW tickets, ranked seasons and raid clears set the pace; the Visions of Eternity metas pay their materials every run. WvW weekly reset: Friday 18:00 UTC (EU), Saturday 02:00 UTC (NA). Raid weekly reset: Monday 07:30 UTC.",
+       "image": "guides/trinkets/diag_daily_weekly_trinkets.png",
+       "image_note": "Daily and weekly loop."
+      },
+      {
+       "title": "Daily",
+       "steps": [
+        "Ranked PvP while a season runs (from PvP rank 20): a full season's league track pays 100 League Tickets and 400 Ascended Shards of Glory.",
+        "4 Daily Raid Bounties: 28 Legendary Insight a week if you do all four every day, for Coalescence.",
+        "Hammerhart Rumble! (Shipwreck Strand, every 2 hours): 25 Chromatic Sap from the daily choice chest; every run gives 1, doubled with the Prosperity Unending mastery.",
+        "Secrets of the Weald (Starlit Weald): 25 Raw Enchanting Stones from the daily choice chest; every run gives 1-2.",
+        "Shackles of the Ancients (Eternity's Garden): 5 Shadowstone Fragments a run and 5 more once a day, twice as many with the Prosperity Unending mastery.",
+        "Gift of Battle reward track in WvW: 1 Gift of Battle and 25 Memories of Battle per run."
+       ]
+      },
+      {
+       "title": "Weekly",
+       "steps": [
+        "Skirmish track to Diamond (1,450 pips): 365 WvW Skirmish Claim Tickets and 104 Memories of Battle. Pips come every 5 minutes at participation tier 3 or higher, in Eternal Battlegrounds or a borderland.",
+        "9 weekly WvW achievements: a Transcendent Chest each, with 10 tickets and 20 Badges of Honor (90 tickets a week).",
+        "Match reward: reach Platinum (595 pips) during the match for 150, 125 or 100 tickets (1st, 2nd or 3rd).",
+        "Raids: 1 Legendary Insight for the first clear of each encounter, and 6 for 10 Quickplay clears.",
+        "Mystic Clovers: 10 from Miyani and the Mystic Forge Attendants (one shared limit), 10 from BUY-4373, 15 from Manfred Njallson, 5 from the PvP League Vendor and 5 from Dugan."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Totals",
+     "sections": [
+      {
+       "title": "All copies",
+       "text": "This is what all 13 copies take together; the other tabs count only the copies picked in the Settings tab.",
+       "steps": [
+        "WvW: 4,400 WvW Skirmish Claim Tickets, 3,000 Badges of Honor and 100 Grandmaster Mark Shards.",
+        "PvP: 70 League Tickets, 1,025 Ascended Shards of Glory and 4,420 Shards of Glory.",
+        "Raids: 150 Legendary Insight and 100 Magnetite Shards.",
+        "Common: 726 Mystic Clovers, 4,855 ecto, 2,000 Mystic Coins, 1,031 Obsidian Shards and 1,420 Spirit Shards."
+       ],
+       "items": [
+        {
+         "id": 26,
+         "kind": "currency"
+        },
+        {
+         "id": 15,
+         "kind": "currency"
+        },
+        {
+         "id": 30,
+         "kind": "currency"
+        },
+        {
+         "id": 33,
+         "kind": "currency"
+        },
+        {
+         "id": 70820
+        },
+        {
+         "id": 70,
+         "kind": "currency"
+        },
+        {
+         "id": 19675
+        },
+        {
+         "id": 19721
+        },
+        {
+         "id": 19976
+        },
+        {
+         "id": 19925
+        },
+        {
+         "id": 23,
+         "kind": "currency"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conflux",
+   "guide": {
+    "mob": "",
+    "tickets": "",
+    "gift_battle": "",
+    "spike": "",
+    "conqueror": "Gift of Conquering",
+    "badges": "",
+    "glory": "",
+    "icy": "",
+    "bloodstone": "",
+    "empyreal": "",
+    "dragonite": "",
+    "dark_matter": "",
+    "mystic_coin": "Mystic Tribute"
+   },
+   "title": "Conflux",
+   "menu": "Conflux",
+   "group": "Rings",
+   "summary": "Legendary ring from WvW, up to two copies. In the Mystic Forge: Gift of the World, Mist Band (Infused), Mystic Tribute and Gift of Conquering. Needs Heart of Thorns.",
+   "items": [
+    {
+     "id": 93105
+    },
+    {
+     "id": 80058
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Conflux",
+     "url": "https://wiki.guildwars2.com/wiki/Conflux"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of the World",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_the_World"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Mystic Tribute",
+     "url": "https://wiki.guildwars2.com/wiki/Mystic_Tribute"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Conquering",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Conquering"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Mist Band (Infused)",
+       "text": "A Skirmish Supervisor sells it for 350 tickets and 250 Memories of Battle. The attuned version works too.",
+       "items": [
+        {
+         "id": 80058
+        }
+       ],
+       "image": "guides/trinkets/diag_conflux.png",
+       "image_note": "Conflux recipe tree."
+      },
+      {
+       "title": "Gift of the World",
+       "text": "A War Commendation, a Gift of the Mists, a Gift of War Dedication and 100 Icy Runestones. The War Commendation takes most of the WvW currencies and the four Essences."
+      },
+      {
+       "title": "Gift of Conquering",
+       "text": "1 Legendary Spike, 4 Gifts of Battle, 250 Memories of Battle and 2 Vision Crystals. The Spike is a random drop, so play WvW and keep the first one you get.",
+       "items": [
+        {
+         "id": 81296
+        }
+       ]
+      },
+      {
+       "title": "Mystic Tribute",
+       "text": "77 Mystic Clovers, 250 Mystic Coins, 2 Gifts of Condensed Might and 2 Gifts of Condensed Magic."
+      },
+      {
+       "title": "If you have a Slumbering Conflux",
+       "text": "A Slumbering Conflux from before the Legendary Armory can still be sold to Grandmaster Craftsman Hobbs in Lion's Arch, who gives a Conflux for it.",
+       "wps": [
+        {
+         "name": "Trader's Forum Waypoint",
+         "code": "[&BBAEAAA=]",
+         "note": "Grandmaster Craftsman Hobbs, Lion's Arch.",
+         "map": 50
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strife",
+   "guide": {
+    "mark_shard": "",
+    "siege": "",
+    "avenger": "",
+    "conqueror": "",
+    "mistwalker": "",
+    "warclaw": "",
+    "castoran": ""
+   },
+   "title": "Strife Unending",
+   "menu": "Strife Unending",
+   "group": "Accessories",
+   "summary": "Legendary accessory from WvW, up to two copies. Dugan trades it for a Gift of the Mist Warrior, a Gift of the Mistwalker and a Gift of the Warclaw.",
+   "items": [
+    {
+     "id": 109012
+    },
+    {
+     "id": 109686
+    },
+    {
+     "id": 109618
+    },
+    {
+     "id": 109363
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Strife Unending",
+     "url": "https://wiki.guildwars2.com/wiki/Strife_Unending"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Dugan",
+     "url": "https://wiki.guildwars2.com/wiki/Dugan"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Mistwalker Infusion",
+     "url": "https://wiki.guildwars2.com/wiki/Mistwalker_Infusion"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Unlock it",
+       "text": "Dugan sells the accessory and its gifts only after the collection Mists Research: Strife Unending. The collection also gives 2 Gifts of the Warclaw, one for each copy.",
+       "image": "guides/trinkets/diag_strife.png",
+       "image_note": "Strife Unending recipe tree."
+      },
+      {
+       "title": "Gift of the Mist Warrior",
+       "text": "500 Testimonies of Castoran Heroics, 50 Grandmaster Mark Shards, 25 Piles of Recycled Siege Equipment and 3 Gifts of War Prosperity.",
+       "items": [
+        {
+         "id": 109686
+        },
+        {
+         "id": 87557
+        },
+        {
+         "id": 103913
+        }
+       ]
+      },
+      {
+       "title": "Gift of the Mistwalker",
+       "text": "A Mistwalker Infusion of any stat, 2 Gifts of the Mists, 40 Emblems of the Avenger and 2 Emblems of the Conqueror. The gift uses up the infusion, so a second copy takes a second infusion.",
+       "items": [
+        {
+         "id": 109618
+        },
+        {
+         "id": 99784
+        }
+       ]
+      },
+      {
+       "title": "The infusion",
+       "text": "Finish Mists Research first and Dugan sells it for 3,000 tickets, 5,000 Badges of Honor, 20 Emblems of the Avenger and 2 of the Conqueror. A Ball of Charged Mists Essence, which can be traded, holds one with the stat you choose.",
+       "items": [
+        {
+         "id": 99844
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strife-collection",
+   "title": "Mists Research collections",
+   "menu": "Mists Research",
+   "group": "Accessories",
+   "summary": "Dugan has two WvW collections. The first unlocks the Mistwalker Infusion at Dugan, the second unlocks Strife Unending and gives 2 Gifts of the Warclaw.",
+   "items": [
+    {
+     "id": 109363
+    },
+    {
+     "id": 99784
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Mists Research",
+     "url": "https://wiki.guildwars2.com/wiki/Mists_Research"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Mists Research: Strife Unending",
+     "url": "https://wiki.guildwars2.com/wiki/Mists_Research:_Strife_Unending"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Mists Research",
+     "sections": [
+      {
+       "title": "Before you start",
+       "text": "Talk to Dugan at your team's spawn and ask about the glow around the armor. Then visit seven hero challenges and choose the option to kneel down. If you have not used one yet, absorb its hero point first, then talk to it again. The daily Charged Quartz Crystal also comes first if you have not made it today."
+      },
+      {
+       "title": "The seven places",
+       "steps": [
+        "Eternal Battlegrounds, south: Krait Reliquary in Darkrait Inlet.",
+        "Eternal Battlegrounds, north-west: Dredge Furnace in Molevekian Delve.",
+        "Eternal Battlegrounds, north-east: Harpy Nesting Grounds in Orgath Uplands.",
+        "Eternal Battlegrounds, center: Heart of the Stone inside Stonemist Castle.",
+        "Blue Alpine Borderlands, north-east: Centaur Totem in the Spiritholme.",
+        "Green Alpine Borderlands, north-west: Skritt Shiny in the Titanpaw.",
+        "Red Desert Borderlands, south of the center: Mysterious Energy in Darra's Maze."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Novotl Grounds",
+         "code": "[&BOoDAAA=]",
+         "note": "Darkrait Inlet, Eternal Battlegrounds.",
+         "map": 38,
+         "coord": [
+          10657,
+          15627
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Molevek Works",
+         "code": "[&BPIDAAA=]",
+         "note": "Molevekian Delve, Eternal Battlegrounds.",
+         "map": 38,
+         "coord": [
+          10007,
+          14221
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Ogrewatch Post",
+         "code": "[&BPEDAAA=]",
+         "note": "Orgath Uplands, Eternal Battlegrounds.",
+         "map": 38,
+         "coord": [
+          11128,
+          14247
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Stonemist Keep",
+         "code": "[&BN4DAAA=]",
+         "note": "Stonemist Castle, Eternal Battlegrounds.",
+         "map": 38,
+         "coord": [
+          10604,
+          14526
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Brownmane Camp",
+         "code": "[&BCMFAAA=]",
+         "note": "Spiritholme, Blue Alpine Borderlands.",
+         "map": 96,
+         "coord": [
+          15063,
+          11556
+         ]
+        },
+        {
+         "n": 6,
+         "name": "Neuskrittia Camp",
+         "code": "[&BDsFAAA=]",
+         "note": "Titanpaw, Green Alpine Borderlands.",
+         "map": 95,
+         "coord": [
+          5828,
+          11940
+         ]
+        },
+        {
+         "n": 7,
+         "name": "Parched Outpost",
+         "code": "[&BEUIAAA=]",
+         "note": "Darra's Maze, Red Desert Borderlands.",
+         "map": 1099,
+         "coord": [
+          10727,
+          11239
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_strife_places.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_strife_places.jpg",
+        "map": 38,
+        "bounds": "map",
+        "overview": [
+         38,
+         96,
+         95,
+         1099
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "Strife Unending",
+     "sections": [
+      {
+       "title": "Step by step",
+       "steps": [
+        "Talk to Dugan in Eternal Battlegrounds or a borderland.",
+        "Equip a Mistwalker Infusion and kill 100 enemy players. The count is kept when you change character.",
+        "Talk to Phongluamthan the Tamer, near the end of the jumping puzzle at Zraith's Beacon.",
+        "Edge of the Mists, while your team holds them: talk to the smith at the Forge (blue side) and the mechanic at the Workshop (red side), and use the Altar (green side).",
+        "Eternal Battlegrounds: capture the keep of an enemy team and talk to the Warclaw Spirit by the lord's room. You have to be there for this one.",
+        "Talk to the Warclaw Spirits in Askalion Hills (Blue Alpine Borderlands), Dreadfall Bay (Green Alpine Borderlands) and Stoic Rampart (Desert Borderlands) once your team holds each keep.",
+        "Return to Dugan."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transcendence",
+   "guide": {
+    "emblem_victory": "",
+    "perfect_core": "",
+    "league_tickets": "",
+    "asog": "",
+    "glory": "",
+    "tome": "",
+    "orichalcum": ""
+   },
+   "title": "Transcendence",
+   "menu": "Transcendence",
+   "group": "Amulets",
+   "summary": "Legendary amulet from ranked PvP, one copy. In the Mystic Forge: Gift of the Champion, Mist Pendant, Mystic Tribute and Gift of Skirmishing. Needs Heart of Thorns.",
+   "items": [
+    {
+     "id": 92991
+    },
+    {
+     "id": 79980
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Transcendence",
+     "url": "https://wiki.guildwars2.com/wiki/Transcendence"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of the Champion",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_the_Champion"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Skirmishing",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Skirmishing"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Emblem of Victory",
+     "url": "https://wiki.guildwars2.com/wiki/Emblem_of_Victory"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Seasons",
+       "text": "League tickets and Ascended Shards of Glory come from ranked seasons. The track of one full season gives enough tickets, but only 400 of the 1,025 shards. Repeat its last tier for 100 more each time, or play another season. The Emblem of Victory needs 120 ranked wins, which add up across seasons.",
+       "image": "guides/trinkets/diag_transcendence.png",
+       "image_note": "Transcendence recipe tree."
+      },
+      {
+       "title": "Mist Pendant",
+       "text": "The Ascended Armor League Vendor sells it for 125 Ascended Shards of Glory and 170 Shards of Glory. A Skirmish Supervisor also has it, for 260 WvW tickets and 250 Memories of Battle, and Harald for 4 PvP Tournament Vouchers.",
+       "items": [
+        {
+         "id": 79980
+        }
+       ]
+      },
+      {
+       "title": "Gift of the Champion",
+       "text": "A Salt-Forged Mist Diamond, a Gift of the Mists, a Gift of Competitive Dedication and a Tome of the Mists. The Tome costs 100 Tomes of Knowledge at the League Vendor. The Gift of the Mists needs a Gift of Battle from WvW."
+      },
+      {
+       "title": "Gift of Skirmishing",
+       "text": "2 Vision Crystals, 250 Shards of Glory, 5 Certificates of Support and 1 Perfect Mist Core. The League Vendor sells the certificates for 5 tickets each.",
+       "items": [
+        {
+         "id": 77520
+        }
+       ]
+      },
+      {
+       "title": "If you have a Slumbering Transcendence",
+       "text": "Grandmaster Craftsman Hobbs in Lion's Arch gives a Transcendence for it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coalescence",
+   "guide": {
+    "sworl": "",
+    "li": "",
+    "magnetite": "",
+    "elegy": "",
+    "patience": "",
+    "emotions": "",
+    "gemstone": "",
+    "karma": "",
+    "dark_ball": ""
+   },
+   "title": "Coalescence",
+   "menu": "Coalescence",
+   "group": "Rings",
+   "summary": "Legendary ring from raids, one copy. In the Mystic Forge: Hateful Sworl, Gift of Patience, Mystic Tribute and Gift of Compassion.",
+   "items": [
+    {
+     "id": 91234
+    },
+    {
+     "id": 86104
+    },
+    {
+     "id": 91193
+    },
+    {
+     "id": 91225
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Coalescence",
+     "url": "https://wiki.guildwars2.com/wiki/Coalescence"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Compassion",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Compassion"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Desert Mastery",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Desert_Mastery"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Insight",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Insight"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Three collections",
+       "text": "Each of three collections in a row gives one part: the Hateful Sworl, the Gift of Complex Emotions and the Gift of Patience. Scholar Glenna sells a replacement for each of the last two, for 100 Magnetite Shards and 1 gold, once you have done its collection.",
+       "image": "guides/trinkets/diag_coalescence.png",
+       "image_note": "Coalescence recipe tree."
+      },
+      {
+       "title": "Gift of Compassion",
+       "text": "A raid vendor's Magnetite Shard Exchange gives it for a Gift of Complex Emotions, a Gift of Desert Mastery, 6 Balls of Dark Energy and 150 Legendary Insights.",
+       "items": [
+        {
+         "id": 91225
+        },
+        {
+         "id": 88909
+        }
+       ]
+      },
+      {
+       "title": "Gift of Desert Mastery",
+       "text": "A Gift of the Desert, a Gift of the Rider, a Bloodstone Shard and 250 Funerary Incense. For the Desert gifts you need map completion of Crystal Oasis, Desert Highlands, Elon Riverlands and The Desolation, and that day also the heart of each vendor except in Desert Highlands. The Rider spirits need the Raptor, Springer and Jackal masteries at maximum, and Nimble Benevolence for the Skimmer. Finish the heart of each of their vendors that day too.",
+       "items": [
+        {
+         "id": 86036
+        }
+       ]
+      },
+      {
+       "title": "Funerary Incense",
+       "text": "The Primeval Steward at the Tomb of the Primeval Kings sells any number. Each costs 1 Amalgamated Gemstone, 1 ecto, 1 Obsidian Shard and 3 Elegy Mosaics; 100 Trade Contracts can replace the mosaics. The Steward also trades 1 for a Crystalline Ingot, 5 a day. Heart vendors sell 1 a day each for the same first three and 5 Trade Contracts.",
+       "items": [
+        {
+         "id": 86093
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coalescence-collection",
+   "title": "Coalescence collections",
+   "menu": "Coalescence steps",
+   "group": "Rings",
+   "summary": "Three collections, one after the other. They need the raids Hall of Chains, Mythwright Gambit and The Key of Ahdashim.",
+   "items": [
+    {
+     "id": 85731
+    },
+    {
+     "id": 88975
+    },
+    {
+     "id": 91213
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Coalescence I: Unbridled",
+     "url": "https://wiki.guildwars2.com/wiki/Coalescence_I:_Unbridled"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Coalescence II: The Gift",
+     "url": "https://wiki.guildwars2.com/wiki/Coalescence_II:_The_Gift"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Coalescence III: Culmination",
+     "url": "https://wiki.guildwars2.com/wiki/Coalescence_III:_Culmination"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Coalescence I: Unbridled",
+     "sections": [
+      {
+       "title": "Step by step",
+       "steps": [
+        "Loot the victory chest of any raid encounter. You need Path of Fire.",
+        "Hall of Chains: open three hidden chests. The Ink is on a low cliff north of the frozen lake, the Binding on a hill north of Desmina's platform after the boss, the Parchment behind Dhuum's throne after the last encounter.",
+        "In the Mystic Forge, combine the three with 100 Pulsing Brandsparks into the Meditation Logbook.",
+        "Keep the Logbook in your bags and use /sit at one spot in each of the five maps below. The item comes when the effect ends, after 60 seconds.",
+        "Crystal Oasis: from Temple of Kormir Waypoint cross the bridge north to Kweli, follow the road east, then northwest, and climb to the plateau with a Griffon Roost. Sit at its south edge, between the columns.",
+        "Desert Highlands: from Derelict Delve Waypoint take the tunnel south. At the south end of Overreach Chasm, right of the lavafall, a narrow entrance leads to a long tunnel full of destroyers. Sit at the waterfall at its end.",
+        "Elon Riverlands: the southeast corner of Stoneyard Rest. Sit on a small rock behind a waterfall.",
+        "The Desolation: from Bonestrand Waypoint go to the waterfalls in the northeast corner of the map and halfway up the slope on the right. Follow the ledge left to a jackal sand portal, go through and sit in front of the Statue of Abaddon.",
+        "Domain of Vabbi: from Seborhin Waypoint go east down the stairs through a dome, then north over the bridge to the blue building. Sit on top of its blue dome.",
+        "Talk to Hasara in Desert Highlands, up the cliff south-west of Derelict Delve Waypoint, with the Logbook in your bags."
+       ],
+       "wps": [
+        {
+         "n": 5,
+         "name": "Temple of Kormir Waypoint",
+         "code": "[&BEAKAAA=]",
+         "note": "Crystal Oasis.",
+         "map": 1210
+        },
+        {
+         "n": 6,
+         "name": "Derelict Delve Waypoint",
+         "code": "[&BKQKAAA=]",
+         "note": "Overreach Chasm, Desert Highlands.",
+         "map": 1211,
+         "coord": [
+          57804,
+          40768
+         ]
+        },
+        {
+         "n": 7,
+         "name": "Olishar's Oasis Camp Waypoint",
+         "code": "[&BCgKAAA=]",
+         "note": "Stoneyard Rest, Elon Riverlands.",
+         "map": 1228,
+         "coord": [
+          61430,
+          47848
+         ]
+        },
+        {
+         "n": 8,
+         "name": "Bonestrand Waypoint",
+         "code": "[&BNwKAAA=]",
+         "note": "The Desolation.",
+         "map": 1226
+        },
+        {
+         "n": 9,
+         "name": "Seborhin Waypoint",
+         "code": "[&BNAKAAA=]",
+         "note": "Domain of Vabbi.",
+         "map": 1248
+        },
+        {
+         "n": 10,
+         "name": "Derelict Delve Waypoint",
+         "code": "[&BKQKAAA=]",
+         "note": "Desert Highlands.",
+         "map": 1211
+        }
+       ],
+       "image": "guides/trinkets/map_coalescence_sit.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_coalescence_sit.jpg",
+        "map": 1210,
+        "bounds": "map",
+        "overview": [
+         1210,
+         1211,
+         1228,
+         1226,
+         1248
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "Coalescence II: The Gift",
+     "sections": [
+      {
+       "title": "Before you start",
+       "text": "Buy the Alembic Apparatus from Scholar Glenna in Mythwright Gambit for 100 Magnetite Shards and 10 gold, after you defeat at least one boss there. Find each empty bottle first, then fill it. The bottles work only after the first collection."
+      },
+      {
+       "title": "Empty bottles",
+       "steps": [
+        "Rage: eastern Balthazar statue at the Temple of Balthazar, Straits of Devastation.",
+        "Contempt: small crevice north-west of The Cauldron of Searing, Iron Marches.",
+        "Surprise: third small chest in Mythwright Gambit, after Qadim.",
+        "Fear: broken Dwayna statue south of the Temple of the Ages, Queensdale.",
+        "Anguish: bookshelf in Scarlet's Secret Lair, behind an invisible wall in the caverns below the Durmand Priory.",
+        "Excitement: table past the south entrance of Splorg Metamystics Lab, Metrica Province.",
+        "Joy: next to a quaggan named Coddler on the ground level of Coddler's Cove, Timberline Falls.",
+        "Shame: under the table in front of Logan Thackeray, Seraph Headquarters in Divinity's Reach."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Glorious Victory Waypoint",
+         "code": "[&BPoCAAA=]",
+         "note": "Temple of Balthazar, Straits of Devastation.",
+         "map": 51
+        },
+        {
+         "n": 2,
+         "name": "Dewclaw Waypoint",
+         "code": "[&BOIBAAA=]",
+         "note": "The Cauldron of Searing, Iron Marches.",
+         "map": 25,
+         "coord": [
+          60924,
+          29571
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Godslost Waypoint",
+         "code": "[&BPwAAAA=]",
+         "note": "Temple of the Ages, Queensdale.",
+         "map": 15,
+         "coord": [
+          45151,
+          29776
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Durmand Priory Waypoint",
+         "code": "[&BOkAAAA=]",
+         "note": "Durmand Priory, Lornar's Pass.",
+         "map": 27,
+         "coord": [
+          50601,
+          31003
+         ]
+        },
+        {
+         "n": 6,
+         "name": "Hydrone Unit Waypoint",
+         "code": "[&BPcEAAA=]",
+         "note": "Splorg Metamystics Lab, Metrica Province.",
+         "map": 35,
+         "coord": [
+          40857,
+          36441
+         ]
+        },
+        {
+         "n": 7,
+         "name": "Okarinoo Waypoint",
+         "code": "[&BEYCAAA=]",
+         "note": "Coddler's Cove, Timberline Falls.",
+         "map": 29
+        },
+        {
+         "n": 8,
+         "name": "Palace Waypoint",
+         "code": "[&BCkDAAA=]",
+         "note": "Seraph Headquarters, Divinity's Reach.",
+         "map": 18,
+         "coord": [
+          44101,
+          27113
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_coalescence_empty.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_coalescence_empty.jpg",
+        "map": 51,
+        "bounds": "map",
+        "overview": [
+         51,
+         25,
+         15,
+         27,
+         35,
+         29,
+         18
+        ]
+       }
+      },
+      {
+       "title": "Fill them",
+       "steps": [
+        "Rage: the burnt spot in King Joko's Sky Garden, Domain of Vabbi.",
+        "Contempt: talk to a Separatist Sympathizer around the Stronghold of Ebonhawke, Fields of Ruin.",
+        "Surprise: jump into the Mystic Forge in Lion's Arch.",
+        "Fear: talk to the Sanctum Librarian in The Dark Library, through the rift at the end of the Tomb of Primeval Kings, Desert Highlands. Someone in the party must have done the griffon step Open Skies: Sunspear Sanctuary.",
+        "Anguish: use /kneel at the Field of the Fallen, Lion's Arch.",
+        "Excitement: jump into the looping portal fountain in the Fractals of the Mists lobby.",
+        "Joy: jump into the fountain with the quaggan children near the Mystic Plaza, Lion's Arch.",
+        "Shame: go to Glint's Lair, Desert Highlands.",
+        "Use the Alembic Apparatus again when all eight are full."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Market Ruins Waypoint",
+         "code": "[&BHQKAAA=]",
+         "note": "King Joko's Sky Garden, Domain of Vabbi.",
+         "map": 1248,
+         "coord": [
+          66843,
+          54040
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Fallen Angels Garrison Waypoint",
+         "code": "[&BFEBAAA=]",
+         "note": "Stronghold of Ebonhawke, Fields of Ruin.",
+         "map": 21,
+         "coord": [
+          62009,
+          35138
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Trader's Forum Waypoint",
+         "code": "[&BBAEAAA=]",
+         "note": "Mystic Forge, Lion's Arch.",
+         "map": 50,
+         "coord": [
+          48987,
+          30985
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Western Ward Waypoint",
+         "code": "[&BC4EAAA=]",
+         "note": "Field of the Fallen, Lion's Arch.",
+         "map": 50,
+         "coord": [
+          48221,
+          31266
+         ]
+        },
+        {
+         "n": 7,
+         "name": "Trader's Forum Waypoint",
+         "code": "[&BBAEAAA=]",
+         "note": "Mystic Plaza, Lion's Arch.",
+         "map": 50,
+         "coord": [
+          48987,
+          30985
+         ]
+        },
+        {
+         "n": 8,
+         "name": "Makali Outpost Waypoint",
+         "code": "[&BGsKAAA=]",
+         "note": "Glint's Lair, Desert Highlands.",
+         "map": 1211,
+         "coord": [
+          61843,
+          41743
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_coalescence_fill.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_coalescence_fill.jpg",
+        "map": 1248,
+        "bounds": "map",
+        "overview": [
+         1248,
+         21,
+         50,
+         1211
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "Coalescence III: Culmination",
+     "sections": [
+      {
+       "title": "Step by step",
+       "steps": [
+        "Open this collection before your weekly raid clear, or you wait another week.",
+        "The Key of Ahdashim: defeat Cardinal Adina, Cardinal Sabir and Qadim the Peerless for the three Twisted Essences.",
+        "Talk to Hasara in Abaddon's cave in Silent Vale, The Desolation, for the Worn Meditation Logbook.",
+        "With all three essences and the Logbook, use the Strange Energy in the Sunspear Sanctuary, Domain of Vabbi. That gives the last steps."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aurora",
+   "guide": {
+    "spark_sentience": "",
+    "valor": "",
+    "crystalline_ore": "",
+    "airship_oil": "",
+    "auric_dust": "",
+    "ley_spark": "",
+    "blood_ruby": "",
+    "petrified_wood": "",
+    "winterberry": "",
+    "jade_shard": "",
+    "fire_orchid": "",
+    "orrian_pearl": "",
+    "electrum": "",
+    "unbound": ""
+   },
+   "title": "Aurora",
+   "menu": "Aurora",
+   "group": "Accessories",
+   "summary": "Legendary accessory from Living World Season 3. In the Mystic Forge: Spark of Sentience, Mystic Tribute, Gift of Sentience and Gift of Draconic Mastery.",
+   "items": [
+    {
+     "id": 81908
+    },
+    {
+     "id": 81729
+    },
+    {
+     "id": 81796
+    },
+    {
+     "id": 81861
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Aurora",
+     "url": "https://wiki.guildwars2.com/wiki/Aurora"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Sentience",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Sentience"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Draconic Mastery",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Draconic_Mastery"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Aurora: Awakening",
+     "url": "https://wiki.guildwars2.com/wiki/Aurora:_Awakening"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Aurora II: Empowering",
+     "url": "https://wiki.guildwars2.com/wiki/Aurora_II:_Empowering"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Two collections",
+       "text": "Aurora: Awakening gives the Gift of Valor. Then Aurora II: Empowering gives the Spark of Sentience. You need all six episodes of Living World Season 3.",
+       "image": "guides/trinkets/diag_aurora.png",
+       "image_note": "Aurora recipe tree."
+      },
+      {
+       "title": "Gift of Sentience",
+       "text": "A Gift of Energy, a Gift of the Mists, 100 Icy Runestones and the Gift of Valor. An Artificer at 400 crafts the Gift of Energy; the recipe is sold by Mystic Forge vendors. The Gift of the Mists needs a Gift of Battle from WvW.",
+       "items": [
+        {
+         "id": 81796
+        },
+        {
+         "id": 82008
+        }
+       ]
+      },
+      {
+       "title": "Gift of Draconic Mastery",
+       "text": "A Crystalline Ingot, a Bloodstone Shard, a Gift of Bloodstone Magic and a Gift of Dragon Magic. A Mystic Forge vendor sells the last two, but only while the collection Aurora: Awakening is active. Each costs 250 of each of three map materials.",
+       "items": [
+        {
+         "id": 81861
+        },
+        {
+         "id": 46683
+        }
+       ]
+      },
+      {
+       "title": "Season 3 map materials",
+       "text": "Six materials, one per map. If you have not done them yet, the Living World Return achievements in the Side Stories, such as Return to Bloodstone Fen, give a one-time supply: 500 Fresh Winterberries, 500 Jade Shards and 250 of each of the other four. During the Festival of the Four Winds, the Festival Rewards Vendor sells each of them once a week: 50 for 500 Festival Tokens.",
+       "items": [
+        {
+         "id": 79280
+        },
+        {
+         "id": 79469
+        },
+        {
+         "id": 79899
+        },
+        {
+         "id": 80332
+        },
+        {
+         "id": 81127
+        },
+        {
+         "id": 81706
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aurora-collection",
+   "title": "Aurora collections",
+   "menu": "Aurora steps",
+   "group": "Accessories",
+   "summary": "First four converters, then the Sentient Seed and six map collections, then 21 Mastery Insights.",
+   "items": [
+    {
+     "id": 81780
+    },
+    {
+     "id": 81781
+    },
+    {
+     "id": 46743
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Aurora: Awakening",
+     "url": "https://wiki.guildwars2.com/wiki/Aurora:_Awakening"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Aurora II: Empowering",
+     "url": "https://wiki.guildwars2.com/wiki/Aurora_II:_Empowering"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gleam of Sentience",
+     "url": "https://wiki.guildwars2.com/wiki/Gleam_of_Sentience"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Sentient Seed",
+     "url": "https://wiki.guildwars2.com/wiki/Sentient_Seed"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Aurora: Awakening",
+     "sections": [
+      {
+       "title": "Get the Sentient Seed",
+       "steps": [
+        "Bloodstone Fen: the achievement Conspiracy of Dunces gives the Sentient Anomaly.",
+        "Ember Bay: Token Collector, 40 Mursaat Tokens, gives the Sentient Aberration.",
+        "Lake Doric: Cin Business, 18 items, gives the Sentient Oddity.",
+        "Draconis Mons: Lessons Learned, 14 of Zinn's Recorders, gives the Sentient Singularity.",
+        "In the Mystic Forge, combine the four into the Gleam of Sentience.",
+        "Double-click the Gleam and buy the Sentient Seed for 1,000 Unbound Magic. That opens the collection."
+       ]
+      },
+      {
+       "title": "Six map collections",
+       "text": "One for each map: Bloodstone Fen, Ember Bay, Bitterfrost Frontier, Lake Doric, Draconis Mons and Siren's Landing. Each is called Master, such as Lake Doric Master. Each also asks for a piece of armor from the mastery achievement of its episode, such as Flashpoint Mastery for Draconis Mons. You can choose that piece from the reward track of the map or the Living World Season 3 Reward Track instead. Together they also use about 50 Blood Rubies, 12 Fresh Winterberries, 100 Jade Shards, 76 Fire Orchid Blossoms, 200 Orrian Pearls and 6 each of Glacial, Charged, Molten and Onyx Lodestones. The largest costs are 315,000 karma for a god's relic backpack (Siren's Landing), 210,000 karma each for the Seraph Seraph Protector and the Seraph Bloodstone Savant's Staff (Lake Doric), and 5,000 Unbound Magic for the Pristine Blood Ruby (Bloodstone Fen). The totals do not count any of these."
+      },
+      {
+       "title": "Start these early",
+       "steps": [
+        "Draconis Mons Master needs the collection A Henge Away from Home. From scratch that takes 16 Druid Runestones, each made from 5 Druid Runestone Fragments. You can buy 5 fragments a day in Draconis Mons, so it takes at least 16 days. Of the 5 daily fragments, four cost 1,050 karma each from the renown heart vendors, once you have finished their hearts. The other costs 1,000 Unbound Magic from Supplymaster Hanjo.",
+        "The same collection also takes a Vision Crystal and 15 Fire Orchid Seeds. The totals do not count them, nor the karma and Unbound Magic for the fragments.",
+        "Bitterfrost Frontier Master needs Crystallized Suet, a random drop from five chests in The Bitter Cold. Each opens once a day per character. The cold there kills you without the Thaw Elixir: brew it that day at the Blister Cauldron. This opens with the story step Elixir Cookin'.",
+        "Bitterfrost Frontier Master also needs the Mini Aurene, the reward of the collection Gift of Aurene. Finish the story step Precocious Aurene, then get the doll pieces: buy them from other players, or craft them with recipes from Slooshoo as a Jeweler at 400 and an Artificer, Huntsman, Leatherworker and Tailor at 450. Then present the doll to Aurene in Tarir.",
+        "Siren's Landing Master needs an Ancient Cipher, a random drop from chests in Abaddon's Reliquary. You can open two a day per character."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Aurora II: Empowering",
+     "sections": [
+      {
+       "title": "Before you start",
+       "text": "Carry 21 Xunlai Electrum Ingots, one for each step. Use one at each Mastery Insight below. If you never communed with that insight, do that first. Many insights can only be reached with certain masteries.",
+       "items": [
+        {
+         "id": 46743
+        }
+       ]
+      },
+      {
+       "title": "Core maps",
+       "steps": [
+        "Harathi Hinterlands: Hidden Ourobon, from Barricade Camp Waypoint.",
+        "Bloodtide Coast: Bloody Bill's Base, from Remanda Waypoint.",
+        "Timberline Falls: Copperhammer Mines, from White Paper Waypoint.",
+        "Dredgehaunt Cliffs: Dostoev Sky Peak, from Grey Road Waypoint.",
+        "Fireheart Rise: Cozen Desolation, from Pig Iron Waypoint.",
+        "Iron Marches: Sunken Halls of Clarent, from Bloodfin Lake Waypoint.",
+        "Mount Maelstrom: Volcanic Rim, from Magmatic Waypoint.",
+        "Sparkfly Fen: Shattercleft Hills, from Caer Brier Waypoint.",
+        "Malchor's Leap: Scavenger's Chasm, from Pagga's Waypoint."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Barricade Camp Waypoint",
+         "code": "[&BK0AAAA=]",
+         "note": "Hidden Ourobon, Harathi Hinterlands.",
+         "map": 17,
+         "coord": [
+          49365,
+          26707
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Remanda Waypoint",
+         "code": "[&BKcBAAA=]",
+         "note": "Bloody Bill's Base, Bloodtide Coast.",
+         "map": 73,
+         "coord": [
+          49879,
+          33068
+         ]
+        },
+        {
+         "n": 3,
+         "name": "White Paper Waypoint",
+         "code": "[&BE8CAAA=]",
+         "note": "Copperhammer Mines, Timberline Falls.",
+         "map": 29,
+         "coord": [
+          53616,
+          35198
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Grey Road Waypoint",
+         "code": "[&BFoCAAA=]",
+         "note": "Dostoev Sky Peak, Dredgehaunt Cliffs.",
+         "map": 26,
+         "coord": [
+          53191,
+          33232
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Pig Iron Waypoint",
+         "code": "[&BBcCAAA=]",
+         "note": "Cozen Desolation, Fireheart Rise.",
+         "map": 22,
+         "coord": [
+          58867,
+          26443
+         ]
+        },
+        {
+         "n": 6,
+         "name": "Bloodfin Lake Waypoint",
+         "code": "[&BOMBAAA=]",
+         "note": "Sunken Halls of Clarent, Iron Marches.",
+         "map": 25,
+         "coord": [
+          61278,
+          29213
+         ]
+        },
+        {
+         "n": 7,
+         "name": "Magmatic Waypoint",
+         "code": "[&BNYCAAA=]",
+         "note": "Volcanic Rim, Mount Maelstrom.",
+         "map": 39,
+         "coord": [
+          52075,
+          39510
+         ]
+        },
+        {
+         "n": 8,
+         "name": "Caer Brier Waypoint",
+         "code": "[&BLMDAAA=]",
+         "note": "Shattercleft Hills, Sparkfly Fen.",
+         "map": 53,
+         "coord": [
+          49032,
+          38340
+         ]
+        },
+        {
+         "n": 9,
+         "name": "Pagga's Waypoint",
+         "code": "[&BKYCAAA=]",
+         "note": "Scavenger's Chasm, Malchor's Leap.",
+         "map": 65,
+         "coord": [
+          46828,
+          41354
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_aurora_core.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_aurora_core.jpg",
+        "map": 17,
+        "bounds": "map",
+        "overview": [
+         17,
+         73,
+         29,
+         26,
+         22,
+         25,
+         39,
+         53,
+         65
+        ]
+       }
+      },
+      {
+       "title": "Heart of Thorns maps",
+       "steps": [
+        "Verdant Brink: Corpse Grove, from Mellaggan's Valor Waypoint.",
+        "Verdant Brink: Holdfast Hollow, from Shrouded Ruins Waypoint by day or Pact Encampment Waypoint by night.",
+        "Auric Basin: Luminate's Throne, from Westwatch Waypoint.",
+        "Auric Basin: Burnisher Quarry, from Northwatch Waypoint with the Ley Line Gliding mastery, or through the Nuhoch Wallows south of Wanderer's Waypoint. It needs the Itzel Poison Lore mastery.",
+        "Tangled Depths: Nuhoch Lane, from Ley-Line Confluence Waypoint. This way needs the Ley Line Gliding mastery. Without it, start from Ogre Camp Waypoint.",
+        "Tangled Depths: Order of Whispers Outpost, from Order of Whispers Camp Waypoint."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Mellaggan's Valor Waypoint",
+         "code": "[&BNUHAAA=]",
+         "note": "Corpse Grove, Verdant Brink.",
+         "map": 1052,
+         "coord": [
+          34573,
+          31171
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Shrouded Ruins Waypoint",
+         "code": "[&BAEIAAA=]",
+         "note": "Holdfast Hollow, Verdant Brink.",
+         "map": 1052,
+         "coord": [
+          33823,
+          31742
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Westwatch Waypoint",
+         "code": "[&BAYIAAA=]",
+         "note": "Luminate's Throne, Auric Basin.",
+         "map": 1043,
+         "coord": [
+          34120,
+          33928
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Northwatch Waypoint",
+         "code": "[&BN0HAAA=]",
+         "note": "Burnisher Quarry, Auric Basin.",
+         "map": 1043,
+         "coord": [
+          35139,
+          33196
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Ley-Line Confluence Waypoint",
+         "code": "[&BPUHAAA=]",
+         "note": "Nuhoch Lane, Tangled Depths.",
+         "map": 1045,
+         "coord": [
+          36470,
+          34684
+         ]
+        },
+        {
+         "n": 6,
+         "name": "Order of Whispers Camp Waypoint",
+         "code": "[&BA4IAAA=]",
+         "note": "Order of Whispers Outpost, Tangled Depths.",
+         "map": 1045,
+         "coord": [
+          36148,
+          34761
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_aurora_hot.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_aurora_hot.jpg",
+        "map": 1052,
+        "bounds": "map",
+        "overview": [
+         1052,
+         1043,
+         1045
+        ]
+       }
+      },
+      {
+       "title": "Season 3 maps",
+       "steps": [
+        "Bloodstone Fen: Temple of Renewal, from Depths of the Maw Waypoint.",
+        "Ember Bay: Caliph's Steps, from Castaway Circus Waypoint. You can normally reach it only after the event Defeat the Pyroclastic Jade Construct has succeeded, when the lava cools. If you already have its mastery point, you do not need the event, but the lava burns you while you stand in it.",
+        "Bitterfrost Frontier: Bitter Cold, from Sorrow's Eclipse Waypoint. First brew the Thaw Elixir, then use the Thermal Tube (Thermal Propulsion mastery) or a mount.",
+        "Lake Doric: Melandru's Flourish, from Lakeside Bazaar Waypoint.",
+        "Draconis Mons: Western Boiling Sea, from Ancient Hollow Waypoint.",
+        "Siren's Landing: Lava Leap, in Balthazar's Reliquary. The nearest waypoint is Camp Reclamation Waypoint. Take the Northwest Shrine, go north to the lava pool and use its updraft."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Depths of the Maw Waypoint",
+         "code": "[&BD8JAAA=]",
+         "note": "Temple of Renewal, Bloodstone Fen.",
+         "map": 1165,
+         "coord": [
+          35050,
+          30801
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Castaway Circus Waypoint",
+         "code": "[&BHgJAAA=]",
+         "note": "Caliph's Steps, Ember Bay.",
+         "map": 1175,
+         "coord": [
+          37961,
+          45474
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Sorrow's Eclipse Waypoint",
+         "code": "[&BH0JAAA=]",
+         "note": "Bitter Cold, Bitterfrost Frontier.",
+         "map": 1178,
+         "coord": [
+          56434,
+          23234
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Lakeside Bazaar Waypoint",
+         "code": "[&BLQJAAA=]",
+         "note": "Melandru's Flourish, Lake Doric.",
+         "map": 1185,
+         "coord": [
+          46037,
+          27931
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Ancient Hollow Waypoint",
+         "code": "[&BNUJAAA=]",
+         "note": "Western Boiling Sea, Draconis Mons.",
+         "map": 1195,
+         "coord": [
+          36377,
+          41305
+         ]
+        },
+        {
+         "n": 6,
+         "name": "Camp Reclamation Waypoint",
+         "code": "[&BO8JAAA=]",
+         "note": "Lava Leap, Siren's Landing.",
+         "map": 1203,
+         "coord": [
+          47173,
+          41776
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_aurora_s3.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_aurora_s3.jpg",
+        "map": 1165,
+        "bounds": "map",
+        "overview": [
+         1165,
+         1175,
+         1178,
+         1185,
+         1195,
+         1203
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vision",
+   "guide": {
+    "glimpse": "",
+    "prescience_shard": "",
+    "kralkatite": "",
+    "difluorite": "",
+    "inscribed": "",
+    "mistonium": "",
+    "branded_mass": "",
+    "mistborn_mote": "",
+    "wine": ""
+   },
+   "title": "Vision",
+   "menu": "Vision",
+   "group": "Accessories",
+   "summary": "Legendary accessory from Living World Season 4. In the Mystic Forge: Glimpse, Mystic Tribute, Gift of Prescience and Gift of Arid Mastery.",
+   "items": [
+    {
+     "id": 91048
+    },
+    {
+     "id": 91035
+    },
+    {
+     "id": 90985
+    },
+    {
+     "id": 91041
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Vision",
+     "url": "https://wiki.guildwars2.com/wiki/Vision"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Prescience",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Prescience"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Arid Mastery",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Arid_Mastery"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Vision I: Awakening",
+     "url": "https://wiki.guildwars2.com/wiki/Vision_I:_Awakening"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Vision II: Farsight",
+     "url": "https://wiki.guildwars2.com/wiki/Vision_II:_Farsight"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Two collections",
+       "text": "Vision I: Awakening gives the Shattered Gift of Prescience. That item unlocks Vision II: Farsight, which gives the Glimpse. You need all six episodes of Living World Season 4 and a skyscale with the Rift Repair mastery.",
+       "image": "guides/trinkets/diag_vision.png",
+       "image_note": "Vision recipe tree."
+      },
+      {
+       "title": "Gift of Prescience",
+       "text": "A Gift of Energy, a Gift of the Mists, 100 Icy Runestones and the Shattered Gift of Prescience. An Artificer at 400 crafts the Gift of Energy; the recipe is sold by Mystic Forge vendors. The Gift of the Mists needs a Gift of Battle from WvW.",
+       "items": [
+        {
+         "id": 90985
+        },
+        {
+         "id": 91010
+        }
+       ]
+      },
+      {
+       "title": "Gift of Arid Mastery",
+       "text": "100 Funerary Incense, a Bloodstone Shard, a Gift of Crystalline Magic and a Gift of Ephemeral Magic. Each of the last two takes 100 of each of three map materials and a Bottle of Elonian Wine in the Mystic Forge.",
+       "items": [
+        {
+         "id": 91041
+        },
+        {
+         "id": 86093
+        },
+        {
+         "id": 91124
+        },
+        {
+         "id": 91112
+        }
+       ]
+      },
+      {
+       "title": "Season 4 map materials",
+       "text": "Six materials, one per map. In the Eye of the North, the Vigil Emissary sells 2 Kralkatite Ore for 3 Magnetite Shards and each of the other five materials for 2 shards. The shards come from raids, and the emissary needs The Icebrood Saga. During Dragon Bash, the Dragon Bash Merchant sells 50 of any of them for 1 Jorbreaker, each material once a week.",
+       "items": [
+        {
+         "id": 86069
+        },
+        {
+         "id": 86977
+        },
+        {
+         "id": 87645
+        },
+        {
+         "id": 88955
+        },
+        {
+         "id": 89537
+        },
+        {
+         "id": 90783
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vision-collection",
+   "title": "Vision collections",
+   "menu": "Vision steps",
+   "group": "Accessories",
+   "summary": "First the Trance Stone and six map collections of 7 steps each, then 20 Mastery Insights.",
+   "items": [
+    {
+     "id": 91098
+    },
+    {
+     "id": 91024
+    },
+    {
+     "id": 91010
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Vision I: Awakening",
+     "url": "https://wiki.guildwars2.com/wiki/Vision_I:_Awakening"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Vision II: Farsight",
+     "url": "https://wiki.guildwars2.com/wiki/Vision_II:_Farsight"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Trance Stone",
+     "url": "https://wiki.guildwars2.com/wiki/Trance_Stone"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Memory Essence Encapsulator",
+     "url": "https://wiki.guildwars2.com/wiki/Memory_Essence_Encapsulator"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Vision I: Awakening",
+     "sections": [
+      {
+       "title": "Before you start",
+       "steps": [
+        "Buy the Trance Stone from a Volatile Magic vendor of any Season 4 map. It costs 96 copper and 100 Volatile Magic, or 700 karma from the Traveling Elonian Trader in Dragonfall.",
+        "Finish Riding Skyscales to get the skyscale, and train its Rift Repair mastery. The skyscale takes at least 3 days and 8 hours, and materials of its own.",
+        "Buy 6 Memory Essence Encapsulators from the same vendors, one for the enemy of each map. Each costs 50 ectos, 3 Xunlai Electrum Ingots, 10 Orichalcum Filigree and a Lesser Vision Crystal, which an Armorsmith, Leatherworker or Tailor crafts at 500. Carry one during the fight."
+       ],
+       "items": [
+        {
+         "id": 91098
+        },
+        {
+         "id": 91024
+        }
+       ]
+      },
+      {
+       "title": "Big crafts to plan for",
+       "text": "The totals do not count these. Six Astral weapons take at least 3,060 Kralkatite Ore, 3,000 Powdered Rose Quartz, 330 ectos, 300 Eyes of Kormir and 12 Pulsing Brandsparks. Six Dragonsblood weapons take at least 360 Branded Mass, 18 Exquisite Serpentite Jewels and 30 ectos, and their six recipe books 30 Laurels and 3,000 Volatile Magic; the recipe of their inscription takes 3 Laurels and 500 Volatile Magic more. The Banner of the Commander takes 200 Inscribed Shards. The totals also leave out the Lesser Vision Crystals and the Orichalcum Filigree of the Encapsulators."
+      },
+      {
+       "title": "Domain of Istan",
+       "steps": [
+        "Heavy Corsair Turban: the achievement \"Daybreak\" Mastery, or the Domain of Istan Reward Track.",
+        "Memory Fragment in the air above Plaza of Resurgence. Fly onto the gate first and go up from there.",
+        "Partially Corrupted Data Entry, on a barrel next to Alaleh, south of Chalon Docks Waypoint.",
+        "With an Encapsulator: defeat Warden Amala in the event at the end of the Sunspear Uprising. The story fight does not count.",
+        "Rift on top of the big telescope at Astralarium Waypoint, next to the vista.",
+        "Unlock the skins of six Astral or Stellar weapons, then buy the trophy from Yasna in The Astralarium for 5 gold. With at least one Stellar weapon among them, just talk to Yasna instead. The Astral recipes need the achievement Brandstone Research first: one task a day for 7 days.",
+        "Finish one of the events that intercept a corpse caravan, while the Sunspear Uprising still has Mordant Crescent forces left."
+       ]
+      },
+      {
+       "title": "Sandswept Isles",
+       "steps": [
+        "Olmakhan Mantle: the achievement \"A Bug in the System\" Mastery, or the Sandswept Isles Reward Track.",
+        "Memory Fragment in the air near a tree, on top of the cliff directly north of Atholma Waypoint.",
+        "Unfinished Field Report, on a crate slightly north-west of Atholma Waypoint, across from the Repair Anvil.",
+        "With an Encapsulator: defeat Kuda's test subjects in the Specimen Chamber meta event.",
+        "Rift above The Iron Whale, easy to reach from Atholma Waypoint. The rift north of The Iron Whale is a different one.",
+        "Get the Reinforced Olmakhan Bandolier from the achievement Lasting Bonds: What Comes Next, the last of three Lasting Bonds collections. The one before it takes a manual from Researcher Thale: 10,500 Karma and 25 Difluorite Crystals. If the trophy does not come by itself, buy it from Ethall in Atholma for 80 silver and 10 Volatile Magic.",
+        "Finish the event Catch as many fish as you can!"
+       ]
+      },
+      {
+       "title": "Domain of Kourna",
+       "steps": [
+        "Heavy Corsair Jerkin: the achievement \"Long Live the Lich\" Mastery, or the Domain of Kourna Reward Track. Any weight you choose counts.",
+        "Memory Fragment almost directly above Lady Camilla, just north of Allied Encampment Waypoint.",
+        "Data Log Printout, directly west of Lady Camilla.",
+        "With an Encapsulator: defeat Troopmarshal Olori Ogun, a legendary bounty from the Allied Encampment Bounty Board.",
+        "Rift right above the mastery insight at Allied Encampment.",
+        "Craft the Banner of the Commander as an Armorsmith, Leatherworker or Tailor at 500. Lady Camilla sells the recipe for 1 gold and, after the achievement Rude Awakening, the Vial of Awakened Blood for its pole, also 1 gold. The pennon takes 5 Olmakhan Latigo Straps: 250 Volatile Magic each from Ethall in Atholma, 300 from other vendors.",
+        "Finish the event Dance with the choya to assist Tebb's research."
+       ]
+      },
+      {
+       "title": "Jahai Bluffs",
+       "steps": [
+        "Updated Record of Joko's Deeds: Trader Hyacinth in Yatendi Village sells it for 50 Volatile Magic and 8 copper after the achievement \"A Star to Guide Us\" Mastery. No reward track gives it.",
+        "Memory Fragment high above Venta Pass Waypoint.",
+        "Undelivered Letter, in the water at the base of the tree north-east of Mirza's Rest.",
+        "With an Encapsulator: defeat the Death-Branded Shatterer, the final event of the Dangerous Prey meta.",
+        "Rift at the very top of Displaced Vizier's Tower.",
+        "Finish the achievement The Convergence of Sorrow I: Elegy. Its memorials take 40 Orichalcum Ingots, 40 Cured Hardened Leather Squares, 40 Bolts of Gossamer and 20 Ancient Wood Planks. Then buy the trophy from Amira in Sun's Refuge.",
+        "Take part in the event Stop \"Joko\" from recruiting the Awakened! It counts even if the event fails."
+       ]
+      },
+      {
+       "title": "Thunderhead Peaks",
+       "steps": [
+        "Heavy Corsair Leggings: the achievement \"All or Nothing\" Mastery, or the Thunderhead Peaks Reward Track.",
+        "Memory Fragment in the air directly above The Forge.",
+        "Torn Page, just south-west of History's End Waypoint.",
+        "With an Encapsulator: defeat the Wrathbringer, the final event of the Thunderhead Keep meta.",
+        "Rift that begins in a cave south-east of The Weeping Sisters.",
+        "Craft six different Dragonsblood weapons, then buy the trophy from Forge Master Hilina at The Forge for 5 gold.",
+        "Finish the event Defend the Zephyrites from the Branded. It starts after Escort Pepperseed back to the Zephyrite Docks."
+       ]
+      },
+      {
+       "title": "Dragonfall",
+       "steps": [
+        "Heavy Corsair Boots: the achievement \"War Eternal\" Mastery, or the Dragonfall Reward Track.",
+        "Memory Fragment on top of the tall pillar next to Pact Command Waypoint, by the airship. You can reach it from the top of the airship.",
+        "Torn Journal Page, next to the Traveling Elonian Trader.",
+        "With an Encapsulator: after the Break the Crystal Dragon meta, finish any part of the bonus event Defeat the ley-infused champion.",
+        "Rift west of Wailing Basin, at water level on the island near the lonely tree. Collect the magic in order up to the last rift.",
+        "Unlock all six pieces of Tier 1 Mist Shard armor in one weight, then buy the trophy from the Traveling Elonian Trader for 5 gold.",
+        "Finish one of these events: Collect Eternal Embers, Collect Melandru's Tears or Collect Soul Binders."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Vision II: Farsight",
+     "sections": [
+      {
+       "title": "How it works",
+       "text": "Type /kneel at 20 of these 24 mastery insights and stay on your knees until the 15-second Meditative Rest effect ends."
+      },
+      {
+       "title": "Domain of Istan",
+       "steps": [
+        "Pillar of the Faithless, from Champion's Dawn Waypoint.",
+        "Colossus of Palawadan, from Champion's Dawn Waypoint.",
+        "The Wobbling Skies, from Astralarium Waypoint."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Champion's Dawn Waypoint",
+         "code": "[&BBoLAAA=]",
+         "note": "Pillar of the Faithless, Domain of Istan.",
+         "map": 1263,
+         "coord": [
+          56190,
+          62351
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Champion's Dawn Waypoint",
+         "code": "[&BBoLAAA=]",
+         "note": "Colossus of Palawadan, Domain of Istan.",
+         "map": 1263,
+         "coord": [
+          57937,
+          62336
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Astralarium Waypoint",
+         "code": "[&BPoKAAA=]",
+         "note": "The Wobbling Skies, Domain of Istan.",
+         "map": 1263,
+         "coord": [
+          56595,
+          60690
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_vision_istan.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_vision_istan.jpg",
+        "map": 1263,
+        "bounds": "map"
+       }
+      },
+      {
+       "title": "Sandswept Isles",
+       "steps": [
+        "Atholma, from Atholma Waypoint.",
+        "The Hunting Grounds, from Atholma Waypoint.",
+        "Invariant Enclave, from Anniogel Encampment Waypoint."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Atholma Waypoint",
+         "code": "[&BEMLAAA=]",
+         "note": "Atholma, Sandswept Isles.",
+         "map": 1271,
+         "coord": [
+          52337,
+          56480
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Atholma Waypoint",
+         "code": "[&BEMLAAA=]",
+         "note": "The Hunting Grounds, Sandswept Isles.",
+         "map": 1271,
+         "coord": [
+          53004,
+          55937
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Anniogel Encampment Waypoint",
+         "code": "[&BCULAAA=]",
+         "note": "Invariant Enclave, Sandswept Isles.",
+         "map": 1271,
+         "coord": [
+          54634,
+          59133
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_vision_sandswept.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_vision_sandswept.jpg",
+        "map": 1271,
+        "bounds": "map"
+       }
+      },
+      {
+       "title": "Domain of Kourna",
+       "steps": [
+        "Allied Encampment, from Allied Encampment Waypoint.",
+        "Bokoss Prison Ruins, from Allied Encampment Waypoint.",
+        "Dabiji Hollows, from Allied Encampment Waypoint."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Allied Encampment Waypoint",
+         "code": "[&BFcLAAA=]",
+         "note": "Allied Encampment, Domain of Kourna.",
+         "map": 1288,
+         "coord": [
+          64666,
+          61712
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Allied Encampment Waypoint",
+         "code": "[&BFcLAAA=]",
+         "note": "Bokoss Prison Ruins, Domain of Kourna.",
+         "map": 1288,
+         "coord": [
+          65777,
+          63069
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Allied Encampment Waypoint",
+         "code": "[&BFcLAAA=]",
+         "note": "Dabiji Hollows, Domain of Kourna.",
+         "map": 1288,
+         "coord": [
+          65365,
+          61670
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_vision_kourna.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_vision_kourna.jpg",
+        "map": 1288,
+        "bounds": "map"
+       }
+      },
+      {
+       "title": "Jahai Bluffs",
+       "steps": [
+        "Harpy Rock, from Reclaimed Chantry Waypoint.",
+        "Crescent's Prosperity, from Reclaimed Chantry Waypoint.",
+        "Fang of the Dragon, from Soul's Vendetta Waypoint.",
+        "Talon of the Dragon, from Yatendi Village Waypoint.",
+        "Scar Overlook, from Venta Pass Waypoint."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Reclaimed Chantry Waypoint",
+         "code": "[&BJkLAAA=]",
+         "note": "Harpy Rock, Jahai Bluffs.",
+         "map": 1301,
+         "coord": [
+          66633,
+          57314
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Reclaimed Chantry Waypoint",
+         "code": "[&BJkLAAA=]",
+         "note": "Crescent's Prosperity, Jahai Bluffs.",
+         "map": 1301,
+         "coord": [
+          66032,
+          57018
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Soul's Vendetta Waypoint",
+         "code": "[&BIMLAAA=]",
+         "note": "Fang of the Dragon, Jahai Bluffs.",
+         "map": 1301,
+         "coord": [
+          65276,
+          58424
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Yatendi Village Waypoint",
+         "code": "[&BH4LAAA=]",
+         "note": "Talon of the Dragon, Jahai Bluffs.",
+         "map": 1301,
+         "coord": [
+          66594,
+          58846
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Venta Pass Waypoint",
+         "code": "[&BJMLAAA=]",
+         "note": "Scar Overlook, Jahai Bluffs.",
+         "map": 1301,
+         "coord": [
+          64655,
+          57738
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_vision_jahai.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_vision_jahai.jpg",
+        "map": 1301,
+        "bounds": "map"
+       }
+      },
+      {
+       "title": "Thunderhead Peaks",
+       "steps": [
+        "Brechnar's Gauntlet, from History's End Waypoint.",
+        "Ironhammer Crossing, from Observation Deck Waypoint.",
+        "Sorrow's Cave, from Moorage Waypoint.",
+        "Shattered Bay, from Revolution's Heart Waypoint.",
+        "Niles, from Revolution's Heart Waypoint."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "History's End Waypoint",
+         "code": "[&BLsLAAA=]",
+         "note": "Brechnar's Gauntlet, Thunderhead Peaks.",
+         "map": 1310,
+         "coord": [
+          58401,
+          36628
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Observation Deck Waypoint",
+         "code": "[&BLkLAAA=]",
+         "note": "Ironhammer Crossing, Thunderhead Peaks.",
+         "map": 1310,
+         "coord": [
+          57163,
+          35042
+         ]
+        },
+        {
+         "n": 3,
+         "name": "Moorage Waypoint",
+         "code": "[&BLoLAAA=]",
+         "note": "Sorrow's Cave, Thunderhead Peaks.",
+         "map": 1310,
+         "coord": [
+          57214,
+          36425
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Revolution's Heart Waypoint",
+         "code": "[&BKYLAAA=]",
+         "note": "Shattered Bay, Thunderhead Peaks.",
+         "map": 1310,
+         "coord": [
+          55989,
+          38044
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Revolution's Heart Waypoint",
+         "code": "[&BKYLAAA=]",
+         "note": "Niles, Thunderhead Peaks.",
+         "map": 1310,
+         "coord": [
+          57190,
+          37672
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_vision_thunderhead.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_vision_thunderhead.jpg",
+        "map": 1310,
+        "bounds": "map"
+       }
+      },
+      {
+       "title": "Dragonfall",
+       "steps": [
+        "Dragon's Snare, from Pact Command Waypoint.",
+        "Gnarlgrove Overlook, from Pact Command Waypoint.",
+        "Grenth's Teeth Coastline, from The Underworld Waypoint.",
+        "Scorched Cliffs Treetop, from Burning Forest Waypoint.",
+        "Skyscale Eyrie, from The Underworld Waypoint."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Pact Command Waypoint",
+         "code": "[&BN4LAAA=]",
+         "note": "Dragon's Snare, Dragonfall.",
+         "map": 1317,
+         "coord": [
+          45597,
+          49718
+         ]
+        },
+        {
+         "n": 2,
+         "name": "Pact Command Waypoint",
+         "code": "[&BN4LAAA=]",
+         "note": "Gnarlgrove Overlook, Dragonfall.",
+         "map": 1317,
+         "coord": [
+          46107,
+          49514
+         ]
+        },
+        {
+         "n": 3,
+         "name": "The Underworld Waypoint",
+         "code": "[&BNELAAA=]",
+         "note": "Grenth's Teeth Coastline, Dragonfall.",
+         "map": 1317,
+         "coord": [
+          44298,
+          51038
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Burning Forest Waypoint",
+         "code": "[&BOYLAAA=]",
+         "note": "Scorched Cliffs Treetop, Dragonfall.",
+         "map": 1317,
+         "coord": [
+          44199,
+          48803
+         ]
+        },
+        {
+         "n": 5,
+         "name": "The Underworld Waypoint",
+         "code": "[&BNELAAA=]",
+         "note": "Skyscale Eyrie, Dragonfall.",
+         "map": 1317,
+         "coord": [
+          45014,
+          51043
+         ]
+        }
+       ],
+       "image": "guides/trinkets/map_vision_dragonfall.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_vision_dragonfall.jpg",
+        "map": 1317,
+        "bounds": "map"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stella",
+   "guide": {
+    "thermo": "",
+    "ecto": "",
+    "notes": "Seer Runestones",
+    "eol": "",
+    "liquid_shadowstone": "",
+    "garden_exploration": "",
+    "regrowth": "",
+    "eidolon_hide": "",
+    "restoration": "",
+    "shadowstone": "",
+    "mystic_runestone": "",
+    "mithril": "",
+    "elder_wood": "",
+    "thick_leather": "",
+    "silk": ""
+   },
+   "title": "Stella Radians",
+   "menu": "Stella Radians",
+   "group": "Accessories",
+   "summary": "Legendary accessory from Visions of Eternity, up to two copies. In the Mystic Forge: Mystic Tribute, Gift of Galdra, Gift of Shadowstones and Vial of Liquid Shadowstone.",
+   "items": [
+    {
+     "id": 109070
+    },
+    {
+     "id": 109469
+    },
+    {
+     "id": 109161
+    },
+    {
+     "id": 109391
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Stella Radians",
+     "url": "https://wiki.guildwars2.com/wiki/Stella_Radians"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Galdra",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Galdra"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Shadowstones",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Shadowstones"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Vial of Liquid Shadowstone",
+     "url": "https://wiki.guildwars2.com/wiki/Vial_of_Liquid_Shadowstone"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Glimmering Resin weapons",
+     "url": "https://wiki.guildwars2.com/wiki/Glimmering_Resin_weapons"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Forge Guard's armor",
+     "url": "https://wiki.guildwars2.com/wiki/Forge_Guard's_armor"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Gift of Galdra",
+       "text": "Historian Meliza at Pilgrim's Rest in Eternity's Garden sells it for a Gift of Research, a Preserved Eidolon Hide, a Gift of Eternity's Garden Exploration and a Gift of Regrowth. Finish the heart there first; it resets every day.",
+       "items": [
+        {
+         "id": 109469
+        },
+        {
+         "id": 109141
+        },
+        {
+         "id": 109114
+        },
+        {
+         "id": 109361
+        }
+       ],
+       "image": "guides/trinkets/diag_stella.png",
+       "image_note": "Stella Radians recipe tree.",
+       "wps": [
+        {
+         "name": "Pilgrim's Rest Waypoint",
+         "code": "[&BPwPAAA=]",
+         "note": "Historian Meliza, Eternity's Garden.",
+         "map": 1622
+        }
+       ]
+      },
+      {
+       "title": "Gift of Shadowstones",
+       "text": "Steward Brizio on Artificer's Islet sells it for a Shadowstone Orb, a Shadowstone Containment Frame, a Gift of Restoration and 200 Seer Runestones. The gift, the orb and the frame each need their seller's heart done that day. Meliza sells the orb for 500 Shadowstone Fragments. Brizio sells the frame for 2,500 each of Mithril Ingots, Elder Wood Planks, Cured Thick Leather Squares and Bolts of Silk.",
+       "items": [
+        {
+         "id": 109161
+        },
+        {
+         "id": 109274
+        },
+        {
+         "id": 109715
+        },
+        {
+         "id": 109489
+        }
+       ],
+       "wps": [
+        {
+         "name": "Temple of Abnegation Waypoint",
+         "code": "[&BPoPAAA=]",
+         "note": "Steward Brizio, Eternity's Garden.",
+         "map": 1622
+        }
+       ]
+      },
+      {
+       "title": "Seer Runestones",
+       "text": "Meliza and Brizio sell them after their heart. Each takes a Mystic Runestone, 10 ectos, 250 Research Notes and 35,000 karma. The 200 for one copy take 200 gold, 2,000 ectos, 50,000 Research Notes and 7,000,000 karma: this is the largest cost, so save karma and notes from the start.",
+       "items": [
+        {
+         "id": 109666
+        },
+        {
+         "id": 79418
+        }
+       ]
+      },
+      {
+       "title": "Gift of Regrowth: the armor skins",
+       "steps": [
+        "Unlock the six Forge Guard's skins of any weight. The Alliance Field Quartermaster in Eternity's Garden takes a token and karma for each piece: 315,000 karma for all six, which the totals do not count. Without the token the price is much higher.",
+        "Helmet token: the story chapter So It Is Written. Cuirass token: the achievement Eternity's Garden Mastery.",
+        "By chance, shoulder token: Obscured Chests and Long-Lost Keepsake Boxes. Glove token: events.",
+        "By chance, leggings token: a silver medal or better in an adventure. Boots token: jumping puzzles."
+       ]
+      },
+      {
+       "title": "Gift of Restoration: the weapon skins",
+       "text": "Unlock all 17 Glimmering Resin weapon skins. Each starts from the matching Chromatic Resin weapon, which you choose from a Chromatic Resin Box. The boxes are on the trading post and drop by chance in obscured chests and other loot of Castora. After that day's heart, Meliza and Brizio trade it with 6 Shadowstone Fragments, 12 ectos and 300 Research Notes for its Glimmering Resin version; the totals count this way. Or learn the recipe for 5 fragments and craft it as an Artificer, Huntsman or Weaponsmith at 400 with 10 ectos, 250 Research Notes and an oiled part."
+      },
+      {
+       "title": "Preserved Eidolon Hide",
+       "text": "Finish 36 of the 46 objectives of the achievement Eternity's Garden Mastery. It also gives the cuirass token."
+      },
+      {
+       "title": "A second copy",
+       "text": "Each achievement pays its gift once. For the second copy, buy the gifts of Restoration and Regrowth for 25 gold each and the hide for 50 gold. Map completion is separate for each character and gives the exploration gift; a character that has it can also buy one for 50 gold. Each of the four purchases takes 300,000 karma too. Another vial takes 25 gold and 250 Shadowstone Fragments. The totals count none of these prices."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "endless-summer",
+   "guide": {
+    "amalg": "",
+    "hardened_leather": "",
+    "charged_lodestone": "",
+    "sun_bead": "",
+    "coarse_sand": "",
+    "ley_sand": "",
+    "coral": "",
+    "relic_sunless": "",
+    "beryl": "",
+    "aether_sap": "",
+    "chromatic_sap": "",
+    "ducat": "",
+    "enchanting_stone": "",
+    "strand_exploration": "",
+    "compass": "",
+    "weald_exploration": "",
+    "wreath": "",
+    "hylek": "",
+    "dungeon_tales": ""
+   },
+   "title": "Endless Summer",
+   "menu": "Endless Summer",
+   "group": "Rings",
+   "summary": "Legendary ring from Visions of Eternity, up to two copies. In the Mystic Forge: Gift of Rays, Gift of the Survivors, Gift of the People and Gift of the Hylek.",
+   "items": [
+    {
+     "id": 107022
+    },
+    {
+     "id": 107040
+    },
+    {
+     "id": 106712
+    },
+    {
+     "id": 105804
+    },
+    {
+     "id": 106986
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Endless Summer",
+     "url": "https://wiki.guildwars2.com/wiki/Endless_Summer"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Radiance of the Sun God",
+     "url": "https://wiki.guildwars2.com/wiki/Radiance_of_the_Sun_God"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Rays",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Rays"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of the Survivors",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_the_Survivors"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of the People",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_the_People"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Shipwreck Strand Mastery",
+     "url": "https://wiki.guildwars2.com/wiki/Shipwreck_Strand_Mastery"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Starlit Weald Mastery",
+     "url": "https://wiki.guildwars2.com/wiki/Starlit_Weald_Mastery"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Gift of Rays",
+       "text": "Combine a Gift of the Sun, a Gift of the Beach, a Gift of Infused Gems and 10 Purified Rift Essences in the Mystic Forge. With Radiance of the Sun God done, Shaman Palak sells this gift and those three for the same parts and 10 ectos each. The rift essences behind the purified ones come from rift hunting and convergences.",
+       "items": [
+        {
+         "id": 107040
+        },
+        {
+         "id": 107136
+        },
+        {
+         "id": 107201
+        },
+        {
+         "id": 106975
+        },
+        {
+         "id": 100569
+        }
+       ],
+       "image": "guides/trinkets/diag_endless-summer.png",
+       "image_note": "Endless Summer recipe tree."
+      },
+      {
+       "title": "Gift of Light",
+       "text": "The Gift of the Sun takes 2. An Armorsmith at 400 crafts each from a Gift of Ascalon, 250 Orichalcum Ingots, 250 Cured Hardened Leather Squares and 100 Charged Lodestones. Learn the recipe first: Miyani and the Mystic Forge Attendants sell the sheet for 10 gold.",
+       "items": [
+        {
+         "id": 19632
+        },
+        {
+         "id": 9626
+        }
+       ]
+      },
+      {
+       "title": "Gift of Ascalon",
+       "text": "The vendor Dungeon Armor and Weapons in Fort Marriner, Lion's Arch, sells one for 500 Tales of Dungeon Delving, after 5 runs of the explorable mode of Ascalonian Catacombs. One ring takes 2 gifts, so 1,000 tales.",
+       "items": [
+        {
+         "id": 19664
+        }
+       ]
+      },
+      {
+       "title": "Gift of the Survivors",
+       "text": "Castaway Agnes in Hullgarden sells it for 500 Aether-Rich Sap, a Concentrated Chromatic Sap, a Gift of Shipwreck Strand Exploration and a Survivor's Enchanted Compass. The achievement Shipwreck Strand Mastery, 36 of its 53 objectives, gives the compass. It also lets Tyrian Alliance Representative Sharpwhisker in Glimmering Arches sell you the concentrated sap for 500 Chromatic Sap, 250 gold and 300,000 karma.",
+       "items": [
+        {
+         "id": 106712
+        },
+        {
+         "id": 105848
+        },
+        {
+         "id": 106467
+        },
+        {
+         "id": 106370
+        }
+       ]
+      },
+      {
+       "title": "Gift of the People",
+       "text": "Canach at Pub Canach in Shipwreck Strand sells it for 500 Antiquated Ducats, a Patron of the Magical Arts Plaque, a Gift of Starlit Weald Exploration and a Seer Wreath of Service. The achievement Starlit Weald Mastery, 36 of its 55 objectives, gives the wreath. It also lets Huntmaster Arnorr in Untamed Crags, Starlit Weald, sell you the plaque for 500 Raw Enchanting Stones, 250 gold and 300,000 karma.",
+       "items": [
+        {
+         "id": 105804
+        },
+        {
+         "id": 105933
+        },
+        {
+         "id": 106672
+        },
+        {
+         "id": 106627
+        }
+       ]
+      },
+      {
+       "title": "A second copy",
+       "text": "Each achievement pays its gift once. For the second copy, buy the compass and the wreath for 50 gold and 300,000 karma each, and the Gift of the Hylek for 200 gold, 250 Sun Beads and 300,000 karma. Map completion is separate for each character and gives the exploration gift; a character that has it can also buy one for 50 gold and 300,000 karma. The concentrated sap and the plaque cost the same for every copy. The totals count the sap and the plaque, but not the other five prices."
+      }
+     ]
+    },
+    {
+     "title": "Radiance of the Sun God",
+     "sections": [
+      {
+       "title": "How it works",
+       "text": "Talk to Shaman Palak on the cliff northeast of Hullgarden Pier Waypoint in Shipwreck Strand. He asks for eight Shards of Zintl from the maps below. Collect them in any order, then go back to him for the Gift of the Hylek.",
+       "items": [
+        {
+         "id": 106986
+        }
+       ],
+       "wps": [
+        {
+         "name": "Hullgarden Pier Waypoint",
+         "code": "[&BMwPAAA=]",
+         "note": "Shaman Palak, Shipwreck Strand.",
+         "map": 1595
+        }
+       ]
+      },
+      {
+       "title": "The shards",
+       "steps": [
+        "Sparkfly Fen: defeat the world boss Tequatl the Sunless, near Splintered Coast Waypoint.",
+        "Caledon Forest: finish the mini-dungeon Tears of Itlaocol, near Falias Thorp Waypoint, and loot the final chest.",
+        "Bloodtide Coast, Jelako Waypoint: talk to Veteran Hylek Nahualli northeast of the waypoint and finish the heart Help Shore up Hylek Defenses. Then talk to the Lapatl Chieftain north of the waypoint; if the undead attack her, finish that event first.",
+        "Bloodtide Coast, same shard: talk to Huitzilin in the cave of Lorantl Grounds, near Firthside Vigil Waypoint. The entrance is underwater, west of the point of interest. Then kill trolls in the camp east of Mudflat Camp, near Remanda Waypoint, until the shard drops. The chance is about 3%.",
+        "Kessex Hills, Ireko Tradecamp Waypoint: go north and slightly east to the cave of the heart vendor of Help Matlal collect truffles for her starving tribe. In the cave, go north, dive and follow the underwater tunnel to Togatl Grounds. Talk to Hylek Nahualli.",
+        "Metrica Province, Michotl Grounds Waypoint: go east, finish the heart Help the Michotl tribe and buy Dragonfly Steaks from Cook Huelic for 7,000 karma. Bring them to Chief Tlatoa in Togatl Grounds.",
+        "Timberline Falls, Eztlitl Grounds Waypoint: talk to Hylek Amini northeast of the waypoint. Then kill 25 krait at Nonmoa Lake, near Nonmoa Waypoint, or defeat the Champion Krait Witch in her group event on top of the krait fortress.",
+        "Mount Maelstrom, Old Sledge Site Waypoint: talk to Hylek Tlamatini in Lonatl Grounds, northeast of the waypoint. Then go to the Infinite Coil Reactor, near Crucible of Eternity Waypoint, and visit its zones in this order: Black (southwest), Green (north), Blue (south), Red (northwest), Violet (southeast), White (northeast). A wrong zone means starting again. Open the Inquest Chest in Zone White.",
+        "Mount Maelstrom: finish the jumping puzzle Hidden Garden and open the Sylvan Chest at the end. To get in, defeat one of the four elemental keepers, for example the Keeper of Winds southeast of Irwin Isle Waypoint, and take the Mysterious Portal that opens in Dierdre's Steps. It stays open for about a minute. Inside, collect the four Cantles to open the chest.",
+        "Sparkfly Fen, Zintl Holy Grounds Waypoint: talk to Shaman Huelec in the temple to the northeast. If you helped the hylek in the story step Chosen of the Sun, he gives you the shard at once. He is not available during the event Defend the Zintl Holy Grounds.",
+        "Without that story step: from Judgment Waypoint in Mount Maelstrom go north to Environmental Activist Jenrys and use /sit near her. If Zintl's Warmth does not appear, move a little and sit again. Stay seated for about 15 seconds with it, then return to Shaman Huelec."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Splintered Coast Waypoint",
+         "code": "[&BNABAAA=]",
+         "note": "Tequatl the Sunless, Sparkfly Fen.",
+         "map": 53
+        },
+        {
+         "n": 2,
+         "name": "Falias Thorp Waypoint",
+         "code": "[&BD4BAAA=]",
+         "note": "Tears of Itlaocol, Caledon Forest.",
+         "map": 34
+        },
+        {
+         "n": 3,
+         "name": "Jelako Waypoint",
+         "code": "[&BK8BAAA=]",
+         "note": "Lapatl Chieftain, Bloodtide Coast.",
+         "map": 73
+        },
+        {
+         "n": 4,
+         "name": "Firthside Vigil Waypoint",
+         "code": "[&BKoBAAA=]",
+         "note": "Lorantl Grounds, Bloodtide Coast.",
+         "map": 73,
+         "coord": [
+          49667,
+          33739
+         ]
+        },
+        {
+         "n": 5,
+         "name": "Ireko Tradecamp Waypoint",
+         "code": "[&BAoAAAA=]",
+         "note": "Togatl Grounds, Kessex Hills.",
+         "map": 23,
+         "coord": [
+          43953,
+          31588
+         ]
+        },
+        {
+         "n": 6,
+         "name": "Michotl Grounds Waypoint",
+         "code": "[&BLEEAAA=]",
+         "note": "Cook Huelic, Metrica Province.",
+         "map": 35
+        },
+        {
+         "n": 7,
+         "name": "Eztlitl Grounds Waypoint",
+         "code": "[&BEoCAAA=]",
+         "note": "Hylek Amini, Timberline Falls.",
+         "map": 29
+        },
+        {
+         "n": 8,
+         "name": "Old Sledge Site Waypoint",
+         "code": "[&BNQCAAA=]",
+         "note": "Lonatl Grounds, Mount Maelstrom.",
+         "map": 39,
+         "coord": [
+          54269,
+          38888
+         ]
+        },
+        {
+         "n": 9,
+         "name": "Irwin Isle Waypoint",
+         "code": "[&BNICAAA=]",
+         "note": "Hidden Garden, Mount Maelstrom.",
+         "map": 39
+        },
+        {
+         "n": 10,
+         "name": "Zintl Holy Grounds Waypoint",
+         "code": "[&BMgBAAA=]",
+         "note": "Shaman Huelec, Sparkfly Fen.",
+         "map": 53
+        },
+        {
+         "n": 11,
+         "name": "Judgment Waypoint",
+         "code": "[&BNUCAAA=]",
+         "note": "Environmental Activist Jenrys, Mount Maelstrom.",
+         "map": 39
+        }
+       ],
+       "image": "guides/trinkets/map_endless_shards.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/trinkets/map_endless_shards.jpg",
+        "map": 53,
+        "bounds": "map",
+        "overview": [
+         53,
+         34,
+         73,
+         23,
+         35,
+         29,
+         39
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regalia",
+   "title": "Prismatic Champion's Regalia",
+   "menu": "Champion's Regalia",
+   "group": "Amulets",
+   "summary": "Legendary amulet from the achievement Seasons of the Dragons, one copy. It takes no materials: you replay the stories of Living World Season 2, 3, 4 and The Icebrood Saga and do tasks on their maps.",
+   "items": [
+    {
+     "id": 95380
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Prismatic Champion's Regalia",
+     "url": "https://wiki.guildwars2.com/wiki/Prismatic_Champion's_Regalia"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Seasons of the Dragons",
+     "url": "https://wiki.guildwars2.com/wiki/Seasons_of_the_Dragons"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Living World Season 2",
+     "url": "https://wiki.guildwars2.com/wiki/Living_World_Season_2"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Living World Season 3",
+     "url": "https://wiki.guildwars2.com/wiki/Living_World_Season_3"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Living World Season 4",
+     "url": "https://wiki.guildwars2.com/wiki/Living_World_Season_4"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "The Icebrood Saga",
+     "url": "https://wiki.guildwars2.com/wiki/The_Icebrood_Saga"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "How it works",
+       "text": "Seasons of the Dragons has 24 objectives: 23 Return achievements and End Conjecture. Each Return achievement asks for a number of smaller achievements in its own category: story replays, and map tasks such as events, gathering and jumping puzzles. They stay available for good, so there is no hurry."
+      },
+      {
+       "title": "What you need",
+       "text": "Every episode of the four seasons must be unlocked. Season 2 is free for all players. Season 3 and Season 4 are free for owners of Path of Fire, but Season 3 also needs Heart of Thorns to play. The Icebrood Saga is free for owners of End of Dragons and needs Path of Fire."
+      },
+      {
+       "title": "Rewards on the way",
+       "text": "4 objectives give an Ascended Weapon Chest, 10 a Fragment of Prismatic Light, 16 a 32-Slot Hero's Trusty Backpack and all 24 the amulet. 22 of the 23 Return achievements also give 3 Mystic Coins each, 66 in all."
+      },
+      {
+       "title": "End Conjecture",
+       "steps": [
+        "Five visits to Taimi and Gorrik in the Eye of the North, one after the other. The first, Return to Research, comes after Episode 5 of The Icebrood Saga.",
+        "Studying Scarlet: after Return to Silverwastes 2.",
+        "Peer Review: after Return to Siren's Landing.",
+        "Parallel Analysis: after Return to Dragonfall.",
+        "End Conjecture: after Return to the Dragonstorm.",
+        "If you do not see them: they show only for characters that have completed Champions. If they are still missing, set your personal story to Prologue: Bound by Blood and reload the map."
+       ]
+      },
+      {
+       "title": "Replay tips",
+       "steps": [
+        "Return to Daybreak: for Fahranur, the First City, the second part of the mission is enough.",
+        "Return to A Star to Guide Us: for Legacy, the second part of the mission is enough.",
+        "Return to All or Nothing: Scion & Champion needs only the final trial, and The Crystal Dragon only the final assault.",
+        "Return to Steel and Fire: Back to the Past counts Canach's Lair and The Nightmare Incarnate. For Canach's Lair, finish the story chapter Darkrime Delves, use the Message in the Eye of the North and find the Discarded Landmine Fuse in Bakestone Cavern; you enter it in a squad in raid mode. The Nightmare Incarnate is in Living World Season 1, Episode 4. Forging Steel does not count for it.",
+        "Return to Champions: you can replay the Dragonstorm story without the rest of the arc. Talk to Brek Harrowflight in the Eye of the North on a character that has completed it, and pick the first option."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Achievements",
+     "sections": [
+      {
+       "title": "Living World Season 2",
+       "steps": [
+        "Return to Dry Top 1: 12 achievements of Return to Gates of Maguuma and Entanglement.",
+        "Return to Dry Top 2: 9 achievements of Return to The Dragon's Reach.",
+        "Return to Silverwastes 1: 10 achievements of Return to Echoes of the Past and Tangled Paths.",
+        "Return to Silverwastes 2: 9 achievements of Return to Seeds of Truth and Point of No Return."
+       ]
+      },
+      {
+       "title": "Living World Season 3",
+       "steps": [
+        "Return to Bloodstone Fen: 11 achievements of Return to Out of the Shadows.",
+        "Return to Ember Bay: 8 achievements of Return to Rising Flames.",
+        "Return to Bitterfrost Frontier: 8 achievements of Return to A Crack in the Ice.",
+        "Return to Lake Doric: 9 achievements of Return to The Head of the Snake.",
+        "Return to Draconis Mons: 9 achievements of Return to Flashpoint.",
+        "Return to Siren's Landing: 9 achievements of Return to One Path Ends."
+       ]
+      },
+      {
+       "title": "Living World Season 4",
+       "steps": [
+        "Return to the Domain of Istan: 15 achievements of Return to Daybreak.",
+        "Return to the Sandswept Isles: 14 achievements of Return to A Bug in the System.",
+        "Return to the Domain of Kourna: 10 achievements of Return to Long Live the Lich.",
+        "Return to Jahai Bluffs: 14 achievements of Return to A Star to Guide Us.",
+        "Return to Thunderhead Peaks: 12 achievements of Return to All or Nothing.",
+        "Return to Dragonfall: 8 achievements of Return to War Eternal."
+       ]
+      },
+      {
+       "title": "The Icebrood Saga",
+       "steps": [
+        "Return to Grothmar Valley: 15 achievements of Return to Bound by Blood.",
+        "Return to Bjora Marches 1: 8 achievements of Return to Whisper in the Dark.",
+        "Return to Bjora Marches 2: 6 achievements of Return to Shadow in the Ice.",
+        "Return to the Eye of the North: 8 achievements of Return to Steel and Fire.",
+        "Return to Drizzlewood Coast 1: 9 achievements of Return to No Quarter.",
+        "Return to Drizzlewood Coast 2: 9 achievements of Return to Jormag Rising.",
+        "Return to the Dragonstorm: 15 achievements of Return to Champions."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "mentions": [
+  {
+   "id": 81882,
+   "forms": [
+    "Aerial Assault"
+   ]
+  },
+  {
+   "id": 81843,
+   "forms": [
+    "Aestus Heart"
+   ]
+  },
+  {
+   "id": 83,
+   "forms": [
+    "Aether-Rich Sap"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 88975,
+   "forms": [
+    "Alembic Apparatus"
+   ]
+  },
+  {
+   "id": 68063,
+   "forms": [
+    "Amalgamated Gemstone"
+   ]
+  },
+  {
+   "id": 100930,
+   "forms": [
+    "Amalgamated Rift Essence"
+   ]
+  },
+  {
+   "id": 81698,
+   "forms": [
+    "Ancient Asuran Wrench"
+   ]
+  },
+  {
+   "id": 24358,
+   "forms": [
+    "Ancient Bone"
+   ]
+  },
+  {
+   "id": 79604,
+   "forms": [
+    "Ancient Mursaat Relic"
+   ]
+  },
+  {
+   "id": 19712,
+   "forms": [
+    "Ancient Wood Planks"
+   ]
+  },
+  {
+   "id": 81,
+   "forms": [
+    "Antiquated Ducat",
+    "Antiquated Ducats"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 24289,
+   "forms": [
+    "Armored Scale"
+   ]
+  },
+  {
+   "id": 33,
+   "forms": [
+    "Ascended Shards of Glory"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 49207,
+   "forms": [
+    "Ascended Weapon Chest"
+   ]
+  },
+  {
+   "id": 46752,
+   "forms": [
+    "Augur's Stone"
+   ]
+  },
+  {
+   "id": 81908,
+   "forms": [
+    "Aurora"
+   ]
+  },
+  {
+   "id": 15,
+   "forms": [
+    "Badge of Honor",
+    "Badges of Honor"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 99844,
+   "forms": [
+    "Ball of Charged Mists Essence"
+   ]
+  },
+  {
+   "id": 71994,
+   "forms": [
+    "Ball of Dark Energy",
+    "Balls of Dark Energy"
+   ]
+  },
+  {
+   "id": 88057,
+   "forms": [
+    "Banner of the Commander"
+   ]
+  },
+  {
+   "id": 24520,
+   "forms": [
+    "Beryl Orb",
+    "Beryl Orbs"
+   ]
+  },
+  {
+   "id": 79280,
+   "forms": [
+    "Blood Ruby",
+    "Blood Rubies"
+   ]
+  },
+  {
+   "id": 46730,
+   "forms": [
+    "Bloodstone Brick",
+    "Bloodstone Bricks"
+   ]
+  },
+  {
+   "id": 20797,
+   "forms": [
+    "Bloodstone Shard"
+   ]
+  },
+  {
+   "id": 81891,
+   "forms": [
+    "Bloodstone-Charged Lava Wurm Scale"
+   ]
+  },
+  {
+   "id": 19746,
+   "forms": [
+    "Bolts of Gossamer"
+   ]
+  },
+  {
+   "id": 19747,
+   "forms": [
+    "Bolt of Silk",
+    "Bolts of Silk"
+   ]
+  },
+  {
+   "id": 69434,
+   "forms": [
+    "Bottle of Airship Oil"
+   ]
+  },
+  {
+   "id": 19663,
+   "forms": [
+    "Bottle of Elonian Wine"
+   ]
+  },
+  {
+   "id": 81609,
+   "forms": [
+    "Bottle of Skritt Spirits"
+   ]
+  },
+  {
+   "id": 81346,
+   "forms": [
+    "Box of Grandmaster Marks",
+    "Boxes of Grandmaster Marks"
+   ]
+  },
+  {
+   "id": 89537,
+   "forms": [
+    "Branded Mass"
+   ]
+  },
+  {
+   "id": 84099,
+   "forms": [
+    "Certificate of Heroics"
+   ]
+  },
+  {
+   "id": 83620,
+   "forms": [
+    "Certificate of Honor"
+   ]
+  },
+  {
+   "id": 77486,
+   "forms": [
+    "Certificate of Support",
+    "Certificates of Support"
+   ]
+  },
+  {
+   "id": 24305,
+   "forms": [
+    "Charged Lodestone",
+    "Charged Lodestones"
+   ]
+  },
+  {
+   "id": 43772,
+   "forms": [
+    "Charged Quartz Crystal"
+   ]
+  },
+  {
+   "id": 106732,
+   "forms": [
+    "Chromatic Resin Box"
+   ]
+  },
+  {
+   "id": 106385,
+   "forms": [
+    "Chromatic Sap"
+   ]
+  },
+  {
+   "id": 91234,
+   "forms": [
+    "Coalescence"
+   ]
+  },
+  {
+   "id": 105848,
+   "forms": [
+    "Concentrated Chromatic Sap"
+   ]
+  },
+  {
+   "id": 93105,
+   "forms": [
+    "Conflux"
+   ]
+  },
+  {
+   "id": 24510,
+   "forms": [
+    "Coral Orb"
+   ]
+  },
+  {
+   "id": 24509,
+   "forms": [
+    "Coral Tentacles"
+   ]
+  },
+  {
+   "id": 106957,
+   "forms": [
+    "Core Relic Chest"
+   ]
+  },
+  {
+   "id": 81710,
+   "forms": [
+    "Corrupted Griffon Talon"
+   ]
+  },
+  {
+   "id": 81649,
+   "forms": [
+    "Corrupted Wolfmaster Whistle"
+   ]
+  },
+  {
+   "id": 46683,
+   "forms": [
+    "Crystalline Ingot"
+   ]
+  },
+  {
+   "id": 46682,
+   "forms": [
+    "Crystalline Ore"
+   ]
+  },
+  {
+   "id": 82050,
+   "forms": [
+    "Crystallized Suet"
+   ]
+  },
+  {
+   "id": 73137,
+   "forms": [
+    "Cube of Stabilized Dark Energy",
+    "Cubes of Stabilized Dark Energy"
+   ]
+  },
+  {
+   "id": 19737,
+   "forms": [
+    "Cured Hardened Leather Square",
+    "Cured Hardened Leather Squares"
+   ]
+  },
+  {
+   "id": 19735,
+   "forms": [
+    "Cured Thick Leather Square",
+    "Cured Thick Leather Squares"
+   ]
+  },
+  {
+   "id": 86977,
+   "forms": [
+    "Difluorite Crystal",
+    "Difluorite Crystals"
+   ]
+  },
+  {
+   "id": 107076,
+   "forms": [
+    "Dragonfly Steaks"
+   ]
+  },
+  {
+   "id": 46732,
+   "forms": [
+    "Dragonite Ingot"
+   ]
+  },
+  {
+   "id": 46733,
+   "forms": [
+    "Dragonite Ore"
+   ]
+  },
+  {
+   "id": 81140,
+   "forms": [
+    "Druid Runestones"
+   ]
+  },
+  {
+   "id": 80997,
+   "forms": [
+    "Druid Runestone Fragments"
+   ]
+  },
+  {
+   "id": 24300,
+   "forms": [
+    "Elaborate Totem"
+   ]
+  },
+  {
+   "id": 19722,
+   "forms": [
+    "Elder Wood Logs"
+   ]
+  },
+  {
+   "id": 19709,
+   "forms": [
+    "Elder Wood Plank",
+    "Elder Wood Planks"
+   ]
+  },
+  {
+   "id": 35,
+   "forms": [
+    "Elegy Mosaic",
+    "Elegy Mosaics"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 93022,
+   "forms": [
+    "Emblem of Victory"
+   ]
+  },
+  {
+   "id": 93075,
+   "forms": [
+    "Emblem of the Avenger",
+    "Emblems of the Avenger"
+   ]
+  },
+  {
+   "id": 93146,
+   "forms": [
+    "Emblem of the Conqueror",
+    "Emblems of the Conqueror"
+   ]
+  },
+  {
+   "id": 46735,
+   "forms": [
+    "Empyreal Fragment"
+   ]
+  },
+  {
+   "id": 46734,
+   "forms": [
+    "Empyreal Star"
+   ]
+  },
+  {
+   "id": 107022,
+   "forms": [
+    "Endless Summer"
+   ]
+  },
+  {
+   "id": 24363,
+   "forms": [
+    "Engraved Totem"
+   ]
+  },
+  {
+   "id": 81522,
+   "forms": [
+    "Essence of Animosity"
+   ]
+  },
+  {
+   "id": 81320,
+   "forms": [
+    "Essence of Annihilation"
+   ]
+  },
+  {
+   "id": 81469,
+   "forms": [
+    "Essence of Carnage"
+   ]
+  },
+  {
+   "id": 77488,
+   "forms": [
+    "Essence of Challenge"
+   ]
+  },
+  {
+   "id": 77552,
+   "forms": [
+    "Essence of Determination"
+   ]
+  },
+  {
+   "id": 77541,
+   "forms": [
+    "Essence of Discipline"
+   ]
+  },
+  {
+   "id": 81326,
+   "forms": [
+    "Essence of Strategy"
+   ]
+  },
+  {
+   "id": 77535,
+   "forms": [
+    "Essence of Success"
+   ]
+  },
+  {
+   "id": 90922,
+   "forms": [
+    "Eternal Embers"
+   ]
+  },
+  {
+   "id": 92272,
+   "forms": [
+    "Eternal Ice Shard"
+   ]
+  },
+  {
+   "id": 45178,
+   "forms": [
+    "Exotic Essence of Luck"
+   ]
+  },
+  {
+   "id": 89696,
+   "forms": [
+    "Exquisite Serpentite Jewels"
+   ]
+  },
+  {
+   "id": 83103,
+   "forms": [
+    "Eyes of Kormir"
+   ]
+  },
+  {
+   "id": 81949,
+   "forms": [
+    "Favor of Balthazar"
+   ]
+  },
+  {
+   "id": 82047,
+   "forms": [
+    "Favor of Grenth"
+   ]
+  },
+  {
+   "id": 81795,
+   "forms": [
+    "Favor of Lyssa"
+   ]
+  },
+  {
+   "id": 81771,
+   "forms": [
+    "Favor of Melandru"
+   ]
+  },
+  {
+   "id": 66224,
+   "forms": [
+    "Festival Tokens"
+   ]
+  },
+  {
+   "id": 81127,
+   "forms": [
+    "Fire Orchid Blossom",
+    "Fire Orchid Blossoms"
+   ]
+  },
+  {
+   "id": 81190,
+   "forms": [
+    "Fire Orchid Seeds"
+   ]
+  },
+  {
+   "id": 94990,
+   "forms": [
+    "Forging Steel"
+   ]
+  },
+  {
+   "id": 38022,
+   "forms": [
+    "Fractal Relics"
+   ]
+  },
+  {
+   "id": 72606,
+   "forms": [
+    "Fractal Reliquary"
+   ]
+  },
+  {
+   "id": 95007,
+   "forms": [
+    "Fragment of Prismatic Light"
+   ]
+  },
+  {
+   "id": 79899,
+   "forms": [
+    "Fresh Winterberry",
+    "Fresh Winterberries"
+   ]
+  },
+  {
+   "id": 76933,
+   "forms": [
+    "Fulgurite"
+   ]
+  },
+  {
+   "id": 24281,
+   "forms": [
+    "Full Venom Sac"
+   ]
+  },
+  {
+   "id": 86093,
+   "forms": [
+    "Funerary Incense"
+   ]
+  },
+  {
+   "id": 91041,
+   "forms": [
+    "Gift of Arid Mastery"
+   ]
+  },
+  {
+   "id": 19664,
+   "forms": [
+    "Gift of Ascalon"
+   ]
+  },
+  {
+   "id": 90519,
+   "forms": [
+    "Gift of Aurene"
+   ]
+  },
+  {
+   "id": 19678,
+   "forms": [
+    "Gift of Battle",
+    "Gifts of Battle"
+   ]
+  },
+  {
+   "id": 71655,
+   "forms": [
+    "Gift of Blood"
+   ]
+  },
+  {
+   "id": 81815,
+   "forms": [
+    "Gift of Bloodstone Magic"
+   ]
+  },
+  {
+   "id": 71123,
+   "forms": [
+    "Gift of Bones"
+   ]
+  },
+  {
+   "id": 70801,
+   "forms": [
+    "Gift of Claws"
+   ]
+  },
+  {
+   "id": 91225,
+   "forms": [
+    "Gift of Compassion"
+   ]
+  },
+  {
+   "id": 84203,
+   "forms": [
+    "Gift of Competitive Dedication"
+   ]
+  },
+  {
+   "id": 88909,
+   "forms": [
+    "Gift of Complex Emotions"
+   ]
+  },
+  {
+   "id": 76530,
+   "forms": [
+    "Gift of Condensed Magic",
+    "Gifts of Condensed Magic"
+   ]
+  },
+  {
+   "id": 70867,
+   "forms": [
+    "Gift of Condensed Might",
+    "Gifts of Condensed Might"
+   ]
+  },
+  {
+   "id": 81371,
+   "forms": [
+    "Gift of Conquering"
+   ]
+  },
+  {
+   "id": 91124,
+   "forms": [
+    "Gift of Crystalline Magic"
+   ]
+  },
+  {
+   "id": 86036,
+   "forms": [
+    "Gift of Desert Mastery"
+   ]
+  },
+  {
+   "id": 81861,
+   "forms": [
+    "Gift of Draconic Mastery"
+   ]
+  },
+  {
+   "id": 82036,
+   "forms": [
+    "Gift of Dragon Magic"
+   ]
+  },
+  {
+   "id": 73196,
+   "forms": [
+    "Gift of Dust"
+   ]
+  },
+  {
+   "id": 19623,
+   "forms": [
+    "Gift of Energy"
+   ]
+  },
+  {
+   "id": 91112,
+   "forms": [
+    "Gift of Ephemeral Magic"
+   ]
+  },
+  {
+   "id": 109114,
+   "forms": [
+    "Gift of Eternity's Garden Exploration"
+   ]
+  },
+  {
+   "id": 75744,
+   "forms": [
+    "Gift of Fangs"
+   ]
+  },
+  {
+   "id": 109469,
+   "forms": [
+    "Gift of Galdra"
+   ]
+  },
+  {
+   "id": 70528,
+   "forms": [
+    "Gift of Glory"
+   ]
+  },
+  {
+   "id": 106975,
+   "forms": [
+    "Gift of Infused Gems"
+   ]
+  },
+  {
+   "id": 19632,
+   "forms": [
+    "Gift of Light"
+   ]
+  },
+  {
+   "id": 91193,
+   "forms": [
+    "Gift of Patience"
+   ]
+  },
+  {
+   "id": 90985,
+   "forms": [
+    "Gift of Prescience"
+   ]
+  },
+  {
+   "id": 107040,
+   "forms": [
+    "Gift of Rays"
+   ]
+  },
+  {
+   "id": 109361,
+   "forms": [
+    "Gift of Regrowth"
+   ]
+  },
+  {
+   "id": 97655,
+   "forms": [
+    "Gift of Research"
+   ]
+  },
+  {
+   "id": 109489,
+   "forms": [
+    "Gift of Restoration",
+    "Gifts of Restoration"
+   ]
+  },
+  {
+   "id": 75299,
+   "forms": [
+    "Gift of Scales"
+   ]
+  },
+  {
+   "id": 81796,
+   "forms": [
+    "Gift of Sentience"
+   ]
+  },
+  {
+   "id": 109161,
+   "forms": [
+    "Gift of Shadowstones"
+   ]
+  },
+  {
+   "id": 106467,
+   "forms": [
+    "Gift of Shipwreck Strand Exploration"
+   ]
+  },
+  {
+   "id": 77485,
+   "forms": [
+    "Gift of Skirmishing"
+   ]
+  },
+  {
+   "id": 106672,
+   "forms": [
+    "Gift of Starlit Weald Exploration"
+   ]
+  },
+  {
+   "id": 73236,
+   "forms": [
+    "Gift of Totems"
+   ]
+  },
+  {
+   "id": 82008,
+   "forms": [
+    "Gift of Valor"
+   ]
+  },
+  {
+   "id": 71787,
+   "forms": [
+    "Gift of Venom"
+   ]
+  },
+  {
+   "id": 71008,
+   "forms": [
+    "Gift of War"
+   ]
+  },
+  {
+   "id": 83259,
+   "forms": [
+    "Gift of War Dedication"
+   ]
+  },
+  {
+   "id": 82746,
+   "forms": [
+    "Gift of War Prosperity",
+    "Gifts of War Prosperity"
+   ]
+  },
+  {
+   "id": 81478,
+   "forms": [
+    "Gift of Warfare"
+   ]
+  },
+  {
+   "id": 107201,
+   "forms": [
+    "Gift of the Beach"
+   ]
+  },
+  {
+   "id": 93036,
+   "forms": [
+    "Gift of the Champion"
+   ]
+  },
+  {
+   "id": 85631,
+   "forms": [
+    "Gift of the Desert"
+   ]
+  },
+  {
+   "id": 86010,
+   "forms": [
+    "Gift of the Desolation"
+   ]
+  },
+  {
+   "id": 86018,
+   "forms": [
+    "Gift of the Highlands"
+   ]
+  },
+  {
+   "id": 106986,
+   "forms": [
+    "Gift of the Hylek"
+   ]
+  },
+  {
+   "id": 109686,
+   "forms": [
+    "Gift of the Mist Warrior"
+   ]
+  },
+  {
+   "id": 76427,
+   "forms": [
+    "Gift of the Mists",
+    "Gifts of the Mists"
+   ]
+  },
+  {
+   "id": 109618,
+   "forms": [
+    "Gift of the Mistwalker"
+   ]
+  },
+  {
+   "id": 85961,
+   "forms": [
+    "Gift of the Oasis"
+   ]
+  },
+  {
+   "id": 105804,
+   "forms": [
+    "Gift of the People"
+   ]
+  },
+  {
+   "id": 86330,
+   "forms": [
+    "Gift of the Rider"
+   ]
+  },
+  {
+   "id": 86241,
+   "forms": [
+    "Gift of the Riverlands"
+   ]
+  },
+  {
+   "id": 107136,
+   "forms": [
+    "Gift of the Sun"
+   ]
+  },
+  {
+   "id": 106712,
+   "forms": [
+    "Gift of the Survivors"
+   ]
+  },
+  {
+   "id": 109363,
+   "forms": [
+    "Gift of the Warclaw",
+    "Gifts of the Warclaw"
+   ]
+  },
+  {
+   "id": 93190,
+   "forms": [
+    "Gift of the World"
+   ]
+  },
+  {
+   "id": 81780,
+   "forms": [
+    "Gleam of Sentience"
+   ]
+  },
+  {
+   "id": 91035,
+   "forms": [
+    "Glimpse"
+   ]
+  },
+  {
+   "id": 83082,
+   "forms": [
+    "Glob of Condensed Spirit Energy"
+   ]
+  },
+  {
+   "id": 46681,
+   "forms": [
+    "Glob of Dark Matter"
+   ]
+  },
+  {
+   "id": 19721,
+   "forms": [
+    "Glob of Ectoplasm",
+    "Globs of Ectoplasm",
+    "ectos",
+    "ecto"
+   ]
+  },
+  {
+   "id": 67324,
+   "forms": [
+    "Glorious Armor Box"
+   ]
+  },
+  {
+   "id": 87557,
+   "forms": [
+    "Grandmaster Mark Shard",
+    "Grandmaster Mark Shards"
+   ]
+  },
+  {
+   "id": 82025,
+   "forms": [
+    "Hablion's Dignity"
+   ]
+  },
+  {
+   "id": 19732,
+   "forms": [
+    "Hardened Leather Sections"
+   ]
+  },
+  {
+   "id": 86104,
+   "forms": [
+    "Hateful Sworl"
+   ]
+  },
+  {
+   "id": 24345,
+   "forms": [
+    "Heavy Bone"
+   ]
+  },
+  {
+   "id": 90472,
+   "forms": [
+    "Heavy Corsair Boots"
+   ]
+  },
+  {
+   "id": 87619,
+   "forms": [
+    "Heavy Corsair Jerkin"
+   ]
+  },
+  {
+   "id": 88479,
+   "forms": [
+    "Heavy Corsair Leggings"
+   ]
+  },
+  {
+   "id": 85882,
+   "forms": [
+    "Heavy Corsair Turban"
+   ]
+  },
+  {
+   "id": 82020,
+   "forms": [
+    "Horrid Residue"
+   ]
+  },
+  {
+   "id": 95813,
+   "forms": [
+    "Hydrocatalytic Reagent"
+   ]
+  },
+  {
+   "id": 81694,
+   "forms": [
+    "Icebrood Goliath Sinew"
+   ]
+  },
+  {
+   "id": 81657,
+   "forms": [
+    "Icebrood Norn Pauldrons"
+   ]
+  },
+  {
+   "id": 81648,
+   "forms": [
+    "Icebrood Troll Tooth"
+   ]
+  },
+  {
+   "id": 19676,
+   "forms": [
+    "Icy Runestone",
+    "Icy Runestones"
+   ]
+  },
+  {
+   "id": 81627,
+   "forms": [
+    "Ignis Heart"
+   ]
+  },
+  {
+   "id": 82021,
+   "forms": [
+    "Immelhoof's Heart"
+   ]
+  },
+  {
+   "id": 87645,
+   "forms": [
+    "Inscribed Shard",
+    "Inscribed Shards"
+   ]
+  },
+  {
+   "id": 24299,
+   "forms": [
+    "Intricate Totem"
+   ]
+  },
+  {
+   "id": 81817,
+   "forms": [
+    "Jade Cannon Controller"
+   ]
+  },
+  {
+   "id": 80332,
+   "forms": [
+    "Jade Shard",
+    "Jade Shards"
+   ]
+  },
+  {
+   "id": 82926,
+   "forms": [
+    "Jar of Distilled Glory"
+   ]
+  },
+  {
+   "id": 2,
+   "forms": [
+    "Karma"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 86069,
+   "forms": [
+    "Kralkatite Ore"
+   ]
+  },
+  {
+   "id": 24341,
+   "forms": [
+    "Large Bone"
+   ]
+  },
+  {
+   "id": 24350,
+   "forms": [
+    "Large Claw"
+   ]
+  },
+  {
+   "id": 24356,
+   "forms": [
+    "Large Fang"
+   ]
+  },
+  {
+   "id": 24288,
+   "forms": [
+    "Large Scale"
+   ]
+  },
+  {
+   "id": 30,
+   "forms": [
+    "League Tickets"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 70,
+   "forms": [
+    "Legendary Insight",
+    "Legendary Insights"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 81296,
+   "forms": [
+    "Legendary Spike"
+   ]
+  },
+  {
+   "id": 49523,
+   "forms": [
+    "Lesser Vision Crystal",
+    "Lesser Vision Crystals"
+   ]
+  },
+  {
+   "id": 69392,
+   "forms": [
+    "Ley Line Spark"
+   ]
+  },
+  {
+   "id": 83284,
+   "forms": [
+    "Ley-Infused Sand"
+   ]
+  },
+  {
+   "id": 88955,
+   "forms": [
+    "Lump of Mistonium"
+   ]
+  },
+  {
+   "id": 28,
+   "forms": [
+    "Magnetite Shard",
+    "Magnetite Shards"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 85731,
+   "forms": [
+    "Meditation Logbook"
+   ]
+  },
+  {
+   "id": 90867,
+   "forms": [
+    "Melandru's Tears"
+   ]
+  },
+  {
+   "id": 91024,
+   "forms": [
+    "Memory Essence Encapsulator",
+    "Memory Essence Encapsulators"
+   ]
+  },
+  {
+   "id": 71581,
+   "forms": [
+    "Memory of Battle",
+    "Memories of Battle"
+   ]
+  },
+  {
+   "id": 79766,
+   "forms": [
+    "Mini Aurene"
+   ]
+  },
+  {
+   "id": 63872,
+   "forms": [
+    "Mini Llama"
+   ]
+  },
+  {
+   "id": 80058,
+   "forms": [
+    "Mist Band (Infused)"
+   ]
+  },
+  {
+   "id": 77531,
+   "forms": [
+    "Mist Core Fragments"
+   ]
+  },
+  {
+   "id": 93034,
+   "forms": [
+    "Mist Diamond"
+   ]
+  },
+  {
+   "id": 93147,
+   "forms": [
+    "Mist Pearl"
+   ]
+  },
+  {
+   "id": 79980,
+   "forms": [
+    "Mist Pendant"
+   ]
+  },
+  {
+   "id": 93248,
+   "forms": [
+    "Mist-Enhanced Mithril"
+   ]
+  },
+  {
+   "id": 93151,
+   "forms": [
+    "Mist-Enhanced Orichalcum"
+   ]
+  },
+  {
+   "id": 90783,
+   "forms": [
+    "Mistborn Mote",
+    "Mistborn Motes"
+   ]
+  },
+  {
+   "id": 99784,
+   "forms": [
+    "Mistwalker Infusion"
+   ]
+  },
+  {
+   "id": 19684,
+   "forms": [
+    "Mithril Ingot",
+    "Mithril Ingots"
+   ]
+  },
+  {
+   "id": 19700,
+   "forms": [
+    "Mithril Ore"
+   ]
+  },
+  {
+   "id": 81652,
+   "forms": [
+    "Molten Domination"
+   ]
+  },
+  {
+   "id": 19675,
+   "forms": [
+    "Mystic Clover",
+    "Mystic Clovers"
+   ]
+  },
+  {
+   "id": 19976,
+   "forms": [
+    "Mystic Coin",
+    "Mystic Coins"
+   ]
+  },
+  {
+   "id": 81494,
+   "forms": [
+    "Mystic Essence of Animosity"
+   ]
+  },
+  {
+   "id": 81407,
+   "forms": [
+    "Mystic Essence of Annihilation"
+   ]
+  },
+  {
+   "id": 81449,
+   "forms": [
+    "Mystic Essence of Carnage"
+   ]
+  },
+  {
+   "id": 77492,
+   "forms": [
+    "Mystic Essence of Challenge"
+   ]
+  },
+  {
+   "id": 77479,
+   "forms": [
+    "Mystic Essence of Determination"
+   ]
+  },
+  {
+   "id": 77510,
+   "forms": [
+    "Mystic Essence of Discipline"
+   ]
+  },
+  {
+   "id": 81319,
+   "forms": [
+    "Mystic Essence of Strategy"
+   ]
+  },
+  {
+   "id": 77519,
+   "forms": [
+    "Mystic Essence of Success"
+   ]
+  },
+  {
+   "id": 79418,
+   "forms": [
+    "Mystic Runestone"
+   ]
+  },
+  {
+   "id": 71820,
+   "forms": [
+    "Mystic Tribute"
+   ]
+  },
+  {
+   "id": 19925,
+   "forms": [
+    "Obsidian Shard",
+    "Obsidian Shards"
+   ]
+  },
+  {
+   "id": 87153,
+   "forms": [
+    "Olmakhan Latigo Straps"
+   ]
+  },
+  {
+   "id": 87053,
+   "forms": [
+    "Olmakhan Mantle"
+   ]
+  },
+  {
+   "id": 24310,
+   "forms": [
+    "Onyx Lodestones"
+   ]
+  },
+  {
+   "id": 12834,
+   "forms": [
+    "Orichalcum Filigree"
+   ]
+  },
+  {
+   "id": 19685,
+   "forms": [
+    "Orichalcum Ingot",
+    "Orichalcum Ingots"
+   ]
+  },
+  {
+   "id": 19701,
+   "forms": [
+    "Orichalcum Ore"
+   ]
+  },
+  {
+   "id": 82024,
+   "forms": [
+    "Orrian Drake Scale"
+   ]
+  },
+  {
+   "id": 81695,
+   "forms": [
+    "Orrian Gorilla Sinew"
+   ]
+  },
+  {
+   "id": 81964,
+   "forms": [
+    "Orrian Nacre"
+   ]
+  },
+  {
+   "id": 81706,
+   "forms": [
+    "Orrian Pearl",
+    "Orrian Pearls"
+   ]
+  },
+  {
+   "id": 81668,
+   "forms": [
+    "Orrian Venom Glands"
+   ]
+  },
+  {
+   "id": 81907,
+   "forms": [
+    "Orrian Wraith Bindings"
+   ]
+  },
+  {
+   "id": 105933,
+   "forms": [
+    "Patron of the Magical Arts Plaque"
+   ]
+  },
+  {
+   "id": 77520,
+   "forms": [
+    "Perfect Mist Core"
+   ]
+  },
+  {
+   "id": 79469,
+   "forms": [
+    "Petrified Wood"
+   ]
+  },
+  {
+   "id": 69432,
+   "forms": [
+    "Pile of Auric Dust"
+   ]
+  },
+  {
+   "id": 46731,
+   "forms": [
+    "Pile of Bloodstone Dust"
+   ]
+  },
+  {
+   "id": 71641,
+   "forms": [
+    "Pile of Coarse Sand"
+   ]
+  },
+  {
+   "id": 24277,
+   "forms": [
+    "Pile of Crystalline Dust"
+   ]
+  },
+  {
+   "id": 24276,
+   "forms": [
+    "Pile of Incandescent Dust",
+    "Piles of Incandescent Dust"
+   ]
+  },
+  {
+   "id": 24275,
+   "forms": [
+    "Pile of Luminous Dust"
+   ]
+  },
+  {
+   "id": 24274,
+   "forms": [
+    "Pile of Radiant Dust"
+   ]
+  },
+  {
+   "id": 103913,
+   "forms": [
+    "Pile of Recycled Siege Equipment",
+    "Piles of Recycled Siege Equipment"
+   ]
+  },
+  {
+   "id": 86921,
+   "forms": [
+    "Piles of Silky Sand"
+   ]
+  },
+  {
+   "id": 81772,
+   "forms": [
+    "Plump Winterberry"
+   ]
+  },
+  {
+   "id": 24282,
+   "forms": [
+    "Potent Venom Sac"
+   ]
+  },
+  {
+   "id": 86269,
+   "forms": [
+    "Powdered Rose Quartz"
+   ]
+  },
+  {
+   "id": 24283,
+   "forms": [
+    "Powerful Venom Sac"
+   ]
+  },
+  {
+   "id": 109141,
+   "forms": [
+    "Preserved Eidolon Hide"
+   ]
+  },
+  {
+   "id": 95380,
+   "forms": [
+    "Prismatic Champion's Regalia"
+   ]
+  },
+  {
+   "id": 81762,
+   "forms": [
+    "Pristine Blood Ruby"
+   ]
+  },
+  {
+   "id": 31,
+   "forms": [
+    "Proofs of Heroics"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 82678,
+   "forms": [
+    "Pulsing Brandsparks"
+   ]
+  },
+  {
+   "id": 100569,
+   "forms": [
+    "Purified Rift Essence",
+    "Purified Rift Essences"
+   ]
+  },
+  {
+   "id": 30,
+   "forms": [
+    "PvP League Ticket",
+    "PvP League Tickets",
+    "League Tickets"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 46,
+   "forms": [
+    "PvP Tournament Vouchers"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 81671,
+   "forms": [
+    "Pyroclastic Core"
+   ]
+  },
+  {
+   "id": 100055,
+   "forms": [
+    "Rare Rift Essences"
+   ]
+  },
+  {
+   "id": 105686,
+   "forms": [
+    "Raw Enchanting Stone",
+    "Raw Enchanting Stones"
+   ]
+  },
+  {
+   "id": 82471,
+   "forms": [
+    "Record of League Participation"
+   ]
+  },
+  {
+   "id": 87225,
+   "forms": [
+    "Reinforced Olmakhan Bandolier"
+   ]
+  },
+  {
+   "id": 100400,
+   "forms": [
+    "Relic of the Sunless"
+   ]
+  },
+  {
+   "id": 95906,
+   "forms": [
+    "Research Kit"
+   ]
+  },
+  {
+   "id": 61,
+   "forms": [
+    "Research Note",
+    "Research Notes"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 81938,
+   "forms": [
+    "Rift Residue"
+   ]
+  },
+  {
+   "id": 93016,
+   "forms": [
+    "Salt-Forged Mist Diamond"
+   ]
+  },
+  {
+   "id": 24516,
+   "forms": [
+    "Sapphire Orbs"
+   ]
+  },
+  {
+   "id": 109666,
+   "forms": [
+    "Seer Runestone",
+    "Seer Runestones"
+   ]
+  },
+  {
+   "id": 106627,
+   "forms": [
+    "Seer Wreath of Service"
+   ]
+  },
+  {
+   "id": 79558,
+   "forms": [
+    "Sentient Aberration"
+   ]
+  },
+  {
+   "id": 79197,
+   "forms": [
+    "Sentient Anomaly"
+   ]
+  },
+  {
+   "id": 80144,
+   "forms": [
+    "Sentient Oddity"
+   ]
+  },
+  {
+   "id": 81781,
+   "forms": [
+    "Sentient Seed"
+   ]
+  },
+  {
+   "id": 81120,
+   "forms": [
+    "Sentient Singularity"
+   ]
+  },
+  {
+   "id": 80304,
+   "forms": [
+    "Seraph Bloodstone Savant's Staff"
+   ]
+  },
+  {
+   "id": 80526,
+   "forms": [
+    "Seraph Seraph Protector"
+   ]
+  },
+  {
+   "id": 109715,
+   "forms": [
+    "Shadowstone Containment Frame"
+   ]
+  },
+  {
+   "id": 109459,
+   "forms": [
+    "Shadowstone Fragment",
+    "Shadowstone Fragments"
+   ]
+  },
+  {
+   "id": 109274,
+   "forms": [
+    "Shadowstone Orb"
+   ]
+  },
+  {
+   "id": 70820,
+   "forms": [
+    "Shard of Glory",
+    "Shards of Glory"
+   ]
+  },
+  {
+   "id": 107007,
+   "forms": [
+    "Shards of Zintl"
+   ]
+  },
+  {
+   "id": 24349,
+   "forms": [
+    "Sharp Claw"
+   ]
+  },
+  {
+   "id": 24355,
+   "forms": [
+    "Sharp Fang"
+   ]
+  },
+  {
+   "id": 91010,
+   "forms": [
+    "Shattered Gift of Prescience"
+   ]
+  },
+  {
+   "id": 81890,
+   "forms": [
+    "Shattered Guardian Binding"
+   ]
+  },
+  {
+   "id": 19748,
+   "forms": [
+    "Silk Scraps"
+   ]
+  },
+  {
+   "id": 81324,
+   "forms": [
+    "Skirmish Chest"
+   ]
+  },
+  {
+   "id": 26,
+   "forms": [
+    "Skirmish Claim Tickets"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 81760,
+   "forms": [
+    "Slubling Tail"
+   ]
+  },
+  {
+   "id": 93128,
+   "forms": [
+    "Slumbering Conflux"
+   ]
+  },
+  {
+   "id": 24287,
+   "forms": [
+    "Smooth Scale"
+   ]
+  },
+  {
+   "id": 90583,
+   "forms": [
+    "Soul Binders"
+   ]
+  },
+  {
+   "id": 81729,
+   "forms": [
+    "Spark of Sentience"
+   ]
+  },
+  {
+   "id": 81763,
+   "forms": [
+    "Spirit Bough"
+   ]
+  },
+  {
+   "id": 23,
+   "forms": [
+    "Spirit Shard",
+    "Spirit Shards"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 86177,
+   "forms": [
+    "Spirit of the Jackal"
+   ]
+  },
+  {
+   "id": 85707,
+   "forms": [
+    "Spirit of the Raptor"
+   ]
+  },
+  {
+   "id": 86115,
+   "forms": [
+    "Spirit of the Skimmer"
+   ]
+  },
+  {
+   "id": 85681,
+   "forms": [
+    "Spirit of the Springer"
+   ]
+  },
+  {
+   "id": 73248,
+   "forms": [
+    "Stabilizing Matrix"
+   ]
+  },
+  {
+   "id": 83872,
+   "forms": [
+    "Star of Glory"
+   ]
+  },
+  {
+   "id": 109070,
+   "forms": [
+    "Stella Radians"
+   ]
+  },
+  {
+   "id": 81929,
+   "forms": [
+    "Strange Residue"
+   ]
+  },
+  {
+   "id": 109012,
+   "forms": [
+    "Strife Unending"
+   ]
+  },
+  {
+   "id": 19717,
+   "forms": [
+    "Sun Bead",
+    "Sun Beads"
+   ]
+  },
+  {
+   "id": 110470,
+   "forms": [
+    "Sunspear Sanctuary"
+   ]
+  },
+  {
+   "id": 87889,
+   "forms": [
+    "Supply Caches"
+   ]
+  },
+  {
+   "id": 106370,
+   "forms": [
+    "Survivor's Enchanted Compass"
+   ]
+  },
+  {
+   "id": 69,
+   "forms": [
+    "Tales of Dungeon Delving"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 82,
+   "forms": [
+    "Testimony of Castoran Heroics",
+    "Testimonies of Castoran Heroics"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 94998,
+   "forms": [
+    "The Icebrood Saga"
+   ]
+  },
+  {
+   "id": 46747,
+   "forms": [
+    "Thermocatalytic Reagent"
+   ]
+  },
+  {
+   "id": 19729,
+   "forms": [
+    "Thick Leather Sections"
+   ]
+  },
+  {
+   "id": 102891,
+   "forms": [
+    "Tier 1"
+   ]
+  },
+  {
+   "id": 88588,
+   "forms": [
+    "Tomb of the Primeval Kings"
+   ]
+  },
+  {
+   "id": 43766,
+   "forms": [
+    "Tome of Knowledge",
+    "Tomes of Knowledge"
+   ]
+  },
+  {
+   "id": 93284,
+   "forms": [
+    "Tome of the Mists"
+   ]
+  },
+  {
+   "id": 34,
+   "forms": [
+    "Trade Contracts"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 91098,
+   "forms": [
+    "Trance Stone"
+   ]
+  },
+  {
+   "id": 92991,
+   "forms": [
+    "Transcendence"
+   ]
+  },
+  {
+   "id": 68124,
+   "forms": [
+    "Transcendent Chest"
+   ]
+  },
+  {
+   "id": 85852,
+   "forms": [
+    "Transcendental Binding"
+   ]
+  },
+  {
+   "id": 85855,
+   "forms": [
+    "Transcendental Parchment"
+   ]
+  },
+  {
+   "id": 91242,
+   "forms": [
+    "Twisted Essence of Generosity"
+   ]
+  },
+  {
+   "id": 91258,
+   "forms": [
+    "Twisted Essence of Resolve"
+   ]
+  },
+  {
+   "id": 91256,
+   "forms": [
+    "Twisted Essence of Trust"
+   ]
+  },
+  {
+   "id": 32,
+   "forms": [
+    "Unbound Magic"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 79921,
+   "forms": [
+    "Unbound Magic Gatherer"
+   ]
+  },
+  {
+   "id": 81844,
+   "forms": [
+    "Unchained Heart"
+   ]
+  },
+  {
+   "id": 91013,
+   "forms": [
+    "Updated Record of Joko's Deeds"
+   ]
+  },
+  {
+   "id": 88023,
+   "forms": [
+    "Vial of Awakened Blood"
+   ]
+  },
+  {
+   "id": 24292,
+   "forms": [
+    "Vial of Blood"
+   ]
+  },
+  {
+   "id": 109391,
+   "forms": [
+    "Vial of Liquid Shadowstone"
+   ]
+  },
+  {
+   "id": 24294,
+   "forms": [
+    "Vial of Potent Blood"
+   ]
+  },
+  {
+   "id": 24295,
+   "forms": [
+    "Vial of Powerful Blood"
+   ]
+  },
+  {
+   "id": 77482,
+   "forms": [
+    "Vial of Salt"
+   ]
+  },
+  {
+   "id": 24293,
+   "forms": [
+    "Vial of Thick Blood"
+   ]
+  },
+  {
+   "id": 24351,
+   "forms": [
+    "Vicious Claw"
+   ]
+  },
+  {
+   "id": 24357,
+   "forms": [
+    "Vicious Fang"
+   ]
+  },
+  {
+   "id": 91048,
+   "forms": [
+    "Vision",
+    "Visions"
+   ]
+  },
+  {
+   "id": 46746,
+   "forms": [
+    "Vision Crystal",
+    "Vision Crystals"
+   ]
+  },
+  {
+   "id": 85742,
+   "forms": [
+    "Volatile Magic"
+   ]
+  },
+  {
+   "id": 82058,
+   "forms": [
+    "Volcanic Scale"
+   ]
+  },
+  {
+   "id": 93101,
+   "forms": [
+    "War Commendation"
+   ]
+  },
+  {
+   "id": 91213,
+   "forms": [
+    "Worn Meditation Logbook"
+   ]
+  },
+  {
+   "id": 68109,
+   "forms": [
+    "Writs of Experience"
+   ]
+  },
+  {
+   "id": 26,
+   "forms": [
+    "WvW Skirmish Claim Ticket",
+    "WvW Skirmish Claim Tickets",
+    "Skirmish Claim Tickets"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 46743,
+   "forms": [
+    "Xunlai Electrum Ingot",
+    "Xunlai Electrum Ingots"
+   ]
+  }
+ ]
+}

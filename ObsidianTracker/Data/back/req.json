@@ -1,0 +1,4053 @@
+{
+ "_about": "Requirements of the Legendary Back Items set. Built from saved GW2 wiki pages and API answers; do not edit by hand.",
+ "weight": "Any",
+ "materials": [
+  {
+   "key": "tickets",
+   "name": "WvW Skirmish Claim Ticket",
+   "kind": "wallet",
+   "id": 26,
+   "need": 2800,
+   "group": "Farm (time-gated)",
+   "used_for": "Recruit's Wings of War (350) + Soldier's Wings of War (525) + General's Wings of War (700) + Commander's Wings of War (875) + Essence of Annihilation (350)",
+   "how": "The skirmish track gives up to 365 a week and the weekly WvW achievements 90. Match and skirmish rewards add some more."
+  },
+  {
+   "key": "t6_blood",
+   "name": "Vial of Powerful Blood",
+   "kind": "item",
+   "id": 24295,
+   "need": 890,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Strategy (20) + Gift of Magic (250) + Gift of Blood (100) + Path of the Ascension I: The Thrill of Battle (20)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_blood",
+   "name": "Vial of Potent Blood",
+   "kind": "item",
+   "id": 24294,
+   "need": 350,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Strategy (50) + Gift of Blood (250) + Path of the Ascension I: The Thrill of Battle (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "bloodstone",
+   "name": "Pile of Bloodstone Dust",
+   "kind": "item",
+   "id": 46731,
+   "need": 4000,
+   "group": "Farm",
+   "used_for": "Mystic Essence of Strategy (250) + Bloodstone Brick (100) + Path of the Ascension I: The Thrill of Battle (250) + Ad Infinitum II: Upper Bound (500) + Ad Infinitum III: Unbound (500)",
+   "how": "Many open-world chests, and mining Bloodstone Crystals. Spare Bloodstone Bricks can be turned back into dust in the Mystic Forge."
+  },
+  {
+   "key": "badges",
+   "name": "Badge of Honor",
+   "kind": "wallet",
+   "id": 15,
+   "need": 1000,
+   "group": "Farm",
+   "used_for": "Essence of Strategy (1,000)",
+   "how": "20 from each Skirmish Chest, 20 from each weekly WvW achievement, and the lords and supervisors of objectives."
+  },
+  {
+   "key": "t6_bone",
+   "name": "Ancient Bone",
+   "kind": "item",
+   "id": 24358,
+   "need": 890,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Animosity (20) + Gift of Might (250) + Gift of Bones (100) + Path of the Ascension II: Tapestry of Sacrifice (20)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_bone",
+   "name": "Large Bone",
+   "kind": "item",
+   "id": 24341,
+   "need": 350,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Animosity (50) + Gift of Bones (250) + Path of the Ascension II: Tapestry of Sacrifice (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "empyreal",
+   "name": "Empyreal Fragment",
+   "kind": "item",
+   "id": 46735,
+   "need": 4000,
+   "group": "Farm",
+   "used_for": "Mystic Essence of Animosity (250) + Empyreal Star (100) + Path of the Ascension II: Tapestry of Sacrifice (250) + Ad Infinitum II: Upper Bound (500) + Ad Infinitum III: Unbound (500)",
+   "how": "Open-world chests, jumping puzzles and dungeon paths."
+  },
+  {
+   "key": "castoran",
+   "name": "Testimony of Castoran Heroics",
+   "kind": "wallet",
+   "id": 82,
+   "need": 500,
+   "group": "Farm",
+   "used_for": "Essence of Animosity (500)",
+   "how": "6 from each Skirmish Chest. A Heroics Notary trades Proofs of Heroics and the Desert and Jade testimonies one for one."
+  },
+  {
+   "key": "t6_scale",
+   "name": "Armored Scale",
+   "kind": "item",
+   "id": 24289,
+   "need": 990,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Carnage (20) + Gift of Might (250) + Gift of Scales (100) + Path of the Ascension III: Monument of Legends (20)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_scale",
+   "name": "Large Scale",
+   "kind": "item",
+   "id": 24288,
+   "need": 600,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Carnage (50) + Gift of Scales (250) + Path of the Ascension III: Monument of Legends (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "dragonite",
+   "name": "Dragonite Ore",
+   "kind": "item",
+   "id": 46733,
+   "need": 4000,
+   "group": "Farm",
+   "used_for": "Mystic Essence of Carnage (250) + Dragonite Ingot (100) + Path of the Ascension III: Monument of Legends (250) + Ad Infinitum II: Upper Bound (500) + Ad Infinitum III: Unbound (500)",
+   "how": "World boss chests."
+  },
+  {
+   "key": "mob",
+   "name": "Memory of Battle",
+   "kind": "item",
+   "id": 71581,
+   "need": 750,
+   "group": "Buy",
+   "used_for": "Essence of Carnage (500) + Gift of Conquering (250)",
+   "how": "Trading post, the skirmish track and WvW reward tracks."
+  },
+  {
+   "key": "t6_claw",
+   "name": "Vicious Claw",
+   "kind": "item",
+   "id": 24351,
+   "need": 890,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Annihilation (20) + Gift of Might (250) + Gift of Claws (100) + Path of the Ascension IV: Hymn of Glory (20)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_claw",
+   "name": "Large Claw",
+   "kind": "item",
+   "id": 24350,
+   "need": 350,
+   "group": "Buy",
+   "used_for": "Mystic Essence of Annihilation (50) + Gift of Claws (250) + Path of the Ascension IV: Hymn of Glory (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "dark_matter",
+   "name": "Glob of Dark Matter",
+   "kind": "item",
+   "id": 46681,
+   "need": 20,
+   "group": "Farm",
+   "used_for": "Mystic Essence of Annihilation (10) + Path of the Ascension IV: Hymn of Glory (10)",
+   "how": "Salvage exotic gear of level 68 or higher."
+  },
+  {
+   "key": "clover",
+   "name": "Mystic Clover",
+   "kind": "item",
+   "id": 19675,
+   "need": 299,
+   "group": "Farm (time-gated)",
+   "used_for": "Gift of Fortune (77) + Gift of the Side Course (30) + Draconic Tribute (38)",
+   "how": "Lyhr in The Wizard's Tower or Ward Crafter Lucirae in Lowland Shore, no limit. Miyani 10/week, raid vendor 15/week, WvW and PvP vendors 5/week, Fractal vendor 10/week, Wizard's Vault 20/season, reward tracks or the Mystic Forge."
+  },
+  {
+   "key": "ecto",
+   "name": "Glob of Ectoplasm",
+   "kind": "item",
+   "id": 19721,
+   "need": 2035,
+   "group": "Buy",
+   "used_for": "Gift of Fortune (250) + Unbound Wings (25) + Vial of Titan Melted Liquid Obsidian (3) + Neutralized Titan Alloy (3) + Sweet-Treated Pine Plank (3) + Ad Infinitum II: Upper Bound (250) + Ad Infinitum III: Unbound (260)",
+   "how": "Trading post buy orders, or salvage level 68+ rare and exotic gear.",
+   "plus": [
+    {
+     "kind": "item",
+     "id": 100930,
+     "mult": 50
+    }
+   ]
+  },
+  {
+   "key": "t6_venom",
+   "name": "Powerful Venom Sac",
+   "kind": "item",
+   "id": 24283,
+   "need": 850,
+   "group": "Buy",
+   "used_for": "Gift of Magic (250) + Gift of Venom (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_totem",
+   "name": "Elaborate Totem",
+   "kind": "item",
+   "id": 24300,
+   "need": 850,
+   "group": "Buy",
+   "used_for": "Gift of Magic (250) + Gift of Totems (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_dust",
+   "name": "Pile of Crystalline Dust",
+   "kind": "item",
+   "id": 24277,
+   "need": 860,
+   "group": "Buy",
+   "used_for": "Gift of Magic (250) + Gift of Dust (100) + Ad Infinitum II: Upper Bound (10)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_fang",
+   "name": "Vicious Fang",
+   "kind": "item",
+   "id": 24357,
+   "need": 850,
+   "group": "Buy",
+   "used_for": "Gift of Might (250) + Gift of Fangs (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "spike",
+   "name": "Legendary Spike",
+   "kind": "item",
+   "id": 81296,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Conquering (1)",
+   "how": "Random drop from enemy players and NPCs in WvW."
+  },
+  {
+   "key": "gift_battle",
+   "name": "Gift of Battle",
+   "kind": "item",
+   "id": 19678,
+   "need": 4,
+   "group": "Farm",
+   "used_for": "Gift of Conquering (4)",
+   "how": "Only from the Gift of Battle Item Reward Track (repeatable, WvW), which also gives 25 Memories of Battle."
+  },
+  {
+   "key": "obsidian",
+   "name": "Obsidian Shard",
+   "kind": "item",
+   "id": 19925,
+   "need": 210,
+   "group": "Farm",
+   "used_for": "Bloodstone Brick (2) + Dragonite Ingot (2) + Empyreal Star (2) + Ad Infinitum II: Upper Bound (30) + Ad Infinitum III: Unbound (30)",
+   "how": "Karma from Tactician Deathstrider, Straits of Devastation (2,100 each, after the Temple of Balthazar meta), laurel merchants (3 for 3 Laurels) or a Fractal Reliquary (3 for 25 Fractal Relics, one purchase a day). Account-bound, not on the trading post."
+  },
+  {
+   "key": "thermo",
+   "name": "Thermocatalytic Reagent",
+   "kind": "item",
+   "id": 46747,
+   "need": 1130,
+   "group": "Buy",
+   "used_for": "Bloodstone Brick (10) + Dragonite Ingot (10) + Empyreal Star (10) + Pristine Mist Essence (10) + Ad Infinitum II: Upper Bound (160) + Ad Infinitum III: Unbound (170)",
+   "how": "Master craftsman vendors (cheapest) or trading post."
+  },
+  {
+   "key": "spirit",
+   "name": "Spirit Shard",
+   "kind": "wallet",
+   "id": 23,
+   "need": 364,
+   "group": "Farm",
+   "used_for": "Augur's Stone (20) + Bloodstone Shard (200) + Ad Infinitum II: Upper Bound (44) + Ad Infinitum III: Unbound (20)",
+   "how": "Random drops at level 80, the daily Treasure Mushrooms in Heart of Thorns and Living World Season 3 maps, and one per 254,000 experience once no mastery needs it."
+  },
+  {
+   "key": "thrill",
+   "name": "The Thrill of Battle",
+   "kind": "item",
+   "id": 77493,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of the Competitor (1)",
+   "how": "Reward of the achievement Path of the Ascension I: The Thrill of Battle, for all 11 of its achievements."
+  },
+  {
+   "key": "tapestry",
+   "name": "Tapestry of Sacrifice",
+   "kind": "item",
+   "id": 77497,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of the Competitor (1)",
+   "how": "Reward of the achievement Path of the Ascension II: Tapestry of Sacrifice, for all 11 of its achievements."
+  },
+  {
+   "key": "monument",
+   "name": "Monument of Legends",
+   "kind": "item",
+   "id": 77538,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of the Competitor (1)",
+   "how": "Reward of the achievement Path of the Ascension III: Monument of Legends, for all 11 of its achievements."
+  },
+  {
+   "key": "hymn",
+   "name": "Hymn of Glory",
+   "kind": "item",
+   "id": 77548,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of the Competitor (1)",
+   "how": "Reward of the achievement Path of the Ascension IV: Hymn of Glory, for all 11 of its achievements."
+  },
+  {
+   "key": "glory",
+   "name": "Shard of Glory",
+   "kind": "item",
+   "id": 70820,
+   "need": 500,
+   "group": "Buy",
+   "used_for": "Gift of Skirmishing (250) + Path of the Ascension I: The Thrill of Battle (25) + Path of the Ascension II: Tapestry of Sacrifice (50) + Path of the Ascension III: Monument of Legends (75) + Path of the Ascension IV: Hymn of Glory (100)",
+   "how": "Trading post, PvP reward tracks and the PvP league track."
+  },
+  {
+   "key": "league_tickets",
+   "name": "PvP League Ticket",
+   "kind": "wallet",
+   "id": 30,
+   "need": 125,
+   "group": "Farm (time-gated)",
+   "used_for": "Certificate of Support (5) + Recruit's Wings of Glory (10) + Veteran's Wings of Glory (20) + Champion's Wings of Glory (30) + Elite's Wings of Glory (40)",
+   "how": "Ranked league reward track: 100 a full season, 50 a 2v2 and 35 a 3v3 mini-season. Trading in a Mini Llama you already have adds 10 and a season achievement 10 more, up to 120 a season."
+  },
+  {
+   "key": "perfect_core",
+   "name": "Perfect Mist Core",
+   "kind": "item",
+   "id": 77520,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Skirmishing (1)",
+   "how": "Double-click 4 Mist Core Fragments. The Glorious Armor Box at the end of the Glorious Reward Track in PvP gives 1, and a second one if you pick it instead of an armor piece."
+  },
+  {
+   "key": "sol_unbound",
+   "name": "Solution: Unbound",
+   "kind": "item",
+   "id": 75469,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Unbound (1)",
+   "how": "Inside the Proof: Unbound, the reward of the collection Ad Infinitum III: Unbound."
+  },
+  {
+   "key": "luck",
+   "name": "Rare Essence of Luck",
+   "kind": "item",
+   "id": 45177,
+   "need": 80,
+   "group": "Farm",
+   "used_for": "Pristine Mist Essence (10) + Ad Infinitum II: Upper Bound (10) + Ad Infinitum III: Unbound (20)",
+   "how": "Salvage gear and Globs of Ectoplasm. An Artificer combines 2 Masterwork Essences of Luck into a rare one."
+  },
+  {
+   "key": "dark_ball",
+   "name": "Ball of Dark Energy",
+   "kind": "item",
+   "id": 71994,
+   "need": 17,
+   "group": "Farm",
+   "used_for": "Cube of Stabilized Dark Energy (1) + Ad Infinitum I: Finite Result (1) + Ad Infinitum II: Upper Bound (3) + Ad Infinitum III: Unbound (5) + Legendary Backpack: Ad Infinitum (3)",
+   "how": "Salvage ascended weapons or armor with an ascended salvage kit or tool (guaranteed)."
+  },
+  {
+   "key": "matrix",
+   "name": "Stabilizing Matrix",
+   "kind": "item",
+   "id": 73248,
+   "need": 600,
+   "group": "Buy",
+   "used_for": "Cube of Stabilized Dark Energy (75) + Ad Infinitum II: Upper Bound (75) + Ad Infinitum III: Unbound (150)",
+   "how": "Trading post, Fractal chests, or salvage ascended trinkets with an ascended salvage kit or tool (rings give the most)."
+  },
+  {
+   "key": "mist_shard",
+   "name": "Shard of Crystallized Mists Essence",
+   "kind": "item",
+   "id": 38024,
+   "need": 6,
+   "group": "Farm",
+   "used_for": "Unbound Wings (5) + Ad Infinitum III: Unbound (1)",
+   "how": "Fractals at scales 51-100, or INFUZ-5959 in the Mistlock Observatory for 300 Fractal Relics, 2 gold and 88 silver (mastery Follows Advice)."
+  },
+  {
+   "key": "spirit_upper",
+   "name": "Spirit of the Upper Bound",
+   "kind": "item",
+   "id": 70642,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Unbound Wings (1)",
+   "how": "Salvage Upper Bound with an ascended salvage kit or tool."
+  },
+  {
+   "key": "spiritwood",
+   "name": "Spiritwood Plank",
+   "kind": "item",
+   "id": 46736,
+   "need": 5,
+   "group": "Buy",
+   "used_for": "Third Order Mist Frame (5)",
+   "how": "Trading post, or refine soft, seasoned and hard wood planks with elder spirit residue."
+  },
+  {
+   "key": "deldrimor",
+   "name": "Deldrimor Steel Ingot",
+   "kind": "item",
+   "id": 46738,
+   "need": 5,
+   "group": "Buy",
+   "used_for": "Third Order Mist Frame (5)",
+   "how": "Trading post, or refine iron, steel and darksteel ingots with mithrillium."
+  },
+  {
+   "key": "elonian_leather",
+   "name": "Elonian Leather Square",
+   "kind": "item",
+   "id": 46739,
+   "need": 5,
+   "group": "Buy",
+   "used_for": "Third Order Mist Frame (5)",
+   "how": "Trading post, or refine thin, coarse and rugged leather squares with thick elonian cord."
+  },
+  {
+   "key": "damask",
+   "name": "Bolt of Damask",
+   "kind": "item",
+   "id": 46741,
+   "need": 5,
+   "group": "Buy",
+   "used_for": "Third Order Mist Frame (5)",
+   "how": "Trading post, or refine wool, cotton and linen bolts with silk weaving thread."
+  },
+  {
+   "key": "infinity",
+   "name": "Gift of Infinity",
+   "kind": "item",
+   "id": 74377,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Ad Infinitum (1)",
+   "how": "Reward of the collection Legendary Backpack: Ad Infinitum."
+  },
+  {
+   "key": "fractal_relic",
+   "name": "Fractal Relic",
+   "kind": "wallet",
+   "id": 7,
+   "need": 4650,
+   "group": "Farm",
+   "used_for": "Gift of Ascension (500) + Ad Infinitum I: Finite Result (1,450) + Ad Infinitum II: Upper Bound (1,200) + Ad Infinitum III: Unbound (900) + Legendary Backpack: Ad Infinitum (600)",
+   "how": "The end chest of every fractal: 5 at scales 1-5, up to 19 at scales 91-100."
+  },
+  {
+   "key": "obsidian_chunk",
+   "name": "Mursaat Obsidian Chunk",
+   "kind": "item",
+   "id": 103427,
+   "need": 750,
+   "group": "Buy",
+   "used_for": "Vial of Titan Melted Liquid Obsidian (5)",
+   "how": "Trading post, Mursaat Obsidian nodes in Mistburned Barrens and Bava Nisos, or any resource node in Mistburned Barrens with the mastery Bearkin Harvesting Techniques (small chance). Kodan Landspeaker there gives 10 for 6 Curious Mursaat Ruin Shards, Ward Trader Sampaguita in Bava Nisos 10 for 12 Curious Mursaat Remnants."
+  },
+  {
+   "key": "heatstone",
+   "name": "Titan Heatstone",
+   "kind": "item",
+   "id": 102655,
+   "need": 750,
+   "group": "Buy",
+   "used_for": "Vial of Titan Melted Liquid Obsidian (5)",
+   "how": "Trading post, Titan Heatstone Clusters in Mistburned Barrens and Bava Nisos, or any resource node in Mistburned Barrens with the mastery Bearkin Harvesting Techniques (small chance). Kodan Landspeaker there gives 10 for 6 Curious Mursaat Ruin Shards, Ward Trader Sampaguita in Bava Nisos 10 for 12 Curious Mursaat Remnants."
+  },
+  {
+   "key": "ancient_wood",
+   "name": "Ancient Wood Plank",
+   "kind": "item",
+   "id": 19712,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Vial of Titan Melted Liquid Obsidian (3) + Ad Infinitum III: Unbound (100) + Legendary Backpack: Ad Infinitum (250)",
+   "how": "Trading post, or refine 3 Ancient Wood Logs."
+  },
+  {
+   "key": "mursaat_remnants",
+   "name": "Curious Mursaat Remnants",
+   "kind": "item",
+   "id": 104829,
+   "need": 725,
+   "group": "Farm",
+   "used_for": "Mists Gate Residue (10) + Shard of Bava Nisos (2) + Gift of Titan Understanding (25)",
+   "how": "Most events in Bava Nisos."
+  },
+  {
+   "key": "titan_amber",
+   "name": "Rotted Titan Amber",
+   "kind": "item",
+   "id": 102255,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Neutralized Titan Alloy (5)",
+   "how": "Trading post, Blighted Beasts and Rot Striders in Lowland Shore, Janthir Syntri and Bava Nisos, Rotted Titan Amber nodes in Janthir Syntri, or any other resource node there with the mastery Bearkin Harvesting Techniques (small chance). Kodan Landspeaker in Mistburned Barrens gives 10 for 8 Curious Mursaat Ruin Shards, Ward Trader Sampaguita in Bava Nisos 10 for 12 Curious Mursaat Remnants."
+  },
+  {
+   "key": "titan_ore",
+   "name": "Charged Titan Ore",
+   "kind": "item",
+   "id": 103279,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Neutralized Titan Alloy (5)",
+   "how": "Trading post, Charged Titan Ore nodes in Janthir Syntri, or any other resource node there with the mastery Bearkin Harvesting Techniques (small chance). Kodan Landspeaker in Mistburned Barrens gives 10 for 8 Curious Mursaat Ruin Shards, Ward Trader Sampaguita in Bava Nisos 10 for 12 Curious Mursaat Remnants."
+  },
+  {
+   "key": "orichalcum",
+   "name": "Orichalcum Ingot",
+   "kind": "item",
+   "id": 19685,
+   "need": 1150,
+   "group": "Buy",
+   "used_for": "Neutralized Titan Alloy (5) + Sweet-Treated Pine Plank (5) + Gift of Darkness (250) + Ad Infinitum III: Unbound (150) + Legendary Backpack: Ad Infinitum (250)",
+   "how": "Trading post, or refine 2 Orichalcum Ore."
+  },
+  {
+   "key": "honey_flower",
+   "name": "Honey Flower",
+   "kind": "item",
+   "id": 102558,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Sweet-Treated Pine Plank (5)",
+   "how": "Trading post, Honey Flower plants in Lowland Shore, or any other resource node there with the mastery Bearkin Harvesting Techniques (small chance). Kodan Landspeaker in Mistburned Barrens gives 10 for 8 Curious Mursaat Ruin Shards, Ward Trader Sampaguita in Bava Nisos 10 for 12 Curious Mursaat Remnants."
+  },
+  {
+   "key": "pine_log",
+   "name": "Lowland Pine Log",
+   "kind": "item",
+   "id": 102503,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Sweet-Treated Pine Plank (5)",
+   "how": "Trading post, Lowland Pine Saplings in Lowland Shore, or any other resource node there with the mastery Bearkin Harvesting Techniques (small chance). Kodan Landspeaker in Mistburned Barrens gives 10 for 8 Curious Mursaat Ruin Shards, Ward Trader Sampaguita in Bava Nisos 10 for 12 Curious Mursaat Remnants."
+  },
+  {
+   "key": "gemstone",
+   "name": "Amalgamated Gemstone",
+   "kind": "item",
+   "id": 68063,
+   "need": 400,
+   "group": "Buy",
+   "used_for": "Shard of Mistburned Barrens (3) + Shard of Bava Nisos (1)",
+   "how": "Trading post, or the Mystic Forge: a Pile of Crystalline Dust and 3 stacks of 3 crests, orbs or doubloons."
+  },
+  {
+   "key": "ruin_shard",
+   "name": "Curious Mursaat Ruin Shard",
+   "kind": "item",
+   "id": 104331,
+   "need": 325,
+   "group": "Farm",
+   "used_for": "Shard of Mistburned Barrens (3) + Gift of Titan Understanding (25)",
+   "how": "Events in Mistburned Barrens: most give 1-2. Kodan Landspeaker also sells one a day for 1,050 karma once the heart is complete. Ward Trader Sampaguita gives 5 a day for 1 Curious Mursaat Remnants, 3 Mursaat Obsidian Chunks and 3 Titan Heatstones. Each Shard of Mistburned Barrens is counted at its full price of 3. Once the heart is complete, a Discounted Shard costs only 1 of them and 1 Amalgamated Gemstone, not 3 of each."
+  },
+  {
+   "key": "karma",
+   "name": "Karma",
+   "kind": "wallet",
+   "id": 2,
+   "need": 315000,
+   "group": "Buy",
+   "used_for": "Shard of Mistburned Barrens (1,750) + Shard of Bava Nisos (1,400)",
+   "how": "Events, renown hearts, fractals and raid chests."
+  },
+  {
+   "key": "gift_lowland",
+   "name": "Gift of Lowland Shore",
+   "kind": "item",
+   "id": 102929,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Janthir Wanderlust (1)",
+   "how": "Complete the map Lowland Shore. Guiding Breath, Shading Willow and Vast Caldera sell more copies once the map is complete."
+  },
+  {
+   "key": "gift_syntri",
+   "name": "Gift of Janthir Syntri",
+   "kind": "item",
+   "id": 102958,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Janthir Wanderlust (1)",
+   "how": "Complete the map Janthir Syntri. Arid Esker, Vigilant Dawn and Whispers of Wind sell more copies once the map is complete."
+  },
+  {
+   "key": "gift_barrens",
+   "name": "Gift of Mistburned Barrens",
+   "kind": "item",
+   "id": 104313,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Janthir Wanderlust (1)",
+   "how": "Complete the map Mistburned Barrens. Kodan Landspeaker sells more copies once the heart is complete."
+  },
+  {
+   "key": "gift_nisos",
+   "name": "Gift of Bava Nisos",
+   "kind": "item",
+   "id": 104896,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Gift of Janthir Wanderlust (1)",
+   "how": "Complete the map Bava Nisos. Ward Trader Sampaguita sells more copies once the map is complete."
+  },
+  {
+   "key": "mursaat_runestone",
+   "name": "Mursaat Runestone",
+   "kind": "item",
+   "id": 103351,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Gift of the Mistburned Isles (250)",
+   "how": "Trading post, chests in Janthir Wilds, or 200 Ancient Coins each from Emlyn Digby (Lowland Shore), Parting Kindness (Janthir Syntri), Patches (Mistburned Barrens) or Davo Zes (Bava Nisos)."
+  },
+  {
+   "key": "mystic_runestone",
+   "name": "Mystic Runestone",
+   "kind": "item",
+   "id": 79418,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Gift of the Mistburned Isles (250)",
+   "how": "1 gold each. Historian Meliza or Steward Brizio in Eternity's Garden and Astral Ward Agent Snarlcrow in Leyspring Hollows sell it once their heart is complete; Miyani and Acolyte of Balance Dexx (Visions of Eternity) in Leyspring Hollows with the Scholar of Secrets mastery."
+  },
+  {
+   "key": "dungeon_tales",
+   "name": "Tales of Dungeon Delving",
+   "kind": "wallet",
+   "id": 69,
+   "need": 500,
+   "group": "Farm",
+   "used_for": "Gift of Ascalon (500)",
+   "how": "Explorable dungeon paths: 100 for the first run of a path each day and 20 for a repeat. Every 8 different paths give 150 more, and a dungeon reward track gives 240. The vendors of the Gift of Ascalon also ask for 5 explorable runs of Ascalonian Catacombs."
+  },
+  {
+   "key": "hardened_leather",
+   "name": "Cured Hardened Leather Square",
+   "kind": "item",
+   "id": 19737,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Gift of Darkness (250)",
+   "how": "Trading post, or refine 3 Hardened Leather Sections as an Armorsmith, Huntsman, Leatherworker, Scribe or Tailor at 400."
+  },
+  {
+   "key": "onyx_lodestone",
+   "name": "Onyx Lodestone",
+   "kind": "item",
+   "id": 24310,
+   "need": 100,
+   "group": "Buy",
+   "used_for": "Gift of Darkness (100)",
+   "how": "Trading post, or the Mystic Forge: 2 Onyx Cores, a Bottle of Elonian Wine, a Pile of Crystalline Dust and a Mystic Crystal."
+  },
+  {
+   "key": "t4_scale",
+   "name": "Smooth Scale",
+   "kind": "item",
+   "id": 24287,
+   "need": 100,
+   "group": "Buy",
+   "used_for": "Gift of Scales (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_scale",
+   "name": "Scale",
+   "kind": "item",
+   "id": 24286,
+   "need": 100,
+   "group": "Buy",
+   "used_for": "Gift of Scales (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "amalg",
+   "name": "Amalgamated Rift Essence",
+   "kind": "item",
+   "id": 100930,
+   "need": 27,
+   "group": "Craft",
+   "used_for": "Gift of Titan Understanding (25) + Gift of the Dessert (2)",
+   "how": "Any crafting discipline at 400 with the recipe sheet (50 silver from Lyhr): 250 Fine, 100 Masterwork and 50 Rare Rift Essences and 50 ectos. Lyhr in The Wizard's Tower also sells it for the same essences and 60 ectos."
+  },
+  {
+   "key": "ursus_oblige",
+   "name": "Ursus Oblige",
+   "kind": "wallet",
+   "id": 76,
+   "need": 1250,
+   "group": "Farm",
+   "used_for": "Gift of Titan Understanding (1,250)",
+   "how": "Events all over Janthir. A Curious Mursaat Ruin Shard or Curious Mursaat Remnants give 5 when you consume them."
+  },
+  {
+   "key": "poultry_satay",
+   "name": "Bowl of Poultry Satay",
+   "kind": "item",
+   "id": 87076,
+   "need": 200,
+   "group": "Buy",
+   "used_for": "Gift of the Appetizer (200)",
+   "how": "Trading post, or cook it as a Chef at 400 with its recipe sheet. It needs Path of Fire and an episode of Living World Season 4."
+  },
+  {
+   "key": "saobosa",
+   "name": "Red-Lentil Saobosa",
+   "kind": "item",
+   "id": 84550,
+   "need": 100,
+   "group": "Buy",
+   "used_for": "Gift of the Appetizer (100)",
+   "how": "Trading post, or cook it as a Chef at 400 with its recipe sheet. It needs Path of Fire."
+  },
+  {
+   "key": "marinated_mushroom",
+   "name": "Spicy Marinated Mushroom",
+   "kind": "item",
+   "id": 41563,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of the Appetizer (50)",
+   "how": "Trading post, or cook it as a Chef at 400 with its recipe sheet. The sheet is also sold by the Pact Supply Network Agent with the mastery Supply Line Management."
+  },
+  {
+   "key": "shadow_fruit",
+   "name": "Fruit of the Shadow",
+   "kind": "item",
+   "id": 104844,
+   "need": 20,
+   "group": "Buy",
+   "used_for": "Gift of the Appetizer (5) + Gift of the Entrée (5) + Gift of the Side Course (5) + Gift of the Dessert (5)",
+   "how": "Trading post, or grow it in your homestead: Shadowfruit Seeds cost 25 gold from Deft Lahar, one a day, once the story step Salvation's Cost is done. The plant gives 2-4 fruits the next day."
+  },
+  {
+   "key": "steak_frittes",
+   "name": "Plate of Orrian Steak Frittes",
+   "kind": "item",
+   "id": 12468,
+   "need": 200,
+   "group": "Buy",
+   "used_for": "Gift of the Entrée (200)",
+   "how": "Trading post, or cook it as a Chef at 400."
+  },
+  {
+   "key": "truffle_steak",
+   "name": "Plate of Truffle Steak",
+   "kind": "item",
+   "id": 12467,
+   "need": 100,
+   "group": "Buy",
+   "used_for": "Gift of the Entrée (100)",
+   "how": "Trading post, or cook it as a Chef at 400."
+  },
+  {
+   "key": "herbed_chicken",
+   "name": "Plate of Spicy Herbed Chicken",
+   "kind": "item",
+   "id": 41567,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of the Entrée (50)",
+   "how": "Trading post, or cook it as a Chef at 400 with its recipe sheet. The sheet is also sold by the Pact Supply Network Agent with the mastery Supply Line Management."
+  },
+  {
+   "key": "asparagus_skewer",
+   "name": "Meaty Asparagus Skewer",
+   "kind": "item",
+   "id": 95942,
+   "need": 200,
+   "group": "Buy",
+   "used_for": "Gift of the Side Course (200)",
+   "how": "Trading post, or cook it as a Chef at 400 with its recipe sheet. It needs End of Dragons."
+  },
+  {
+   "key": "cactus_salad",
+   "name": "Bowl of Black Pepper Cactus Salad",
+   "kind": "item",
+   "id": 66529,
+   "need": 100,
+   "group": "Buy",
+   "used_for": "Gift of the Side Course (100)",
+   "how": "Trading post, or cook it as a Chef at 400 with its recipe sheet. The sheet is sold only by Dusk in Dry Top, from tier 3 of Favor of the Zephyrites."
+  },
+  {
+   "key": "pear_sorbet",
+   "name": "Bowl of Prickly Pear Sorbet",
+   "kind": "item",
+   "id": 66539,
+   "need": 200,
+   "group": "Buy",
+   "used_for": "Gift of the Dessert (200)",
+   "how": "Trading post, or cook it as a Chef at 400 with its recipe sheet. The sheet is sold only by Dusk in Dry Top, from tier 2 of Favor of the Zephyrites."
+  },
+  {
+   "key": "tapioca",
+   "name": "Bowl of Passion Fruit Tapioca Pudding",
+   "kind": "item",
+   "id": 71826,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of the Dessert (50)",
+   "how": "Trading post, or cook it as a Chef at 400. It takes its own recipe sheet and those of two ingredients; two of the three sheets need Heart of Thorns."
+  },
+  {
+   "key": "dragon_binding",
+   "name": "Binding of the Dragon",
+   "kind": "item",
+   "id": 104777,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Orrax Contained (1)",
+   "how": "Reward of the achievement Unknown Nightmares: Experiments in the Shadows."
+  },
+  {
+   "key": "t4_claw",
+   "name": "Sharp Claw",
+   "kind": "item",
+   "id": 24349,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Claws (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_claw",
+   "name": "Claw",
+   "kind": "item",
+   "id": 24348,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Claws (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_bone",
+   "name": "Heavy Bone",
+   "kind": "item",
+   "id": 24345,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Bones (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_bone",
+   "name": "Bone",
+   "kind": "item",
+   "id": 24344,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Bones (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_fang",
+   "name": "Large Fang",
+   "kind": "item",
+   "id": 24356,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_fang",
+   "name": "Sharp Fang",
+   "kind": "item",
+   "id": 24355,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_fang",
+   "name": "Fang",
+   "kind": "item",
+   "id": 24354,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_blood",
+   "name": "Vial of Thick Blood",
+   "kind": "item",
+   "id": 24293,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Blood (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_blood",
+   "name": "Vial of Blood",
+   "kind": "item",
+   "id": 24292,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Blood (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_venom",
+   "name": "Potent Venom Sac",
+   "kind": "item",
+   "id": 24282,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Gift of Venom (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_venom",
+   "name": "Full Venom Sac",
+   "kind": "item",
+   "id": 24281,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Venom (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_venom",
+   "name": "Venom Sac",
+   "kind": "item",
+   "id": 24280,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Venom (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_totem",
+   "name": "Intricate Totem",
+   "kind": "item",
+   "id": 24299,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Gift of Totems (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_totem",
+   "name": "Engraved Totem",
+   "kind": "item",
+   "id": 24363,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Totems (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_totem",
+   "name": "Totem",
+   "kind": "item",
+   "id": 24298,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Totems (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_dust",
+   "name": "Pile of Incandescent Dust",
+   "kind": "item",
+   "id": 24276,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Gift of Dust (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_dust",
+   "name": "Pile of Luminous Dust",
+   "kind": "item",
+   "id": 24275,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Dust (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_dust",
+   "name": "Pile of Radiant Dust",
+   "kind": "item",
+   "id": 24274,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Gift of Dust (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "draconic_lodestone",
+   "name": "Amalgamated Draconic Lodestone",
+   "kind": "item",
+   "id": 92687,
+   "need": 5,
+   "group": "Buy",
+   "used_for": "Draconic Tribute (5)",
+   "how": "Trading post, or the Mystic Forge: 10 each of Destroyer, Crystal, Corrupted and Mordrem Lodestones."
+  },
+  {
+   "key": "salmon_back",
+   "name": "Salmon of Knowledge Backpiece",
+   "kind": "item",
+   "id": 102367,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Orrax Contained (1)",
+   "how": "Reward of the achievement Mistburned Barrens Mastery, for 17 map achievements. If you already used or destroyed it, Kodan Landspeaker in Mistburned Barrens sells a Remnant that works the same."
+  },
+  {
+   "key": "askur_back",
+   "name": "Askur Camping Cookout Backpiece",
+   "kind": "item",
+   "id": 104704,
+   "need": 1,
+   "group": "Farm",
+   "used_for": "Orrax Contained (1)",
+   "how": "Reward of the achievement Bava Nisos Mastery, for 10 map achievements. If you already used or destroyed it, Ward Trader Sampaguita in Bava Nisos sells a Remnant that works the same."
+  },
+  {
+   "key": "pristine_relic",
+   "name": "Pristine Fractal Relic",
+   "kind": "wallet",
+   "id": 24,
+   "need": 140,
+   "group": "Farm (time-gated)",
+   "used_for": "Ad Infinitum I: Finite Result (20) + Ad Infinitum II: Upper Bound (30) + Ad Infinitum III: Unbound (40) + Legendary Backpack: Ad Infinitum (50)",
+   "how": "The daily and recommended fractals give 15 a day in all, challenge modes 12 more."
+  },
+  {
+   "key": "journal",
+   "name": "Fractal Journal",
+   "kind": "item",
+   "id": 75439,
+   "need": 4,
+   "group": "Farm (time-gated)",
+   "used_for": "Ad Infinitum I: Finite Result (1) + Ad Infinitum II: Upper Bound (1) + Ad Infinitum III: Unbound (1) + Legendary Backpack: Ad Infinitum (1)",
+   "how": "Double-click 28 Fractal Research Pages. The recommended fractals give 1 page each, each weekly Fractal Fighter's Cache 2 (at most 8 a week), and the challenge mode fractals 1 each."
+  },
+  {
+   "key": "mist_vial",
+   "name": "Vial of Condensed Mists Essence",
+   "kind": "item",
+   "id": 38014,
+   "need": 6,
+   "group": "Farm",
+   "used_for": "Ad Infinitum II: Upper Bound (6)",
+   "how": "Fractals from scale 1 up, a Fractal Fighter's Cache (guaranteed), or INFUZ-5959 in the Mistlock Observatory for 30 Fractal Relics and 32 silver (mastery Follows Advice)."
+  },
+  {
+   "key": "mist_glob",
+   "name": "Glob of Coagulated Mists Essence",
+   "kind": "item",
+   "id": 38023,
+   "need": 6,
+   "group": "Farm",
+   "used_for": "Ad Infinitum II: Upper Bound (1) + Ad Infinitum III: Unbound (5)",
+   "how": "Fractals at scales 21-50, or INFUZ-5959 in the Mistlock Observatory for 100 Fractal Relics and 96 silver (mastery Follows Advice)."
+  },
+  {
+   "key": "silk",
+   "name": "Bolt of Silk",
+   "kind": "item",
+   "id": 19747,
+   "need": 50,
+   "group": "Buy",
+   "used_for": "Ad Infinitum II: Upper Bound (50)",
+   "how": "Trading post, or refine 3 Silk Scraps."
+  },
+  {
+   "key": "thick_leather",
+   "name": "Cured Thick Leather Square",
+   "kind": "item",
+   "id": 19735,
+   "need": 100,
+   "group": "Buy",
+   "used_for": "Ad Infinitum II: Upper Bound (100)",
+   "how": "Trading post, or refine 4 Thick Leather Sections."
+  },
+  {
+   "key": "mithril",
+   "name": "Mithril Ingot",
+   "kind": "item",
+   "id": 19684,
+   "need": 475,
+   "group": "Buy",
+   "used_for": "Ad Infinitum II: Upper Bound (225) + Legendary Backpack: Ad Infinitum (250)",
+   "how": "Trading post, or refine 2 Mithril Ore."
+  },
+  {
+   "key": "elder_wood",
+   "name": "Elder Wood Plank",
+   "kind": "item",
+   "id": 19709,
+   "need": 400,
+   "group": "Buy",
+   "used_for": "Ad Infinitum II: Upper Bound (150) + Legendary Backpack: Ad Infinitum (250)",
+   "how": "Trading post, or refine 3 Elder Wood Logs."
+  },
+  {
+   "key": "gossamer",
+   "name": "Bolt of Gossamer",
+   "kind": "item",
+   "id": 19746,
+   "need": 25,
+   "group": "Buy",
+   "used_for": "Ad Infinitum III: Unbound (25)",
+   "how": "Trading post, or refine 2 Gossamer Scraps."
+  },
+  {
+   "key": "rugged_leather",
+   "name": "Cured Rugged Leather Square",
+   "kind": "item",
+   "id": 19736,
+   "need": 75,
+   "group": "Buy",
+   "used_for": "Ad Infinitum III: Unbound (75)",
+   "how": "Trading post, or refine 2 Rugged Leather Sections."
+  },
+  {
+   "key": "seasoned_wood",
+   "name": "Seasoned Wood Plank",
+   "kind": "item",
+   "id": 19714,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Legendary Backpack: Ad Infinitum (250)",
+   "how": "Trading post, or refine 3 Seasoned Wood Logs."
+  },
+  {
+   "key": "hard_wood",
+   "name": "Hard Wood Plank",
+   "kind": "item",
+   "id": 19711,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Legendary Backpack: Ad Infinitum (250)",
+   "how": "Trading post, or refine 3 Hard Wood Logs."
+  },
+  {
+   "key": "darksteel",
+   "name": "Darksteel Ingot",
+   "kind": "item",
+   "id": 19681,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Legendary Backpack: Ad Infinitum (250)",
+   "how": "Trading post, or refine 2 Platinum Ore with a Lump of Primordium."
+  },
+  {
+   "key": "platinum",
+   "name": "Platinum Ingot",
+   "kind": "item",
+   "id": 19686,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Legendary Backpack: Ad Infinitum (250)",
+   "how": "Trading post, or refine 2 Platinum Ore."
+  }
+ ],
+ "pieces": [
+  {
+   "order": 1,
+   "slot": "Warbringer",
+   "group": "Warbringer",
+   "name": "Warbringer",
+   "item_id": 81462
+  },
+  {
+   "order": 2,
+   "slot": "The Ascension",
+   "group": "The Ascension",
+   "name": "The Ascension",
+   "item_id": 77474
+  },
+  {
+   "order": 3,
+   "slot": "Ad Infinitum",
+   "group": "Ad Infinitum",
+   "name": "Ad Infinitum",
+   "item_id": 74155
+  },
+  {
+   "order": 4,
+   "slot": "Orrax Manifested",
+   "group": "Orrax Manifested",
+   "name": "Orrax Manifested",
+   "item_id": 104857
+  }
+ ],
+ "forge": [
+  {
+   "slot": "Warbringer",
+   "name": "Warcry",
+   "item_id": 81467,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Recruit's Wings of War",
+     "item_id": 81455,
+     "where": "Vendor: 350 WvW Skirmish Claim Tickets",
+     "parts": [
+      {
+       "key": "tickets",
+       "qty": 350
+      }
+     ]
+    },
+    {
+     "name": "Soldier's Wings of War",
+     "item_id": 81356,
+     "where": "Vendor: 525 WvW Skirmish Claim Tickets",
+     "parts": [
+      {
+       "key": "tickets",
+       "qty": 525
+      }
+     ]
+    },
+    {
+     "name": "General's Wings of War",
+     "item_id": 81288,
+     "where": "Vendor: 700 WvW Skirmish Claim Tickets",
+     "parts": [
+      {
+       "key": "tickets",
+       "qty": 700
+      }
+     ]
+    },
+    {
+     "name": "Commander's Wings of War",
+     "item_id": 81294,
+     "where": "Vendor: 875 WvW Skirmish Claim Tickets",
+     "parts": [
+      {
+       "key": "tickets",
+       "qty": 875
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Warbringer",
+   "name": "Gift of Warfare",
+   "item_id": 81478,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Mystic Essence of Strategy",
+     "item_id": 81319,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_blood",
+       "qty": 20
+      },
+      {
+       "key": "t5_blood",
+       "qty": 50
+      },
+      {
+       "key": "bloodstone",
+       "qty": 250
+      },
+      {
+       "name": "Essence of Strategy",
+       "item_id": 81326,
+       "where": "Vendor: 1,000 Badges of Honor",
+       "parts": [
+        {
+         "key": "badges",
+         "qty": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Mystic Essence of Animosity",
+     "item_id": 81494,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_bone",
+       "qty": 20
+      },
+      {
+       "key": "t5_bone",
+       "qty": 50
+      },
+      {
+       "key": "empyreal",
+       "qty": 250
+      },
+      {
+       "name": "Essence of Animosity",
+       "item_id": 81522,
+       "where": "Vendor: 500 Testimonies of Castoran Heroics",
+       "parts": [
+        {
+         "key": "castoran",
+         "qty": 500
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Mystic Essence of Carnage",
+     "item_id": 81449,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_scale",
+       "qty": 20
+      },
+      {
+       "key": "t5_scale",
+       "qty": 50
+      },
+      {
+       "key": "dragonite",
+       "qty": 250
+      },
+      {
+       "name": "Essence of Carnage",
+       "item_id": 81469,
+       "where": "Vendor: 500 Memories of Battle",
+       "parts": [
+        {
+         "key": "mob",
+         "qty": 500
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Mystic Essence of Annihilation",
+     "item_id": 81407,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_claw",
+       "qty": 20
+      },
+      {
+       "key": "t5_claw",
+       "qty": 50
+      },
+      {
+       "key": "dark_matter",
+       "qty": 10
+      },
+      {
+       "name": "Essence of Annihilation",
+       "item_id": 81320,
+       "where": "Vendor: 350 WvW Skirmish Claim Tickets",
+       "parts": [
+        {
+         "key": "tickets",
+         "qty": 350
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Warbringer",
+   "name": "Gift of Fortune",
+   "item_id": 19626,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "key": "clover",
+     "qty": 77
+    },
+    {
+     "key": "ecto",
+     "qty": 250
+    },
+    {
+     "name": "Gift of Magic",
+     "item_id": 19673,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_blood",
+       "qty": 250
+      },
+      {
+       "key": "t6_venom",
+       "qty": 250
+      },
+      {
+       "key": "t6_totem",
+       "qty": 250
+      },
+      {
+       "key": "t6_dust",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "name": "Gift of Might",
+     "item_id": 19672,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_fang",
+       "qty": 250
+      },
+      {
+       "key": "t6_scale",
+       "qty": 250
+      },
+      {
+       "key": "t6_claw",
+       "qty": 250
+      },
+      {
+       "key": "t6_bone",
+       "qty": 250
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Warbringer",
+   "name": "Gift of Conquering",
+   "item_id": 81371,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "key": "spike",
+     "qty": 1
+    },
+    {
+     "key": "gift_battle",
+     "qty": 4
+    },
+    {
+     "key": "mob",
+     "qty": 250
+    },
+    {
+     "name": "Vision Crystal",
+     "item_id": 46746,
+     "qty": 2,
+     "where": "Crafting station (rating 500)",
+     "parts": [
+      {
+       "name": "Bloodstone Brick",
+       "item_id": 46730,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "bloodstone",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Dragonite Ingot",
+       "item_id": 46732,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "dragonite",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Empyreal Star",
+       "item_id": 46734,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "empyreal",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Augur's Stone",
+       "item_id": 46752,
+       "where": "Vendor: 20 Spirit Shards",
+       "parts": [
+        {
+         "key": "spirit",
+         "qty": 20
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "The Ascension",
+   "name": "Gift of the Competitor",
+   "item_id": 77509,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "key": "thrill",
+     "qty": 1
+    },
+    {
+     "key": "tapestry",
+     "qty": 1
+    },
+    {
+     "key": "monument",
+     "qty": 1
+    },
+    {
+     "key": "hymn",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "slot": "The Ascension",
+   "name": "Gift of Skirmishing",
+   "item_id": 77485,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Vision Crystal",
+     "item_id": 46746,
+     "qty": 2,
+     "where": "Crafting station (rating 500)",
+     "parts": [
+      {
+       "name": "Bloodstone Brick",
+       "item_id": 46730,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "bloodstone",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Dragonite Ingot",
+       "item_id": 46732,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "dragonite",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Empyreal Star",
+       "item_id": 46734,
+       "qty": 5,
+       "where": "Crafting station (rating 450)",
+       "parts": [
+        {
+         "key": "empyreal",
+         "qty": 100
+        },
+        {
+         "key": "obsidian",
+         "qty": 2
+        },
+        {
+         "key": "thermo",
+         "qty": 10
+        }
+       ]
+      },
+      {
+       "name": "Augur's Stone",
+       "item_id": 46752,
+       "where": "Vendor: 20 Spirit Shards",
+       "parts": [
+        {
+         "key": "spirit",
+         "qty": 20
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "glory",
+     "qty": 250
+    },
+    {
+     "name": "Certificate of Support",
+     "item_id": 77486,
+     "qty": 5,
+     "where": "Vendor: 5 PvP League Tickets",
+     "parts": [
+      {
+       "key": "league_tickets",
+       "qty": 5
+      }
+     ]
+    },
+    {
+     "key": "perfect_core",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "slot": "The Ascension",
+   "name": "Gift of Fortune",
+   "item_id": 19626,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "key": "clover",
+     "qty": 77
+    },
+    {
+     "key": "ecto",
+     "qty": 250
+    },
+    {
+     "name": "Gift of Magic",
+     "item_id": 19673,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_blood",
+       "qty": 250
+      },
+      {
+       "key": "t6_venom",
+       "qty": 250
+      },
+      {
+       "key": "t6_totem",
+       "qty": 250
+      },
+      {
+       "key": "t6_dust",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "name": "Gift of Might",
+     "item_id": 19672,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_fang",
+       "qty": 250
+      },
+      {
+       "key": "t6_scale",
+       "qty": 250
+      },
+      {
+       "key": "t6_claw",
+       "qty": 250
+      },
+      {
+       "key": "t6_bone",
+       "qty": 250
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "The Ascension",
+   "name": "Wings of Ascension",
+   "item_id": 77536,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Recruit's Wings of Glory",
+     "item_id": 77507,
+     "where": "Vendor: 10 PvP League Tickets",
+     "parts": [
+      {
+       "key": "league_tickets",
+       "qty": 10
+      }
+     ]
+    },
+    {
+     "name": "Veteran's Wings of Glory",
+     "item_id": 77522,
+     "where": "Vendor: 20 PvP League Tickets",
+     "parts": [
+      {
+       "key": "league_tickets",
+       "qty": 20
+      }
+     ]
+    },
+    {
+     "name": "Champion's Wings of Glory",
+     "item_id": 77477,
+     "where": "Vendor: 30 PvP League Tickets",
+     "parts": [
+      {
+       "key": "league_tickets",
+       "qty": 30
+      }
+     ]
+    },
+    {
+     "name": "Elite's Wings of Glory",
+     "item_id": 77503,
+     "where": "Vendor: 40 PvP League Tickets",
+     "parts": [
+      {
+       "key": "league_tickets",
+       "qty": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Ad Infinitum",
+   "name": "Unbound",
+   "item_id": 72309,
+   "where": "Crafting station (rating 500)",
+   "parts": [
+    {
+     "key": "sol_unbound",
+     "qty": 1
+    },
+    {
+     "name": "Pristine Mist Essence",
+     "item_id": 75781,
+     "qty": 5,
+     "where": "Crafting station (rating 500)",
+     "parts": [
+      {
+       "key": "luck",
+       "qty": 10
+      },
+      {
+       "name": "Cube of Stabilized Dark Energy",
+       "item_id": 73137,
+       "where": "Crafting station (rating 500)",
+       "parts": [
+        {
+         "key": "dark_ball",
+         "qty": 1
+        },
+        {
+         "key": "matrix",
+         "qty": 75
+        }
+       ]
+      },
+      {
+       "key": "thermo",
+       "qty": 10
+      }
+     ]
+    },
+    {
+     "name": "Unbound Wings",
+     "item_id": 72613,
+     "where": "Crafting station (rating 500)",
+     "parts": [
+      {
+       "key": "ecto",
+       "qty": 25
+      },
+      {
+       "key": "mist_shard",
+       "qty": 5
+      },
+      {
+       "name": "Vision Crystal",
+       "item_id": 46746,
+       "where": "Crafting station (rating 500)",
+       "parts": [
+        {
+         "name": "Bloodstone Brick",
+         "item_id": 46730,
+         "qty": 5,
+         "where": "Crafting station (rating 450)",
+         "parts": [
+          {
+           "key": "bloodstone",
+           "qty": 100
+          },
+          {
+           "key": "obsidian",
+           "qty": 2
+          },
+          {
+           "key": "thermo",
+           "qty": 10
+          }
+         ]
+        },
+        {
+         "name": "Dragonite Ingot",
+         "item_id": 46732,
+         "qty": 5,
+         "where": "Crafting station (rating 450)",
+         "parts": [
+          {
+           "key": "dragonite",
+           "qty": 100
+          },
+          {
+           "key": "obsidian",
+           "qty": 2
+          },
+          {
+           "key": "thermo",
+           "qty": 10
+          }
+         ]
+        },
+        {
+         "name": "Empyreal Star",
+         "item_id": 46734,
+         "qty": 5,
+         "where": "Crafting station (rating 450)",
+         "parts": [
+          {
+           "key": "empyreal",
+           "qty": 100
+          },
+          {
+           "key": "obsidian",
+           "qty": 2
+          },
+          {
+           "key": "thermo",
+           "qty": 10
+          }
+         ]
+        },
+        {
+         "name": "Augur's Stone",
+         "item_id": 46752,
+         "where": "Vendor: 20 Spirit Shards",
+         "parts": [
+          {
+           "key": "spirit",
+           "qty": 20
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "key": "spirit_upper",
+       "qty": 1
+      }
+     ]
+    },
+    {
+     "name": "Third Order Mist Frame",
+     "item_id": 71885,
+     "where": "Crafting station (rating 500)",
+     "parts": [
+      {
+       "key": "spiritwood",
+       "qty": 5
+      },
+      {
+       "key": "deldrimor",
+       "qty": 5
+      },
+      {
+       "key": "elonian_leather",
+       "qty": 5
+      },
+      {
+       "key": "damask",
+       "qty": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Ad Infinitum",
+   "key": "infinity",
+   "qty": 1
+  },
+  {
+   "slot": "Ad Infinitum",
+   "name": "Gift of Fortune",
+   "item_id": 19626,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "key": "clover",
+     "qty": 77
+    },
+    {
+     "key": "ecto",
+     "qty": 250
+    },
+    {
+     "name": "Gift of Magic",
+     "item_id": 19673,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_blood",
+       "qty": 250
+      },
+      {
+       "key": "t6_venom",
+       "qty": 250
+      },
+      {
+       "key": "t6_totem",
+       "qty": 250
+      },
+      {
+       "key": "t6_dust",
+       "qty": 250
+      }
+     ]
+    },
+    {
+     "name": "Gift of Might",
+     "item_id": 19672,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "t6_fang",
+       "qty": 250
+      },
+      {
+       "key": "t6_scale",
+       "qty": 250
+      },
+      {
+       "key": "t6_claw",
+       "qty": 250
+      },
+      {
+       "key": "t6_bone",
+       "qty": 250
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Ad Infinitum",
+   "name": "Gift of Ascension",
+   "item_id": 37070,
+   "where": "Vendor: 25 silver + 20 copper + 500 Fractal Relics",
+   "parts": [
+    {
+     "key": "fractal_relic",
+     "qty": 500
+    }
+   ]
+  },
+  {
+   "slot": "Orrax Manifested",
+   "name": "Gift of the Mistburned Isles",
+   "item_id": 104962,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of the Mursaat Ruins",
+     "item_id": 104763,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Vial of Titan Melted Liquid Obsidian",
+       "item_id": 104229,
+       "qty": 100,
+       "where": "Crafting station (rating 400)",
+       "parts": [
+        {
+         "key": "obsidian_chunk",
+         "qty": 5
+        },
+        {
+         "key": "heatstone",
+         "qty": 5
+        },
+        {
+         "key": "ecto",
+         "qty": 3
+        },
+        {
+         "key": "ancient_wood",
+         "qty": 3
+        }
+       ]
+      },
+      {
+       "name": "Mists Gate Residue",
+       "item_id": 105004,
+       "qty": 50,
+       "where": "Vendor: 10 Curious Mursaat Remnants + 1 Neutralized Titan Alloy + 1 Sweet-Treated Pine Plank + 1 Vial of Titan Melted Liquid Obsidian",
+       "parts": [
+        {
+         "key": "mursaat_remnants",
+         "qty": 10
+        },
+        {
+         "name": "Neutralized Titan Alloy",
+         "item_id": 102467,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "titan_amber",
+           "qty": 5
+          },
+          {
+           "key": "titan_ore",
+           "qty": 5
+          },
+          {
+           "key": "ecto",
+           "qty": 3
+          },
+          {
+           "key": "orichalcum",
+           "qty": 5
+          }
+         ]
+        },
+        {
+         "name": "Sweet-Treated Pine Plank",
+         "item_id": 103103,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "honey_flower",
+           "qty": 5
+          },
+          {
+           "key": "pine_log",
+           "qty": 5
+          },
+          {
+           "key": "ecto",
+           "qty": 3
+          },
+          {
+           "key": "orichalcum",
+           "qty": 5
+          }
+         ]
+        },
+        {
+         "name": "Vial of Titan Melted Liquid Obsidian",
+         "item_id": 104229,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "obsidian_chunk",
+           "qty": 5
+          },
+          {
+           "key": "heatstone",
+           "qty": 5
+          },
+          {
+           "key": "ecto",
+           "qty": 3
+          },
+          {
+           "key": "ancient_wood",
+           "qty": 3
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Shard of Mistburned Barrens",
+       "item_id": 104282,
+       "qty": 100,
+       "where": "Vendor: 3 Amalgamated Gemstones + 3 Curious Mursaat Ruin Shards + 1,750 Karma",
+       "parts": [
+        {
+         "key": "gemstone",
+         "qty": 3
+        },
+        {
+         "key": "ruin_shard",
+         "qty": 3
+        },
+        {
+         "key": "karma",
+         "qty": 1750
+        }
+       ]
+      },
+      {
+       "name": "Shard of Bava Nisos",
+       "item_id": 104855,
+       "qty": 100,
+       "where": "Vendor: 1 Amalgamated Gemstone + 2 Curious Mursaat Remnants + 1,400 Karma",
+       "parts": [
+        {
+         "key": "gemstone",
+         "qty": 1
+        },
+        {
+         "key": "mursaat_remnants",
+         "qty": 2
+        },
+        {
+         "key": "karma",
+         "qty": 1400
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gift of Janthir Wanderlust",
+     "item_id": 104699,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "gift_lowland",
+       "qty": 1
+      },
+      {
+       "key": "gift_syntri",
+       "qty": 1
+      },
+      {
+       "key": "gift_barrens",
+       "qty": 1
+      },
+      {
+       "key": "gift_nisos",
+       "qty": 1
+      }
+     ]
+    },
+    {
+     "key": "mursaat_runestone",
+     "qty": 250
+    },
+    {
+     "key": "mystic_runestone",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "slot": "Orrax Manifested",
+   "name": "Gift of Shadows",
+   "item_id": 104846,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Darkness",
+     "item_id": 19631,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "name": "Gift of Ascalon",
+       "item_id": 19664,
+       "where": "Vendor: 500 Tales of Dungeon Delving",
+       "parts": [
+        {
+         "key": "dungeon_tales",
+         "qty": 500
+        }
+       ]
+      },
+      {
+       "key": "orichalcum",
+       "qty": 250
+      },
+      {
+       "key": "hardened_leather",
+       "qty": 250
+      },
+      {
+       "key": "onyx_lodestone",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "name": "Gift of Scales",
+     "item_id": 75299,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_scale",
+       "qty": 100
+      },
+      {
+       "key": "t5_scale",
+       "qty": 250
+      },
+      {
+       "key": "t4_scale",
+       "qty": 50
+      },
+      {
+       "key": "t3_scale",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Titan Understanding",
+     "item_id": 104791,
+     "where": "Vendor: 25 Amalgamated Rift Essences + 25 Curious Mursaat Remnants + 25 Curious Mursaat Ruin Shards + 1,250 Ursus Oblige",
+     "parts": [
+      {
+       "key": "amalg",
+       "qty": 25
+      },
+      {
+       "key": "mursaat_remnants",
+       "qty": 25
+      },
+      {
+       "key": "ruin_shard",
+       "qty": 25
+      },
+      {
+       "key": "ursus_oblige",
+       "qty": 1250
+      }
+     ]
+    },
+    {
+     "name": "Bloodstone Shard",
+     "item_id": 20797,
+     "where": "Vendor: 200 Spirit Shards",
+     "parts": [
+      {
+       "key": "spirit",
+       "qty": 200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Orrax Manifested",
+   "name": "Gift of the Feast",
+   "item_id": 104872,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of the Appetizer",
+     "item_id": 104965,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "poultry_satay",
+       "qty": 200
+      },
+      {
+       "key": "saobosa",
+       "qty": 100
+      },
+      {
+       "key": "marinated_mushroom",
+       "qty": 50
+      },
+      {
+       "key": "shadow_fruit",
+       "qty": 5
+      }
+     ]
+    },
+    {
+     "name": "Gift of the Entrée",
+     "item_id": 104932,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "steak_frittes",
+       "qty": 200
+      },
+      {
+       "key": "truffle_steak",
+       "qty": 100
+      },
+      {
+       "key": "herbed_chicken",
+       "qty": 50
+      },
+      {
+       "key": "shadow_fruit",
+       "qty": 5
+      }
+     ]
+    },
+    {
+     "name": "Gift of the Side Course",
+     "item_id": 104839,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "asparagus_skewer",
+       "qty": 200
+      },
+      {
+       "key": "cactus_salad",
+       "qty": 100
+      },
+      {
+       "key": "clover",
+       "qty": 30
+      },
+      {
+       "key": "shadow_fruit",
+       "qty": 5
+      }
+     ]
+    },
+    {
+     "name": "Gift of the Dessert",
+     "item_id": 104717,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "pear_sorbet",
+       "qty": 200
+      },
+      {
+       "key": "tapioca",
+       "qty": 50
+      },
+      {
+       "key": "amalg",
+       "qty": 2
+      },
+      {
+       "key": "shadow_fruit",
+       "qty": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Orrax Manifested",
+   "name": "Orrax Contained",
+   "item_id": 104690,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "key": "dragon_binding",
+     "qty": 1
+    },
+    {
+     "name": "Draconic Tribute",
+     "item_id": 96137,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "name": "Gift of Condensed Might",
+       "item_id": 70867,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Gift of Claws",
+         "item_id": 70801,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_claw",
+           "qty": 100
+          },
+          {
+           "key": "t5_claw",
+           "qty": 250
+          },
+          {
+           "key": "t4_claw",
+           "qty": 50
+          },
+          {
+           "key": "t3_claw",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Scales",
+         "item_id": 75299,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_scale",
+           "qty": 100
+          },
+          {
+           "key": "t5_scale",
+           "qty": 250
+          },
+          {
+           "key": "t4_scale",
+           "qty": 50
+          },
+          {
+           "key": "t3_scale",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Bones",
+         "item_id": 71123,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_bone",
+           "qty": 100
+          },
+          {
+           "key": "t5_bone",
+           "qty": 250
+          },
+          {
+           "key": "t4_bone",
+           "qty": 50
+          },
+          {
+           "key": "t3_bone",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Fangs",
+         "item_id": 75744,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_fang",
+           "qty": 100
+          },
+          {
+           "key": "t5_fang",
+           "qty": 250
+          },
+          {
+           "key": "t4_fang",
+           "qty": 50
+          },
+          {
+           "key": "t3_fang",
+           "qty": 50
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Gift of Condensed Magic",
+       "item_id": 76530,
+       "where": "Mystic Forge",
+       "parts": [
+        {
+         "name": "Gift of Blood",
+         "item_id": 71655,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_blood",
+           "qty": 100
+          },
+          {
+           "key": "t5_blood",
+           "qty": 250
+          },
+          {
+           "key": "t4_blood",
+           "qty": 50
+          },
+          {
+           "key": "t3_blood",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Venom",
+         "item_id": 71787,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_venom",
+           "qty": 100
+          },
+          {
+           "key": "t5_venom",
+           "qty": 250
+          },
+          {
+           "key": "t4_venom",
+           "qty": 50
+          },
+          {
+           "key": "t3_venom",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Totems",
+         "item_id": 73236,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_totem",
+           "qty": 100
+          },
+          {
+           "key": "t5_totem",
+           "qty": 250
+          },
+          {
+           "key": "t4_totem",
+           "qty": 50
+          },
+          {
+           "key": "t3_totem",
+           "qty": 50
+          }
+         ]
+        },
+        {
+         "name": "Gift of Dust",
+         "item_id": 73196,
+         "where": "Crafting station (rating 400)",
+         "parts": [
+          {
+           "key": "t6_dust",
+           "qty": 100
+          },
+          {
+           "key": "t5_dust",
+           "qty": 250
+          },
+          {
+           "key": "t4_dust",
+           "qty": 50
+          },
+          {
+           "key": "t3_dust",
+           "qty": 50
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "key": "clover",
+       "qty": 38
+      },
+      {
+       "key": "draconic_lodestone",
+       "qty": 5
+      }
+     ]
+    },
+    {
+     "key": "salmon_back",
+     "qty": 1
+    },
+    {
+     "key": "askur_back",
+     "qty": 1
+    }
+   ]
+  }
+ ],
+ "today": [
+  {
+   "id": "w_skirmish",
+   "link": "https://wiki.guildwars2.com/wiki/Skirmish_reward_track",
+   "period": "Weekly",
+   "task": "Skirmish track to Diamond (1450 pips)",
+   "mat": "tickets",
+   "reward": "365 Skirmish Claim Tickets and 104 Memories of Battle",
+   "need_all": "YES: the track gives most of the weekly tickets (365 of 455).",
+   "where": "Eternal Battlegrounds or a borderland (not Edge of the Mists). Join from the WvW panel (B).",
+   "maps": [
+    38,
+    95,
+    96,
+    1099
+   ],
+   "how": "Pips come every 5 minutes at participation tier 3 or higher. The track resets with the weekly WvW reset. The API does not show pips: mark it when the Diamond chest is done.",
+   "time_note": "Resets Fri 18:00 UTC (EU) / Sat 02:00 UTC (NA)",
+   "get": "365 Skirmish Claim Tickets and 104 Memories of Battle"
+  },
+  {
+   "id": "w_achievements",
+   "link": "https://wiki.guildwars2.com/wiki/World_versus_World",
+   "period": "Weekly",
+   "task": "9 weekly WvW achievements",
+   "mat": "tickets",
+   "reward": "A Transcendent Chest each: 10 tickets and 20 Badges of Honor (90 tickets a week)",
+   "need_all": "NO: each achievement gives its own chest; the row ticks when all 9 are done.",
+   "where": "Any WvW map.",
+   "maps": [
+    38,
+    95,
+    96,
+    1099
+   ],
+   "how": "Camps, towers, keeps, Stonemist, ruins, dolyaks, defending and kills. Ticks itself when all 9 are done.",
+   "time_note": "Resets Monday 07:30 UTC",
+   "auto": {
+    "type": "achievements",
+    "ids": [
+     6827,
+     6828,
+     6833,
+     6834,
+     6835,
+     6836,
+     6838,
+     8477,
+     8508
+    ],
+    "min": 9
+   },
+   "get": "A Transcendent Chest each: 10 tickets and 20 Badges of Honor (90 tickets a week)"
+  },
+  {
+   "id": "w_match",
+   "link": "https://wiki.guildwars2.com/wiki/Skirmish",
+   "period": "Weekly",
+   "task": "Match reward (Platinum, 595 pips)",
+   "mat": "tickets",
+   "reward": "150/125/100 tickets for 1st/2nd/3rd, gold and reward track progress",
+   "need_all": "NO, but worth it: 100 to 150 tickets a week once you reach Platinum.",
+   "where": "Arrives when you enter WvW after the match reset.",
+   "maps": [
+    38,
+    95,
+    96,
+    1099
+   ],
+   "how": "Reach Platinum on the skirmish track during the match. Mark it when the reward arrives.",
+   "time_note": "After the WvW reset: Fri 18:00 UTC (EU) / Sat 02:00 UTC (NA)",
+   "get": "150/125/100 tickets for 1st/2nd/3rd, gold and reward track progress"
+  },
+  {
+   "id": "w_battle",
+   "link": "https://wiki.guildwars2.com/wiki/Gift_of_Battle",
+   "period": "Repeatable",
+   "task": "Gift of Battle reward track",
+   "mat": "gift_battle",
+   "reward": "1 Gift of Battle and 25 Memories of Battle per run",
+   "need_all": "YES: the track is the only source of the Gift of Battle.",
+   "where": "Any WvW map with the Gift of Battle track selected.",
+   "maps": [
+    38,
+    95,
+    96,
+    1099
+   ],
+   "how": "Select the Gift of Battle Item Reward Track in the WvW panel. Repeatable.",
+   "time_note": "Any time",
+   "auto": {
+    "type": "gain",
+    "kind": "item",
+    "id": 19678,
+    "min": 1,
+    "pick": "Gift of Battle"
+   },
+   "get": "Gift of Battle"
+  },
+  {
+   "id": "d_ranked",
+   "link": "https://wiki.guildwars2.com/wiki/PvP_League",
+   "period": "Daily",
+   "maps": [
+    350
+   ],
+   "takes": "~15 min a game",
+   "auto": {
+    "type": "league"
+   },
+   "task": "Ranked matches in PvP",
+   "mat": "league_tickets",
+   "need_all": "YES: the league track pays most of the tickets and Ascended Shards of Glory.",
+   "reward": "Progress on the league reward track: tickets and Ascended Shards of Glory",
+   "where": "Heart of the Mists: queue ranked from the PvP panel.",
+   "how": "A win gives 10 pips, a loss 3, plus 1 for top stats and 2 for a near win. The 6 tier chests (670 pips) pay 100 tickets and 400 shards; then each Byzantium repeat (180 pips) pays 100 shards. Needs PvP rank 20 and a running ranked season.",
+   "time_note": "During a season",
+   "get": "Progress on the league reward track: tickets and Ascended Shards of Glory",
+   "collections": "The Ascension"
+  },
+  {
+   "id": "d_fractals",
+   "link": "https://wiki.guildwars2.com/wiki/Daily_Fractals",
+   "period": "Daily",
+   "auto": {
+    "type": "category",
+    "id": 88
+   },
+   "task": "Daily and recommended fractals",
+   "mat": "journal",
+   "also": [
+    "pristine_relic"
+   ],
+   "maps": [
+    50
+   ],
+   "wp": "[&BDAEAAA=]",
+   "wp_name": "Fort Marriner Waypoint",
+   "reward": "3 Fractal Research Pages for Ad Infinitum, and 15 Pristine Fractal Relics",
+   "where": "Fractals of the Mists: the central portal of the Mist Portals in Fort Marriner, Lion's Arch.",
+   "how": "Finish the 3 recommended fractals and the 3 daily ones at tier 4. The higher recommended ones need the mastery Follows Advice. Ticks itself when all 15 achievements are done; at a lower tier, mark it yourself.",
+   "time_note": "Any time",
+   "get": "3 Fractal Research Pages for Ad Infinitum, and 15 Pristine Fractal Relics"
+  },
+  {
+   "id": "d_titanic",
+   "link": "https://wiki.guildwars2.com/wiki/A_Titanic_Voyage",
+   "period": "Daily",
+   "task": "A Titanic Voyage",
+   "mat": "mursaat_remnants",
+   "reward": "Up to 32 Curious Mursaat Remnants for the full event, plus 10 from the daily choice chest",
+   "where": "Bava Nisos: the meta event.",
+   "how": "Once a day, pick the remnants from the Bava Nisos: Commander's Choice Chest. Can be repeated. Mark it yourself.",
+   "wp": "[&BGEPAAA=]",
+   "wp_name": "Mantle's Arrival Waypoint",
+   "maps": [
+    1574
+   ],
+   "schedule": [
+    {
+     "name": "",
+     "start": "01:20",
+     "every": 120,
+     "window": 25
+    }
+   ],
+   "get": "Up to 32 Curious Mursaat Remnants for the full event, plus 10 from the daily choice chest"
+  },
+  {
+   "id": "d_mists_monsters",
+   "link": "https://wiki.guildwars2.com/wiki/Of_Mists_and_Monsters",
+   "period": "Daily",
+   "task": "Of Mists and Monsters",
+   "mat": "ursus_oblige",
+   "reward": "20 Ursus Oblige from the daily choice chest, plus 2-10 a run",
+   "where": "Janthir Syntri: the meta event.",
+   "how": "Once a day, pick the Ursus Oblige from the Janthir Syntri: Hero's Choice Chest. Can be repeated. Mark it yourself.",
+   "wp": "[&BCoPAAA=]",
+   "wp_name": "Stricken Plains Waypoint",
+   "maps": [
+    1554
+   ],
+   "schedule": [
+    {
+     "name": "",
+     "start": "00:30",
+     "every": 120,
+     "window": 25
+    }
+   ],
+   "get": "20 Ursus Oblige from the daily choice chest, plus 2-10 a run"
+  },
+  {
+   "id": "d_ruin_shards",
+   "link": "https://wiki.guildwars2.com/wiki/Curious_Mursaat_Ruin_Shard",
+   "period": "Daily",
+   "task": "Buy the daily Curious Mursaat Ruin Shards",
+   "mat": "ruin_shard",
+   "reward": "1 from Kodan Landspeaker and 5 from Ward Trader Sampaguita",
+   "where": "Mistburned Barrens: Kodan Landspeaker. Bava Nisos: Ward Trader Sampaguita.",
+   "how": "Kodan Landspeaker takes 1,050 karma once the heart is complete. Ward Trader Sampaguita takes 1 Curious Mursaat Remnants, 3 Mursaat Obsidian Chunks and 3 Titan Heatstones.",
+   "wp": "[&BFAPAAA=]",
+   "wp_name": "Alliance Staging Ground",
+   "maps": [
+    1575
+   ],
+   "time_note": "Any time",
+   "get": "1 from Kodan Landspeaker and 5 from Ward Trader Sampaguita"
+  },
+  {
+   "id": "w_shards_barrens",
+   "link": "https://wiki.guildwars2.com/wiki/Shard_of_Mistburned_Barrens",
+   "period": "Weekly",
+   "task": "Buy 20 Shards of Mistburned Barrens",
+   "mat": "ruin_shard",
+   "reward": "20 of the 100 for Orrax Manifested",
+   "where": "Mistburned Barrens: Kodan Landspeaker.",
+   "how": "With the heart complete, the Discounted Shard costs 1 Amalgamated Gemstone, 1 Curious Mursaat Ruin Shard and 1,050 karma. Before that, a shard costs 3, 3 and 1,750. The 20 a week are shared.",
+   "wp": "[&BFAPAAA=]",
+   "wp_name": "Alliance Staging Ground",
+   "maps": [
+    1575
+   ],
+   "also": [
+    "gemstone"
+   ],
+   "time_note": "Any time",
+   "get": "20 of the 100 for Orrax Manifested"
+  },
+  {
+   "id": "w_shards_nisos",
+   "link": "https://wiki.guildwars2.com/wiki/Shard_of_Bava_Nisos",
+   "period": "Weekly",
+   "task": "Buy 20 Shards of Bava Nisos",
+   "mat": "mursaat_remnants",
+   "reward": "20 of the 100 for Orrax Manifested",
+   "where": "Bava Nisos: Ward Trader Sampaguita.",
+   "how": "Each costs 1 Amalgamated Gemstone, 2 Curious Mursaat Remnants and 1,400 karma.",
+   "wp": "[&BGEPAAA=]",
+   "wp_name": "Mantle's Arrival Waypoint",
+   "maps": [
+    1574
+   ],
+   "also": [
+    "gemstone"
+   ],
+   "time_note": "Any time",
+   "get": "20 of the 100 for Orrax Manifested"
+  }
+ ],
+ "timegates": [
+  {
+   "key": "tickets",
+   "gate": "At most 365 a week from the skirmish track and 90 from the weekly achievements, plus match and skirmish rewards",
+   "per_day": 65,
+   "extra": "At 455 a week, every 1,000 tickets take a little over 2 weeks. Match and skirmish rewards shorten it. The API does not show skirmish pips, so the weekly cap is marked by hand.",
+   "competes": ""
+  },
+  {
+   "key": "clover",
+   "gate": "Most vendors sell a few a week; Lyhr and Ward Crafter Lucirae have no weekly limit",
+   "per_day": null,
+   "extra": "Weekly limits: 10 from Miyani and the Mystic Forge Attendants, 10 from BUY-4373, 15 from Manfred Njallson, 5 from the PvP League Vendor and 5 from Dugan.",
+   "competes": ""
+  },
+  {
+   "key": "league_tickets",
+   "gate": "120 a ranked season at most, 50 and 35 in the mini-seasons",
+   "per_day": 1.32,
+   "extra": "There are about four ranked seasons a year, with short mini-seasons between them.",
+   "competes": ""
+  },
+  {
+   "key": "journal",
+   "gate": "28 pages each: at most 3 a day from recommended fractals, 6 a day from challenge modes and 8 a week from Fractal Fighter's Caches",
+   "per_day": 0.36,
+   "extra": "Ad Infinitum takes 4 journals, 112 pages: about 37 days from the recommended fractals alone.",
+   "competes": ""
+  },
+  {
+   "key": "pristine_relic",
+   "gate": "15 a day from the daily and recommended fractals, 12 more from challenge modes",
+   "per_day": 27,
+   "extra": "The four collections of Ad Infinitum take 140 in all.",
+   "competes": ""
+  },
+  {
+   "key": "shadow_fruit",
+   "gate": "Shadowfruit Seeds: one a day, 2-4 fruits each. The trading post sells the fruit",
+   "per_day": null,
+   "extra": "Orrax Manifested takes 20 fruits, so 5 to 10 seeds.",
+   "competes": ""
+  },
+  {
+   "key": "ruin_shard",
+   "gate": "Shards of Mistburned Barrens: 20 a week from Kodan Landspeaker",
+   "per_day": null,
+   "per_week": 60,
+   "weekly_part": 300,
+   "extra": "Orrax Manifested takes 100 of each shard: at least 5 weeks from the vendors. The trading post sells them too.",
+   "competes": ""
+  },
+  {
+   "key": "mursaat_remnants",
+   "gate": "Shards of Bava Nisos: 20 a week from Ward Trader Sampaguita",
+   "per_day": null,
+   "per_week": 40,
+   "weekly_part": 200,
+   "extra": "Orrax Manifested takes 100 of each shard: at least 5 weeks from the vendors. The trading post sells them too.",
+   "competes": ""
+  }
+ ],
+ "required_unlocks": [
+  {
+   "what": "WvW rank 350 for Warbringer: the four Wings of War need rank 50, 100, 200 and 350",
+   "check": "none",
+   "wiki": "Warcry",
+   "pieces": [
+    "Warbringer"
+   ]
+  },
+  {
+   "what": "A Commander's Compendium or Catmander's Compendium, used: unlocks the Commander's Wings of War for Warbringer",
+   "check": "none",
+   "wiki": "Warcry",
+   "pieces": [
+    "Warbringer"
+   ]
+  },
+  {
+   "what": "PvP rank 20 for The Ascension: opens ranked matches",
+   "check": "none",
+   "wiki": "PvP League",
+   "pieces": [
+    "The Ascension"
+   ]
+  },
+  {
+   "what": "Any weapon or armor crafting discipline at 500: crafts the Vision Crystals",
+   "check": "craft_any",
+   "tier": "recommended",
+   "wiki": "Vision Crystal",
+   "pieces": [
+    "Warbringer",
+    "The Ascension",
+    "Ad Infinitum"
+   ]
+  },
+  {
+   "what": "Any weapon or armor crafting discipline at 500: crafts Finite Result, Upper Bound and Unbound for Ad Infinitum",
+   "check": "craft_any",
+   "wiki": "Ad Infinitum",
+   "pieces": [
+    "Ad Infinitum"
+   ]
+  },
+  {
+   "what": "Any expansion for Ad Infinitum: it opens the Fractal Attunement mastery, which some of the collection items need",
+   "check": "none",
+   "wiki": "Ad Infinitum",
+   "pieces": [
+    "Ad Infinitum"
+   ]
+  },
+  {
+   "what": "Huntsman at 400 and the recipe sheet from a Mystic Forge vendor: crafts the Gift of Wood for Ad Infinitum",
+   "check": "craft:400:Huntsman",
+   "wiki": "Gift of Wood",
+   "pieces": [
+    "Ad Infinitum"
+   ]
+  },
+  {
+   "what": "Weaponsmith at 400 and the recipe sheet from a Mystic Forge vendor: crafts the Gift of Metal for Ad Infinitum. Or buy it from Ward Crafter Lucirae in Lowland Shore for the same ingots and 5 Globs of Ectoplasm",
+   "check": "craft:400:Weaponsmith",
+   "tier": "recommended",
+   "wiki": "Gift of Metal",
+   "pieces": [
+    "Ad Infinitum"
+   ]
+  },
+  {
+   "what": "Janthir Wilds for Orrax Manifested, with its story finished: Salvation's Cost opens the achievements",
+   "check": "none",
+   "wiki": "Salvation's Cost",
+   "pieces": [
+    "Orrax Manifested"
+   ]
+  },
+  {
+   "what": "Lowland Shore, Janthir Syntri, Mistburned Barrens and Bava Nisos complete on the map, for Orrax Manifested",
+   "check": "manual",
+   "wiki": "Gift of Janthir Wanderlust",
+   "pieces": [
+    "Orrax Manifested"
+   ]
+  },
+  {
+   "what": "The mastery Scholar of Secrets (Miyani, or Acolyte of Balance Dexx in Leyspring Hollows), or a finished heart in Eternity's Garden or Leyspring Hollows (both Visions of Eternity): sells the Mystic Runestones for Orrax Manifested",
+   "check": "none",
+   "wiki": "Mystic Runestone",
+   "pieces": [
+    "Orrax Manifested"
+   ]
+  },
+  {
+   "what": "Armorsmith at 400 and the recipe sheet from a Mystic Forge vendor: crafts the Gift of Darkness for Orrax Manifested",
+   "check": "craft:400:Armorsmith",
+   "wiki": "Gift of Darkness",
+   "pieces": [
+    "Orrax Manifested"
+   ]
+  },
+  {
+   "what": "Any weapon or armor crafting discipline or Jeweler at 400: crafts the Vials of Titan Melted Liquid Obsidian, the Neutralized Titan Alloys and the Sweet-Treated Pine Planks for Orrax Manifested. Ward Trader Sampaguita in Bava Nisos sells them too",
+   "check": "craft:400:Armorsmith|Artificer|Huntsman|Jeweler|Leatherworker|Tailor|Weaponsmith",
+   "tier": "recommended",
+   "wiki": "Neutralized Titan Alloy",
+   "pieces": [
+    "Orrax Manifested"
+   ]
+  },
+  {
+   "what": "Artificer, Huntsman or Weaponsmith at 400 and eight recipe sheets from Miyani: crafts the parts of Condensed Might and Condensed Magic. Or buy them from Lyhr in the Wizard's Tower or Ward Crafter Lucirae in Lowland Shore, for the same trophies and extra Globs of Ectoplasm",
+   "check": "craft:400:Artificer|Huntsman|Weaponsmith",
+   "tier": "recommended",
+   "wiki": "Gift of Condensed Might",
+   "pieces": [
+    "Orrax Manifested"
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "id": 2738,
+   "name": "Path of the Ascension I: The Thrill of Battle",
+   "slot": "The Ascension",
+   "where": "Ranked matches in a PvP League season: Year of the Ascension Part I",
+   "topic": "ascension",
+   "parts": [
+    {
+     "key": "glory",
+     "qty": 25
+    },
+    {
+     "key": "t6_blood",
+     "qty": 20
+    },
+    {
+     "key": "t5_blood",
+     "qty": 50
+    },
+    {
+     "key": "bloodstone",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "id": 2752,
+   "name": "Path of the Ascension II: Tapestry of Sacrifice",
+   "slot": "The Ascension",
+   "where": "Ranked matches in a PvP League season: Year of the Ascension Part II",
+   "topic": "ascension",
+   "parts": [
+    {
+     "key": "glory",
+     "qty": 50
+    },
+    {
+     "key": "t6_bone",
+     "qty": 20
+    },
+    {
+     "key": "t5_bone",
+     "qty": 50
+    },
+    {
+     "key": "empyreal",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "id": 2725,
+   "name": "Path of the Ascension III: Monument of Legends",
+   "slot": "The Ascension",
+   "where": "Ranked matches in a PvP League season: Year of the Ascension Part III",
+   "topic": "ascension",
+   "parts": [
+    {
+     "key": "glory",
+     "qty": 75
+    },
+    {
+     "key": "t6_scale",
+     "qty": 20
+    },
+    {
+     "key": "t5_scale",
+     "qty": 50
+    },
+    {
+     "key": "dragonite",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "id": 2715,
+   "name": "Path of the Ascension IV: Hymn of Glory",
+   "slot": "The Ascension",
+   "where": "Ranked matches in a PvP League season: Year of the Ascension Part IV",
+   "topic": "ascension",
+   "parts": [
+    {
+     "key": "glory",
+     "qty": 100
+    },
+    {
+     "key": "t6_claw",
+     "qty": 20
+    },
+    {
+     "key": "t5_claw",
+     "qty": 50
+    },
+    {
+     "key": "dark_matter",
+     "qty": 10
+    }
+   ]
+  },
+  {
+   "id": 8761,
+   "name": "Unknown Nightmares: Experiments in the Shadows",
+   "slot": "Orrax Manifested",
+   "where": "Jorvik Jorundsson in Mantle's Arrival, Bava Nisos",
+   "topic": "orrax",
+   "parts": []
+  },
+  {
+   "id": 2351,
+   "name": "Ad Infinitum I: Finite Result",
+   "slot": "Ad Infinitum",
+   "where": "Kelvei in the Mistlock Observatory, in the Fractals of the Mists",
+   "topic": "ad-infinitum",
+   "parts": [
+    {
+     "key": "pristine_relic",
+     "qty": 20
+    },
+    {
+     "key": "fractal_relic",
+     "qty": 1450
+    },
+    {
+     "key": "journal",
+     "qty": 1
+    },
+    {
+     "key": "dark_ball",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": 2557,
+   "name": "Ad Infinitum II: Upper Bound",
+   "slot": "Ad Infinitum",
+   "where": "Kelvei in the Mistlock Observatory, in the Fractals of the Mists",
+   "topic": "ad-infinitum",
+   "parts": [
+    {
+     "key": "pristine_relic",
+     "qty": 30
+    },
+    {
+     "key": "fractal_relic",
+     "qty": 1200
+    },
+    {
+     "key": "journal",
+     "qty": 1
+    },
+    {
+     "key": "dark_ball",
+     "qty": 3
+    },
+    {
+     "key": "mist_vial",
+     "qty": 6
+    },
+    {
+     "key": "mist_glob",
+     "qty": 1
+    },
+    {
+     "key": "ecto",
+     "qty": 250
+    },
+    {
+     "key": "spirit",
+     "qty": 44
+    },
+    {
+     "key": "luck",
+     "qty": 10
+    },
+    {
+     "key": "matrix",
+     "qty": 75
+    },
+    {
+     "key": "thermo",
+     "qty": 160
+    },
+    {
+     "key": "bloodstone",
+     "qty": 500
+    },
+    {
+     "key": "obsidian",
+     "qty": 30
+    },
+    {
+     "key": "dragonite",
+     "qty": 500
+    },
+    {
+     "key": "empyreal",
+     "qty": 500
+    },
+    {
+     "key": "t6_dust",
+     "qty": 10
+    },
+    {
+     "key": "silk",
+     "qty": 50
+    },
+    {
+     "key": "thick_leather",
+     "qty": 100
+    },
+    {
+     "key": "mithril",
+     "qty": 225
+    },
+    {
+     "key": "elder_wood",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "id": 2368,
+   "name": "Ad Infinitum III: Unbound",
+   "slot": "Ad Infinitum",
+   "where": "Kelvei in the Mistlock Observatory, in the Fractals of the Mists",
+   "topic": "ad-infinitum",
+   "parts": [
+    {
+     "key": "pristine_relic",
+     "qty": 40
+    },
+    {
+     "key": "fractal_relic",
+     "qty": 900
+    },
+    {
+     "key": "journal",
+     "qty": 1
+    },
+    {
+     "key": "dark_ball",
+     "qty": 5
+    },
+    {
+     "key": "mist_shard",
+     "qty": 1
+    },
+    {
+     "key": "ecto",
+     "qty": 260
+    },
+    {
+     "key": "luck",
+     "qty": 20
+    },
+    {
+     "key": "matrix",
+     "qty": 150
+    },
+    {
+     "key": "thermo",
+     "qty": 170
+    },
+    {
+     "key": "mist_glob",
+     "qty": 5
+    },
+    {
+     "key": "bloodstone",
+     "qty": 500
+    },
+    {
+     "key": "obsidian",
+     "qty": 30
+    },
+    {
+     "key": "dragonite",
+     "qty": 500
+    },
+    {
+     "key": "empyreal",
+     "qty": 500
+    },
+    {
+     "key": "spirit",
+     "qty": 20
+    },
+    {
+     "key": "gossamer",
+     "qty": 25
+    },
+    {
+     "key": "rugged_leather",
+     "qty": 75
+    },
+    {
+     "key": "orichalcum",
+     "qty": 150
+    },
+    {
+     "key": "ancient_wood",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "id": 2295,
+   "name": "Legendary Backpack: Ad Infinitum",
+   "slot": "Ad Infinitum",
+   "where": "Kelvei in the Mistlock Observatory, in the Fractals of the Mists",
+   "topic": "ad-infinitum",
+   "parts": [
+    {
+     "key": "pristine_relic",
+     "qty": 50
+    },
+    {
+     "key": "fractal_relic",
+     "qty": 600
+    },
+    {
+     "key": "journal",
+     "qty": 1
+    },
+    {
+     "key": "dark_ball",
+     "qty": 3
+    },
+    {
+     "key": "seasoned_wood",
+     "qty": 250
+    },
+    {
+     "key": "hard_wood",
+     "qty": 250
+    },
+    {
+     "key": "elder_wood",
+     "qty": 250
+    },
+    {
+     "key": "ancient_wood",
+     "qty": 250
+    },
+    {
+     "key": "orichalcum",
+     "qty": 250
+    },
+    {
+     "key": "mithril",
+     "qty": 250
+    },
+    {
+     "key": "darksteel",
+     "qty": 250
+    },
+    {
+     "key": "platinum",
+     "qty": 250
+    }
+   ]
+  }
+ ],
+ "daily_steps": [
+  {
+   "key": "2351_2",
+   "ach": 2351,
+   "bit": 2,
+   "item": 75039,
+   "parent": 2351,
+   "kind": "fractal",
+   "name": "Swampland Challenge Mote",
+   "how": "Complete the Swampland Challenge (scale 1–20)! Beat Bloomhunger with an 80% reduction to all healing! To activate challenge mode, speak with the challenge mote near the beginning of the fractal. A party vote is required to activate.",
+   "dailies": [
+    2935,
+    2961,
+    2972,
+    2892
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_I:_Finite_Result"
+  },
+  {
+   "key": "2351_7",
+   "ach": 2351,
+   "bit": 7,
+   "item": 71158,
+   "parent": 2351,
+   "kind": "fractal",
+   "name": "Charged Clump of Swamp Moss",
+   "how": "Defeat the Swampland fractal boss and collect a sample of the peculiar swamp moss. Take it to the Opticalium in Metrica Province and charge it using their special station.",
+   "dailies": [
+    2935,
+    2961,
+    2972,
+    2892
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_I:_Finite_Result"
+  },
+  {
+   "key": "2351_9",
+   "ach": 2351,
+   "bit": 9,
+   "item": 76172,
+   "parent": 2351,
+   "kind": "fractal",
+   "name": "Unstable Magically Charged Infusion Sample",
+   "how": "Created by combining a +4 Agony Infusion with the mist geyser located in Bloomhunger's domain in the Swampland fractal.",
+   "dailies": [
+    2935,
+    2961,
+    2972,
+    2892
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_I:_Finite_Result"
+  },
+  {
+   "key": "2351_3",
+   "ach": 2351,
+   "bit": 3,
+   "item": 76918,
+   "parent": 2351,
+   "kind": "fractal",
+   "name": "Aquatic Ruin Challenge Mote",
+   "how": "Complete the Aquatic Ruins Challenge (scale 1–20)! Beat the Jellyfish Beast with an 80% reduction to all healing! To activate challenge mode, speak with the challenge mote near the beginning of the fractal. A party vote is required to activate.",
+   "dailies": [
+    2900,
+    2898,
+    2964,
+    2956
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_I:_Finite_Result"
+  },
+  {
+   "key": "2351_4",
+   "ach": 2351,
+   "bit": 4,
+   "item": 70523,
+   "parent": 2351,
+   "kind": "fractal",
+   "name": "Jade Kraken Timed Mote",
+   "how": "Complete the Jade Maw timed challenge (scale 20)! Beat the Jade Maw in less than five minutes!",
+   "dailies": [
+    2954,
+    2971,
+    2986,
+    2923
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_I:_Finite_Result"
+  },
+  {
+   "key": "2351_5",
+   "ach": 2351,
+   "bit": 5,
+   "item": 75871,
+   "parent": 2351,
+   "kind": "fractal",
+   "name": "Ascalonian Fractal Field Research Paper",
+   "how": "Complete daily recommended fractals to obtain fractal research pages. Combine the pages into a completed journal and exchange it for an Ascalonian Fractal Research Paper from the Ascalonian Fractal Field Researcher located at the end of the Urban Battlegrounds fractal.",
+   "dailies": [
+    2896,
+    2907,
+    2897,
+    2941
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_I:_Finite_Result"
+  },
+  {
+   "key": "2351_6",
+   "ach": 2351,
+   "bit": 6,
+   "item": 71165,
+   "parent": 2351,
+   "kind": "fractal",
+   "name": "Burning Frozen Core",
+   "how": "Defeat the Svanir Shaman Chief in Wayfarer Foothills and take the Gigantic Ice Elemental Core from the chest. Then defeat the last boss of the Volcanic fractal and use the magma that appears.",
+   "dailies": [
+    2911,
+    2908,
+    2890,
+    2989
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_I:_Finite_Result"
+  },
+  {
+   "key": "2351_10",
+   "ach": 2351,
+   "bit": 10,
+   "item": 71281,
+   "parent": 2351,
+   "kind": "fractal",
+   "name": "Aetherblade Recruitment Form",
+   "how": "Purchased from the Aetherblade Quartermaster in the Captain Mai Trin Boss fractal for Balls of Dark Energy. Dark Energy can be gained from salvaging ascended items using an Ascended Salvage Kit.",
+   "dailies": [
+    2978,
+    2899,
+    2962,
+    2932
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_I:_Finite_Result"
+  },
+  {
+   "key": "2557_2",
+   "ach": 2557,
+   "bit": 2,
+   "item": 72905,
+   "parent": 2557,
+   "kind": "fractal",
+   "name": "Uncategorized Challenge Mote",
+   "how": "Complete the Uncategorized Challenge (scale 36)! Beat the raving asura with an 80% reduction to all healing! To activate challenge mode, speak with the challenge mote near the beginning of the fractal. A party vote is required to activate.",
+   "dailies": [
+    2902,
+    2940,
+    2925,
+    2939
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_II:_Upper_Bound"
+  },
+  {
+   "key": "2557_3",
+   "ach": 2557,
+   "bit": 3,
+   "item": 75477,
+   "parent": 2557,
+   "kind": "fractal",
+   "name": "Snowblind Challenge Mote",
+   "how": "Complete the Snowblind Challenge (scale 27)! Beat Shaman Lornarr Dragonseeker with an 80% reduction to all healing! To activate challenge mode, speak with the challenge mote near the beginning of the fractal. A party vote is required to activate.",
+   "dailies": [
+    2949,
+    2916,
+    2918,
+    2952
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_II:_Upper_Bound"
+  },
+  {
+   "key": "2557_7",
+   "ach": 2557,
+   "bit": 7,
+   "item": 75164,
+   "parent": 2557,
+   "kind": "fractal",
+   "name": "Pollenated Ice Elemental Core",
+   "how": "Obtain an Ice Elemental Core from the remains of Shaman Lornarr Dragonseeker in the Snowblind fractal. Take it to a luminescent pollen cloud in the underground areas of the Silverwastes, open during The Breach.",
+   "dailies": [
+    2916,
+    2949,
+    2918,
+    2952
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_II:_Upper_Bound"
+  },
+  {
+   "key": "2557_4",
+   "ach": 2557,
+   "bit": 4,
+   "item": 77109,
+   "parent": 2557,
+   "kind": "fractal",
+   "name": "Thaumanova Reactor Timed Mote",
+   "how": "Complete the Thaumanova Reactor timed challenge (scale 15)! Complete the fractal in under 20 minutes.",
+   "dailies": [
+    2981,
+    2991,
+    2895,
+    2967
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_II:_Upper_Bound"
+  },
+  {
+   "key": "2557_5",
+   "ach": 2557,
+   "bit": 5,
+   "item": 76623,
+   "parent": 2557,
+   "kind": "fractal",
+   "name": "Molten Alliance Fractal Field Research Paper",
+   "how": "Complete Daily Recommended Fractals to obtain Fractal Research Pages. Combine the pages into a completed journal and exchange it for a Molten Alliance Fractal Research Paper from the Molten Furnace Field Researcher located at the end of the Molten Boss fractal.",
+   "dailies": [
+    2979,
+    2985,
+    2934,
+    2966
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_II:_Upper_Bound"
+  },
+  {
+   "key": "2557_9",
+   "ach": 2557,
+   "bit": 9,
+   "item": 73755,
+   "parent": 2557,
+   "kind": "fractal",
+   "name": "Weak Magically Charged Infusion Sample",
+   "how": "Created by combining a +6 Agony Infusion with the mist geyser located in the Molten Furnace fractal.",
+   "dailies": [
+    2976,
+    2955,
+    2944,
+    2903
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_II:_Upper_Bound"
+  },
+  {
+   "key": "2557_6",
+   "ach": 2557,
+   "bit": 6,
+   "item": 76964,
+   "parent": 2557,
+   "kind": "fractal",
+   "name": "Jade Maw Fang",
+   "how": "Obtain a Vinewrath Tendril from the Mordrem Vinewrath boss encounter in the Silverwastes. Trade it to the Frozen Jade Researcher located in the Solid Ocean fractal inside the Fractals of the Mists.",
+   "dailies": [
+    2954,
+    2971,
+    2986,
+    2923
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_II:_Upper_Bound"
+  },
+  {
+   "key": "2557_10",
+   "ach": 2557,
+   "bit": 10,
+   "item": 75887,
+   "parent": 2557,
+   "kind": "fractal",
+   "name": "Aetherblade Handbook",
+   "how": "Purchased from the Aetherblade Quartermaster in the Captain Mai Trin Boss fractal for Balls of Dark Energy. Dark Energy can be gained from salvaging ascended items using an Ascended Salvage Kit.",
+   "dailies": [
+    2978,
+    2899,
+    2962,
+    2932
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_II:_Upper_Bound"
+  },
+  {
+   "key": "2368_2",
+   "ach": 2368,
+   "bit": 2,
+   "item": 74889,
+   "parent": 2368,
+   "kind": "fractal",
+   "name": "Volcanic Challenge Mote",
+   "how": "Complete the Volcanic Challenge (scale 28)! Beat the grawl shaman with an 80% reduction to all healing! To activate challenge mode, speak with the challenge mote near the beginning of the fractal. A party vote is required to activate.",
+   "dailies": [
+    2908,
+    2911,
+    2890,
+    2989
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_III:_Unbound"
+  },
+  {
+   "key": "2368_3",
+   "ach": 2368,
+   "bit": 3,
+   "item": 71427,
+   "parent": 2368,
+   "kind": "fractal",
+   "name": "Cliffside Challenge Mote",
+   "how": "Complete the Cliffside Challenge (scale 46)! Beat the Archdiviner with an 80% reduction to all healing! To activate challenge mode, speak with the challenge mote near the beginning of the fractal. A party vote is required to activate.",
+   "dailies": [
+    2958,
+    2977,
+    2926,
+    2930
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_III:_Unbound"
+  },
+  {
+   "key": "2368_4",
+   "ach": 2368,
+   "bit": 4,
+   "item": 72120,
+   "parent": 2368,
+   "kind": "fractal",
+   "name": "Molten Boss Timed Mote",
+   "how": "Complete the Molten Boss timed challenge (scale 10)! Beat the boss in under five minutes!",
+   "dailies": [
+    2979,
+    2985,
+    2934,
+    2966
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_III:_Unbound"
+  },
+  {
+   "key": "2368_5",
+   "ach": 2368,
+   "bit": 5,
+   "item": 73929,
+   "parent": 2368,
+   "kind": "fractal",
+   "name": "Thaumanova Fractal Field Research Paper",
+   "how": "Complete Daily Recommended Fractals to obtain Fractal Research Pages. Combine the pages into a completed journal and exchange it for the Thaumanova Fractal Field Research Paper from the Thaumanova Field Researcher located at the end of the Thaumanova Reactor fractal.",
+   "dailies": [
+    2981,
+    2991,
+    2895,
+    2967
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_III:_Unbound"
+  },
+  {
+   "key": "2368_6",
+   "ach": 2368,
+   "bit": 6,
+   "item": 72521,
+   "parent": 2368,
+   "kind": "fractal",
+   "name": "Old Tom's Vital Reading (He's Dead)",
+   "how": "Collect Vexa's Golem Diagnostic Reader from her lab hidden in Fireheart Rise. Interact with the remains of Old Tom in the Uncategorized fractal to analyze them.",
+   "dailies": [
+    2940,
+    2902,
+    2925,
+    2939
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_III:_Unbound"
+  },
+  {
+   "key": "2368_7",
+   "ach": 2368,
+   "bit": 7,
+   "item": 74474,
+   "parent": 2368,
+   "kind": "fractal",
+   "name": "Rabsovich's Lost Treasure",
+   "how": "Obtain Rabsovich's Locker Key from his remains in the Underground Facility fractal. Find his locker inside the Dociu Excavation in Dredgehaunt Cliffs and take his lost treasure.",
+   "dailies": [
+    2929,
+    2889,
+    2950,
+    2947
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_III:_Unbound"
+  },
+  {
+   "key": "2368_9",
+   "ach": 2368,
+   "bit": 9,
+   "item": 77266,
+   "parent": 2368,
+   "kind": "fractal",
+   "name": "Magically Charged Infusion Sample",
+   "how": "Created by combining a +8 Agony Infusion with the mist geyser located in the Snowblind fractal.",
+   "dailies": [
+    2916,
+    2949,
+    2918,
+    2952
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_III:_Unbound"
+  },
+  {
+   "key": "2368_10",
+   "ach": 2368,
+   "bit": 10,
+   "item": 75018,
+   "parent": 2368,
+   "kind": "fractal",
+   "name": "Aetherblade Secret Handshake Tutorial Book",
+   "how": "Purchased from the Aetherblade Quartermaster in the Captain Mai Trin Boss fractal for Balls of Dark Energy. Dark Energy can be gained from salvaging ascended items using an Ascended Salvage Kit.",
+   "dailies": [
+    2978,
+    2899,
+    2962,
+    2932
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_III:_Unbound"
+  },
+  {
+   "key": "2295_2",
+   "ach": 2295,
+   "bit": 2,
+   "item": 71082,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Underground Facility Challenge Mote",
+   "how": "Complete the Underground challenge (scale 51–100). Beat the Dredge Power Suit with an 80% reduction to all healing. To activate challenge mode, speak with the challenge mote near the beginning of the fractal. A party vote is required to activate.",
+   "dailies": [
+    2950,
+    2947,
+    2929,
+    2889
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  },
+  {
+   "key": "2295_3",
+   "ach": 2295,
+   "bit": 3,
+   "item": 75268,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Aetherblade Challenge Mote",
+   "how": "Complete the Aetherblade challenge (scale 51–100). Beat Engineer Frizz with an 80% reduction to all healing. To activate challenge mode, speak with the challenge mote near the beginning of the fractal. A party vote is required to activate.",
+   "dailies": [
+    2928,
+    2948,
+    2927,
+    2909
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  },
+  {
+   "key": "2295_4",
+   "ach": 2295,
+   "bit": 4,
+   "item": 70910,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Mai Trin Timed Mote",
+   "how": "Complete the Mai Trin timed challenge (scale 76–100)! Beat Mai Trin in under 25 minutes!",
+   "dailies": [
+    2932,
+    2978,
+    2899,
+    2962
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  },
+  {
+   "key": "2295_5",
+   "ach": 2295,
+   "bit": 5,
+   "item": 71444,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Aetherblade Fractal Field Research Paper",
+   "how": "Complete Daily Recommended Fractals to obtain Fractal Research Pages. Combine the pages into a completed journal and exchange it for an Aetherblade Fractal Research Paper from the Aetherblade Field Researcher located at the end of the Captain Mai Trin Boss fractal.",
+   "dailies": [
+    2978,
+    2899,
+    2962,
+    2932
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  },
+  {
+   "key": "2295_9",
+   "ach": 2295,
+   "bit": 9,
+   "item": 77141,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Aetherblade Diploma",
+   "how": "Purchased from the Aetherblade Quartermaster in the Captain Mai Trin Boss fractal for Balls of Dark Energy. Dark Energy can be gained from salvaging ascended items using an Ascended Salvage Kit.",
+   "dailies": [
+    2978,
+    2899,
+    2962,
+    2932
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  },
+  {
+   "key": "2295_6",
+   "ach": 2295,
+   "bit": 6,
+   "item": 74065,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Jungle Wurm Omelet (Mossman Style)",
+   "how": "Obtain a jungle wurm egg by defeating the Greater Nightmare Vine in Twilight Arbor. Bring it to the Mossman's hut in the Swampland fractal.",
+   "dailies": [
+    2935,
+    2961,
+    2972,
+    2892
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  },
+  {
+   "key": "2295_7",
+   "ach": 2295,
+   "bit": 7,
+   "item": 71533,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Charged Archdiviner's Mallet",
+   "how": "Take the Archdiviner's Mallet from his remains at the top of the Cliffside fractal. Jump into the middle of the exploded Thaumanova Reactor in Metrica Province to charge it.",
+   "dailies": [
+    2977,
+    2958,
+    2926,
+    2930
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  },
+  {
+   "key": "2295_8",
+   "ach": 2295,
+   "bit": 8,
+   "item": 76030,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Explosive Magically Charged Infusion Sample",
+   "how": "Created by combining a +10 Agony Infusion with the mist geyser located in the Cliffside fractal.",
+   "dailies": [
+    2977,
+    2958,
+    2926,
+    2930
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  },
+  {
+   "key": "2295_10",
+   "ach": 2295,
+   "bit": 10,
+   "item": 72757,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Lessons in Arbology",
+   "how": "After defeating Captain Ashym, take a Gift of Wood to the Ascalonian woodcutter, located inside the Urban Battleground fractal.",
+   "dailies": [
+    2896,
+    2907,
+    2897,
+    2941
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  },
+  {
+   "key": "2295_11",
+   "ach": 2295,
+   "bit": 11,
+   "item": 71597,
+   "parent": 2295,
+   "kind": "fractal",
+   "name": "Lessons in Metallurgy",
+   "how": "Take a Gift of Metal to the dredge weaponsmith's workbench located inside the Molten Furnace fractal.",
+   "dailies": [
+    2976,
+    2955,
+    2944,
+    2903
+   ],
+   "link": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+  }
+ ],
+ "daily_categories": [
+  88
+ ]
+}

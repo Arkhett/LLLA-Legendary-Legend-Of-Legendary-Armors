@@ -1,0 +1,1450 @@
+{
+ "_about": "Requirements of the Runes, Sigils & Relic set. Built from saved GW2 wiki pages and API answers; do not edit by hand.",
+ "weight": "Any",
+ "materials": [
+  {
+   "key": "lucent",
+   "name": "Pile of Lucent Crystal",
+   "kind": "item",
+   "id": 89271,
+   "need": 9500,
+   "group": "Buy",
+   "used_for": "Mystic Aspect (10) + Mystic Mote (10)",
+   "how": "Trading post, or refine 10 Lucent Motes at a crafting station."
+  },
+  {
+   "key": "charm_brilliance",
+   "name": "Charm of Brilliance",
+   "kind": "item",
+   "id": 89103,
+   "need": 350,
+   "group": "Buy",
+   "used_for": "Mystic Aspect (1)",
+   "how": "Trading post, or salvage runes."
+  },
+  {
+   "key": "charm_potence",
+   "name": "Charm of Potence",
+   "kind": "item",
+   "id": 89258,
+   "need": 350,
+   "group": "Buy",
+   "used_for": "Mystic Aspect (1)",
+   "how": "Trading post, or salvage runes."
+  },
+  {
+   "key": "charm_skill",
+   "name": "Charm of Skill",
+   "kind": "item",
+   "id": 89216,
+   "need": 350,
+   "group": "Buy",
+   "used_for": "Mystic Aspect (1)",
+   "how": "Trading post, or salvage runes."
+  },
+  {
+   "key": "clover",
+   "name": "Mystic Clover",
+   "kind": "item",
+   "id": 19675,
+   "need": 405,
+   "group": "Farm (time-gated)",
+   "used_for": "Gift of Runes (20) + Gift of Sigils (30) + Gift of Relics (25)",
+   "how": "Lyhr in The Wizard's Tower or Ward Crafter Lucirae in Lowland Shore, no limit. Miyani 10/week, raid vendor 15/week, WvW and PvP vendors 5/week, Fractal vendor 10/week, Wizard's Vault 20/season, reward tracks or the Mystic Forge."
+  },
+  {
+   "key": "ecto",
+   "name": "Glob of Ectoplasm",
+   "kind": "item",
+   "id": 19721,
+   "need": 2050,
+   "group": "Buy",
+   "used_for": "Gift of Runes (100) + Gift of Sigils (150) + Gift of Relics (150)",
+   "how": "Trading post buy orders, or salvage level 68+ rare and exotic gear.",
+   "plus": [
+    {
+     "kind": "item",
+     "id": 100930,
+     "mult": 50
+    }
+   ]
+  },
+  {
+   "key": "obsidian",
+   "name": "Obsidian Shard",
+   "kind": "item",
+   "id": 19925,
+   "need": 950,
+   "group": "Farm",
+   "used_for": "Gift of Runes (50) + Gift of Sigils (75)",
+   "how": "Karma from Tactician Deathstrider, Straits of Devastation (2,100 each, after the Temple of Balthazar meta), laurel merchants (3 for 3 Laurels) or a Fractal Reliquary (3 for 25 Fractal Relics, one purchase a day). Account-bound, not on the trading post."
+  },
+  {
+   "key": "tokens",
+   "name": "Provisioner Token",
+   "kind": "wallet",
+   "id": 29,
+   "need": 800,
+   "group": "Farm (time-gated)",
+   "used_for": "Gift of Craftsmanship (50)",
+   "how": "Faction Provisioners trade items for tokens: 7 trades a week per item in the major cities and per vendor tab in the Heart of Maguuma, 1 a day per vendor tab in the Horn of Maguuma, Inner Nayos and Janthir, 7 a week at Ward Member Bones (5 tokens per weapon or armor piece). Some trades need several items (20 Large Skulls, 5 Globs of Ectoplasm). No limit: Charged Quartz, Elder Spirit Residue, Mithrillium and Elonian Cord at their city vendor or at Rend Scorchmaul in The Wizard's Tower, who also takes 300 Research Notes."
+  },
+  {
+   "key": "t6_claw",
+   "name": "Vicious Claw",
+   "kind": "item",
+   "id": 24351,
+   "need": 1600,
+   "group": "Buy",
+   "used_for": "Gift of Claws (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_claw",
+   "name": "Large Claw",
+   "kind": "item",
+   "id": 24350,
+   "need": 4000,
+   "group": "Buy",
+   "used_for": "Gift of Claws (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_claw",
+   "name": "Sharp Claw",
+   "kind": "item",
+   "id": 24349,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Claws (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_claw",
+   "name": "Claw",
+   "kind": "item",
+   "id": 24348,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Claws (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_scale",
+   "name": "Armored Scale",
+   "kind": "item",
+   "id": 24289,
+   "need": 1600,
+   "group": "Buy",
+   "used_for": "Gift of Scales (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_scale",
+   "name": "Large Scale",
+   "kind": "item",
+   "id": 24288,
+   "need": 4000,
+   "group": "Buy",
+   "used_for": "Gift of Scales (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_scale",
+   "name": "Smooth Scale",
+   "kind": "item",
+   "id": 24287,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Scales (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_scale",
+   "name": "Scale",
+   "kind": "item",
+   "id": 24286,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Scales (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_bone",
+   "name": "Ancient Bone",
+   "kind": "item",
+   "id": 24358,
+   "need": 1600,
+   "group": "Buy",
+   "used_for": "Gift of Bones (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_bone",
+   "name": "Large Bone",
+   "kind": "item",
+   "id": 24341,
+   "need": 4000,
+   "group": "Buy",
+   "used_for": "Gift of Bones (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_bone",
+   "name": "Heavy Bone",
+   "kind": "item",
+   "id": 24345,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Bones (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_bone",
+   "name": "Bone",
+   "kind": "item",
+   "id": 24344,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Bones (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_fang",
+   "name": "Vicious Fang",
+   "kind": "item",
+   "id": 24357,
+   "need": 1600,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_fang",
+   "name": "Large Fang",
+   "kind": "item",
+   "id": 24356,
+   "need": 4000,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_fang",
+   "name": "Sharp Fang",
+   "kind": "item",
+   "id": 24355,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_fang",
+   "name": "Fang",
+   "kind": "item",
+   "id": 24354,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Fangs (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_blood",
+   "name": "Vial of Powerful Blood",
+   "kind": "item",
+   "id": 24295,
+   "need": 1600,
+   "group": "Buy",
+   "used_for": "Gift of Blood (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_blood",
+   "name": "Vial of Potent Blood",
+   "kind": "item",
+   "id": 24294,
+   "need": 4000,
+   "group": "Buy",
+   "used_for": "Gift of Blood (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_blood",
+   "name": "Vial of Thick Blood",
+   "kind": "item",
+   "id": 24293,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Blood (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_blood",
+   "name": "Vial of Blood",
+   "kind": "item",
+   "id": 24292,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Blood (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_venom",
+   "name": "Powerful Venom Sac",
+   "kind": "item",
+   "id": 24283,
+   "need": 1600,
+   "group": "Buy",
+   "used_for": "Gift of Venom (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_venom",
+   "name": "Potent Venom Sac",
+   "kind": "item",
+   "id": 24282,
+   "need": 4000,
+   "group": "Buy",
+   "used_for": "Gift of Venom (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_venom",
+   "name": "Full Venom Sac",
+   "kind": "item",
+   "id": 24281,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Venom (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_venom",
+   "name": "Venom Sac",
+   "kind": "item",
+   "id": 24280,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Venom (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_totem",
+   "name": "Elaborate Totem",
+   "kind": "item",
+   "id": 24300,
+   "need": 1600,
+   "group": "Buy",
+   "used_for": "Gift of Totems (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_totem",
+   "name": "Intricate Totem",
+   "kind": "item",
+   "id": 24299,
+   "need": 4000,
+   "group": "Buy",
+   "used_for": "Gift of Totems (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_totem",
+   "name": "Engraved Totem",
+   "kind": "item",
+   "id": 24363,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Totems (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_totem",
+   "name": "Totem",
+   "kind": "item",
+   "id": 24298,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Totems (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t6_dust",
+   "name": "Pile of Crystalline Dust",
+   "kind": "item",
+   "id": 24277,
+   "need": 1600,
+   "group": "Buy",
+   "used_for": "Gift of Dust (100)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t5_dust",
+   "name": "Pile of Incandescent Dust",
+   "kind": "item",
+   "id": 24276,
+   "need": 4000,
+   "group": "Buy",
+   "used_for": "Gift of Dust (250)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t4_dust",
+   "name": "Pile of Luminous Dust",
+   "kind": "item",
+   "id": 24275,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Dust (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "t3_dust",
+   "name": "Pile of Radiant Dust",
+   "kind": "item",
+   "id": 24274,
+   "need": 800,
+   "group": "Buy",
+   "used_for": "Gift of Dust (50)",
+   "how": "Trading post buy orders."
+  },
+  {
+   "key": "symbol_control",
+   "name": "Symbol of Control",
+   "kind": "item",
+   "id": 89098,
+   "need": 600,
+   "group": "Buy",
+   "used_for": "Mystic Mote (1)",
+   "how": "Trading post, or salvage sigils."
+  },
+  {
+   "key": "symbol_enhancement",
+   "name": "Symbol of Enhancement",
+   "kind": "item",
+   "id": 89141,
+   "need": 600,
+   "group": "Buy",
+   "used_for": "Mystic Mote (1)",
+   "how": "Trading post, or salvage sigils."
+  },
+  {
+   "key": "symbol_pain",
+   "name": "Symbol of Pain",
+   "kind": "item",
+   "id": 89182,
+   "need": 600,
+   "group": "Buy",
+   "used_for": "Mystic Mote (1)",
+   "how": "Trading post, or salvage sigils."
+  },
+  {
+   "key": "facet",
+   "name": "Mystic Facet",
+   "kind": "item",
+   "id": 101540,
+   "need": 25,
+   "group": "Buy",
+   "used_for": "Gift of Relics (25)",
+   "how": "Trading post, or the Mystic Forge: 1 relic and 3 stacks of 250 Piles of Lucent Crystal make 1, rarely 5."
+  },
+  {
+   "key": "thermo",
+   "name": "Thermocatalytic Reagent",
+   "kind": "item",
+   "id": 46747,
+   "need": 250,
+   "group": "Buy",
+   "used_for": "Gift of Research (250)",
+   "how": "Master craftsman vendors (cheapest) or trading post."
+  },
+  {
+   "key": "notes",
+   "name": "Research Note",
+   "kind": "wallet",
+   "id": 61,
+   "need": 2500,
+   "group": "Farm",
+   "used_for": "Hydrocatalytic Reagent (5)",
+   "how": "Salvage crafted items with a Research Kit, or tick the option to research crafted items automatically when you craft."
+  },
+  {
+   "key": "eol",
+   "name": "Exotic Essence of Luck",
+   "kind": "item",
+   "id": 45178,
+   "need": 250,
+   "group": "Farm",
+   "used_for": "Gift of Research (250)",
+   "how": "Salvage gear, or combine lower Essences of Luck as an Artificer. Using an exotic one up for luck consumes it."
+  }
+ ],
+ "pieces": [
+  {
+   "order": 1,
+   "slot": "Rune 1",
+   "group": "Rune",
+   "name": "Legendary Rune",
+   "item_id": 91536,
+   "nth": 1
+  },
+  {
+   "order": 2,
+   "slot": "Rune 2",
+   "group": "Rune",
+   "name": "Legendary Rune",
+   "item_id": 91536,
+   "nth": 2
+  },
+  {
+   "order": 3,
+   "slot": "Rune 3",
+   "group": "Rune",
+   "name": "Legendary Rune",
+   "item_id": 91536,
+   "nth": 3
+  },
+  {
+   "order": 4,
+   "slot": "Rune 4",
+   "group": "Rune",
+   "name": "Legendary Rune",
+   "item_id": 91536,
+   "nth": 4
+  },
+  {
+   "order": 5,
+   "slot": "Rune 5",
+   "group": "Rune",
+   "name": "Legendary Rune",
+   "item_id": 91536,
+   "nth": 5
+  },
+  {
+   "order": 6,
+   "slot": "Rune 6",
+   "group": "Rune",
+   "name": "Legendary Rune",
+   "item_id": 91536,
+   "nth": 6
+  },
+  {
+   "order": 7,
+   "slot": "Rune 7",
+   "group": "Rune",
+   "name": "Legendary Rune",
+   "item_id": 91536,
+   "nth": 7
+  },
+  {
+   "order": 8,
+   "slot": "Sigil 1",
+   "group": "Sigil",
+   "name": "Legendary Sigil",
+   "item_id": 91505,
+   "nth": 1
+  },
+  {
+   "order": 9,
+   "slot": "Sigil 2",
+   "group": "Sigil",
+   "name": "Legendary Sigil",
+   "item_id": 91505,
+   "nth": 2
+  },
+  {
+   "order": 10,
+   "slot": "Sigil 3",
+   "group": "Sigil",
+   "name": "Legendary Sigil",
+   "item_id": 91505,
+   "nth": 3
+  },
+  {
+   "order": 11,
+   "slot": "Sigil 4",
+   "group": "Sigil",
+   "name": "Legendary Sigil",
+   "item_id": 91505,
+   "nth": 4
+  },
+  {
+   "order": 12,
+   "slot": "Sigil 5",
+   "group": "Sigil",
+   "name": "Legendary Sigil",
+   "item_id": 91505,
+   "nth": 5
+  },
+  {
+   "order": 13,
+   "slot": "Sigil 6",
+   "group": "Sigil",
+   "name": "Legendary Sigil",
+   "item_id": 91505,
+   "nth": 6
+  },
+  {
+   "order": 14,
+   "slot": "Sigil 7",
+   "group": "Sigil",
+   "name": "Legendary Sigil",
+   "item_id": 91505,
+   "nth": 7
+  },
+  {
+   "order": 15,
+   "slot": "Sigil 8",
+   "group": "Sigil",
+   "name": "Legendary Sigil",
+   "item_id": 91505,
+   "nth": 8
+  },
+  {
+   "order": 16,
+   "slot": "Relic",
+   "group": "Relic",
+   "name": "Legendary Relic",
+   "item_id": 101582
+  }
+ ],
+ "forge": [
+  {
+   "slot": "Rune",
+   "name": "Gift of Runes",
+   "item_id": 89218,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Mystic Aspect",
+     "item_id": 89105,
+     "qty": 50,
+     "where": "Crafting station (rating 75)",
+     "parts": [
+      {
+       "key": "lucent",
+       "qty": 10
+      },
+      {
+       "key": "charm_brilliance",
+       "qty": 1
+      },
+      {
+       "key": "charm_potence",
+       "qty": 1
+      },
+      {
+       "key": "charm_skill",
+       "qty": 1
+      }
+     ]
+    },
+    {
+     "key": "clover",
+     "qty": 20
+    },
+    {
+     "key": "ecto",
+     "qty": 100
+    },
+    {
+     "key": "obsidian",
+     "qty": 50
+    }
+   ]
+  },
+  {
+   "slot": "Rune",
+   "name": "Gift of Craftsmanship",
+   "item_id": 77451,
+   "where": "Vendor: 50 Provisioner Tokens",
+   "parts": [
+    {
+     "key": "tokens",
+     "qty": 50
+    }
+   ]
+  },
+  {
+   "slot": "Rune",
+   "name": "Gift of Condensed Might",
+   "item_id": 70867,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Claws",
+     "item_id": 70801,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_claw",
+       "qty": 100
+      },
+      {
+       "key": "t5_claw",
+       "qty": 250
+      },
+      {
+       "key": "t4_claw",
+       "qty": 50
+      },
+      {
+       "key": "t3_claw",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Scales",
+     "item_id": 75299,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_scale",
+       "qty": 100
+      },
+      {
+       "key": "t5_scale",
+       "qty": 250
+      },
+      {
+       "key": "t4_scale",
+       "qty": 50
+      },
+      {
+       "key": "t3_scale",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Bones",
+     "item_id": 71123,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_bone",
+       "qty": 100
+      },
+      {
+       "key": "t5_bone",
+       "qty": 250
+      },
+      {
+       "key": "t4_bone",
+       "qty": 50
+      },
+      {
+       "key": "t3_bone",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Fangs",
+     "item_id": 75744,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_fang",
+       "qty": 100
+      },
+      {
+       "key": "t5_fang",
+       "qty": 250
+      },
+      {
+       "key": "t4_fang",
+       "qty": 50
+      },
+      {
+       "key": "t3_fang",
+       "qty": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Rune",
+   "name": "Gift of Condensed Magic",
+   "item_id": 76530,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Blood",
+     "item_id": 71655,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_blood",
+       "qty": 100
+      },
+      {
+       "key": "t5_blood",
+       "qty": 250
+      },
+      {
+       "key": "t4_blood",
+       "qty": 50
+      },
+      {
+       "key": "t3_blood",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Venom",
+     "item_id": 71787,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_venom",
+       "qty": 100
+      },
+      {
+       "key": "t5_venom",
+       "qty": 250
+      },
+      {
+       "key": "t4_venom",
+       "qty": 50
+      },
+      {
+       "key": "t3_venom",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Totems",
+     "item_id": 73236,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_totem",
+       "qty": 100
+      },
+      {
+       "key": "t5_totem",
+       "qty": 250
+      },
+      {
+       "key": "t4_totem",
+       "qty": 50
+      },
+      {
+       "key": "t3_totem",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Dust",
+     "item_id": 73196,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_dust",
+       "qty": 100
+      },
+      {
+       "key": "t5_dust",
+       "qty": 250
+      },
+      {
+       "key": "t4_dust",
+       "qty": 50
+      },
+      {
+       "key": "t3_dust",
+       "qty": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Sigil",
+   "name": "Gift of Sigils",
+   "item_id": 91449,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Mystic Mote",
+     "item_id": 89133,
+     "qty": 75,
+     "where": "Crafting station (rating 75)",
+     "parts": [
+      {
+       "key": "lucent",
+       "qty": 10
+      },
+      {
+       "key": "symbol_control",
+       "qty": 1
+      },
+      {
+       "key": "symbol_enhancement",
+       "qty": 1
+      },
+      {
+       "key": "symbol_pain",
+       "qty": 1
+      }
+     ]
+    },
+    {
+     "key": "clover",
+     "qty": 30
+    },
+    {
+     "key": "ecto",
+     "qty": 150
+    },
+    {
+     "key": "obsidian",
+     "qty": 75
+    }
+   ]
+  },
+  {
+   "slot": "Sigil",
+   "name": "Gift of Craftsmanship",
+   "item_id": 77451,
+   "where": "Vendor: 50 Provisioner Tokens",
+   "parts": [
+    {
+     "key": "tokens",
+     "qty": 50
+    }
+   ]
+  },
+  {
+   "slot": "Sigil",
+   "name": "Gift of Condensed Might",
+   "item_id": 70867,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Claws",
+     "item_id": 70801,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_claw",
+       "qty": 100
+      },
+      {
+       "key": "t5_claw",
+       "qty": 250
+      },
+      {
+       "key": "t4_claw",
+       "qty": 50
+      },
+      {
+       "key": "t3_claw",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Scales",
+     "item_id": 75299,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_scale",
+       "qty": 100
+      },
+      {
+       "key": "t5_scale",
+       "qty": 250
+      },
+      {
+       "key": "t4_scale",
+       "qty": 50
+      },
+      {
+       "key": "t3_scale",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Bones",
+     "item_id": 71123,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_bone",
+       "qty": 100
+      },
+      {
+       "key": "t5_bone",
+       "qty": 250
+      },
+      {
+       "key": "t4_bone",
+       "qty": 50
+      },
+      {
+       "key": "t3_bone",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Fangs",
+     "item_id": 75744,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_fang",
+       "qty": 100
+      },
+      {
+       "key": "t5_fang",
+       "qty": 250
+      },
+      {
+       "key": "t4_fang",
+       "qty": 50
+      },
+      {
+       "key": "t3_fang",
+       "qty": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Sigil",
+   "name": "Gift of Condensed Magic",
+   "item_id": 76530,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Blood",
+     "item_id": 71655,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_blood",
+       "qty": 100
+      },
+      {
+       "key": "t5_blood",
+       "qty": 250
+      },
+      {
+       "key": "t4_blood",
+       "qty": 50
+      },
+      {
+       "key": "t3_blood",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Venom",
+     "item_id": 71787,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_venom",
+       "qty": 100
+      },
+      {
+       "key": "t5_venom",
+       "qty": 250
+      },
+      {
+       "key": "t4_venom",
+       "qty": 50
+      },
+      {
+       "key": "t3_venom",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Totems",
+     "item_id": 73236,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_totem",
+       "qty": 100
+      },
+      {
+       "key": "t5_totem",
+       "qty": 250
+      },
+      {
+       "key": "t4_totem",
+       "qty": 50
+      },
+      {
+       "key": "t3_totem",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Dust",
+     "item_id": 73196,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_dust",
+       "qty": 100
+      },
+      {
+       "key": "t5_dust",
+       "qty": 250
+      },
+      {
+       "key": "t4_dust",
+       "qty": 50
+      },
+      {
+       "key": "t3_dust",
+       "qty": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Relic",
+   "name": "Gift of Relics",
+   "item_id": 101519,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "key": "facet",
+     "qty": 25
+    },
+    {
+     "key": "clover",
+     "qty": 25
+    },
+    {
+     "key": "ecto",
+     "qty": 150
+    },
+    {
+     "name": "Gift of Research",
+     "item_id": 97655,
+     "where": "Mystic Forge",
+     "parts": [
+      {
+       "key": "thermo",
+       "qty": 250
+      },
+      {
+       "name": "Hydrocatalytic Reagent",
+       "item_id": 95813,
+       "qty": 500,
+       "where": "Vendor: 10 for 50 Research Notes",
+       "parts": [
+        {
+         "key": "notes",
+         "qty": 5
+        }
+       ]
+      },
+      {
+       "key": "eol",
+       "qty": 250
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Relic",
+   "name": "Gift of Craftsmanship",
+   "item_id": 77451,
+   "where": "Vendor: 50 Provisioner Tokens",
+   "parts": [
+    {
+     "key": "tokens",
+     "qty": 50
+    }
+   ]
+  },
+  {
+   "slot": "Relic",
+   "name": "Gift of Condensed Might",
+   "item_id": 70867,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Claws",
+     "item_id": 70801,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_claw",
+       "qty": 100
+      },
+      {
+       "key": "t5_claw",
+       "qty": 250
+      },
+      {
+       "key": "t4_claw",
+       "qty": 50
+      },
+      {
+       "key": "t3_claw",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Scales",
+     "item_id": 75299,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_scale",
+       "qty": 100
+      },
+      {
+       "key": "t5_scale",
+       "qty": 250
+      },
+      {
+       "key": "t4_scale",
+       "qty": 50
+      },
+      {
+       "key": "t3_scale",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Bones",
+     "item_id": 71123,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_bone",
+       "qty": 100
+      },
+      {
+       "key": "t5_bone",
+       "qty": 250
+      },
+      {
+       "key": "t4_bone",
+       "qty": 50
+      },
+      {
+       "key": "t3_bone",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Fangs",
+     "item_id": 75744,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_fang",
+       "qty": 100
+      },
+      {
+       "key": "t5_fang",
+       "qty": 250
+      },
+      {
+       "key": "t4_fang",
+       "qty": 50
+      },
+      {
+       "key": "t3_fang",
+       "qty": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Relic",
+   "name": "Gift of Condensed Magic",
+   "item_id": 76530,
+   "where": "Mystic Forge",
+   "parts": [
+    {
+     "name": "Gift of Blood",
+     "item_id": 71655,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_blood",
+       "qty": 100
+      },
+      {
+       "key": "t5_blood",
+       "qty": 250
+      },
+      {
+       "key": "t4_blood",
+       "qty": 50
+      },
+      {
+       "key": "t3_blood",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Venom",
+     "item_id": 71787,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_venom",
+       "qty": 100
+      },
+      {
+       "key": "t5_venom",
+       "qty": 250
+      },
+      {
+       "key": "t4_venom",
+       "qty": 50
+      },
+      {
+       "key": "t3_venom",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Totems",
+     "item_id": 73236,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_totem",
+       "qty": 100
+      },
+      {
+       "key": "t5_totem",
+       "qty": 250
+      },
+      {
+       "key": "t4_totem",
+       "qty": 50
+      },
+      {
+       "key": "t3_totem",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "name": "Gift of Dust",
+     "item_id": 73196,
+     "where": "Crafting station (rating 400)",
+     "parts": [
+      {
+       "key": "t6_dust",
+       "qty": 100
+      },
+      {
+       "key": "t5_dust",
+       "qty": 250
+      },
+      {
+       "key": "t4_dust",
+       "qty": 50
+      },
+      {
+       "key": "t3_dust",
+       "qty": 50
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "today": [
+  {
+   "id": "d_tokens",
+   "period": "Daily",
+   "mat": "tokens",
+   "link": "https://wiki.guildwars2.com/wiki/Faction_Provisioner",
+   "auto": {
+    "type": "gain",
+    "kind": "wallet",
+    "id": 29,
+    "min": 1
+   },
+   "time_note": "Any time",
+   "task": "Provisioner Tokens",
+   "get": "1 Provisioner Token per material, 5 per weapon or armor piece in the Horn of Maguuma, Inner Nayos and Janthir",
+   "reward": "1 Provisioner Token per material, 5 per weapon or armor piece in the Horn of Maguuma, Inner Nayos and Janthir",
+   "need_all": "NO: any vendors you like.",
+   "where": "Faction Provisioners in the Horn of Maguuma, Inner Nayos and Janthir (one trade a day per vendor tab; Ward Member Bones 7 a week), in the major cities (7 a week per item) and the Heart of Maguuma (7 a week per vendor tab), and Rend Scorchmaul in The Wizard's Tower.",
+   "how": "Hand in one item a provisioner asks for. In Skywatch Archipelago, Amnytas and Inner Nayos there are 3 materials a day, and one trade locks that provisioner until the daily reset.",
+   "takes": "~1 min per vendor"
+  }
+ ],
+ "timegates": [
+  {
+   "key": "tokens",
+   "gate": "Daily: 17, one trade a day per provisioner in the Horn of Maguuma, Inner Nayos and Janthir, a token for a material. An exotic weapon or armor gives 5 (85 a day) but costs far more. Weekly tabs in the cities, the Heart of Maguuma, Dugan, and the League Vendor add more. Rend Scorchmaul has no limit.",
+   "per_day": 17,
+   "per_week": null,
+   "extra": "Efficient trading on the Today tab lists the cheapest trades.",
+   "competes": ""
+  },
+  {
+   "key": "clover",
+   "gate": "Most vendors sell a few a week; Lyhr and Ward Crafter Lucirae have no weekly limit",
+   "per_day": null,
+   "extra": "Weekly limits: 10 from Miyani and the Mystic Forge Attendants, 10 from BUY-4373, 15 from Manfred Njallson, 5 from the PvP League Vendor and 5 from Dugan.",
+   "competes": ""
+  }
+ ],
+ "required_unlocks": [
+  {
+   "what": "Artificer, Huntsman or Weaponsmith at 400 and eight recipe sheets from Miyani: crafts the parts of Condensed Might and Condensed Magic. Or buy them from Lyhr in the Wizard's Tower or Ward Crafter Lucirae in Lowland Shore, for the same trophies and extra Globs of Ectoplasm",
+   "check": "craft:400:Artificer|Huntsman|Weaponsmith",
+   "tier": "recommended",
+   "wiki": "Gift of Condensed Might"
+  },
+  {
+   "what": "Tailor, Leatherworker or Armorsmith at 75 and the recipe sheet from Miyani: crafts the Mystic Aspects for the runes. Or buy them on the trading post",
+   "check": "craft:75:Tailor|Leatherworker|Armorsmith",
+   "tier": "recommended",
+   "wiki": "Mystic Aspect",
+   "pieces": [
+    "Rune"
+   ]
+  },
+  {
+   "what": "Artificer, Huntsman or Weaponsmith at 75 and the recipe sheet from Miyani: crafts the Mystic Motes for the sigils. Or buy them on the trading post",
+   "check": "craft:75:Artificer|Huntsman|Weaponsmith",
+   "tier": "recommended",
+   "wiki": "Mystic Mote",
+   "pieces": [
+    "Sigil"
+   ]
+  }
+ ]
+}

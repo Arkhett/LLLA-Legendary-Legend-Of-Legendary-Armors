@@ -1,37 +1,48 @@
 # Legendary Legend of Legendary Armors
 
-A [Blish HUD](https://blishhud.com) module for Guild Wars 2 that tracks and guides your way to a legendary armor set, light, medium or heavy:
+A [Blish HUD](https://blishhud.com) module for Guild Wars 2 that tracks and guides your way to legendary gear.
+
+Armor sets, light, medium or heavy:
 
 - **Obsidian** (open world)
 - **Perfected Envoy** (raids)
 - **Ardent Glorious** (PvP)
 - **Triumphant Hero's** (WvW)
 
-Pick the set and weight in Settings. Each set keeps its own progress, colours and guides.
+Other legendary gear, where you tick the items you want:
+
+- **Runes, Sigils & Relic**
+- **Trinkets** (rings, accessories and amulets)
+- **Back Items**
+
+Pick the set, and the weight for armor, in Settings. Each set keeps its own progress, colours and guides.
+
+The interface is in English, German, Spanish and French and follows Blish HUD's language. Guides are in English.
 
 Formerly **Obsidian Armor Tracker**: it updates in place, keeps your settings and imports your Obsidian progress on first start.
 
 ## Screenshots
 
-| Today | Timegate Plan | Materials |
+| Today | Timegate Plan | Requirements |
 |---|---|---|
-| ![Today](docs/screenshots/today.jpg) | ![Timegate Plan](docs/screenshots/timegates.jpg) | ![Materials](docs/screenshots/materials.jpg) |
+| ![Today](docs/screenshots/today.jpg) | ![Timegate Plan](docs/screenshots/timegates.jpg) | ![Requirements](docs/screenshots/requirements.jpg) |
 
-| Pieces | History | Guides |
+| Materials | Pieces | History |
 |---|---|---|
-| ![Pieces](docs/screenshots/pieces.jpg) | ![History](docs/screenshots/history.jpg) | ![Guides](docs/screenshots/guides.jpg) |
+| ![Materials](docs/screenshots/materials.jpg) | ![Pieces](docs/screenshots/pieces.jpg) | ![History](docs/screenshots/history.jpg) |
 
-| Craft & Forge, with the Step by step window |
-|---|
-| ![Craft & Forge](docs/screenshots/craftforge.jpg) |
+| Guides | Settings |
+|---|---|
+| ![Guides](docs/screenshots/guides.jpg) | ![Settings](docs/screenshots/settings.jpg) |
 
 ## Tabs
 
 - **Today**: daily and weekly tasks with countdowns, waypoints and Done ticks that clear at reset, and Untrack to set a task aside until you track it again.
-- **Timegate Plan**: your finish date at the current pace, days left per time-gated material, and the unlocks you need.
+- **Timegate Plan**: your finish date at the current pace and days left per time-gated material.
+- **Requirements**: the unlocks, masteries and collections you need.
 - **Materials**: have / need for every material, trading post prices and the gold still needed.
 - **Craft & Forge**: the recipe tree per piece, and a step-by-step buy, craft and forge list with the cheapest route.
-- **Pieces**: the six pieces and what each still lacks; farm one piece first or leave one out.
+- **Pieces**: every piece you track and what it still lacks; farm one piece first or leave one out.
 - **Map Gifts** (Obsidian only): gifts per map, spare currency and the next step.
 - **History**: daily progress and farm sessions with gold per hour.
 - **Guides**: short guides per set with annotated maps, charts, vendor lists, waypoints and links to the full guides.
@@ -55,10 +66,11 @@ All read-only. Blish HUD gives the module a limited subtoken, never your key, an
 | account | map chests, masteries, legendary armory |
 | inventories | bank, material storage and shared slots |
 | characters | character bags, crafting levels |
-| progression | achievements and masteries the armor needs |
-| unlocks | which armor pieces are done |
+| progression | achievements and masteries your set needs |
+| unlocks | which pieces are done |
 | wallet | currencies the recipes use |
-| pvp (optional) | Ardent Glorious: ranked league progress |
+| pvp (optional) | Ardent Glorious, Transcendence and The Ascension: ranked league progress |
+| tradingpost (optional) | your buy orders and the items to pick up, next to what is left to buy |
 
 Progress is saved in `Documents\Guild Wars 2\addons\blishhud\llla`.
 

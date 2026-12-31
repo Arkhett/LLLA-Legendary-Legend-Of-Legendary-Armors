@@ -18,7 +18,11 @@
   "24334": "Pile of Vile Essence",
   "24335": "Pile of Putrid Essence",
   "39090": "Mini Risen Priest of Balthazar",
-  "39125": "Mystic Binding Agent"
+  "39125": "Mystic Binding Agent",
+  "100055": "Rare Rift Essence",
+  "100078": "Fine Rift Essence",
+  "100414": "Masterwork Rift Essence",
+  "100930": "Amalgamated Rift Essence"
  },
  "recipes": [
   {
@@ -317,6 +321,33 @@
     [
      20799,
      1
+    ]
+   ]
+  },
+  {
+   "out": 100930,
+   "source": "Crafting",
+   "disciplines": "armorsmith, chef, artificer, huntsman, jeweler, leatherworker, tailor, weaponsmith, scribe",
+   "rating": 400,
+   "qty": 1,
+   "upper": 0,
+   "sheet": "Recipe: Amalgamated Rift Essence",
+   "ings": [
+    [
+     100078,
+     250
+    ],
+    [
+     100414,
+     100
+    ],
+    [
+     100055,
+     50
+    ],
+    [
+     19721,
+     50
     ]
    ]
   }

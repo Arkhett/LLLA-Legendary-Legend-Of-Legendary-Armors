@@ -2,48 +2,16 @@
 // The refresh loop calls it; the tracker turns its snapshot into the model the window shows.
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Gw2Sharp.WebApi;
 using Gw2Sharp.WebApi.Exceptions;
 using Gw2Sharp.WebApi.V2;
 using CommercePrices = Gw2Sharp.WebApi.V2.Models.CommercePrices;
-using Newtonsoft.Json;
 using LLLA.Core;
 
 namespace LLLA.Api
 {
-    /// <summary>What one refresh read: the account, the game data around it and the resolved achievement plan.</summary>
-    internal sealed class AccountSnapshot
-    {
-        /// <summary>Wallet, items by place, crafting, masteries, armory, map chests, skins and PvP league.</summary>
-        public AccountData Account;
-        /// <summary>Achievement categories, definitions and progress, item details, prices and currency icons.</summary>
-        public Catalog Catalog;
-        /// <summary>Which achievements the set's requirements map to, weeklies resolved.</summary>
-        public AchievementPlan Plan;
-        /// <summary>The second tracked armor's plan when two are farmed at once (same read, its own achievements); else null.</summary>
-        public AchievementPlan Plan2;
-        /// <summary>When the API made the newest account answer: the time of this update for the parts that are read live.</summary>
-        public DateTime DataUtc;
-        /// <summary>The parts the API renews only every few minutes, soonest first; an update before Next shows the same numbers.</summary>
-        public List<Renewal> Renewals = new List<Renewal>();
-    }
-
-    /// <summary>One cached part of the account: how often the API renews it (Cache-Control max-age) and when next (Expires).</summary>
-    internal sealed class Renewal
-    {
-        /// <summary>Display names of the endpoints that share this renewal time, comma-separated.</summary>
-        public string Name;
-        /// <summary>True when the map chests are among these endpoints.</summary>
-        public bool MapChests;
-        /// <summary>How often the API renews these endpoints.</summary>
-        public TimeSpan Every;
-        /// <summary>Soonest renewal among these endpoints, UTC.</summary>
-        public DateTime NextUtc;
-    }
-
     /// <summary>
     /// Reads everything a refresh needs through the Gw2Sharp client Blish HUD gives the module, in this order:
     /// account endpoints, achievement categories -> plan -> definitions -> weeklies -> progress, then item names and prices.
@@ -55,19 +23,24 @@ namespace LLLA.Api
         private readonly IGw2WebApiClient _api;
         // Public game data (achievements, categories, items, currencies) in English, whatever language Blish HUD is set to:
         // the data files and guides match English names. The names shown in the client's language come from _api (see LocalNamesAsync).
-        private readonly IGw2WebApiV2Client _en = new Gw2Sharp.Gw2Client(new Gw2Sharp.Connection(Locale.English)).WebApi.V2;
+        // One client for every read.
+        private static readonly IGw2WebApiV2Client _en = new Gw2Sharp.Gw2Client(new Gw2Sharp.Connection(Locale.English)).WebApi.V2;
         private readonly StaticCache _cache;
 
         /// <summary>Reads through <paramref name="api"/> and keeps rarely changing answers in <paramref name="cache"/>.</summary>
         public AccountReader(IGw2WebApiClient api, StaticCache cache) { _api = api; _cache = cache; }
 
         /// <summary>
-        /// Reads one snapshot for the set described by <paramref name="req"/>, and for <paramref name="second"/> too when two armors
-        /// are farmed at once (the account is read once; achievements, items and prices of both); <paramref name="pvp"/> also reads
-        /// the PvP league. Updates the static cache in memory; the caller saves it.
+        /// Reads one snapshot for every set of <paramref name="reqs"/> (the account is read once; the achievements, items and prices
+        /// of all of them, without repeats); <paramref name="pvp"/> also reads
+        /// the PvP league, <paramref name="orders"/> the trading post orders and pickups. Updates the static cache in memory; the caller saves it.
         /// </summary>
-        public async Task<AccountSnapshot> ReadAsync(Req req, bool pvp = false, Req second = null)
+        public async Task<AccountSnapshot> ReadAsync(IReadOnlyList<Req> reqs, bool pvp = false, bool orders = false)
         {
+            var onOrder = orders ? CountsAsync("Buy orders", BuyOrdersAsync) : Task.FromResult<Dictionary<int, long>>(null);
+            var toCollect = orders ? CountsAsync("Trading post pickups", PickupsAsync) : Task.FromResult<Dictionary<int, long>>(null);
+            var raids = reqs.Any(r => r.ReadsRaids) ? RaidsAsync() : Task.FromResult<HashSet<string>>(null);
+            var daily = DailyIdsAsync(reqs.SelectMany(r => r.DailyCategories).Distinct().ToList());
             // The pvp permission is optional: without it (or if the read fails) the league row just asks for it.
             var league = pvp ? LeagueAsync() : Task.FromResult<PvpLeague>(null);
             var v2 = _api.V2;
@@ -83,7 +56,7 @@ namespace LLLA.Api
             var skins = v2.Account.Skins.GetAsync();
             var categories = _cache.Categories != null ? Task.FromResult(_cache.Categories) : AllCategoriesAsync();
             // Categories whose list changes every day (for example today's raid bounties) are read live, not from the cache.
-            var live = req.LiveCategories.Concat(second?.LiveCategories ?? Enumerable.Empty<int>()).Distinct().ToList();
+            var live = reqs.SelectMany(r => r.LiveCategories).Distinct().ToList();
             var fresh = live.Count == 0 ? Task.FromResult(new List<AchCategory>()) : CategoriesAsync(live);
             await Task.WhenAll(wallet, materials, bank, shared, characters, masteries, points, armory, chests, skins, categories, fresh);
 
@@ -95,37 +68,38 @@ namespace LLLA.Api
             Gw2Map.AddCharacters(acc, characters.Result);
             Gw2Map.AddMasteries(acc, masteries.Result, points.Result);
             acc.ArmoryIds.AddRange(armory.Result.Select(a => a.Id));
+            foreach (var a in armory.Result) acc.ArmoryCounts[a.Id] = a.Count;
             acc.MapChests.AddRange(chests.Result);
             acc.Skins.UnionWith(skins.Result);
             acc.Pvp = await league.ConfigureAwait(false);
+            acc.OnOrder = await onOrder.ConfigureAwait(false);
+            acc.ToCollect = await toCollect.ConfigureAwait(false);
+            acc.Raids = await raids.ConfigureAwait(false);
 
             _cache.Categories = categories.Result;
-            var cat = new Catalog { Categories = categories.Result.Where(c => !live.Contains(c.Id)).Concat(fresh.Result).ToList() };
-            var plan = AchievementPlan.From(req, cat.Categories);
-            var plan2 = second == null ? null : AchievementPlan.From(second, cat.Categories);
-            var defIds = plan2 == null ? plan.DefinitionIds : plan.DefinitionIds.Concat(plan2.DefinitionIds).Distinct().ToList();
+            var cat = new Catalog { Categories = categories.Result.Where(c => !live.Contains(c.Id)).Concat(fresh.Result).ToList(), DailyIds = await daily.ConfigureAwait(false) };
+            var plans = reqs.Select(r => AchievementPlan.From(r, cat.Categories, cat.DailyIds)).ToList();
+            var defIds = plans.SelectMany(p => p.DefinitionIds).Distinct().ToList();
 
             cat.AchDefs = await CachedManyAsync(defIds, _cache.Achievements, _cache.NoAchievement, a => a.Id,
                 async ids => (await _en.Achievements.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Achievement)).ConfigureAwait(false);
-            plan.ResolveWeeklies(cat.AchDefs);
-            plan2?.ResolveWeeklies(cat.AchDefs);
+            foreach (var p in plans) p.ResolveWeeklies(cat.AchDefs);
 
-            var progressIds = new HashSet<int>(plan.ProgressIds);
-            if (plan2 != null) progressIds.UnionWith(plan2.ProgressIds);
+            var progressIds = new HashSet<int>(plans.SelectMany(p => p.ProgressIds));
             var progress = v2.Account.Achievements.GetAsync();
-            var items = CachedManyAsync(second == null ? Tracker.ItemIdsToFetch(req, acc) : Tracker.ItemIdsToFetch(req, acc).Concat(Tracker.ItemIdsToFetch(second, acc)).Distinct().ToList(), _cache.Items, _cache.NoItem, i => i.Id,
+            var items = CachedManyAsync(reqs.SelectMany(r => Tracker.ItemIdsToFetch(r, acc)).Distinct().ToList(), _cache.Items, _cache.NoItem, i => i.Id,
                 async ids => (await _en.Items.ManyAsync(ids).ConfigureAwait(false)).Select(Gw2Map.Item));
-            var prices = KnownManyAsync<CommercePrices>(second == null ? Tracker.PriceIds(req) : Tracker.PriceIds(req).Concat(Tracker.PriceIds(second)).Distinct().ToList(), _cache.NoPrice, p => p.Id,
-                async ids => await v2.Commerce.Prices.ManyAsync(ids).ConfigureAwait(false));
+            var prices = PricesAsync(reqs.SelectMany(r => Tracker.PriceIds(r)).Distinct().ToList());
             var currencies = _cache.CurrencyIcons != null ? Task.FromResult(_cache.CurrencyIcons) : CurrencyIconsAsync();
             await Task.WhenAll(progress, items, prices, currencies).ConfigureAwait(false);
-            cat.LocalNames = await LocalNamesAsync(items.Result.Keys.Concat(Provisioner.Tabs.Select(t => t.ItemId)).Concat(Containers.All.Select(c => c.Id)).Distinct(), cat.AchDefs.Keys).ConfigureAwait(false);
+            cat.LocalNames = await LocalNamesAsync(items.Result.Keys.Concat(Containers.All.Select(c => c.Id)).Distinct(), cat.AchDefs.Keys).ConfigureAwait(false);
 
             foreach (var p in progress.Result.Where(p => progressIds.Contains(p.Id))) cat.AchProgress[p.Id] = Gw2Map.Progress(p);
             cat.Items = items.Result;
-            foreach (var p in prices.Result) cat.Prices[p.Id] = Gw2Map.Price(p);
+            foreach (var p in prices.Result.Prices) cat.Prices[p.Key] = p.Value;
+            cat.OldPricesUtc = prices.Result.OldUtc;
             _cache.CurrencyIcons = currencies.Result;
-            cat.CurrencyIcons = _cache.CurrencyIcons;
+            cat.CurrencyIcons = _cache.CurrencyIcons ?? new Dictionary<int, string>();
 
             // Each endpoint has its own cache time (Cache-Control max-age): most are read live on every update,
             // a few (characters, legendary armory, map chests) are renewed by the API only every few minutes.
@@ -137,7 +111,7 @@ namespace LLLA.Api
                 ("Mastery points", points.Result), ("Legendary armory", armory.Result),
                 ("Map chests", chests.Result), ("Wardrobe skins", skins.Result), ("Achievements", progress.Result),
             };
-            var snap = new AccountSnapshot { Account = acc, Catalog = cat, Plan = plan, Plan2 = plan2, DataUtc = now };
+            var snap = new AccountSnapshot { Account = acc, Catalog = cat, Plans = plans, DataUtc = now };
             var dates = new List<DateTime>();
             var cached = new List<(string Name, TimeSpan Every, DateTime Next, bool Chests)>();
             foreach (var (name, answer) in answers)
@@ -164,6 +138,18 @@ namespace LLLA.Api
         private async Task<List<AchCategory>> AllCategoriesAsync() =>
             (await _en.Achievements.Categories.AllAsync().ConfigureAwait(false)).Select(Gw2Map.Category).ToList();
 
+        /// <summary>Today's achievements in the daily <paramref name="categories"/>, never from the cache; empty when the read fails, so only the daily step rows are missing.</summary>
+        private async Task<HashSet<int>> DailyIdsAsync(List<int> categories)
+        {
+            if (categories.Count == 0) return new HashSet<int>();
+            try { return new HashSet<int>((await CategoriesAsync(categories).ConfigureAwait(false)).SelectMany(c => c.AchievementIds)); }
+            catch (Exception e)
+            {
+                Logger.Warn(e, "Daily achievements read failed");
+                return new HashSet<int>();
+            }
+        }
+
         /// <summary>
         /// The standing for the running season: the /v2/pvp/seasons entry whose dates hold now, matched by season id in
         /// /v2/pvp/standings. No running season: the last standing. Failed is set when the read fails.
@@ -187,6 +173,45 @@ namespace LLLA.Api
                 return new PvpLeague { Failed = true };
             }
         }
+
+        /// <summary>Raid encounters killed this week; null when the read fails, so the task asks to be checked.</summary>
+        private async Task<HashSet<string>> RaidsAsync()
+        {
+            try { return new HashSet<string>(await _api.V2.Account.Raids.GetAsync().ConfigureAwait(false)); }
+            catch (Exception e)
+            {
+                Logger.Warn(e, "Raid read failed");
+                return null;
+            }
+        }
+
+        /// <summary>Item counts from <paramref name="read"/>, summed by id; empty when the read fails (the update goes on without them).</summary>
+        private static async Task<Dictionary<int, long>> CountsAsync(string what, Func<Task<List<(int Id, long Count)>>> read)
+        {
+            try { return (await read().ConfigureAwait(false)).GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Sum(x => x.Count)); }
+            catch (Exception e)
+            {
+                Logger.Warn(e, "{What} read failed", what);
+                return new Dictionary<int, long>();
+            }
+        }
+
+        /// <summary>The open buy orders, every page.</summary>
+        private async Task<List<(int Id, long Count)>> BuyOrdersAsync()
+        {
+            const int PageSize = 200;   // the API's largest
+            var all = new List<(int Id, long Count)>();
+            for (var page = 0; ; page++)
+            {
+                var got = await _api.V2.Commerce.Transactions.Current.Buys.PageAsync(page, PageSize).ConfigureAwait(false);
+                all.AddRange(got.Select(o => (o.ItemId, (long)o.Quantity)));
+                if (got.Count < PageSize || page + 1 >= (got.HttpResponseInfo?.PageTotal ?? int.MaxValue)) return all;
+            }
+        }
+
+        /// <summary>The items waiting for pickup at the trading post.</summary>
+        private async Task<List<(int Id, long Count)>> PickupsAsync() =>
+            (await _api.V2.Commerce.Delivery.GetAsync().ConfigureAwait(false)).Items.Select(i => (i.Id, (long)i.Count)).ToList();
 
         /// <summary>
         /// Item, currency and achievement names in Blish HUD's language ("item:id" / "wallet:id" / "ach:id" -> name), for display only; empty in English.
@@ -219,8 +244,37 @@ namespace LLLA.Api
             return new Dictionary<string, string>(names);
         }
 
-        private async Task<Dictionary<int, string>> CurrencyIconsAsync() =>
-            (await _en.Currencies.AllAsync().ConfigureAwait(false)).ToDictionary(c => c.Id, c => Gw2Map.Url(c.Icon));
+        /// <summary>
+        /// Trading post prices of <paramref name="ids"/>. When the read fails: the prices kept from the last good read, with their
+        /// time; without those the failure goes on, since missing prices would read as "not tradable".
+        /// </summary>
+        private async Task<(Dictionary<int, Price> Prices, DateTime? OldUtc)> PricesAsync(List<int> ids)
+        {
+            try
+            {
+                var got = await KnownManyAsync<CommercePrices>(ids, _cache.NoPrice, p => p.Id,
+                    async ask => await _api.V2.Commerce.Prices.ManyAsync(ask).ConfigureAwait(false)).ConfigureAwait(false);
+                var prices = got.ToDictionary(p => p.Id, Gw2Map.Price);
+                _cache.KeepPrices(prices, DateTime.UtcNow);
+                return (prices, null);
+            }
+            catch (Exception e) when (_cache.KeptPrices(ids) != null)
+            {
+                Logger.Warn(e, "Price read failed; the last good prices stay");
+                return (_cache.KeptPrices(ids), Time.FromUnixMs(_cache.LastPricesMs));
+            }
+        }
+
+        /// <summary>Currency icon URLs by id; null when the read fails, so the next update asks again (rows show no icon meanwhile).</summary>
+        private static async Task<Dictionary<int, string>> CurrencyIconsAsync()
+        {
+            try { return (await _en.Currencies.AllAsync().ConfigureAwait(false)).ToDictionary(c => c.Id, c => Gw2Map.Url(c.Icon)); }
+            catch (Exception e)
+            {
+                Logger.Warn(e, "Currency icons could not be read");
+                return null;
+            }
+        }
 
         /// <summary>Entries for <paramref name="ids"/>, fetching only the ones missing from <paramref name="store"/>.</summary>
         private static async Task<Dictionary<int, T>> CachedManyAsync<T>(IEnumerable<int> ids, Dictionary<int, T> store, HashSet<int> unknown,
@@ -261,52 +315,5 @@ namespace LLLA.Api
         /// <summary>A 404 for unknown ids, not an API failure (those can be 404s too).</summary>
         private static bool AllInvalid(NotFoundException ex) =>
             ex.Message?.IndexOf("all ids provided are invalid", StringComparison.OrdinalIgnoreCase) >= 0;
-    }
-
-    /// <summary>
-    /// Achievement categories, achievement definitions, currency icons and item details kept on disk (cache.json), dropped after
-    /// three days so renamed or rebalanced entries come back fresh.
-    /// </summary>
-    internal sealed class StaticCache
-    {
-        private static readonly TimeSpan MaxAge = TimeSpan.FromDays(3);
-        /// <summary>Bumped when the stored shape changes; a cache.json of another version is dropped.</summary>
-        private const int CurrentVersion = 3;
-
-        /// <summary>Shape version this cache was written with; see <see cref="CurrentVersion"/>.</summary>
-        public int Version;
-        /// <summary>When the cache was started, Unix milliseconds UTC.</summary>
-        public long Created;
-        /// <summary>All achievement categories; null until the first read.</summary>
-        public List<AchCategory> Categories;
-        /// <summary>Currency icon URLs by currency id; null until the first read.</summary>
-        public Dictionary<int, string> CurrencyIcons;
-        /// <summary>Achievement definitions by id.</summary>
-        public Dictionary<int, AchDef> Achievements = new Dictionary<int, AchDef>();
-        /// <summary>Item details by id.</summary>
-        public Dictionary<int, ItemInfo> Items = new Dictionary<int, ItemInfo>();
-        /// <summary>Language of <see cref="LocalNames"/> (a Gw2Sharp Locale name); null until a non-English read.</summary>
-        public string LocalLang;
-        /// <summary>Item, currency and achievement names in <see cref="LocalLang"/>, "item:id" / "wallet:id" / "ach:id" -> name.</summary>
-        public Dictionary<string, string> LocalNames = new Dictionary<string, string>();
-        /// <summary>Ids the API did not return, so they are not asked again.</summary>
-        public HashSet<int> NoAchievement = new HashSet<int>(), NoItem = new HashSet<int>(), NoPrice = new HashSet<int>();
-
-        [JsonIgnore] private string _path;
-
-        /// <summary>Loads the cache at <paramref name="path"/>, or starts an empty one when it is missing, broken, of another version or too old.</summary>
-        public static StaticCache Load(string path, DateTime nowUtc)
-        {
-            StaticCache c = null;
-            try { if (File.Exists(path)) c = JsonConvert.DeserializeObject<StaticCache>(File.ReadAllText(path)); }
-            catch (Exception) { c = null; } // a broken cache is only a slower refresh
-            if (c == null || c.Version != CurrentVersion || nowUtc - Time.FromUnixMs(c.Created) > MaxAge)
-                c = new StaticCache { Version = CurrentVersion, Created = Time.ToUnixMs(nowUtc) };
-            c._path = path;
-            return c;
-        }
-
-        /// <summary>Writes the cache back to the file it was loaded from.</summary>
-        public void Save() => StateStore.WriteAtomic(_path, JsonConvert.SerializeObject(this));
     }
 }

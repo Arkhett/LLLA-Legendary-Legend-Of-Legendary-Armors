@@ -1,12 +1,14 @@
 [
   { "id": "piece-ready", "kind": "tip", "when": "pieceReady",
-    "text": "{piece} has every part: it is ready to craft (Pieces tab)." },
+    "text": "{piece} has every part: it is ready to craft (Craft & Forge tab)." },
   { "id": "weekly-reset", "kind": "warn", "when": "weeklyResetSoon",
     "text": "Weekly reset in {weeklyIn}: {weeklyLeft} weekly task(s) still to do: {weeklyTasks}." },
   { "id": "daily-reset", "kind": "warn", "when": "dailyResetSoon",
     "text": "Daily reset in {dailyIn}: {dailyLeft} daily task(s) still to do." },
-  { "id": "gold-short", "kind": "warn", "when": "goldShort",
+  { "id": "gold-short", "kind": "warn", "when": "goldShortOne",
     "text": "You are about {goldGap} gold short of buying the rest from the Trading Post (Materials tab)." },
+  { "id": "gold-short-all", "kind": "warn", "when": "goldShortAll",
+    "text": "You are about {goldGap} gold short of buying the rest for all tracked legendaries from the Trading Post (Materials tab)." },
   { "id": "craft-level", "kind": "warn", "when": "craftLow",
     "text": "{discipline} is at {craft}/500. Crafting the armor needs 500." },
   { "id": "no-finish", "kind": "tip", "when": "noFinishDate",
@@ -16,5 +18,7 @@
   { "id": "manual-ticks", "kind": "tip", "when": "manualTasks",
     "text": "{manualCount} task(s) show CHECK: the API can't tell if they are done. Tick them yourself with Done or Untrack." },
   { "id": "mats-in-bags", "kind": "tip", "when": "matsInBags",
-    "text": "{bagCount} tracked materials are in character bags ({bagItems}). Deposit them: crafting takes them from material storage, and bags update only every few minutes." }
+    "text": "{bagCount} tracked materials are in character bags. Deposit them: crafting takes them from material storage, and bags update only every few minutes." },
+  { "id": "mats-in-one-bag", "kind": "tip", "when": "matsInOneBag",
+    "text": "{bagCount} tracked materials are in {character}'s bags. Deposit them: crafting takes them from material storage, and bags update only every few minutes." }
 ]

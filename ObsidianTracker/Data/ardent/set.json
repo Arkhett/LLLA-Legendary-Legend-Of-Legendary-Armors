@@ -9,7 +9,7 @@
   "variants": [
     {
       "name": "Glorious Hero's",
-      "how": "Glorious Victor's Armor Box from Lambdin the Latish (Heart of the Mists). Vouchers come only from placing 1st to 4th in Monthly Automated Tournaments.",
+      "how": "Glorious Victor's Armor Box from Lambdin the Latish (Heart of the Mists). Vouchers come from the automated tournaments: monthly, Kormir's Clash pays the top places and the variety tournament the top 16; the Tournament of Legends (March and September) gives 5 for joining and up to 30 for the best places.",
       "slot_costs": [
         [ { "name": "PvP Tournament Voucher", "qty": 10 } ],
         [ { "name": "PvP Tournament Voucher", "qty": 10 } ],

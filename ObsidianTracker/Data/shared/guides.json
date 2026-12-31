@@ -9,7 +9,7 @@
    },
    "title": "Provisioner Tokens",
    "group": "Time-gated",
-   "summary": "300 tokens for the set (50 per Gift of Craftsmanship). Fastest: one trade a day at each of the 17 Horn of Maguuma and Janthir vendors, plus the weekly city and HoT trades.",
+   "summary": "300 tokens for the set (50 per Gift of Craftsmanship). Fastest: one trade a day at each of the 17 Horn of Maguuma, Inner Nayos and Janthir vendors, plus the weekly city and HoT trades.",
    "items": [
     {
      "id": 29,
@@ -53,7 +53,7 @@
      "sections": [
       {
        "title": "How provisioners work",
-       "text": "Faction Provisioners take an item and pay tokens into your account wallet. Horn of Maguuma and Janthir vendors: 1 trade a day per vendor tab (Rend Scorchmaul has no limit; Ward Member Bones is 7 a week). Each vendor offers two trades: hand in one exotic weapon or armor piece (it differs per map) for 5 tokens, or one of today's materials for 1 token. At Skywatch, Amnytas and Inner Nayos, one trade locks that vendor until daily reset. Cities and HoT: 7 trades a week per item, except the time-gated materials (no limit).",
+       "text": "Faction Provisioners take an item and pay tokens into your account wallet. Horn of Maguuma, Inner Nayos and Janthir vendors: 1 trade a day per vendor tab (Rend Scorchmaul has no limit; Ward Member Bones is 7 a week). Each vendor offers two kinds of trade: hand in one exotic weapon or armor piece (it differs per map) for 5 tokens, or one of today's 3 materials for 1 token. At Skywatch, Amnytas and Inner Nayos, one trade locks that vendor until daily reset. Cities: 7 trades a week per item, except the time-gated materials (no limit). Heart of Maguuma: 7 trades a week per vendor tab.",
        "steps": [
         "Materials: each day a vendor asks for 3 of these 10: 500 Silk Scrap, 250 Mithril Ore, 250 Elder Wood Log, 250 Thick Leather, 100 Research Note, 100 Gossamer Scrap, 50 Orichalcum Ore, 50 Ancient Wood Log, 50 Hardened Leather, 5 ecto.",
         "Only sources: provisioners, Dugan (WvW), League Vendor (PvP). None in PoF, EoD, VoE, fractals or Wizard's Vault."
@@ -82,7 +82,7 @@
        }
       },
       {
-       "title": "Map overview: Horn of Maguuma and Janthir",
+       "title": "Map overview: Horn of Maguuma, Inner Nayos and Janthir",
        "text": "17 daily vendors on seven maps, plus Rend at Wizard's Tower.",
        "image": "guides/shared/tokens_overview_b.jpg",
        "image_note": "Outlines of the eight maps.",
@@ -172,7 +172,7 @@
        "wps": [
         {
          "n": 1,
-         "name": "Alliance Staging Ground Waypoint",
+         "name": "Alliance Staging Ground",
          "code": "[&BFAPAAA=]",
          "npc": "Brath",
          "cost": "5 tokens: True Sight armor, or 1 token: material",
@@ -693,24 +693,6 @@
        ]
       }
      ]
-    },
-    {
-     "title": "Notes",
-     "sections": [
-      {
-       "title": "Where sources disagree",
-       "steps": [
-        "Bones: 7 trades a week per account.",
-        "Warden Eve: wiki says Maker's Terrace, API names Reckoner's Waypoint (used here).",
-        "GuildJen lists WvW and PvP but not the Emblem trade; Snow Crows lists neither.",
-        "Wiki bug: Janthir vendors refuse Titanplate Medium Shoulders."
-       ]
-      },
-      {
-       "title": "Raid CM tokens are gone",
-       "text": "Raid Challenge Mode tokens (2 per boss, 26 a week) were removed on 2026-02-03. The wiki Currency page still lists them."
-      }
-     ]
     }
    ]
   },
@@ -828,7 +810,11 @@
          "npc": "Miyani",
          "cost": "3 Mystic Coin + 3 Obsidian Shard + 3 Spirit Shard + 5 ecto",
          "limit": "10/week (shared with Attendants)",
-         "note": "Mystic Forge Attendants: same offer, same shared limit"
+         "note": "Mystic Forge Attendants: same offer, same shared limit",
+         "coord": [
+          49044.8,
+          30891.9
+         ]
         }
        ]
       },
@@ -855,7 +841,11 @@
          "code": "[&BCAJAAA=]",
          "npc": "Manfred Njallson",
          "cost": "2 Mystic Coin + 2 ecto + 2 Spirit Shard + 30 Magnetite Shard",
-         "limit": "15/week"
+         "limit": "15/week",
+         "coord": [
+          49260.5,
+          32165.3
+         ]
         }
        ]
       },
@@ -874,8 +864,8 @@
          "name": "Mistlock Observatory",
          "npc": "BUY-4373",
          "cost": "2 Mystic Coin + 2 ecto + 2 Spirit Shard + 150 Fractal Relic",
-         "limit": "wiki: 10/week; GuildJen: 2/day",
-         "note": "Reach it with the Mistlock Sanctuary waypoint; no code found"
+         "limit": "10 a week",
+         "note": "Reach it with the Mistlock Sanctuary waypoint."
         }
        ]
       },
@@ -933,7 +923,7 @@
        "title": "Lowland Shore: Ward Crafter Lucirae",
        "text": "Moon Camp Covert, next to the waypoint. No limit.",
        "image": "guides/shared/clovers_lowland.jpg",
-       "image_note": "1 = Moon Camp waypoint; Lucirae is beside it.",
+       "image_note": "1 = Ward Crafter Lucirae.",
        "map_image": {
         "file": "guides/shared/clovers_lowland.jpg",
         "map": 1550,
@@ -946,7 +936,11 @@
          "code": "[&BCcPAAA=]",
          "npc": "Ward Crafter Lucirae",
          "cost": "3 Mystic Coin + 3 Obsidian Shard + 3 Spirit Shard + 5 ecto",
-         "limit": "None"
+         "limit": "None",
+         "coord": [
+          43036.5,
+          23617.2
+         ]
         }
        ]
       }
@@ -1079,12 +1073,12 @@
         },
         {
          "n": 0,
-         "name": "Fort Marriner, Lion's Arch (WvW)",
+         "name": "Fort Marriner Waypoint",
          "code": "[&BDAEAAA=]",
          "npc": "Lionguard / Skirmish Supervisor / Armistice Mercenary",
          "cost": "15 shards for 20 Memory of Battle + 45 Skirmish Claim Ticket",
          "map": 50,
-         "note": "Armistice Bastion WvW via Mist Portals"
+         "note": "Lion's Arch (WvW vendors); Armistice Bastion WvW via Mist Portals"
         }
        ]
       },
@@ -1129,7 +1123,17 @@
          "cost": "1 Laurel",
          "limit": "None",
          "map": 50,
-         "note": "also Fort Marriner [&BDAEAAA=]"
+         "note": "Lion's Arch"
+        },
+        {
+         "n": 1,
+         "name": "Fort Marriner Waypoint",
+         "code": "[&BDAEAAA=]",
+         "npc": "Laurel Merchant",
+         "cost": "1 Laurel",
+         "limit": "None",
+         "map": 50,
+         "note": "Lion's Arch"
         },
         {
          "n": 2,
@@ -1143,23 +1147,23 @@
         },
         {
          "n": 3,
-         "name": "Trade Commons Waypoint",
-         "code": "[&BIYDAAA=]",
+         "name": "Great Lodge Waypoint",
+         "code": "[&BNUDAAA=]",
          "npc": "Laurel Merchant",
          "cost": "1 Laurel",
          "limit": "None",
          "map": 326,
-         "note": "Hoelbrak"
+         "note": "Hoelbrak, in the Great Lodge"
         },
         {
          "n": 4,
-         "name": "Accountancy Waypoint",
-         "code": "[&BLYEAAA=]",
+         "name": "Magustan Court Waypoint",
+         "code": "[&BBQEAAA=]",
          "npc": "Laurel Merchant",
          "cost": "1 Laurel",
          "limit": "None",
          "map": 139,
-         "note": "Rata Sum"
+         "note": "Rata Sum, southeast of the waypoint"
         }
        ]
       }
@@ -1170,7 +1174,7 @@
      "sections": [
       {
        "title": "Straits: Tactician Deathstrider",
-       "text": "Inside the Cathedral of Glorious Victory (Pact holds the waypoint after the Temple of Balthazar meta). The GuildJen guide above recommends it.",
+       "text": "Inside the Cathedral of Glorious Victory (Pact holds the waypoint after the Temple of Balthazar meta).",
        "items": [
         {
          "id": 2,
@@ -1178,7 +1182,7 @@
         }
        ],
        "image": "guides/shared/shards_straits.jpg",
-       "image_note": "1 = Glorious Victory waypoint; Deathstrider is inside the Cathedral beside it.",
+       "image_note": "1 = Tactician Deathstrider, inside the Cathedral.",
        "map_image": {
         "file": "guides/shared/shards_straits.jpg",
         "map": 51,
@@ -1192,7 +1196,11 @@
          "npc": "Tactician Deathstrider",
          "cost": "2,100 karma each (10 for 21,000)",
          "limit": "None",
-         "map": 51
+         "map": 51,
+         "coord": [
+          47859.8,
+          41060.4
+         ]
         }
        ]
       },
@@ -1240,7 +1248,17 @@
          "cost": "1,050 karma + 25 map currency",
          "limit": "None",
          "map": 1045,
-         "note": "Tangled Depths; also Ley-Line Confluence [&BPUHAAA=]"
+         "note": "Tangled Depths"
+        },
+        {
+         "n": 3,
+         "name": "Ley-Line Confluence Waypoint",
+         "code": "[&BPUHAAA=]",
+         "npc": "Nuhoch vendor",
+         "cost": "1,050 karma + 25 map currency",
+         "limit": "None",
+         "map": 1045,
+         "note": "Tangled Depths"
         }
        ]
       },
@@ -1278,7 +1296,7 @@
      "sections": [
       {
        "title": "Volatile Magic (PoF, LWS4)",
-       "text": "100 Volatile Magic + 96 copper each. Kynon (Thunderhead Peaks), west of Observation Deck Waypoint [&BLkLAAA=].",
+       "text": "100 Volatile Magic + 96 copper each. Kynon (Thunderhead Peaks), west of the Observation Deck Waypoint.",
        "items": [
         {
          "id": 45,
@@ -1321,8 +1339,8 @@
          "map": 1271,
          "note": "Sandswept Isles",
          "coord": [
-          53594,
-          57578
+          53331,
+          56408
          ]
         },
         {
@@ -1364,12 +1382,22 @@
          "limit": "None",
          "map": 1330,
          "note": "Grothmar Valley"
+        },
+        {
+         "n": 0,
+         "name": "Observation Deck Waypoint",
+         "code": "[&BLkLAAA=]",
+         "npc": "Kynon",
+         "cost": "100 Volatile Magic + 96c",
+         "limit": "None",
+         "map": 1310,
+         "note": "Thunderhead Peaks"
         }
        ]
       },
       {
        "title": "Unbound Magic (LWS3)",
-       "text": "100 Unbound Magic + 96 copper each. Natto (Bloodstone Fen, at Pride of the Pact); marked waypoint: Soulkeeper's Airship [&BEsJAAA=].",
+       "text": "100 Unbound Magic + 96 copper each. Natto (Bloodstone Fen, at Pride of the Pact), near the Soulkeeper's Airship Waypoint.",
        "items": [
         {
          "id": 32,
@@ -1429,6 +1457,16 @@
          "limit": "None",
          "map": 1195,
          "note": "Draconis Mons"
+        },
+        {
+         "n": 0,
+         "name": "Soulkeeper's Airship Waypoint",
+         "code": "[&BEsJAAA=]",
+         "npc": "Natto",
+         "cost": "100 Unbound Magic + 96c",
+         "limit": "None",
+         "map": 1165,
+         "note": "Bloodstone Fen, at Pride of the Pact"
         }
        ]
       },
@@ -1503,7 +1541,7 @@
       },
       {
        "title": "Other",
-       "text": "Bags, Scroll of Knowledge, Victor's Cache. Spirit Shards no longer drop from champion bags (removed 2021).",
+       "text": "Bags, Scroll of Knowledge, Victor's Cache.",
        "collapsed": true
       }
      ]
@@ -1752,6 +1790,14 @@
  ],
  "mentions": [
   {
+   "id": 100930,
+   "forms": [
+    "Amalgamated Rift Essence",
+    "Amalgamated Rift Essences",
+    "Amalgamated Essence"
+   ]
+  },
+  {
    "id": 24358,
    "forms": [
     "Ancient Bone"
@@ -1796,12 +1842,6 @@
    "kind": "currency"
   },
   {
-   "id": 67259,
-   "forms": [
-    "Bag of Obsidian"
-   ]
-  },
-  {
    "id": 71994,
    "forms": [
     "Ball of Dark Energy",
@@ -1816,6 +1856,13 @@
    "kind": "currency"
   },
   {
+   "id": 19663,
+   "forms": [
+    "Bottle of Elonian Wine",
+    "Bottles of Elonian Wine"
+   ]
+  },
+  {
    "id": 69062,
    "forms": [
     "Chak Egg"
@@ -1825,12 +1872,6 @@
    "id": 43772,
    "forms": [
     "Charged Quartz Crystal"
-   ]
-  },
-  {
-   "id": 49960,
-   "forms": [
-    "Chests of the Mists"
    ]
   },
   {
@@ -1882,6 +1923,13 @@
    ]
   },
   {
+   "id": 100078,
+   "forms": [
+    "Fine Rift Essence",
+    "Fine Rift Essences"
+   ]
+  },
+  {
    "id": 73624,
    "forms": [
     "Finite Result"
@@ -1913,6 +1961,12 @@
    ]
   },
   {
+   "id": 83082,
+   "forms": [
+    "Glob of Condensed Spirit Energy"
+   ]
+  },
+  {
    "id": 19721,
    "forms": [
     "ecto"
@@ -1930,6 +1984,12 @@
     "Guild Commendation"
    ],
    "kind": "currency"
+  },
+  {
+   "id": 92870,
+   "forms": [
+    "Guildrider Warclaw Skin"
+   ]
   },
   {
    "id": 19732,
@@ -1982,9 +2042,23 @@
    "kind": "currency"
   },
   {
+   "id": 100414,
+   "forms": [
+    "Masterwork Rift Essence",
+    "Masterwork Rift Essences"
+   ]
+  },
+  {
    "id": 71581,
    "forms": [
     "Memory of Battle"
+   ]
+  },
+  {
+   "id": 39090,
+   "forms": [
+    "Mini Risen Priest of Balthazar",
+    "Mini Risen Priest of Balthazars"
    ]
   },
   {
@@ -1997,6 +2071,13 @@
    "id": 19700,
    "forms": [
     "Mithril Ore"
+   ]
+  },
+  {
+   "id": 39125,
+   "forms": [
+    "Mystic Binding Agent",
+    "Mystic Binding Agents"
    ]
   },
   {
@@ -2050,9 +2131,58 @@
    ]
   },
   {
+   "id": 24333,
+   "forms": [
+    "Pile of Filthy Essence",
+    "Piles of Filthy Essence"
+   ]
+  },
+  {
+   "id": 24332,
+   "forms": [
+    "Pile of Foul Essence",
+    "Piles of Foul Essence"
+   ]
+  },
+  {
    "id": 24276,
    "forms": [
     "Pile of Incandescent Dust"
+   ]
+  },
+  {
+   "id": 24275,
+   "forms": [
+    "Pile of Luminous Dust",
+    "Piles of Luminous Dust"
+   ]
+  },
+  {
+   "id": 24335,
+   "forms": [
+    "Pile of Putrid Essence",
+    "Piles of Putrid Essence"
+   ]
+  },
+  {
+   "id": 24274,
+   "forms": [
+    "Pile of Radiant Dust",
+    "Piles of Radiant Dust"
+   ]
+  },
+  {
+   "id": 24331,
+   "forms": [
+    "Pile of Soiled Essence",
+    "Piles of Soiled Essence"
+   ]
+  },
+  {
+   "id": 24334,
+   "forms": [
+    "Pile of Vile Essence",
+    "Piles of Vile Essence"
    ]
   },
   {
@@ -2063,17 +2193,16 @@
   },
   {
    "id": 30,
-   "name": "PvP League Ticket",
    "forms": [
     "League Ticket"
    ],
-   "icon": "https://render.guildwars2.com/file/DB05F5F20B94A3D12AF11041F60E194D66584957/1313248.png",
    "kind": "currency"
   },
   {
-   "id": 43773,
+   "id": 100055,
    "forms": [
-    "Quartz Crystal"
+    "Rare Rift Essence",
+    "Rare Rift Essences"
    ]
   },
   {
@@ -2128,8 +2257,7 @@
   {
    "id": 23,
    "forms": [
-    "Spirit Shard",
-    "Spirit Shards"
+    "Spirit Shard"
    ],
    "kind": "currency"
   },
@@ -2149,12 +2277,6 @@
    "id": 19729,
    "forms": [
     "Thick Leather"
-   ]
-  },
-  {
-   "id": 103167,
-   "forms": [
-    "Titanplate Medium Shoulders"
    ]
   },
   {
@@ -2203,11 +2325,9 @@
   },
   {
    "id": 26,
-   "name": "WvW Skirmish Claim Ticket",
    "forms": [
     "Skirmish Claim Ticket"
    ],
-   "icon": "https://render.guildwars2.com/file/0F911F55FF800FC0589970FF9137BF050699392F/1010702.png",
    "kind": "currency"
   }
  ]

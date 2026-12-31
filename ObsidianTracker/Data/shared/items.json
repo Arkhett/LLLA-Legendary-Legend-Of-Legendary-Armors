@@ -54,6 +54,12 @@
   "icon": "https://render.guildwars2.com/file/0AD608DE7FDEE0B909905C0AF9401321CF65CD94/1010701.png"
  },
  {
+  "id": 24,
+  "kind": "currency",
+  "name": "Pristine Fractal Relic",
+  "icon": "https://render.guildwars2.com/file/77B0F842ED036D71E46B80570D6CFE25CB4C0677/619321.png"
+ },
+ {
   "id": 26,
   "kind": "currency",
   "name": "Skirmish Claim Ticket",
@@ -102,6 +108,18 @@
   "icon": "https://render.guildwars2.com/file/1AAD230BF65AE92C000E0C18D26D404022092C35/1614710.png"
  },
  {
+  "id": 34,
+  "kind": "currency",
+  "name": "Trade Contract",
+  "icon": "https://render.guildwars2.com/file/DEC2276FB1D5637BE563F618A012DEE63402170C/1767459.png"
+ },
+ {
+  "id": 35,
+  "kind": "currency",
+  "name": "Elegy Mosaic",
+  "icon": "https://render.guildwars2.com/file/4C5D08BCD7F55B250B413F98A9FB4C323E3B0F93/1766338.png"
+ },
+ {
   "id": 45,
   "kind": "currency",
   "name": "Volatile Magic",
@@ -138,6 +156,12 @@
   "icon": "https://render.guildwars2.com/file/482B14330E349A01766C03412599B42DA103963D/3123700.png"
  },
  {
+  "id": 69,
+  "kind": "currency",
+  "name": "Tales of Dungeon Delving",
+  "icon": "https://render.guildwars2.com/file/37CCE672250A3170B71760949C4C9C9B186517B1/619327.png"
+ },
+ {
   "id": 70,
   "kind": "currency",
   "name": "Legendary Insight",
@@ -162,6 +186,12 @@
   "icon": "https://render.guildwars2.com/file/0BF799CCA1DD262AE1F3B867900A002D080B56C3/3188140.png"
  },
  {
+  "id": 76,
+  "kind": "currency",
+  "name": "Ursus Oblige",
+  "icon": "https://render.guildwars2.com/file/0CCE7302D97D26A695BDD40863EED11D0B221DE7/3593176.png"
+ },
+ {
   "id": 78,
   "kind": "currency",
   "name": "Fine Rift Essence",
@@ -180,10 +210,50 @@
   "icon": "https://render.guildwars2.com/file/E0A96441F8405ABEF06114BE750154583CF3B1D2/3630023.png"
  },
  {
+  "id": 81,
+  "kind": "currency",
+  "name": "Antiquated Ducat",
+  "icon": "https://render.guildwars2.com/file/F891B355BC31BD7B4103FE5DF9ACB2FCF928F4CB/3710051.png"
+ },
+ {
   "id": 82,
   "kind": "currency",
   "name": "Testimony of Castoran Heroics",
   "icon": "https://render.guildwars2.com/file/D6BC79630AFF64123ED10DF9D065CCA657E0767E/3710074.png"
+ },
+ {
+  "id": 83,
+  "kind": "currency",
+  "name": "Aether-Rich Sap",
+  "icon": "https://render.guildwars2.com/file/79F23C52AF0AA29A976877285FF904BCA2D122FE/3710050.png"
+ },
+ {
+  "id": 9626,
+  "name": "Recipe: Gift of Light",
+  "icon": "https://render.guildwars2.com/file/3D423F6758A5265FF1195303529B32E239C6B0BF/849385.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGaJQAA]"
+ },
+ {
+  "id": 12190,
+  "name": "Marinated Mushroom",
+  "icon": "https://render.guildwars2.com/file/6348566D2095ADB990D51328936373677ADC007B/219405.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgGeLwAA]"
+ },
+ {
+  "id": 12467,
+  "name": "Plate of Truffle Steak",
+  "icon": "https://render.guildwars2.com/file/EB78371F9DADA4A130EDBD0D192D320402370F47/433656.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgGzMAAA]"
+ },
+ {
+  "id": 12468,
+  "name": "Plate of Orrian Steak Frittes",
+  "icon": "https://render.guildwars2.com/file/21F999BF071F37596A920AC31EBB094665345122/433657.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgG0MAAA]"
  },
  {
   "id": 12545,
@@ -193,11 +263,74 @@
   "chat_link": "[&AgEBMQAA]"
  },
  {
+  "id": 12834,
+  "name": "Orichalcum Filigree",
+  "icon": "https://render.guildwars2.com/file/36716A5309700B989075FD4A74AB94052A0DF01E/219512.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEiMgAA]"
+ },
+ {
   "id": 19173,
   "name": "Energy Crystal",
   "icon": "https://render.guildwars2.com/file/045C05C2F83A59FC4B6F15073465C5D3040E4DF5/65674.png",
   "rarity": "Rare",
   "chat_link": "[&AgHlSgAA]"
+ },
+ {
+  "id": 19350,
+  "name": "Eternal Ice",
+  "icon": "https://render.guildwars2.com/file/9B7092DEEB52B2F5F89F60030DC50CF1A5F6F7E1/66870.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgGWSwAA]"
+ },
+ {
+  "id": 19389,
+  "name": "Matrix Cube Key",
+  "icon": "https://render.guildwars2.com/file/EFA4911B016A0D78A9A820B656635A71286C0207/65723.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgG9SwAA]"
+ },
+ {
+  "id": 19621,
+  "name": "Gift of Metal",
+  "icon": "https://render.guildwars2.com/file/FADDF94DAD6721344F300405E725AC2624330339/455802.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGlTAAA]"
+ },
+ {
+  "id": 19622,
+  "name": "Gift of Wood",
+  "icon": "https://render.guildwars2.com/file/91EF4868635BF9DDB2DBB0D51C2E7AC909DB1465/455803.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGmTAAA]"
+ },
+ {
+  "id": 19623,
+  "name": "Gift of Energy",
+  "icon": "https://render.guildwars2.com/file/3D0EF516072931651F7F430B0C6BD8D6FE38E1C7/455804.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGnTAAA]"
+ },
+ {
+  "id": 19626,
+  "name": "Gift of Fortune",
+  "icon": "https://render.guildwars2.com/file/62A0F109C444E275E966B9A903D63FFE99540BAD/455807.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGqTAAA]"
+ },
+ {
+  "id": 19631,
+  "name": "Gift of Darkness",
+  "icon": "https://render.guildwars2.com/file/255A5E0CC05144DD5638D9A8E4A25FA12FA042DA/455812.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGvTAAA]"
+ },
+ {
+  "id": 19632,
+  "name": "Gift of Light",
+  "icon": "https://render.guildwars2.com/file/9BBF3A1FF80564570D5569EC7FA8F17858C63EC9/455813.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGwTAAA]"
  },
  {
   "id": 19663,
@@ -207,6 +340,27 @@
   "chat_link": "[&AgHPTAAA]"
  },
  {
+  "id": 19664,
+  "name": "Gift of Ascalon",
+  "icon": "https://render.guildwars2.com/file/733301420DAC0DAE9206BCA4F727DB1EC6551C71/455844.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHQTAAA]"
+ },
+ {
+  "id": 19672,
+  "name": "Gift of Might",
+  "icon": "https://render.guildwars2.com/file/2F41032550D4024E184FAD6C1C0C14E53A09BCEA/455852.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHYTAAA]"
+ },
+ {
+  "id": 19673,
+  "name": "Gift of Magic",
+  "icon": "https://render.guildwars2.com/file/992EC43FA1317BED252DB9D09905C601160B0E01/455853.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHZTAAA]"
+ },
+ {
   "id": 19675,
   "name": "Mystic Clover",
   "icon": "https://render.guildwars2.com/file/FE9DC3E10D4B2AE16DADEB07CF28A058570E2EF3/455855.png",
@@ -214,11 +368,53 @@
   "chat_link": "[&AgHbTAAA]"
  },
  {
+  "id": 19676,
+  "name": "Icy Runestone",
+  "icon": "https://render.guildwars2.com/file/1AB22A149E9B807AA726CC6B1D7D0435A840A300/455856.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHcTAAA]"
+ },
+ {
   "id": 19678,
   "name": "Gift of Battle",
   "icon": "https://render.guildwars2.com/file/EB593444A3ED065F7BE3EC71713CF80D145EABCB/455858.png",
   "rarity": "Legendary",
   "chat_link": "[&AgHeTAAA]"
+ },
+ {
+  "id": 19681,
+  "name": "Darksteel Ingot",
+  "icon": "https://render.guildwars2.com/file/EDC02674C339C0D5B0B8C9370013394ED6270FA7/65910.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHhTAAA]"
+ },
+ {
+  "id": 19684,
+  "name": "Mithril Ingot",
+  "icon": "https://render.guildwars2.com/file/7B0701F4092237431EDC72340BC89AA126EA4EF0/65913.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHkTAAA]"
+ },
+ {
+  "id": 19685,
+  "name": "Orichalcum Ingot",
+  "icon": "https://render.guildwars2.com/file/D1941454313ACCB234906840E1FB401D49091B96/220460.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHlTAAA]"
+ },
+ {
+  "id": 19686,
+  "name": "Platinum Ingot",
+  "icon": "https://render.guildwars2.com/file/3F08D6044B2268BE57972DCB1F0424B5A60F2AEC/65914.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHmTAAA]"
+ },
+ {
+  "id": 19688,
+  "name": "Steel Ingot",
+  "icon": "https://render.guildwars2.com/file/FCB6E507C84EDD01E2CE25665370FDE8423B58F9/65916.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHoTAAA]"
  },
  {
   "id": 19700,
@@ -235,6 +431,48 @@
   "chat_link": "[&AgH1TAAA]"
  },
  {
+  "id": 19702,
+  "name": "Platinum Ore",
+  "icon": "https://render.guildwars2.com/file/413D7EE8CE04C0BC07C31A4B381EB6344150F849/65930.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH2TAAA]"
+ },
+ {
+  "id": 19709,
+  "name": "Elder Wood Plank",
+  "icon": "https://render.guildwars2.com/file/DB5C0A4EB6E7F730DAC3B3DE7032482792E76FA7/220462.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH9TAAA]"
+ },
+ {
+  "id": 19711,
+  "name": "Hard Wood Plank",
+  "icon": "https://render.guildwars2.com/file/4DFCF8776C05F6D304B5BAB25F5715C57CB19FD6/220463.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH/TAAA]"
+ },
+ {
+  "id": 19712,
+  "name": "Ancient Wood Plank",
+  "icon": "https://render.guildwars2.com/file/4A0C6F64BD7AD446ADCA0177C052D732582EE90A/220464.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEATQAA]"
+ },
+ {
+  "id": 19714,
+  "name": "Seasoned Wood Plank",
+  "icon": "https://render.guildwars2.com/file/6CFF221BAA7877C54B243D1DE9C8A211BB6AE170/65938.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgECTQAA]"
+ },
+ {
+  "id": 19717,
+  "name": "Sun Bead",
+  "icon": "https://render.guildwars2.com/file/582641FE0D5FD2AB0903CA0050049167A89CB97C/67028.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEFTQAA]"
+ },
+ {
   "id": 19721,
   "name": "Glob of Ectoplasm",
   "icon": "https://render.guildwars2.com/file/18CE5D78317265000CF3C23ED76AB3CEE86BA60E/65941.png",
@@ -249,11 +487,25 @@
   "chat_link": "[&AgEKTQAA]"
  },
  {
+  "id": 19724,
+  "name": "Hard Wood Log",
+  "icon": "https://render.guildwars2.com/file/576ED6A37FA1130DDD230D5D0E0D80484E25260C/220466.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEMTQAA]"
+ },
+ {
   "id": 19725,
   "name": "Ancient Wood Log",
   "icon": "https://render.guildwars2.com/file/5C999770AB7CC1F85D270A50C205673DF8B6E104/220467.png",
   "rarity": "Basic",
   "chat_link": "[&AgENTQAA]"
+ },
+ {
+  "id": 19727,
+  "name": "Seasoned Wood Log",
+  "icon": "https://render.guildwars2.com/file/66BEAC3E5D0EDA160AA4A7942D0C46C27DC0E7AA/65944.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEPTQAA]"
  },
  {
   "id": 19729,
@@ -263,11 +515,39 @@
   "chat_link": "[&AgERTQAA]"
  },
  {
+  "id": 19731,
+  "name": "Rugged Leather Section",
+  "icon": "https://render.guildwars2.com/file/73E9DCD5D9E50BBE3DDC97B8120E0EB9BDC590E6/65948.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgETTQAA]"
+ },
+ {
   "id": 19732,
   "name": "Hardened Leather Section",
   "icon": "https://render.guildwars2.com/file/C4600FB8F97F2618F4DFA2CE9FD2C669FAE9DE6F/65949.png",
   "rarity": "Basic",
   "chat_link": "[&AgEUTQAA]"
+ },
+ {
+  "id": 19735,
+  "name": "Cured Thick Leather Square",
+  "icon": "https://render.guildwars2.com/file/12B5A77DE31564F344BFD46875C3200E9105E0A8/65952.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEXTQAA]"
+ },
+ {
+  "id": 19736,
+  "name": "Cured Rugged Leather Square",
+  "icon": "https://render.guildwars2.com/file/3158B2B14EC72A93D05F07AD3FAF0EB9BC7E3E0C/65953.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEYTQAA]"
+ },
+ {
+  "id": 19737,
+  "name": "Cured Hardened Leather Square",
+  "icon": "https://render.guildwars2.com/file/BB34A319132236042659CE7B31DF6FA890FF6501/65954.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEZTQAA]"
  },
  {
   "id": 19745,
@@ -277,11 +557,32 @@
   "chat_link": "[&AgEhTQAA]"
  },
  {
+  "id": 19746,
+  "name": "Bolt of Gossamer",
+  "icon": "https://render.guildwars2.com/file/7FBA68B71DB805E416315067DD0DDEEB204CFC65/63577.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEiTQAA]"
+ },
+ {
+  "id": 19747,
+  "name": "Bolt of Silk",
+  "icon": "https://render.guildwars2.com/file/17570FF5167A03B42605BEE44AFFF0547E07C0F4/65960.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEjTQAA]"
+ },
+ {
   "id": 19748,
   "name": "Silk Scrap",
   "icon": "https://render.guildwars2.com/file/021DA825F2092327B1C6BC09EC77BD5DE5B4770D/65961.png",
   "rarity": "Basic",
   "chat_link": "[&AgEkTQAA]"
+ },
+ {
+  "id": 19924,
+  "name": "Lump of Primordium",
+  "icon": "https://render.guildwars2.com/file/3728DC6E10FA4DADCD3B0918A70FAE9DEA96BDD4/65962.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHUTQAA]"
  },
  {
   "id": 19925,
@@ -305,11 +606,25 @@
   "chat_link": "[&AgEPTgAA]"
  },
  {
+  "id": 20349,
+  "name": "Upgrade Extractor",
+  "icon": "https://render.guildwars2.com/file/0E92A458B335144232EB357A3C96DB273B09AD3B/674829.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgF9TwAA]"
+ },
+ {
   "id": 20796,
   "name": "Philosopher's Stone",
   "icon": "https://render.guildwars2.com/file/68FF9617BA1BE1AD58E83E4209AEF0FB58950702/434425.png",
   "rarity": "Basic",
   "chat_link": "[&AgE8UQAA]"
+ },
+ {
+  "id": 20797,
+  "name": "Bloodstone Shard",
+  "icon": "https://render.guildwars2.com/file/D9F626FA79AA0C49436337B1C767023CCF14EFF9/434426.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgE9UQAA]"
  },
  {
   "id": 20799,
@@ -338,6 +653,20 @@
   "icon": "https://render.guildwars2.com/file/7431F5E2780106172D4A97C863D80BDAAC681FBF/220697.png",
   "rarity": "Exotic",
   "chat_link": "[&AgG3UgAA]"
+ },
+ {
+  "id": 23721,
+  "name": "Drake Scale",
+  "icon": "https://render.guildwars2.com/file/F3BEB3B77A2B25D3687675021B99EF3E0CCF6AE9/66837.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgGpXAAA]"
+ },
+ {
+  "id": 24113,
+  "name": "Wurm Egg",
+  "icon": "https://render.guildwars2.com/file/08F00617B5302EE7B52550F4F6052EDFFC0BAECA/66875.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgExXgAA]"
  },
  {
   "id": 24274,
@@ -450,6 +779,27 @@
   "icon": "https://render.guildwars2.com/file/C1ABF9082901FC3CEABC3138CBCCA1DAD5D41812/66955.png",
   "rarity": "Rare",
   "chat_link": "[&AgHsXgAA]"
+ },
+ {
+  "id": 24305,
+  "name": "Charged Lodestone",
+  "icon": "https://render.guildwars2.com/file/02EFB1C5E11B2FF4B4AC25A84E2302D244C82AA3/66958.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHxXgAA]"
+ },
+ {
+  "id": 24309,
+  "name": "Onyx Core",
+  "icon": "https://render.guildwars2.com/file/EDE00E4F3F3802F8064D7640A345ADA0E85D045C/66962.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgH1XgAA]"
+ },
+ {
+  "id": 24310,
+  "name": "Onyx Lodestone",
+  "icon": "https://render.guildwars2.com/file/2232AA41E3DF20EB249C0B6D10BC0D37FF6C0E3D/66963.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgH2XgAA]"
  },
  {
   "id": 24330,
@@ -571,6 +921,41 @@
   "chat_link": "[&AgEuXwAA]"
  },
  {
+  "id": 24509,
+  "name": "Coral Tentacle",
+  "icon": "https://render.guildwars2.com/file/2DC5460357C6E766A31EF72854F3030C43BF0143/220948.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgG9XwAA]"
+ },
+ {
+  "id": 24510,
+  "name": "Coral Orb",
+  "icon": "https://render.guildwars2.com/file/A5634473D2B67BEC9CE2335473673CB665F4D50C/220949.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgG+XwAA]"
+ },
+ {
+  "id": 24516,
+  "name": "Sapphire Orb",
+  "icon": "https://render.guildwars2.com/file/D13B6E523AE806CFF3D21E12793571037FAA46F7/220953.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgHEXwAA]"
+ },
+ {
+  "id": 24520,
+  "name": "Beryl Orb",
+  "icon": "https://render.guildwars2.com/file/7D130AE0AE5073703219A0BC48C3CD6C95215CFD/220955.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgHIXwAA]"
+ },
+ {
+  "id": 35733,
+  "name": "Mystic Essence",
+  "icon": "https://render.guildwars2.com/file/0B52F7E5AF0409C27AC7D45E77D445FCBAF6075B/486254.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgGViwAA]"
+ },
+ {
   "id": 36059,
   "name": "Plastic Fangs",
   "icon": "https://render.guildwars2.com/file/CF1CF7199B7EF969937A7A4E2D3A2652931C5D07/499397.png",
@@ -583,6 +968,55 @@
   "icon": "https://render.guildwars2.com/file/096A9B4F79A323C335921E30A824AFF505E270BE/499399.png",
   "rarity": "Masterwork",
   "chat_link": "[&AgHdjAAA]"
+ },
+ {
+  "id": 36731,
+  "name": "Passion Fruit",
+  "icon": "https://render.guildwars2.com/file/245EB89D59905C2857587A1A2E02FC1645EBF740/511768.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgF7jwAA]"
+ },
+ {
+  "id": 37020,
+  "name": "Prototype Fractal Capacitor",
+  "icon": "https://render.guildwars2.com/file/DC1D512B917D1C01B34BC5279ED12571730F7635/511805.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGckAAA]"
+ },
+ {
+  "id": 37070,
+  "name": "Gift of Ascension",
+  "icon": "https://render.guildwars2.com/file/EFE42371FCAF18C0BC49969CDC601AEAC0F3560E/511814.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgHOkAAA]"
+ },
+ {
+  "id": 38014,
+  "name": "Vial of Condensed Mists Essence",
+  "icon": "https://render.guildwars2.com/file/471602ACD77D69F968156F01F1D872237703C043/512001.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgF+lAAA]"
+ },
+ {
+  "id": 38022,
+  "name": "Fractal Relic",
+  "icon": "https://render.guildwars2.com/file/BA9FEE67BC11A82763097396A9F52438F8392109/526361.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgGGlAAA]"
+ },
+ {
+  "id": 38023,
+  "name": "Glob of Coagulated Mists Essence",
+  "icon": "https://render.guildwars2.com/file/7159DCB9BA92C064A4E6699B42225EAAC3B31F2B/512006.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGHlAAA]"
+ },
+ {
+  "id": 38024,
+  "name": "Shard of Crystallized Mists Essence",
+  "icon": "https://render.guildwars2.com/file/7DB2AB514CB9ACC219457DC1AEAB340BD578644F/512007.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGIlAAA]"
  },
  {
   "id": 39090,
@@ -599,6 +1033,20 @@
   "chat_link": "[&AgHVmAAA]"
  },
  {
+  "id": 41563,
+  "name": "Spicy Marinated Mushroom",
+  "icon": "https://render.guildwars2.com/file/E6CAF6FE6276B003B5C4AE6F96BAF09D276B6FC7/561713.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgFbogAA]"
+ },
+ {
+  "id": 41567,
+  "name": "Plate of Spicy Herbed Chicken",
+  "icon": "https://render.guildwars2.com/file/0B79E2A53AA492BCF823AACDAC9E2E415DE9040B/561717.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgFfogAA]"
+ },
+ {
   "id": 41886,
   "name": "Bauble Bubble",
   "icon": "https://render.guildwars2.com/file/231E351E042921F8BE94B2E3717D2DF734D4B9F4/561863.png",
@@ -611,6 +1059,13 @@
   "icon": "https://render.guildwars2.com/file/CFD8A9C60B93A7A50EE72AA9250C3CB4DDC831D4/65796.png",
   "rarity": "Exotic",
   "chat_link": "[&AgHdqgAA]"
+ },
+ {
+  "id": 43766,
+  "name": "Tome of Knowledge",
+  "icon": "https://render.guildwars2.com/file/1932B731E2F70F2F1E3D453A4B7C26B24CF647C0/603246.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgH2qgAA]"
  },
  {
   "id": 43772,
@@ -921,6 +1376,13 @@
   "chat_link": "[&AgFOswAA]"
  },
  {
+  "id": 46681,
+  "name": "Glob of Dark Matter",
+  "icon": "https://render.guildwars2.com/file/2C3CCBD8A8C7B97F1BB0D4EA30D447130E01160C/631468.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgFZtgAA]"
+ },
+ {
   "id": 46682,
   "name": "Crystalline Ore",
   "icon": "https://render.guildwars2.com/file/1BE52D559C4196100120ADF3E91AC0CC08F4FEF2/631469.png",
@@ -977,11 +1439,46 @@
   "chat_link": "[&AgGPtgAA]"
  },
  {
+  "id": 46736,
+  "name": "Spiritwood Plank",
+  "icon": "https://render.guildwars2.com/file/955A9F900BB8AB253C9C91C7F7DF4305A741917C/631485.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGQtgAA]"
+ },
+ {
+  "id": 46738,
+  "name": "Deldrimor Steel Ingot",
+  "icon": "https://render.guildwars2.com/file/94DCAE59215C0096449906A81F202B0201FBA85B/631486.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGStgAA]"
+ },
+ {
+  "id": 46739,
+  "name": "Elonian Leather Square",
+  "icon": "https://render.guildwars2.com/file/057F4DB327DB7F46490876E4D9D86E7C1D613C26/631487.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGTtgAA]"
+ },
+ {
+  "id": 46741,
+  "name": "Bolt of Damask",
+  "icon": "https://render.guildwars2.com/file/7E7DA70B0EA3DB78CCB2F4FDA400A9BFEF0B0D6C/631489.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGVtgAA]"
+ },
+ {
   "id": 46742,
   "name": "Lump of Mithrillium",
   "icon": "https://render.guildwars2.com/file/BAF140ED460135E04101146CC8CE9EFB5698F077/631490.png",
   "rarity": "Ascended",
   "chat_link": "[&AgGWtgAA]"
+ },
+ {
+  "id": 46743,
+  "name": "Xunlai Electrum Ingot",
+  "icon": "https://render.guildwars2.com/file/A52F4B070711BE096158957A790C264413CE3704/631491.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGXtgAA]"
  },
  {
   "id": 46746,
@@ -1026,6 +1523,13 @@
   "chat_link": "[&AgGnvgAA]"
  },
  {
+  "id": 49207,
+  "name": "Ascended Weapon Chest",
+  "icon": "https://render.guildwars2.com/file/E1C5D2E7206D58DA48C80D08B20106B923FF0825/619510.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgE3wAAA]"
+ },
+ {
   "id": 49523,
   "name": "Lesser Vision Crystal",
   "icon": "https://render.guildwars2.com/file/F304B2B4F078BBD2EBA347FBEC521C7047B672A9/1200199.png",
@@ -1033,11 +1537,39 @@
   "chat_link": "[&AgFzwQAA]"
  },
  {
-  "id": 49960,
-  "name": "Chest of the Mists",
-  "icon": "https://render.guildwars2.com/file/3FCAC7800E032AD2544939E16648CA668019361D/602788.png",
+  "id": 63872,
+  "name": "Mini Llama",
+  "icon": "https://render.guildwars2.com/file/046CCFBB2A9AFF53A9C3FFE9BD5D90C7F805B912/831435.png",
   "rarity": "Exotic",
-  "chat_link": "[&AgEowwAA]"
+  "chat_link": "[&AgGA+QAA]"
+ },
+ {
+  "id": 66224,
+  "name": "Festival Token",
+  "icon": "https://render.guildwars2.com/file/63E1A0F023D101045B5BA2331C289327687FC7E3/797790.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGwAgEA]"
+ },
+ {
+  "id": 66522,
+  "name": "Prickly Pear",
+  "icon": "https://render.guildwars2.com/file/9945600A5C50FE2F41B72DCEB5EF0CF051500764/831438.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHaAwEA]"
+ },
+ {
+  "id": 66529,
+  "name": "Bowl of Black Pepper Cactus Salad",
+  "icon": "https://render.guildwars2.com/file/69EE049FDCF633B4200A61B816262ADEC46D0E80/831445.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgHhAwEA]"
+ },
+ {
+  "id": 66539,
+  "name": "Bowl of Prickly Pear Sorbet",
+  "icon": "https://render.guildwars2.com/file/7803EC07586759FA5C0965626CC1D91FFCBE7D09/831455.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgHrAwEA]"
  },
  {
   "id": 66650,
@@ -1334,6 +1866,13 @@
   "chat_link": "[&AgH8BgEA]"
  },
  {
+  "id": 67335,
+  "name": "Commander's Compendium",
+  "icon": "https://render.guildwars2.com/file/32B37C97EAD9FC5E105FCB9C34935DDE9AED7153/1200718.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEHBwEA]"
+ },
+ {
   "id": 68063,
   "name": "Amalgamated Gemstone",
   "icon": "https://render.guildwars2.com/file/35BC2D35511C806348730A5E63152B2E260D4A5C/919363.png",
@@ -1341,11 +1880,25 @@
   "chat_link": "[&AgHfCQEA]"
  },
  {
+  "id": 68109,
+  "name": "Writ of Experience",
+  "icon": "https://render.guildwars2.com/file/3A29B6E603230CDDED0141CCAFA8CF42D634BC05/924565.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgENCgEA]"
+ },
+ {
   "id": 68110,
   "name": "Potion of PvP Reward",
   "icon": "https://render.guildwars2.com/file/380AB63D9057D8D847D80AB64CE755144C931E53/1710846.png",
   "rarity": "Basic",
   "chat_link": "[&AgEOCgEA]"
+ },
+ {
+  "id": 68124,
+  "name": "Transcendent Chest",
+  "icon": "https://render.guildwars2.com/file/BFD2CB5A0604A4425DF9CD22DF0F40C4E0AE9AAA/602790.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgEcCgEA]"
  },
  {
   "id": 68314,
@@ -1369,11 +1922,53 @@
   "chat_link": "[&AgHGDQEA]"
  },
  {
+  "id": 69392,
+  "name": "Ley Line Spark",
+  "icon": "https://render.guildwars2.com/file/C4676E0C0FAEB44FB538EFEA4E36F39B012E1A06/1204970.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgEQDwEA]"
+ },
+ {
   "id": 69432,
   "name": "Pile of Auric Dust",
   "icon": "https://render.guildwars2.com/file/FDC53CC11B9AB85DB076EDB07AF3D274BF47BC3D/1204963.png",
   "rarity": "Ascended",
   "chat_link": "[&AgE4DwEA]"
+ },
+ {
+  "id": 69434,
+  "name": "Bottle of Airship Oil",
+  "icon": "https://render.guildwars2.com/file/0ECB0DB23BF2E0F0FE2103044D5AB06748772CB8/1204962.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgE6DwEA]"
+ },
+ {
+  "id": 70523,
+  "name": "Jade Kraken Timed Mote",
+  "icon": "https://render.guildwars2.com/file/06BC03520B49DD5FEAF8AC1EEFA8D819029824BF/1202350.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgF7EwEA]"
+ },
+ {
+  "id": 70528,
+  "name": "Gift of Glory",
+  "icon": "https://render.guildwars2.com/file/6D09364B7B3D423AA15375AE60723993B0C56C75/1302183.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGAEwEA]"
+ },
+ {
+  "id": 70580,
+  "name": "Defender of Ascalon",
+  "icon": "https://render.guildwars2.com/file/696028F3F54127B001EA51643B9025132EE030F8/1202338.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgG0EwEA]"
+ },
+ {
+  "id": 70642,
+  "name": "Spirit of the Upper Bound",
+  "icon": "https://render.guildwars2.com/file/1DE649F0431C45987C2CF93F9E9C02562C50586C/1203031.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgHyEwEA]"
  },
  {
   "id": 70801,
@@ -1390,11 +1985,32 @@
   "chat_link": "[&AgGkFAEA]"
  },
  {
+  "id": 70842,
+  "name": "Mordrem Lodestone",
+  "icon": "https://render.guildwars2.com/file/1ABBBC6D026544723A9D001DC41757746206C5F7/1203019.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgG6FAEA]"
+ },
+ {
   "id": 70867,
   "name": "Gift of Condensed Might",
   "icon": "https://render.guildwars2.com/file/CCA4C2F8AF79D2EB0CFF381E3DDA3EA792BA7412/1302180.png",
   "rarity": "Exotic",
   "chat_link": "[&AgHTFAEA]"
+ },
+ {
+  "id": 70910,
+  "name": "Mai Trin Timed Mote",
+  "icon": "https://render.guildwars2.com/file/0FD5564F0C0B4131F103F422A77F3A3A5A0124F5/1202353.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH+FAEA]"
+ },
+ {
+  "id": 70980,
+  "name": "Essence of Subject 2",
+  "icon": "https://render.guildwars2.com/file/17B7FFC7233606941823DD05433F170DDECE076F/1202341.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFEFQEA]"
  },
  {
   "id": 71008,
@@ -1404,11 +2020,60 @@
   "chat_link": "[&AgFgFQEA]"
  },
  {
+  "id": 71017,
+  "name": "Archdiviner's Mallet",
+  "icon": "https://render.guildwars2.com/file/965CD72A451B0408C1B2A84E0DA81B075B1FCE0E/1202332.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFpFQEA]"
+ },
+ {
+  "id": 71082,
+  "name": "Underground Facility Challenge Mote",
+  "icon": "https://render.guildwars2.com/file/B06408E30C0E7F3C0ED96C951146F473DBF578FB/1202339.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGqFQEA]"
+ },
+ {
   "id": 71123,
   "name": "Gift of Bones",
   "icon": "https://render.guildwars2.com/file/7254B1CD565840690A9E66FD02B462A834334779/1302177.png",
   "rarity": "Exotic",
   "chat_link": "[&AgHTFQEA]"
+ },
+ {
+  "id": 71128,
+  "name": "Rabsovich's Locker Key",
+  "icon": "https://render.guildwars2.com/file/2A26EA070B66F459BEBA0352923E10CEFA1DA059/1202362.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHYFQEA]"
+ },
+ {
+  "id": 71158,
+  "name": "Charged Clump of Swamp Moss",
+  "icon": "https://render.guildwars2.com/file/53974FEC67B7B5EA6399061F04A4DC29C7B5FB67/1202336.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH2FQEA]"
+ },
+ {
+  "id": 71165,
+  "name": "Burning Frozen Core",
+  "icon": "https://render.guildwars2.com/file/051A343912EE1B03060BA624DD9305B5C55BBD96/1202334.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH9FQEA]"
+ },
+ {
+  "id": 71281,
+  "name": "Aetherblade Recruitment Form",
+  "icon": "https://render.guildwars2.com/file/71542BFF77D149971BC23C2DFAC6D82EBDB6910D/1202329.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgFxFgEA]"
+ },
+ {
+  "id": 71427,
+  "name": "Cliffside Challenge Mote",
+  "icon": "https://render.guildwars2.com/file/9A707ED45FB83CFD35300EE55D65CEB7781D45F8/1202356.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEDFwEA]"
  },
  {
   "id": 71428,
@@ -1418,11 +2083,46 @@
   "chat_link": "[&AgEEFwEA]"
  },
  {
+  "id": 71444,
+  "name": "Aetherblade Fractal Field Research Paper",
+  "icon": "https://render.guildwars2.com/file/DA970C62D6DE68455F057E0EE698092476DA3B2C/1202330.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEUFwEA]"
+ },
+ {
+  "id": 71533,
+  "name": "Charged Archdiviner's Mallet",
+  "icon": "https://render.guildwars2.com/file/A708F93CB721BB1C97770CCB012F37475E29B692/1202335.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFtFwEA]"
+ },
+ {
   "id": 71581,
   "name": "Memory of Battle",
   "icon": "https://render.guildwars2.com/file/E4D0455D2EFDB0DFC008F4564B38D6545901A05B/1206833.png",
   "rarity": "Rare",
   "chat_link": "[&AgGdFwEA]"
+ },
+ {
+  "id": 71597,
+  "name": "Lessons in Metallurgy",
+  "icon": "https://render.guildwars2.com/file/FADDF94DAD6721344F300405E725AC2624330339/455802.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGtFwEA]"
+ },
+ {
+  "id": 71610,
+  "name": "Theory of the Finite Result",
+  "icon": "https://render.guildwars2.com/file/3F6CB379076A94CCB0709E77EE9ACE4674EFB671/223713.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgG6FwEA]"
+ },
+ {
+  "id": 71641,
+  "name": "Pile of Coarse Sand",
+  "icon": "https://render.guildwars2.com/file/D838CB1BF7D49E1725EBB1F3ABD00C55EB67CE1E/1205401.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgHZFwEA]"
  },
  {
   "id": 71655,
@@ -1439,6 +2139,13 @@
   "chat_link": "[&AgERGAEA]"
  },
  {
+  "id": 71750,
+  "name": "Vexa's Golem Diagnostic Reader",
+  "icon": "https://render.guildwars2.com/file/34033A4EEF017F9EB9030F6BE83466CA379B48AE/1202374.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFGGAEA]"
+ },
+ {
   "id": 71787,
   "name": "Gift of Venom",
   "icon": "https://render.guildwars2.com/file/7A58234EAA165603433A0B37E0E7CEB8C455E600/1302186.png",
@@ -1446,11 +2153,39 @@
   "chat_link": "[&AgFrGAEA]"
  },
  {
+  "id": 71820,
+  "name": "Mystic Tribute",
+  "icon": "https://render.guildwars2.com/file/62A0F109C444E275E966B9A903D63FFE99540BAD/455807.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGMGAEA]"
+ },
+ {
+  "id": 71826,
+  "name": "Bowl of Passion Fruit Tapioca Pudding",
+  "icon": "https://render.guildwars2.com/file/71BB9DEFFB0E0F2D50C1B5BB0B3B5D9FA9059DDA/1201846.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgGSGAEA]"
+ },
+ {
+  "id": 71885,
+  "name": "Third Order Mist Frame",
+  "icon": "https://render.guildwars2.com/file/BEF40DDFC9240727741A0704AD04FA01D2DA4E2A/866730.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgHNGAEA]"
+ },
+ {
   "id": 71994,
   "name": "Ball of Dark Energy",
   "icon": "https://render.guildwars2.com/file/073D6BA90E2434B02CDEC736AEA252202FA0BA71/1200192.png",
   "rarity": "Ascended",
   "chat_link": "[&AgE6GQEA]"
+ },
+ {
+  "id": 72120,
+  "name": "Molten Boss Timed Mote",
+  "icon": "https://render.guildwars2.com/file/41FB7F0B7F9B783E9F1C359BD653702CCDF3E498/1202355.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgG4GQEA]"
  },
  {
   "id": 72205,
@@ -1467,6 +2202,20 @@
   "chat_link": "[&AgE0GgEA]"
  },
  {
+  "id": 72309,
+  "name": "Unbound",
+  "icon": "https://render.guildwars2.com/file/66A65645BE085493A9E30EA659651715CDE91D07/1202361.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgF1GgEA]"
+ },
+ {
+  "id": 72528,
+  "name": "Vinewrath Tendril",
+  "icon": "https://render.guildwars2.com/file/5E49ADE06A7DE67506062E9B2FFC35B577E060DC/1202375.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFQGwEA]"
+ },
+ {
   "id": 72606,
   "name": "Fractal Reliquary",
   "icon": "https://render.guildwars2.com/file/6204473F5133BC10C90503F6E835CE089A6D9D93/888384.png",
@@ -1474,11 +2223,39 @@
   "chat_link": "[&AgGeGwEA]"
  },
  {
+  "id": 72613,
+  "name": "Unbound Wings",
+  "icon": "https://render.guildwars2.com/file/254BC8EFC296C8BF71C64716A4220CB95102B4A0/223929.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGlGwEA]"
+ },
+ {
   "id": 72715,
   "name": "Victor's Cache",
   "icon": "https://render.guildwars2.com/file/6204473F5133BC10C90503F6E835CE089A6D9D93/888384.png",
   "rarity": "Exotic",
   "chat_link": "[&AgELHAEA]"
+ },
+ {
+  "id": 72757,
+  "name": "Lessons in Arbology",
+  "icon": "https://render.guildwars2.com/file/91EF4868635BF9DDB2DBB0D51C2E7AC909DB1465/455803.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgE1HAEA]"
+ },
+ {
+  "id": 72794,
+  "name": "Aetherblade Airship Steering Wheel",
+  "icon": "https://render.guildwars2.com/file/2154C5DE9E37A4A7631AE8941FCE69F71E026801/1202324.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFaHAEA]"
+ },
+ {
+  "id": 72905,
+  "name": "Uncategorized Challenge Mote",
+  "icon": "https://render.guildwars2.com/file/1969582127BA354AD2EDF518C7A1082A9810B424/1202366.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHJHAEA]"
  },
  {
   "id": 73137,
@@ -1493,6 +2270,13 @@
   "icon": "https://render.guildwars2.com/file/D20A5EF808673908059EE148A8B71242C3A4554C/1302181.png",
   "rarity": "Exotic",
   "chat_link": "[&AgHsHQEA]"
+ },
+ {
+  "id": 73204,
+  "name": "Clump of Swamp Moss",
+  "icon": "https://render.guildwars2.com/file/24DCA6C31A80097F319D1D3CCDCFF9E8C766B91F/1202368.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH0HQEA]"
  },
  {
   "id": 73236,
@@ -1516,6 +2300,13 @@
   "chat_link": "[&AgEjHgEA]"
  },
  {
+  "id": 73481,
+  "name": "Ascended Salvage Kit",
+  "icon": "https://render.guildwars2.com/file/061C07D229FF2695099828F551F02EB8B1B82EAE/1200207.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgEJHwEA]"
+ },
+ {
   "id": 73504,
   "name": "Sawgill Mushroom",
   "icon": "https://render.guildwars2.com/file/AAFF3F76320FCB0177550F2D6CBA22334D935AF1/1203082.png",
@@ -1535,6 +2326,48 @@
   "icon": "https://render.guildwars2.com/file/EF6661AF5FEDDA022D2DBD9F18E41DDDFF1AD202/1202359.png",
   "rarity": "Ascended",
   "chat_link": "[&AgGYHwEA]"
+ },
+ {
+  "id": 73681,
+  "name": "Aetherblade Pirate Eye Patch",
+  "icon": "https://render.guildwars2.com/file/F5380331A02DA128785766DEEF220D0C200546BD/1202326.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHRHwEA]"
+ },
+ {
+  "id": 73751,
+  "name": "Jungle Wurm Egg",
+  "icon": "https://render.guildwars2.com/file/96779F22B3CC197D54E362093A3CF7616116D7CE/1202342.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEXIAEA]"
+ },
+ {
+  "id": 73755,
+  "name": "Weak Magically Charged Infusion Sample",
+  "icon": "https://render.guildwars2.com/file/17CB7CDF47FD56FC7F330F0937561537F0F37315/1202377.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgEbIAEA]"
+ },
+ {
+  "id": 73834,
+  "name": "Fractal Research Page",
+  "icon": "https://render.guildwars2.com/file/1C990751CCE83D1FD0C690C516C9012EFC1F5C0E/1202365.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgFqIAEA]"
+ },
+ {
+  "id": 73929,
+  "name": "Thaumanova Fractal Field Research Paper",
+  "icon": "https://render.guildwars2.com/file/66FD5EFFCD6CF11B5523E3EA264EC9D402D10879/1202371.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHJIAEA]"
+ },
+ {
+  "id": 74155,
+  "name": "Ad Infinitum",
+  "icon": "https://render.guildwars2.com/file/562A009CE8D66B63B975251BC97041BFBE0E07E1/1202351.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGrIQEA]"
  },
  {
   "id": 74202,
@@ -1558,11 +2391,81 @@
   "chat_link": "[&AgF0IgEA]"
  },
  {
+  "id": 74377,
+  "name": "Gift of Infinity",
+  "icon": "https://render.guildwars2.com/file/52F53A2EF1120D292AE651BF11007CE059EB309C/1203100.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGJIgEA]"
+ },
+ {
+  "id": 74474,
+  "name": "Rabsovich's Lost Treasure",
+  "icon": "https://render.guildwars2.com/file/99049622F2A948E841E020E9AD11D04EDC0F58FB/1202363.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHqIgEA]"
+ },
+ {
+  "id": 74878,
+  "name": "Inquest Dragon Energy Research Cube",
+  "icon": "https://render.guildwars2.com/file/290A1755F20E05F73BD20BCF7C0675EC4A4357BD/1202348.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgF+JAEA]"
+ },
+ {
+  "id": 74889,
+  "name": "Volcanic Challenge Mote",
+  "icon": "https://render.guildwars2.com/file/DEDA781FC9262F94F92EF0F6CE94FD512FDB500F/1202376.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGJJAEA]"
+ },
+ {
+  "id": 75018,
+  "name": "Aetherblade Secret Handshake Tutorial Book",
+  "icon": "https://render.guildwars2.com/file/96C4762F76125E463179330F69309D18D82E4F2E/1202331.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgEKJQEA]"
+ },
+ {
+  "id": 75039,
+  "name": "Swampland Challenge Mote",
+  "icon": "https://render.guildwars2.com/file/0D7EEA1E6CB3622B8019C1B8C1D99E062E98FFA1/1202369.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEfJQEA]"
+ },
+ {
+  "id": 75066,
+  "name": "Spirit of the Finite Result",
+  "icon": "https://render.guildwars2.com/file/2DE4FABAAB4B72E23352DE72D653A63357520A20/1203024.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgE6JQEA]"
+ },
+ {
+  "id": 75164,
+  "name": "Pollenated Ice Elemental Core",
+  "icon": "https://render.guildwars2.com/file/3656AB5FFC6DF8D5780D2B6F119039D4655E1B7B/1202358.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGcJQEA]"
+ },
+ {
+  "id": 75268,
+  "name": "Aetherblade Challenge Mote",
+  "icon": "https://render.guildwars2.com/file/AD0AF3F321EB250B5FB4C44A7B3392CD1208921A/1202328.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEEJgEA]"
+ },
+ {
   "id": 75284,
   "name": "Ascended Salvage Tool",
   "icon": "https://render.guildwars2.com/file/042999E003ABE71E0AB73B189A5EA40D07BF91C4/1200206.png",
   "rarity": "Ascended",
   "chat_link": "[&AgEUJgEA]"
+ },
+ {
+  "id": 75294,
+  "name": "Ice Elemental Core",
+  "icon": "https://render.guildwars2.com/file/301ABB1044DE1524B9B8C415A580A5D69F5F0B34/1202347.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEeJgEA]"
  },
  {
   "id": 75299,
@@ -1572,6 +2475,27 @@
   "chat_link": "[&AgEjJgEA]"
  },
  {
+  "id": 75439,
+  "name": "Fractal Journal",
+  "icon": "https://render.guildwars2.com/file/B317F008713BA542FBF9B8153FF39E45EBCB5046/1202364.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgGvJgEA]"
+ },
+ {
+  "id": 75469,
+  "name": "Solution: Unbound",
+  "icon": "https://render.guildwars2.com/file/B6745C0DA4CB49665746CA04022E244606115B9F/65628.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHNJgEA]"
+ },
+ {
+  "id": 75477,
+  "name": "Snowblind Challenge Mote",
+  "icon": "https://render.guildwars2.com/file/F54F77A54A736C017FE5A13CA6384BAFA007E7C1/1202367.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHVJgEA]"
+ },
+ {
   "id": 75744,
   "name": "Gift of Fangs",
   "icon": "https://render.guildwars2.com/file/A1275A0309ADB2AA6024974C353170E0D2364DCB/1302182.png",
@@ -1579,11 +2503,74 @@
   "chat_link": "[&AgHgJwEA]"
  },
  {
+  "id": 75781,
+  "name": "Pristine Mist Essence",
+  "icon": "https://render.guildwars2.com/file/C0F15CC7A245C804C71F31F6B1037F5B043F3905/587072.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgEFKAEA]"
+ },
+ {
+  "id": 75816,
+  "name": "Dredge Spiral Drill",
+  "icon": "https://render.guildwars2.com/file/04CADAA1780BA59D36AE781DA42A04E218B3F81E/1202340.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEoKAEA]"
+ },
+ {
+  "id": 75871,
+  "name": "Ascalonian Fractal Field Research Paper",
+  "icon": "https://render.guildwars2.com/file/4C48266652D609A3C434CBE8B9F20FBCAB3D000F/1202333.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFfKAEA]"
+ },
+ {
+  "id": 75887,
+  "name": "Aetherblade Handbook",
+  "icon": "https://render.guildwars2.com/file/BE313446A4B10EB7AE2B4D435C92B11D0704F127/1202327.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgFvKAEA]"
+ },
+ {
+  "id": 76030,
+  "name": "Explosive Magically Charged Infusion Sample",
+  "icon": "https://render.guildwars2.com/file/C8E792A20CE8016FE09EA8361837A5A3144C1F0D/1202344.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgH+KAEA]"
+ },
+ {
+  "id": 76172,
+  "name": "Unstable Magically Charged Infusion Sample",
+  "icon": "https://render.guildwars2.com/file/284767744D76513E9E5409A7171901C6A2213CFC/1202373.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgGMKQEA]"
+ },
+ {
+  "id": 76312,
+  "name": "Gigantic Ice Elemental Core",
+  "icon": "https://render.guildwars2.com/file/69720952A23E43E05799D37B002706FF24CC41BA/1202345.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEYKgEA]"
+ },
+ {
   "id": 76313,
   "name": "Exalted Axe Core",
   "icon": "https://render.guildwars2.com/file/FBDF0BA190BE3512413DB47F22D97E2C1A4C650C/1203023.png",
   "rarity": "Exotic",
   "chat_link": "[&AgEZKgEA]"
+ },
+ {
+  "id": 76417,
+  "name": "Glob of Molten Fire",
+  "icon": "https://render.guildwars2.com/file/2364C1A13AB4A951A6A2D0A6A46D131F092D157A/1202346.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGBKgEA]"
+ },
+ {
+  "id": 76427,
+  "name": "Gift of the Mists",
+  "icon": "https://render.guildwars2.com/file/02A006B49750920132E0F4BD0901F0FF9ABA07B9/1205258.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGLKgEA]"
  },
  {
   "id": 76530,
@@ -1598,6 +2585,55 @@
   "icon": "https://render.guildwars2.com/file/18EA4E0B4BA170249AD2B67ED80F6E06AA49BDF7/222608.png",
   "rarity": "Basic",
   "chat_link": "[&AgFCKwEA]"
+ },
+ {
+  "id": 76623,
+  "name": "Molten Alliance Fractal Field Research Paper",
+  "icon": "https://render.guildwars2.com/file/E5A70807ED774D5C46C0530A3771CF21E73DD556/1202354.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFPKwEA]"
+ },
+ {
+  "id": 76918,
+  "name": "Aquatic Ruin Challenge Mote",
+  "icon": "https://render.guildwars2.com/file/30F2DAAA227CCA9E5C0C0775EB7B67D35A353DDD/1202372.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgF2LAEA]"
+ },
+ {
+  "id": 76933,
+  "name": "Fulgurite",
+  "icon": "https://render.guildwars2.com/file/C00CF0A5804C7794EEE7605945A66098B302D00E/1204964.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGFLAEA]"
+ },
+ {
+  "id": 76964,
+  "name": "Jade Maw Fang",
+  "icon": "https://render.guildwars2.com/file/C4C62E06AE9CF20E0AF777319B9ED758A0FD1474/1202349.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGkLAEA]"
+ },
+ {
+  "id": 77109,
+  "name": "Thaumanova Reactor Timed Mote",
+  "icon": "https://render.guildwars2.com/file/5FDA6590332E11164AE89906927BCF0FDE1C3195/1202370.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgE1LQEA]"
+ },
+ {
+  "id": 77141,
+  "name": "Aetherblade Diploma",
+  "icon": "https://render.guildwars2.com/file/599703AA22A6497EAA7CB8B8327ACCB306942B6C/1202325.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgFVLQEA]"
+ },
+ {
+  "id": 77266,
+  "name": "Magically Charged Infusion Sample",
+  "icon": "https://render.guildwars2.com/file/BB5ED7EFD12CC272EFB66B970FE2C00A277FE7E8/1202352.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgHSLQEA]"
  },
  {
   "id": 77277,
@@ -1782,6 +2818,111 @@
   "chat_link": "[&AgGbLgEA]"
  },
  {
+  "id": 77474,
+  "name": "The Ascension",
+  "icon": "https://render.guildwars2.com/file/C72336A9140CC9F2B34CCFCDCE2B217B380A1ADC/1313065.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGiLgEA]"
+ },
+ {
+  "id": 77477,
+  "name": "Champion's Wings of Glory",
+  "icon": "https://render.guildwars2.com/file/AD6A9A24F832480CC1EA97B4DA67032E4EB3F45E/1313062.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgGlLgEA]"
+ },
+ {
+  "id": 77479,
+  "name": "Mystic Essence of Determination",
+  "icon": "https://render.guildwars2.com/file/CF705F0E27F69274F6F82D58B040B1517ED10535/1313076.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGnLgEA]"
+ },
+ {
+  "id": 77482,
+  "name": "Vial of Salt",
+  "icon": "https://render.guildwars2.com/file/5C6AC7BB0B70C95D4DD4D07209546B6FB56A1E0D/1313083.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGqLgEA]"
+ },
+ {
+  "id": 77485,
+  "name": "Gift of Skirmishing",
+  "icon": "https://render.guildwars2.com/file/0D48CA3E6AFE283570B830302766BA8094E2E469/1313071.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGtLgEA]"
+ },
+ {
+  "id": 77486,
+  "name": "Certificate of Support",
+  "icon": "https://render.guildwars2.com/file/B0E0A40E7C1D3CB944432F76EC6E52B614B29BEB/1313079.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGuLgEA]"
+ },
+ {
+  "id": 77488,
+  "name": "Essence of Challenge",
+  "icon": "https://render.guildwars2.com/file/47059E112079ADAB29A066B56FBA75C768A7EB09/1313066.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgGwLgEA]"
+ },
+ {
+  "id": 77492,
+  "name": "Mystic Essence of Challenge",
+  "icon": "https://render.guildwars2.com/file/A4061AE90CF5A4F73B6CB80140196E33D6CC0755/1313075.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgG0LgEA]"
+ },
+ {
+  "id": 77493,
+  "name": "The Thrill of Battle",
+  "icon": "https://render.guildwars2.com/file/393EA56A68EF00D0B20D9458D1B445A198C2A297/1313082.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgG1LgEA]"
+ },
+ {
+  "id": 77497,
+  "name": "Tapestry of Sacrifice",
+  "icon": "https://render.guildwars2.com/file/0F3A564A9ABD6C67319C5D494B377D140C18F80C/1313081.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgG5LgEA]"
+ },
+ {
+  "id": 77503,
+  "name": "Elite's Wings of Glory",
+  "icon": "https://render.guildwars2.com/file/C604DA0A5C11DEA69F419E2EEC274AFF20D0C20E/1313063.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgG/LgEA]"
+ },
+ {
+  "id": 77507,
+  "name": "Recruit's Wings of Glory",
+  "icon": "https://render.guildwars2.com/file/164C35F01DE3FDFCB8D3EE0920A5F4B803E6996B/1313033.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgHDLgEA]"
+ },
+ {
+  "id": 77509,
+  "name": "Gift of the Competitor",
+  "icon": "https://render.guildwars2.com/file/0F4F0371F4C301E6174EEF95DF722D39EE12DFA2/1313070.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHFLgEA]"
+ },
+ {
+  "id": 77510,
+  "name": "Mystic Essence of Discipline",
+  "icon": "https://render.guildwars2.com/file/626FE5E4EB996568D46A9C1C57A3DB2D96E504B4/1313077.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHGLgEA]"
+ },
+ {
+  "id": 77519,
+  "name": "Mystic Essence of Success",
+  "icon": "https://render.guildwars2.com/file/0725672377DFB79DAC5473E5B3CB68A729E31D1B/1313078.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHPLgEA]"
+ },
+ {
   "id": 77520,
   "name": "Perfect Mist Core",
   "icon": "https://render.guildwars2.com/file/A2FCE1D04B4DEEC1A2D12FC1940FA810409C0D47/1313080.png",
@@ -1789,11 +2930,60 @@
   "chat_link": "[&AgHQLgEA]"
  },
  {
+  "id": 77522,
+  "name": "Veteran's Wings of Glory",
+  "icon": "https://render.guildwars2.com/file/39593E04DED3374BBA7B439FDC201F15ECD8F42D/1313061.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgHSLgEA]"
+ },
+ {
   "id": 77531,
   "name": "Mist Core Fragment",
   "icon": "https://render.guildwars2.com/file/E12BD918E15AE5F6E00296C6FF68067934EBEFFE/1313073.png",
   "rarity": "Exotic",
   "chat_link": "[&AgHbLgEA]"
+ },
+ {
+  "id": 77535,
+  "name": "Essence of Success",
+  "icon": "https://render.guildwars2.com/file/B0E5229BE0AAB91532275758954563BA953F03E6/1313069.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgHfLgEA]"
+ },
+ {
+  "id": 77536,
+  "name": "Wings of Ascension",
+  "icon": "https://render.guildwars2.com/file/C85CAF09039309D9612314534B56623F365278FA/1313064.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgHgLgEA]"
+ },
+ {
+  "id": 77538,
+  "name": "Monument of Legends",
+  "icon": "https://render.guildwars2.com/file/A4080E0C6FA2A8640016AD74EC21D40FC600FBFA/1313074.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHiLgEA]"
+ },
+ {
+  "id": 77541,
+  "name": "Essence of Discipline",
+  "icon": "https://render.guildwars2.com/file/B9EB7CBEC2B9CA433FA016B71DD6ACB4F0EE0AEB/1313068.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgHlLgEA]"
+ },
+ {
+  "id": 77548,
+  "name": "Hymn of Glory",
+  "icon": "https://render.guildwars2.com/file/26146E08489556457703777CAC2CFCADB37AD1FB/1313072.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHsLgEA]"
+ },
+ {
+  "id": 77552,
+  "name": "Essence of Determination",
+  "icon": "https://render.guildwars2.com/file/9502B061B73FC8E909E2226AFEB801DA9F141D6C/1313067.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgHwLgEA]"
  },
  {
   "id": 77818,
@@ -1964,6 +3154,83 @@
   "chat_link": "[&AgGcNAEA]"
  },
  {
+  "id": 79197,
+  "name": "Sentient Anomaly",
+  "icon": "https://render.guildwars2.com/file/4AB1B5A464BE317A08E106FC08D594E8550FB4E5/1465580.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgFdNQEA]"
+ },
+ {
+  "id": 79280,
+  "name": "Blood Ruby",
+  "icon": "https://render.guildwars2.com/file/0DA92F9059C30EF00DBC6CB0D233F235E17F12DD/1465570.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGwNQEA]"
+ },
+ {
+  "id": 79418,
+  "name": "Mystic Runestone",
+  "icon": "https://render.guildwars2.com/file/04296A0273A1DB6866E5180B73F5A3E59E2A0C95/1493223.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgE6NgEA]"
+ },
+ {
+  "id": 79469,
+  "name": "Petrified Wood",
+  "icon": "https://render.guildwars2.com/file/EC4BA02B3BFEE603551B53BBF5305679AE700776/1493259.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFtNgEA]"
+ },
+ {
+  "id": 79558,
+  "name": "Sentient Aberration",
+  "icon": "https://render.guildwars2.com/file/0B26C30B05785FB709A159D5F006A029B465A0C6/1493438.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgHGNgEA]"
+ },
+ {
+  "id": 79604,
+  "name": "Ancient Mursaat Relic",
+  "icon": "https://render.guildwars2.com/file/AD2A22B2122204527C55BE5BE3B242CBAA95B520/1493443.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH0NgEA]"
+ },
+ {
+  "id": 79766,
+  "name": "Mini Aurene",
+  "icon": "https://render.guildwars2.com/file/3359C5F30AE534F513ABF603023194F0E703D2C3/1601469.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGWNwEA]"
+ },
+ {
+  "id": 79899,
+  "name": "Fresh Winterberry",
+  "icon": "https://render.guildwars2.com/file/414B0D0E3E38F73EC360C5BAE8A1DE98D324DCE6/1601463.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgEbOAEA]"
+ },
+ {
+  "id": 79921,
+  "name": "Unbound Magic Gatherer",
+  "icon": "https://render.guildwars2.com/file/3AF1D855A9E2C404E00C74F3B7339FF305D8234F/1601521.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgExOAEA]"
+ },
+ {
+  "id": 79980,
+  "name": "Mist Pendant",
+  "icon": "https://render.guildwars2.com/file/4944FD054FD80D805B0BFFB2DA60363A7DD31FDB/1614376.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgFsOAEA]"
+ },
+ {
+  "id": 80058,
+  "name": "Mist Band (Infused)",
+  "icon": "https://render.guildwars2.com/file/EAA61AAF9BEF031104FD063C0A301A520EF5F5E6/1614682.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgG6OAEA]"
+ },
+ {
   "id": 80120,
   "name": "Refined Envoy Vestments",
   "icon": "https://render.guildwars2.com/file/FB18190B78062C633DE42F7D66F340BC386977FF/1634581.png",
@@ -1983,6 +3250,13 @@
   "icon": "https://render.guildwars2.com/file/BE76037236B87E4F544956EE4617A0DD33C87C44/1302724.png",
   "rarity": "Exotic",
   "chat_link": "[&AgEKOQEA]"
+ },
+ {
+  "id": 80144,
+  "name": "Sentient Oddity",
+  "icon": "https://render.guildwars2.com/file/72434CB34B051EB27B5E096E20E754F0B4E16BDB/1676684.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgEQOQEA]"
  },
  {
   "id": 80177,
@@ -2011,6 +3285,20 @@
   "icon": "https://render.guildwars2.com/file/FC154D95720FC1BAC3A50A300308495C6E56EF02/1634584.png",
   "rarity": "Ascended",
   "chat_link": "[&AgGTOQEA]"
+ },
+ {
+  "id": 80304,
+  "name": "Seraph Bloodstone Savant's Staff",
+  "icon": "https://render.guildwars2.com/file/7D40772ABD0C97C45A74FC9B5A610CB1EE5D1D52/1634201.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGwOQEA]"
+ },
+ {
+  "id": 80332,
+  "name": "Jade Shard",
+  "icon": "https://render.guildwars2.com/file/B3D1DB6458480968B2FC0C0115476EC892CD0555/1633883.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHMOQEA]"
  },
  {
   "id": 80366,
@@ -2060,6 +3348,13 @@
   "icon": "https://render.guildwars2.com/file/C904D7ABDA5B972F6F34FA5B6A9A5BBBC1E61D53/1201849.png",
   "rarity": "Ascended",
   "chat_link": "[&AgGEOgEA]"
+ },
+ {
+  "id": 80526,
+  "name": "Seraph Seraph Protector",
+  "icon": "https://render.guildwars2.com/file/48704E4F280815C824D7467BF2CBFB79E75CFDDB/1634181.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGOOgEA]"
  },
  {
   "id": 80583,
@@ -2195,6 +3490,41 @@
   "chat_link": "[&AgHZOwEA]"
  },
  {
+  "id": 80997,
+  "name": "Druid Runestone Fragment",
+  "icon": "https://render.guildwars2.com/file/555C34BBD04B160743797B6CE4CAA6A54715C348/1676709.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFlPAEA]"
+ },
+ {
+  "id": 81120,
+  "name": "Sentient Singularity",
+  "icon": "https://render.guildwars2.com/file/00A1C1286ECDA5A467136BBBA09ED4DA71C9E65F/1676685.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgHgPAEA]"
+ },
+ {
+  "id": 81127,
+  "name": "Fire Orchid Blossom",
+  "icon": "https://render.guildwars2.com/file/D667F038D601D31EC35F08E96EB1C832026E3A21/1677062.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHnPAEA]"
+ },
+ {
+  "id": 81140,
+  "name": "Druid Runestone",
+  "icon": "https://render.guildwars2.com/file/1F594CD5741F0AA0E001A49FE341012360AE0FD3/1676720.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgH0PAEA]"
+ },
+ {
+  "id": 81190,
+  "name": "Fire Orchid Seed",
+  "icon": "https://render.guildwars2.com/file/ABBD919CC5A0950CD549B5E8DC3711482959CF5E/103592.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgEmPQEA]"
+ },
+ {
   "id": 81279,
   "name": "Triumphant Hero's Leggings",
   "icon": "https://render.guildwars2.com/file/B2A2AD0A47EF806A4673925F05F5BE9BEFADBE78/1424100.png",
@@ -2207,6 +3537,27 @@
   "icon": "https://render.guildwars2.com/file/6D1E1A9C49365C704BB7167BF5980EC5F695A706/1424101.png",
   "rarity": "Ascended",
   "chat_link": "[&AgGFPQEA]"
+ },
+ {
+  "id": 81288,
+  "name": "General's Wings of War",
+  "icon": "https://render.guildwars2.com/file/4D430AF4DF5A3675B97E05FC0F0E4C2B35CAF632/1701093.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgGIPQEA]"
+ },
+ {
+  "id": 81294,
+  "name": "Commander's Wings of War",
+  "icon": "https://render.guildwars2.com/file/59EDCAC43B5EFE104ACE3F3B1A4405F42F2CBA0F/1701094.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGOPQEA]"
+ },
+ {
+  "id": 81296,
+  "name": "Legendary Spike",
+  "icon": "https://render.guildwars2.com/file/D12175CCA72539F1E8CC967AAF1D2045D3D24F01/1701107.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGQPQEA]"
  },
  {
   "id": 81304,
@@ -2223,11 +3574,32 @@
   "chat_link": "[&AgGjPQEA]"
  },
  {
+  "id": 81319,
+  "name": "Mystic Essence of Strategy",
+  "icon": "https://render.guildwars2.com/file/7BF37720940A0E406326B46A6B51E7C50A9B56D7/1701112.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGnPQEA]"
+ },
+ {
+  "id": 81320,
+  "name": "Essence of Annihilation",
+  "icon": "https://render.guildwars2.com/file/05FFA01898D2A0BE0D09F6E0C848799A7FDB8097/1701097.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgGoPQEA]"
+ },
+ {
   "id": 81324,
   "name": "Skirmish Chest",
   "icon": "https://render.guildwars2.com/file/1878EFD0E96164B9E6CCB765E9C4453204139744/1701123.png",
   "rarity": "Exotic",
   "chat_link": "[&AgGsPQEA]"
+ },
+ {
+  "id": 81326,
+  "name": "Essence of Strategy",
+  "icon": "https://render.guildwars2.com/file/7DECD9AB626915A135D1C9D9B6C50C23FA97D734/1701099.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgGuPQEA]"
  },
  {
   "id": 81330,
@@ -2258,6 +3630,13 @@
   "chat_link": "[&AgG6PQEA]"
  },
  {
+  "id": 81346,
+  "name": "Box of Grandmaster Marks",
+  "icon": "https://render.guildwars2.com/file/11BA712EB7DB6BE8C166FA206F3EAECE020665E2/1701120.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgHCPQEA]"
+ },
+ {
   "id": 81349,
   "name": "Triumphant Hero's Gauntlets",
   "icon": "https://render.guildwars2.com/file/9D07B60141520863CE60D2391CFAA09DB9B8A0E1/1424086.png",
@@ -2265,11 +3644,32 @@
   "chat_link": "[&AgHFPQEA]"
  },
  {
+  "id": 81356,
+  "name": "Soldier's Wings of War",
+  "icon": "https://render.guildwars2.com/file/0E7813E70E9204D90227FE6161ED66AF09DF1FEB/1701092.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgHMPQEA]"
+ },
+ {
+  "id": 81371,
+  "name": "Gift of Conquering",
+  "icon": "https://render.guildwars2.com/file/0303F40F4CB00219D8B8DE6ABFBA77E8F92710D2/1701102.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHbPQEA]"
+ },
+ {
   "id": 81386,
   "name": "Triumphant Hero's Legguards",
   "icon": "https://render.guildwars2.com/file/7DDC027AA30993F8005F1A263A926C193143E7B5/1424112.png",
   "rarity": "Ascended",
   "chat_link": "[&AgHqPQEA]"
+ },
+ {
+  "id": 81407,
+  "name": "Mystic Essence of Annihilation",
+  "icon": "https://render.guildwars2.com/file/607848F822DFC4D90CCF5AE54011646359B40967/1701110.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgH/PQEA]"
  },
  {
   "id": 81418,
@@ -2307,11 +3707,53 @@
   "chat_link": "[&AgEmPgEA]"
  },
  {
+  "id": 81449,
+  "name": "Mystic Essence of Carnage",
+  "icon": "https://render.guildwars2.com/file/B01701670E589124703A4102FEA746D4D49AFED6/1701111.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEpPgEA]"
+ },
+ {
+  "id": 81455,
+  "name": "Recruit's Wings of War",
+  "icon": "https://render.guildwars2.com/file/E130FBD10F1AAC58ADD9F1375D4108FB081D0F47/1701091.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgEvPgEA]"
+ },
+ {
+  "id": 81462,
+  "name": "Warbringer",
+  "icon": "https://render.guildwars2.com/file/5EBEA1A467236237FCBACDC09969647956C4A371/1701118.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgE2PgEA]"
+ },
+ {
+  "id": 81467,
+  "name": "Warcry",
+  "icon": "https://render.guildwars2.com/file/73E4EF2CBF9578A528311B01D8D4302FF8CF1DF7/1701095.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgE7PgEA]"
+ },
+ {
+  "id": 81469,
+  "name": "Essence of Carnage",
+  "icon": "https://render.guildwars2.com/file/095B589F3445BD27EBCD9759AB6FF7027D2A720C/1701098.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgE9PgEA]"
+ },
+ {
   "id": 81476,
   "name": "Triumphant Hero's Masque",
   "icon": "https://render.guildwars2.com/file/0EDAC40348BC373C68FB73AD4CA7B0A91A5F0DED/1424099.png",
   "rarity": "Ascended",
   "chat_link": "[&AgFEPgEA]"
+ },
+ {
+  "id": 81478,
+  "name": "Gift of Warfare",
+  "icon": "https://render.guildwars2.com/file/D3E87E605ADA9FEB1862916408E3E86C5713D17A/1701106.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFGPgEA]"
  },
  {
   "id": 81487,
@@ -2328,6 +3770,13 @@
   "chat_link": "[&AgFRPgEA]"
  },
  {
+  "id": 81494,
+  "name": "Mystic Essence of Animosity",
+  "icon": "https://render.guildwars2.com/file/0FC911B8E6D20B7AAFD5EDCBF93B1E37BCF9FA99/1701109.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFWPgEA]"
+ },
+ {
   "id": 81500,
   "name": "Triumphant Hero's Footgear",
   "icon": "https://render.guildwars2.com/file/309FA30E0915FA590A01DAA42370800AEE7D0506/1424096.png",
@@ -2335,11 +3784,340 @@
   "chat_link": "[&AgFcPgEA]"
  },
  {
+  "id": 81522,
+  "name": "Essence of Animosity",
+  "icon": "https://render.guildwars2.com/file/70F0B7C44BBD5C330766906F15014D282CBCF575/1701096.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgFyPgEA]"
+ },
+ {
   "id": 81524,
   "name": "Mist-Warped Bundle",
   "icon": "https://render.guildwars2.com/file/A8A7AF7DF2087B676215F3157835CF7F9A419F32/1465577.png",
   "rarity": "Rare",
   "chat_link": "[&AgF0PgEA]"
+ },
+ {
+  "id": 81609,
+  "name": "Bottle of Skritt Spirits",
+  "icon": "https://render.guildwars2.com/file/AD9247A55E4E6A295151F6732E5C1A77901E14AA/62768.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHJPgEA]"
+ },
+ {
+  "id": 81627,
+  "name": "Ignis Heart",
+  "icon": "https://render.guildwars2.com/file/705E80C6F44B0BA503626B046398A0ED9BF6C774/1729327.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHbPgEA]"
+ },
+ {
+  "id": 81648,
+  "name": "Icebrood Troll Tooth",
+  "icon": "https://render.guildwars2.com/file/009FAEEBC8C0A693390DF8EA3FAC5B7D1618ACD8/1729326.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHwPgEA]"
+ },
+ {
+  "id": 81649,
+  "name": "Corrupted Wolfmaster Whistle",
+  "icon": "https://render.guildwars2.com/file/05DF6D3FA632F2BFC9E6686DBF1402A390295A68/1729373.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHxPgEA]"
+ },
+ {
+  "id": 81652,
+  "name": "Molten Domination",
+  "icon": "https://render.guildwars2.com/file/D04FA8E4B3D6611BFE6F58F54FB6DD676AD757E3/1729336.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgH0PgEA]"
+ },
+ {
+  "id": 81657,
+  "name": "Icebrood Norn Pauldrons",
+  "icon": "https://render.guildwars2.com/file/B026A396D52240CC450E5F12C8779BB492CFE274/1729325.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgH5PgEA]"
+ },
+ {
+  "id": 81668,
+  "name": "Orrian Venom Glands",
+  "icon": "https://render.guildwars2.com/file/97B8B52D09610EC6D0C95435D25535BD44EA0E6C/1729340.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEEPwEA]"
+ },
+ {
+  "id": 81671,
+  "name": "Pyroclastic Core",
+  "icon": "https://render.guildwars2.com/file/08E7200A7B49135190A1013D6CF7053869651E2B/1729349.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEHPwEA]"
+ },
+ {
+  "id": 81694,
+  "name": "Icebrood Goliath Sinew",
+  "icon": "https://render.guildwars2.com/file/AF2F72E651E1385FB30F64A02F2D0CB956FBA3E7/1729324.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEePwEA]"
+ },
+ {
+  "id": 81695,
+  "name": "Orrian Gorilla Sinew",
+  "icon": "https://render.guildwars2.com/file/CC754A7E1DA8F20F320ECEB9AC51CBFC927A5AEC/1729338.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEfPwEA]"
+ },
+ {
+  "id": 81698,
+  "name": "Ancient Asuran Wrench",
+  "icon": "https://render.guildwars2.com/file/6E3839FC80A5250229FD4AD6E2F0C359B8C0CCAB/1729291.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEiPwEA]"
+ },
+ {
+  "id": 81706,
+  "name": "Orrian Pearl",
+  "icon": "https://render.guildwars2.com/file/F3B0E4096379AA58AFC6CE1ED1FBC5B015C40840/1729789.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEqPwEA]"
+ },
+ {
+  "id": 81710,
+  "name": "Corrupted Griffon Talon",
+  "icon": "https://render.guildwars2.com/file/0502C3FFED0872C41017DFDF44D361CBB04E18AC/1729302.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEuPwEA]"
+ },
+ {
+  "id": 81729,
+  "name": "Spark of Sentience",
+  "icon": "https://render.guildwars2.com/file/4558ACF4ACB81EDCCB5909E1F92E3A8011659FF0/1729362.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgFBPwEA]"
+ },
+ {
+  "id": 81760,
+  "name": "Slubling Tail",
+  "icon": "https://render.guildwars2.com/file/9880B9080717E3780F6E31470601B7CA03EBCCE7/1729359.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFgPwEA]"
+ },
+ {
+  "id": 81762,
+  "name": "Pristine Blood Ruby",
+  "icon": "https://render.guildwars2.com/file/1441D94A44BC01D1A34BD7635876DB4E1094FC1A/1729347.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFiPwEA]"
+ },
+ {
+  "id": 81763,
+  "name": "Spirit Bough",
+  "icon": "https://render.guildwars2.com/file/9C4034B536AE95D516A79666AE16B71E05133604/1729363.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFjPwEA]"
+ },
+ {
+  "id": 81771,
+  "name": "Favor of Melandru",
+  "icon": "https://render.guildwars2.com/file/770FDB059231D67599B8DEBB49B3B8654291C9CA/1729312.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFrPwEA]"
+ },
+ {
+  "id": 81772,
+  "name": "Plump Winterberry",
+  "icon": "https://render.guildwars2.com/file/B4D7020115F71101DE6303F0F7BC93381B5A070E/1729343.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFsPwEA]"
+ },
+ {
+  "id": 81780,
+  "name": "Gleam of Sentience",
+  "icon": "https://render.guildwars2.com/file/00A1C1286ECDA5A467136BBBA09ED4DA71C9E65F/1676685.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgF0PwEA]"
+ },
+ {
+  "id": 81781,
+  "name": "Sentient Seed",
+  "icon": "https://render.guildwars2.com/file/DE465A533A5CAA3CFC4D33C1DD1A380F5AF56B3A/1729356.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgF1PwEA]"
+ },
+ {
+  "id": 81795,
+  "name": "Favor of Lyssa",
+  "icon": "https://render.guildwars2.com/file/770FDB059231D67599B8DEBB49B3B8654291C9CA/1729312.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGDPwEA]"
+ },
+ {
+  "id": 81796,
+  "name": "Gift of Sentience",
+  "icon": "https://render.guildwars2.com/file/0368DF6B4D011939F513BA0428955E04080F9E69/1729317.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGEPwEA]"
+ },
+ {
+  "id": 81815,
+  "name": "Gift of Bloodstone Magic",
+  "icon": "https://render.guildwars2.com/file/05F9644D3720EA446C96F561BC807C0E9E41E4C8/1729314.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGXPwEA]"
+ },
+ {
+  "id": 81817,
+  "name": "Jade Cannon Controller",
+  "icon": "https://render.guildwars2.com/file/0C13D66E1480D2C5727444357F1C4002CFE860AD/1729330.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGZPwEA]"
+ },
+ {
+  "id": 81843,
+  "name": "Aestus Heart",
+  "icon": "https://render.guildwars2.com/file/427C9880515F3C64AC471DBB67730EA82DE237C1/1729288.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGzPwEA]"
+ },
+ {
+  "id": 81844,
+  "name": "Unchained Heart",
+  "icon": "https://render.guildwars2.com/file/3064C3C33F655066E8D6CBC1D2DE979B9B90043A/1729369.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgG0PwEA]"
+ },
+ {
+  "id": 81861,
+  "name": "Gift of Draconic Mastery",
+  "icon": "https://render.guildwars2.com/file/A5EB64FB4332B890DD010CD011BA082AF202BBD3/1729315.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHFPwEA]"
+ },
+ {
+  "id": 81882,
+  "name": "Aerial Assault",
+  "icon": "https://render.guildwars2.com/file/9AA9782F95C610A74ABC071204AE2F5D40F9D11E/1729304.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHaPwEA]"
+ },
+ {
+  "id": 81890,
+  "name": "Shattered Guardian Binding",
+  "icon": "https://render.guildwars2.com/file/F9A5A34C3DCFEEEA43DB55024A9EB2D1C9E02C05/1729357.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHiPwEA]"
+ },
+ {
+  "id": 81891,
+  "name": "Bloodstone-Charged Lava Wurm Scale",
+  "icon": "https://render.guildwars2.com/file/7CE6C115AFD558071AEA16EF7B2BB9F5AFC53F5F/1729296.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHjPwEA]"
+ },
+ {
+  "id": 81907,
+  "name": "Orrian Wraith Bindings",
+  "icon": "https://render.guildwars2.com/file/6F600FE6199C06B00D5724701906C4F9A0FA73DA/1729341.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHzPwEA]"
+ },
+ {
+  "id": 81908,
+  "name": "Aurora",
+  "icon": "https://render.guildwars2.com/file/2E5391DBF100D5A4413A07C3A13FC3513F29C394/1729332.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgH0PwEA]"
+ },
+ {
+  "id": 81929,
+  "name": "Strange Residue",
+  "icon": "https://render.guildwars2.com/file/0D24499DDD0BEC0499E966CF5320DA69D2349B02/1729365.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEJQAEA]"
+ },
+ {
+  "id": 81938,
+  "name": "Rift Residue",
+  "icon": "https://render.guildwars2.com/file/674AE74F2CE252665D075ABC6423370898DE6E14/1729351.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgESQAEA]"
+ },
+ {
+  "id": 81949,
+  "name": "Favor of Balthazar",
+  "icon": "https://render.guildwars2.com/file/770FDB059231D67599B8DEBB49B3B8654291C9CA/1729312.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEdQAEA]"
+ },
+ {
+  "id": 81964,
+  "name": "Orrian Nacre",
+  "icon": "https://render.guildwars2.com/file/159AF2705EA6DCADB1BDBB913E046A25087B9118/1729339.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEsQAEA]"
+ },
+ {
+  "id": 82008,
+  "name": "Gift of Valor",
+  "icon": "https://render.guildwars2.com/file/E800EB45234541A6D6D4CC3EEA0C17229E95EB21/1729318.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFYQAEA]"
+ },
+ {
+  "id": 82020,
+  "name": "Horrid Residue",
+  "icon": "https://render.guildwars2.com/file/0FF376A343B6460EB15A5FC5A0624FA52AE7D938/1729323.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFkQAEA]"
+ },
+ {
+  "id": 82021,
+  "name": "Immelhoof's Heart",
+  "icon": "https://render.guildwars2.com/file/D2D16CF80257B29D0140E836B2E91926322CD7D5/1729328.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFlQAEA]"
+ },
+ {
+  "id": 82024,
+  "name": "Orrian Drake Scale",
+  "icon": "https://render.guildwars2.com/file/5094B87D21F0950957D72AD042E7010880F8AF60/1205422.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFoQAEA]"
+ },
+ {
+  "id": 82025,
+  "name": "Hablion's Dignity",
+  "icon": "https://render.guildwars2.com/file/B3EA699F757EADC29126D20ED033B55BED300622/1729321.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFpQAEA]"
+ },
+ {
+  "id": 82036,
+  "name": "Gift of Dragon Magic",
+  "icon": "https://render.guildwars2.com/file/039B0F41A2610DF444E600BE46E60F2A95F1999B/1729316.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgF0QAEA]"
+ },
+ {
+  "id": 82047,
+  "name": "Favor of Grenth",
+  "icon": "https://render.guildwars2.com/file/770FDB059231D67599B8DEBB49B3B8654291C9CA/1729312.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgF/QAEA]"
+ },
+ {
+  "id": 82050,
+  "name": "Crystallized Suet",
+  "icon": "https://render.guildwars2.com/file/43CAF4FF49A6AB4E1545DC0B53B40DB5BFA2EA5F/1729305.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGCQAEA]"
+ },
+ {
+  "id": 82058,
+  "name": "Volcanic Scale",
+  "icon": "https://render.guildwars2.com/file/5ABE62E05552AA117991DB08EB4B5DD5F207130A/1729371.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGKQAEA]"
  },
  {
   "id": 82350,
@@ -2354,6 +4132,13 @@
   "icon": "https://render.guildwars2.com/file/65E362A0FB4B22104205CAD920330935A3C10B21/1766745.png",
   "rarity": "Exotic",
   "chat_link": "[&AgEnQgEA]"
+ },
+ {
+  "id": 82678,
+  "name": "Pulsing Brandspark",
+  "icon": "https://render.guildwars2.com/file/0F4EF7DB1576EDEFFF226D9D33E03A566B276662/1767539.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgH2QgEA]"
  },
  {
   "id": 82700,
@@ -2384,11 +4169,25 @@
   "chat_link": "[&AgGKRAEA]"
  },
  {
+  "id": 83103,
+  "name": "Eye of Kormir",
+  "icon": "https://render.guildwars2.com/file/F327CD6E33A54C69F19F29DAA7C7D1A1FF4203D6/1767535.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgGfRAEA]"
+ },
+ {
   "id": 83259,
   "name": "Gift of War Dedication",
   "icon": "https://render.guildwars2.com/file/BD52D4F9396E52280A04225413CD295C039FCB39/1766740.png",
   "rarity": "Legendary",
   "chat_link": "[&AgE7RQEA]"
+ },
+ {
+  "id": 83284,
+  "name": "Ley-Infused Sand",
+  "icon": "https://render.guildwars2.com/file/DFA737F4360575AFCF7BDD470B9DF3140EF45530/1767170.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgFURQEA]"
  },
  {
   "id": 83584,
@@ -2403,6 +4202,13 @@
   "icon": "https://render.guildwars2.com/file/D20800DA37F719026243210FA132907E04D4C6BE/1766738.png",
   "rarity": "Exotic",
   "chat_link": "[&AgGkRgEA]"
+ },
+ {
+  "id": 83739,
+  "name": "Catmander's Compendium",
+  "icon": "https://render.guildwars2.com/file/C30B7952A23C37E73F4E0A6F36C4F91B19B14006/1766010.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEbRwEA]"
  },
  {
   "id": 83872,
@@ -2440,6 +4246,13 @@
   "chat_link": "[&AgHrSAEA]"
  },
  {
+  "id": 84550,
+  "name": "Red-Lentil Saobosa",
+  "icon": "https://render.guildwars2.com/file/2B3EC23CDF996009130F1AA762A10C500863FF9D/1766617.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgFGSgEA]"
+ },
+ {
   "id": 84938,
   "name": "Elonian Helmet",
   "icon": "https://render.guildwars2.com/file/03331915F6DE080C3E591CC1D0B2CEB9992F98F1/1768330.png",
@@ -2454,6 +4267,153 @@
   "chat_link": "[&AgHySwEA]"
  },
  {
+  "id": 85631,
+  "name": "Gift of the Desert",
+  "icon": "https://render.guildwars2.com/file/39280A6342D79BDF657A49E7CBABF0DF26A5F628/1894678.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgF/TgEA]"
+ },
+ {
+  "id": 85681,
+  "name": "Spirit of the Springer",
+  "icon": "https://render.guildwars2.com/file/E4F9AE26E70EE2E69F1F071366D431C978B64D3E/1894686.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGxTgEA]"
+ },
+ {
+  "id": 85707,
+  "name": "Spirit of the Raptor",
+  "icon": "https://render.guildwars2.com/file/9BCA7316F0C8A2F9BC2D18E2A195647F07AF230A/1894684.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHLTgEA]"
+ },
+ {
+  "id": 85731,
+  "name": "Meditation Logbook",
+  "icon": "https://render.guildwars2.com/file/18ADBDA40409481BD43D464DA44CDE1C23CA1C1A/1894953.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHjTgEA]"
+ },
+ {
+  "id": 85742,
+  "name": "Volatile Magic",
+  "icon": "https://render.guildwars2.com/file/57F51A1F62E3FBB7B5E02CBD7C9717371D1CC8F2/1894697.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgHuTgEA]"
+ },
+ {
+  "id": 85852,
+  "name": "Transcendental Binding",
+  "icon": "https://render.guildwars2.com/file/18B70BB6FF63F10BFBBED59ABC6EE0B728DA215D/1894954.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFcTwEA]"
+ },
+ {
+  "id": 85855,
+  "name": "Transcendental Parchment",
+  "icon": "https://render.guildwars2.com/file/AAED450A0B0D5C73762A6390A176A499D1C8079B/1894958.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFfTwEA]"
+ },
+ {
+  "id": 85882,
+  "name": "Heavy Corsair Turban",
+  "icon": "https://render.guildwars2.com/file/56D34F2AAFC03392564602B54F5601F1911040A8/1895227.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgF6TwEA]"
+ },
+ {
+  "id": 85961,
+  "name": "Gift of the Oasis",
+  "icon": "https://render.guildwars2.com/file/084C4D98DCEDC00911BD654FA5A509BFBE05F537/1894679.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHJTwEA]"
+ },
+ {
+  "id": 86010,
+  "name": "Gift of the Desolation",
+  "icon": "https://render.guildwars2.com/file/45E4479F34CD0915CA706017B67E9E3D9EDBF592/1894681.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgH6TwEA]"
+ },
+ {
+  "id": 86018,
+  "name": "Gift of the Highlands",
+  "icon": "https://render.guildwars2.com/file/5209CCBB18A506E4544301BFBE011073D8606E32/1894677.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgECUAEA]"
+ },
+ {
+  "id": 86036,
+  "name": "Gift of Desert Mastery",
+  "icon": "https://render.guildwars2.com/file/C8E86D04013AA541BE0CBACAE2080679CBF1DA71/1894676.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgEUUAEA]"
+ },
+ {
+  "id": 86069,
+  "name": "Kralkatite Ore",
+  "icon": "https://render.guildwars2.com/file/380A7E3B250B050C2C39B1106CA39AED65C8396B/1894933.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgE1UAEA]"
+ },
+ {
+  "id": 86093,
+  "name": "Funerary Incense",
+  "icon": "https://render.guildwars2.com/file/18E7F86FAFFA1FEBB53E0101C4F807724B7709BA/1894675.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFNUAEA]"
+ },
+ {
+  "id": 86104,
+  "name": "Hateful Sworl",
+  "icon": "https://render.guildwars2.com/file/6FE0F5F9C9E42B6B19655DE1B9DCB95A2DDBDE12/1894959.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgFYUAEA]"
+ },
+ {
+  "id": 86115,
+  "name": "Spirit of the Skimmer",
+  "icon": "https://render.guildwars2.com/file/7296F07134CC2A67A40EDD45B9315ECDF7732C64/1894685.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFjUAEA]"
+ },
+ {
+  "id": 86177,
+  "name": "Spirit of the Jackal",
+  "icon": "https://render.guildwars2.com/file/4465436F499C040130806BD3C37BBBC7C2A3326C/1894683.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGhUAEA]"
+ },
+ {
+  "id": 86241,
+  "name": "Gift of the Riverlands",
+  "icon": "https://render.guildwars2.com/file/436AEAE8FEFBD77BF0B834C654E82310530A1E06/1894680.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHhUAEA]"
+ },
+ {
+  "id": 86269,
+  "name": "Powdered Rose Quartz",
+  "icon": "https://render.guildwars2.com/file/2B673596C7E2C599B0DCE60C01EAA3C8B2DA280B/1894774.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgH9UAEA]"
+ },
+ {
+  "id": 86316,
+  "name": "Rose Quartz",
+  "icon": "https://render.guildwars2.com/file/E02EF1080DC8B405D0EB03FE58E3D0B4A7C6DA2B/1894773.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEsUQEA]"
+ },
+ {
+  "id": 86330,
+  "name": "Gift of the Rider",
+  "icon": "https://render.guildwars2.com/file/9E0761140A5609C4161130C5BB4FC44C1E69A338/1894682.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgE6UQEA]"
+ },
+ {
   "id": 86745,
   "name": "Envelope of 10 League Tickets",
   "icon": "https://render.guildwars2.com/file/0353F00163D9D841CA07C33D6F9665066DF331F6/1925533.png",
@@ -2461,11 +4421,67 @@
   "chat_link": "[&AgHZUgEA]"
  },
  {
+  "id": 86921,
+  "name": "Pile of Silky Sand",
+  "icon": "https://render.guildwars2.com/file/4AA6F8CB30973B9A6E4C310124EFB5BFF42036E5/63273.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGJUwEA]"
+ },
+ {
+  "id": 86977,
+  "name": "Difluorite Crystal",
+  "icon": "https://render.guildwars2.com/file/3148F3239A104D6C7CE4F65DB41BAAB16039C81E/1947318.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHBUwEA]"
+ },
+ {
+  "id": 87053,
+  "name": "Olmakhan Mantle",
+  "icon": "https://render.guildwars2.com/file/20AF6F9E527D94CE21D6465F60F1081850A80CF9/1947624.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgENVAEA]"
+ },
+ {
+  "id": 87076,
+  "name": "Bowl of Poultry Satay",
+  "icon": "https://render.guildwars2.com/file/377429B509EF9780BED9DF6EC9C4E1BFD7DF57D0/1947190.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgEkVAEA]"
+ },
+ {
+  "id": 87153,
+  "name": "Olmakhan Latigo Strap",
+  "icon": "https://render.guildwars2.com/file/F8D13DA794F809EAD902AF66D8D2AAE9D205E6F7/1947053.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFxVAEA]"
+ },
+ {
+  "id": 87225,
+  "name": "Reinforced Olmakhan Bandolier",
+  "icon": "https://render.guildwars2.com/file/FC337DDC25A72FBC0470FCC3973332B098C9F70C/1947050.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgG5VAEA]"
+ },
+ {
   "id": 87557,
   "name": "Grandmaster Mark Shard",
   "icon": "https://render.guildwars2.com/file/6746AD0BC7EEB85962D9D05B6B7E59ECCE7C726D/1986161.png",
   "rarity": "Exotic",
   "chat_link": "[&AgEFVgEA]"
+ },
+ {
+  "id": 87619,
+  "name": "Heavy Corsair Jerkin",
+  "icon": "https://render.guildwars2.com/file/FC0719CAD3BD0A3FB90A115A42923109E223551D/1999213.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFDVgEA]"
+ },
+ {
+  "id": 87645,
+  "name": "Inscribed Shard",
+  "icon": "https://render.guildwars2.com/file/F5D7B94E53F8B380497CADDE2A562222B30EB793/1998867.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFdVgEA]"
  },
  {
   "id": 87889,
@@ -2482,6 +4498,55 @@
   "chat_link": "[&AgFZVwEA]"
  },
  {
+  "id": 88023,
+  "name": "Vial of Awakened Blood",
+  "icon": "https://render.guildwars2.com/file/AD94BFC5A91CD00112CF31D9012FDD7437AEDC9C/1998811.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHXVwEA]"
+ },
+ {
+  "id": 88057,
+  "name": "Banner of the Commander",
+  "icon": "https://render.guildwars2.com/file/F6FEA007DDF8F67060D063E8057C0D4BD6701D35/1998808.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgH5VwEA]"
+ },
+ {
+  "id": 88109,
+  "name": "Tournament Voucher",
+  "icon": "https://render.guildwars2.com/file/39914FF37BF87CC30F9D052215F5594CA63BAAD3/2010216.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgEtWAEA]"
+ },
+ {
+  "id": 88479,
+  "name": "Heavy Corsair Leggings",
+  "icon": "https://render.guildwars2.com/file/992E7C0E3C2F06B2D6911C939AF59DD42101C7E7/2083734.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGfWQEA]"
+ },
+ {
+  "id": 88588,
+  "name": "Tomb of the Primeval Kings",
+  "icon": "https://render.guildwars2.com/file/92B6B69C5E6F151609539B50240FE894C5B83B9D/1770182.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEMWgEA]"
+ },
+ {
+  "id": 88654,
+  "name": "Corsair Leggings",
+  "icon": "https://render.guildwars2.com/file/789811FE130F2198F546B3E9A1E1B930720CD80C/1465541.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFOWgEA]"
+ },
+ {
+  "id": 88909,
+  "name": "Gift of Complex Emotions",
+  "icon": "https://render.guildwars2.com/file/F40339A348AC2240FFC81A600DCBC8BD02133871/2155853.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFNWwEA]"
+ },
+ {
   "id": 88926,
   "name": "1 Provisioner Token",
   "icon": "https://render.guildwars2.com/file/5CF6FC0B62554EBECAC6752AAFA2B8D80F726077/1302745.png",
@@ -2489,11 +4554,116 @@
   "chat_link": "[&AgFeWwEA]"
  },
  {
+  "id": 88955,
+  "name": "Lump of Mistonium",
+  "icon": "https://render.guildwars2.com/file/0D75705348E1AE54CF0679FA65C24E0739A3B79F/2038791.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgF7WwEA]"
+ },
+ {
+  "id": 88975,
+  "name": "Alembic Apparatus",
+  "icon": "https://render.guildwars2.com/file/3CF517D9C0CB03C4E279BCD6500C6B1FDE4548A5/2038479.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGPWwEA]"
+ },
+ {
+  "id": 89098,
+  "name": "Symbol of Control",
+  "icon": "https://render.guildwars2.com/file/BF26E2BE4C6F3F0F24194A0B0209800DB9E8D118/2063469.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgEKXAEA]"
+ },
+ {
+  "id": 89103,
+  "name": "Charm of Brilliance",
+  "icon": "https://render.guildwars2.com/file/E4B016CDF70960156803FD04C425BF9A4C382D95/2063466.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgEPXAEA]"
+ },
+ {
+  "id": 89105,
+  "name": "Mystic Aspect",
+  "icon": "https://render.guildwars2.com/file/24FD0F0BF29208A1404702FF0D09BE9B0E762578/2063473.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgERXAEA]"
+ },
+ {
+  "id": 89133,
+  "name": "Mystic Mote",
+  "icon": "https://render.guildwars2.com/file/069CC52BA2E635EEF6D115C90F19660B34324B1F/2063472.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgEtXAEA]"
+ },
+ {
+  "id": 89140,
+  "name": "Lucent Mote",
+  "icon": "https://render.guildwars2.com/file/BEE21BEFAF42E8DF017C7F41D22F551DC4401EA7/2063470.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgE0XAEA]"
+ },
+ {
+  "id": 89141,
+  "name": "Symbol of Enhancement",
+  "icon": "https://render.guildwars2.com/file/2B7554FA80CC0279F807BB66DD15F1D66FDDB6D5/2063468.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgE1XAEA]"
+ },
+ {
   "id": 89175,
   "name": "Mistforged Glorious Victor's Armor Box",
   "icon": "https://render.guildwars2.com/file/F3C9E29A2D5CB94B0C14C53929BFC0D87EA70C6A/2063474.png",
   "rarity": "Ascended",
   "chat_link": "[&AgFXXAEA]"
+ },
+ {
+  "id": 89182,
+  "name": "Symbol of Pain",
+  "icon": "https://render.guildwars2.com/file/ED0DC52CEEB4A22263EB25EAFDCF570E177F161C/2063464.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgFeXAEA]"
+ },
+ {
+  "id": 89216,
+  "name": "Charm of Skill",
+  "icon": "https://render.guildwars2.com/file/F99BAAD3C841D8AC4E5C621972454E400E3CD85D/2063467.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgGAXAEA]"
+ },
+ {
+  "id": 89218,
+  "name": "Gift of Runes",
+  "icon": "https://render.guildwars2.com/file/C4B1F3CE0978976D0653679FA0E609CE70D4E06F/2179566.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGCXAEA]"
+ },
+ {
+  "id": 89258,
+  "name": "Charm of Potence",
+  "icon": "https://render.guildwars2.com/file/2949679FC79B6808EB437A0434B59D5642D86BCC/2063465.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgGqXAEA]"
+ },
+ {
+  "id": 89271,
+  "name": "Pile of Lucent Crystal",
+  "icon": "https://render.guildwars2.com/file/607AA1A4574FA66006FFB57C0B2DDBAAFDE50CD6/2063471.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgG3XAEA]"
+ },
+ {
+  "id": 89537,
+  "name": "Branded Mass",
+  "icon": "https://render.guildwars2.com/file/0C2FD403DACFABF74B9E3824914FB60B3C285804/2083245.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHBXQEA]"
+ },
+ {
+  "id": 89696,
+  "name": "Exquisite Serpentite Jewel",
+  "icon": "https://render.guildwars2.com/file/DA99DBD87B3171202641F52B7098F99826BDA3AD/1203034.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFgXgEA]"
  },
  {
   "id": 90025,
@@ -2510,11 +4680,158 @@
   "chat_link": "[&AgHbXwEA]"
  },
  {
+  "id": 90472,
+  "name": "Heavy Corsair Boots",
+  "icon": "https://render.guildwars2.com/file/A16FC15D7E3C7FEA0458E93178CAECB391DABE3F/2140892.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFoYQEA]"
+ },
+ {
+  "id": 90519,
+  "name": "Gift of Aurene",
+  "icon": "https://render.guildwars2.com/file/B0792659BC28020A0E23C959E759B2C8956AB295/2140410.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGXYQEA]"
+ },
+ {
+  "id": 90583,
+  "name": "Soul Binder",
+  "icon": "https://render.guildwars2.com/file/4701D1C4093C707AE42761392668C26CF6FD0A0C/2141496.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHXYQEA]"
+ },
+ {
+  "id": 90783,
+  "name": "Mistborn Mote",
+  "icon": "https://render.guildwars2.com/file/E76806D6DF4E27C70EA70A9FAC1F0D036C18659E/2140686.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGfYgEA]"
+ },
+ {
+  "id": 90867,
+  "name": "Melandru's Tear",
+  "icon": "https://render.guildwars2.com/file/7394B0D47F90B11CA84529D3FC3F0D59012F090F/2141502.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHzYgEA]"
+ },
+ {
+  "id": 90922,
+  "name": "Eternal Ember",
+  "icon": "https://render.guildwars2.com/file/9CED93CA0A70D69102EF80E80CCB0847717CA129/2141501.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEqYwEA]"
+ },
+ {
+  "id": 90985,
+  "name": "Gift of Prescience",
+  "icon": "https://render.guildwars2.com/file/962F99162FDE4AF471DF9E3BCA712CD6F5050B53/2149899.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFpYwEA]"
+ },
+ {
+  "id": 91010,
+  "name": "Shattered Gift of Prescience",
+  "icon": "https://render.guildwars2.com/file/0A672B01C2B3042D1A626803193ED7A70007F06D/2149898.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGCYwEA]"
+ },
+ {
+  "id": 91013,
+  "name": "Updated Record of Joko's Deeds",
+  "icon": "https://render.guildwars2.com/file/0673D2B2010AE668C4DA796A19F7D7F7BB617362/1766006.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGFYwEA]"
+ },
+ {
+  "id": 91024,
+  "name": "Memory Essence Encapsulator",
+  "icon": "https://render.guildwars2.com/file/97FC4CBB921AA7B439ECBE063C9639185C02D570/1894609.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGQYwEA]"
+ },
+ {
+  "id": 91035,
+  "name": "Glimpse",
+  "icon": "https://render.guildwars2.com/file/012A1A5D2F555F04AA1F215DC9D923901313C568/2149862.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgGbYwEA]"
+ },
+ {
+  "id": 91041,
+  "name": "Gift of Arid Mastery",
+  "icon": "https://render.guildwars2.com/file/23731409412B1A9DC64B02D1C00C136B3A597EC0/2149861.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGhYwEA]"
+ },
+ {
+  "id": 91048,
+  "name": "Vision",
+  "icon": "https://render.guildwars2.com/file/A5587E6C220ECF0601523947DE33A0B34048800D/2149863.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGoYwEA]"
+ },
+ {
+  "id": 91098,
+  "name": "Trance Stone",
+  "icon": "https://render.guildwars2.com/file/DE465A533A5CAA3CFC4D33C1DD1A380F5AF56B3A/1729356.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHaYwEA]"
+ },
+ {
+  "id": 91112,
+  "name": "Gift of Ephemeral Magic",
+  "icon": "https://render.guildwars2.com/file/6790D64E546992B70F9E6B064C394E509A07A63D/2150029.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHoYwEA]"
+ },
+ {
+  "id": 91124,
+  "name": "Gift of Crystalline Magic",
+  "icon": "https://render.guildwars2.com/file/5678345367027854E34941DF16EF9270AEEEB540/2149903.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgH0YwEA]"
+ },
+ {
   "id": 91187,
   "name": "Keep Construct's Coffer",
   "icon": "https://render.guildwars2.com/file/B70ACA7417249C2A01081D6E1D6FEBC34391B645/1302747.png",
   "rarity": "Exotic",
   "chat_link": "[&AgEzZAEA]"
+ },
+ {
+  "id": 91193,
+  "name": "Gift of Patience",
+  "icon": "https://render.guildwars2.com/file/009503515A5EB61379F4A969BAF3E01EE4CCFE33/2155854.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgE5ZAEA]"
+ },
+ {
+  "id": 91213,
+  "name": "Worn Meditation Logbook",
+  "icon": "https://render.guildwars2.com/file/107C3A065BAF7ECB19B8E8B2AC002002A0F150F4/2155814.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFNZAEA]"
+ },
+ {
+  "id": 91225,
+  "name": "Gift of Compassion",
+  "icon": "https://render.guildwars2.com/file/0368DF6B4D011939F513BA0428955E04080F9E69/1729317.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFZZAEA]"
+ },
+ {
+  "id": 91234,
+  "name": "Coalescence",
+  "icon": "https://render.guildwars2.com/file/962F99162FDE4AF471DF9E3BCA712CD6F5050B53/2149899.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFiZAEA]"
+ },
+ {
+  "id": 91242,
+  "name": "Twisted Essence of Generosity",
+  "icon": "https://render.guildwars2.com/file/0B05E72D0D68934A9EE05CEF02DF5B0892F8DA28/2156011.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFqZAEA]"
  },
  {
   "id": 91252,
@@ -2524,11 +4841,67 @@
   "chat_link": "[&AgF0ZAEA]"
  },
  {
+  "id": 91256,
+  "name": "Twisted Essence of Trust",
+  "icon": "https://render.guildwars2.com/file/2E3011B3BF0577D4C4E0E1C959CB040AC65E7905/2156013.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgF4ZAEA]"
+ },
+ {
+  "id": 91258,
+  "name": "Twisted Essence of Resolve",
+  "icon": "https://render.guildwars2.com/file/0456E34E29B9E0CCE69BF4C5F8763A237DC21A28/2156012.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgF6ZAEA]"
+ },
+ {
+  "id": 91449,
+  "name": "Gift of Sigils",
+  "icon": "https://render.guildwars2.com/file/5E64A622FE389401952DC0016C09CA4924CA41A9/2179568.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgE5ZQEA]"
+ },
+ {
+  "id": 91505,
+  "name": "Legendary Sigil",
+  "icon": "https://render.guildwars2.com/file/2DDB0E173860AD433DF6D8AF412FDAFB9BCC4FB9/2179569.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFxZQEA]"
+ },
+ {
+  "id": 91536,
+  "name": "Legendary Rune",
+  "icon": "https://render.guildwars2.com/file/3CEECEBACCC4E7D25DBC79C7A4B5B2933AB01DE3/2179567.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGQZQEA]"
+ },
+ {
+  "id": 92272,
+  "name": "Eternal Ice Shard",
+  "icon": "https://render.guildwars2.com/file/D40CAAE1BEE9C8B3606534F501A244E5E3149852/2220776.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFwaAEA]"
+ },
+ {
+  "id": 92687,
+  "name": "Amalgamated Draconic Lodestone",
+  "icon": "https://render.guildwars2.com/file/CEBF06A096D0EB0AF0410CA90370F0157F70A921/2247707.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEPagEA]"
+ },
+ {
   "id": 92870,
   "name": "Guildrider Warclaw Skin",
   "icon": "https://render.guildwars2.com/file/351BC8662C20CD66C1FE62E89EAF40F4E4234A65/2261402.png",
   "rarity": "Rare",
   "chat_link": "[&AgHGagEA]"
+ },
+ {
+  "id": 92991,
+  "name": "Transcendence",
+  "icon": "https://render.guildwars2.com/file/0C0D5BBDDD412439FE5F620253EFADAEF6CB760E/2270218.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgE/awEA]"
  },
  {
   "id": 93012,
@@ -2538,11 +4911,109 @@
   "chat_link": "[&AgFUawEA]"
  },
  {
+  "id": 93016,
+  "name": "Salt-Forged Mist Diamond",
+  "icon": "https://render.guildwars2.com/file/01120EBEE3E0E3989740050806973A5EA7EAE12E/2270292.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFYawEA]"
+ },
+ {
   "id": 93022,
   "name": "Emblem of Victory",
   "icon": "https://render.guildwars2.com/file/68D067612DDDA73A25A83218212E130EEFF305E0/2270827.png",
   "rarity": "Exotic",
   "chat_link": "[&AgFeawEA]"
+ },
+ {
+  "id": 93034,
+  "name": "Mist Diamond",
+  "icon": "https://render.guildwars2.com/file/B7246F6508396F0EC3C77880DF01466AC6045291/2270291.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFqawEA]"
+ },
+ {
+  "id": 93036,
+  "name": "Gift of the Champion",
+  "icon": "https://render.guildwars2.com/file/AE45625CD95FF40F75DBD4693993B5A05174E738/2270293.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFsawEA]"
+ },
+ {
+  "id": 93075,
+  "name": "Emblem of the Avenger",
+  "icon": "https://render.guildwars2.com/file/C756AF2212663BAAB926E1EE064CFE7E2FF0EE97/2270824.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGTawEA]"
+ },
+ {
+  "id": 93101,
+  "name": "War Commendation",
+  "icon": "https://render.guildwars2.com/file/2A7BBB96B8FA21521D68EAFCDF49926E59D7D4D6/2270828.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGtawEA]"
+ },
+ {
+  "id": 93105,
+  "name": "Conflux",
+  "icon": "https://render.guildwars2.com/file/170765A1B5C5A90C430BD04479DABC10B1AF7E01/2270744.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGxawEA]"
+ },
+ {
+  "id": 93128,
+  "name": "Slumbering Conflux",
+  "icon": "https://render.guildwars2.com/file/170765A1B5C5A90C430BD04479DABC10B1AF7E01/2270744.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHIawEA]"
+ },
+ {
+  "id": 93146,
+  "name": "Emblem of the Conqueror",
+  "icon": "https://render.guildwars2.com/file/D548CB0A04FA28BC76A91A6D8045E31A06DD417B/2270825.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHaawEA]"
+ },
+ {
+  "id": 93147,
+  "name": "Mist Pearl",
+  "icon": "https://render.guildwars2.com/file/4B6D93A838E3993D65A5416D4A7BAC1FB3A97CFA/2270836.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHbawEA]"
+ },
+ {
+  "id": 93151,
+  "name": "Mist-Enhanced Orichalcum",
+  "icon": "https://render.guildwars2.com/file/37E30C57B5FEBE16C662F30C24B7A317A137667D/2270367.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHfawEA]"
+ },
+ {
+  "id": 93190,
+  "name": "Gift of the World",
+  "icon": "https://render.guildwars2.com/file/B8475FE410023EF2993705462732A7949527C49A/2270674.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgEGbAEA]"
+ },
+ {
+  "id": 93248,
+  "name": "Mist-Enhanced Mithril",
+  "icon": "https://render.guildwars2.com/file/E178FE6A2BA14F0D6B251AA5FB30B070D5AC0D9A/2270368.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFAbAEA]"
+ },
+ {
+  "id": 93284,
+  "name": "Tome of the Mists",
+  "icon": "https://render.guildwars2.com/file/06AF4818461DAB62AD720BD06564E4DB3F613D3A/1766743.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFkbAEA]"
+ },
+ {
+  "id": 94013,
+  "name": "Fractal Fighter's Cache",
+  "icon": "https://render.guildwars2.com/file/E1C5D2E7206D58DA48C80D08B20106B923FF0825/619510.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgE9bwEA]"
  },
  {
   "id": 94990,
@@ -2559,6 +5030,20 @@
   "chat_link": "[&AgEWcwEA]"
  },
  {
+  "id": 95007,
+  "name": "Fragment of Prismatic Light",
+  "icon": "https://render.guildwars2.com/file/A498C01B3B7E272C3D55BDC6C646760F9A56147E/2449373.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgEfcwEA]"
+ },
+ {
+  "id": 95380,
+  "name": "Prismatic Champion's Regalia",
+  "icon": "https://render.guildwars2.com/file/046C2DACF8C064D23BD8374C7895DA2F13AD146F/2449345.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGUdAEA]"
+ },
+ {
   "id": 95813,
   "name": "Hydrocatalytic Reagent",
   "icon": "https://render.guildwars2.com/file/FF0EDBF868E8E5D53BDD9F4CC00DAAD5B6ABAD78/2597019.png",
@@ -2573,11 +5058,32 @@
   "chat_link": "[&AgGidgEA]"
  },
  {
+  "id": 95942,
+  "name": "Meaty Asparagus Skewer",
+  "icon": "https://render.guildwars2.com/file/A4D8E658C8D547E0F7602458D00BCADADC62EDFE/2594837.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgHGdgEA]"
+ },
+ {
   "id": 96052,
   "name": "Research Note",
   "icon": "https://render.guildwars2.com/file/DAE79F5647E74320F4632BCEABB1802BC136B39A/2595800.png",
   "rarity": "Basic",
   "chat_link": "[&AgE0dwEA]"
+ },
+ {
+  "id": 96137,
+  "name": "Draconic Tribute",
+  "icon": "https://render.guildwars2.com/file/9AC3F5DBA9B52A0D0A7BCD4DAE03D5F073040D43/2594263.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGJdwEA]"
+ },
+ {
+  "id": 96675,
+  "name": "Research Paper",
+  "icon": "https://render.guildwars2.com/file/9842AFFC7C5703A9E29A5EEA570503F9D57A0BC1/2595802.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgGjeQEA]"
  },
  {
   "id": 97457,
@@ -2601,11 +5107,25 @@
   "chat_link": "[&AgEmhAEA]"
  },
  {
+  "id": 99784,
+  "name": "Mistwalker Infusion",
+  "icon": "https://render.guildwars2.com/file/C6C9B44F9F460EF806B09729442A94D74CC8FA4C/3072496.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHIhQEA]"
+ },
+ {
   "id": 99787,
   "name": "Mist-Hardened Lockbox",
   "icon": "https://render.guildwars2.com/file/9243CFE61EDE0C290508647FE8390DFA4BCC0A4F/3072412.png",
   "rarity": "Masterwork",
   "chat_link": "[&AgHLhQEA]"
+ },
+ {
+  "id": 99844,
+  "name": "Ball of Charged Mists Essence",
+  "icon": "https://render.guildwars2.com/file/C6C9B44F9F460EF806B09729442A94D74CC8FA4C/3072496.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEEhgEA]"
  },
  {
   "id": 99962,
@@ -2629,11 +5149,25 @@
   "chat_link": "[&AgHShgEA]"
  },
  {
+  "id": 100055,
+  "name": "Rare Rift Essence",
+  "icon": "https://render.guildwars2.com/file/67B869ABAF74E20CB5652068F3DB0B060ED3C3E4/3123734.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgHXhgEA]"
+ },
+ {
   "id": 100060,
   "name": "Fine Rift Motivation",
   "icon": "https://render.guildwars2.com/file/25C141FE2F065F145DFCCBC400C52D98FC0D0C4F/3122096.png",
   "rarity": "Fine",
   "chat_link": "[&AgHchgEA]"
+ },
+ {
+  "id": 100078,
+  "name": "Fine Rift Essence",
+  "icon": "https://render.guildwars2.com/file/3607B5800CD5F9C279E54E1B2E545FF06717E143/3123731.png",
+  "rarity": "Fine",
+  "chat_link": "[&AgHuhgEA]"
  },
  {
   "id": 100096,
@@ -2685,6 +5219,20 @@
   "chat_link": "[&AgEMiAEA]"
  },
  {
+  "id": 100400,
+  "name": "Relic of the Sunless",
+  "icon": "https://render.guildwars2.com/file/CEF1E6DA2DBF143661DF26E668034A621812B61A/3122370.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEwiAEA]"
+ },
+ {
+  "id": 100414,
+  "name": "Masterwork Rift Essence",
+  "icon": "https://render.guildwars2.com/file/437B00D7059E4B9AFF2EF732B01F6C1F6B34A0F1/3123732.png",
+  "rarity": "Masterwork",
+  "chat_link": "[&AgE+iAEA]"
+ },
+ {
   "id": 100466,
   "name": "Gift of the Astral Ward",
   "icon": "https://render.guildwars2.com/file/C47404C12AA33C0D69D7CBB5FEBC4412B9210C57/3122195.png",
@@ -2697,6 +5245,13 @@
   "icon": "https://render.guildwars2.com/file/7DF5364F6D3EA4749A2C777B2C572AC706152695/3123705.png",
   "rarity": "Basic",
   "chat_link": "[&AgF5iAEA]"
+ },
+ {
+  "id": 100477,
+  "name": "Ancient Coin",
+  "icon": "https://render.guildwars2.com/file/92C767A496CC057FBD66A26E1951EB5A960C49AC/3123699.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgF9iAEA]"
  },
  {
   "id": 100509,
@@ -2739,6 +5294,13 @@
   "icon": "https://render.guildwars2.com/file/65A9A8EB01E1D8FAB2B62016E737F2D91D54A300/3122193.png",
   "rarity": "Basic",
   "chat_link": "[&AgFiiQEA]"
+ },
+ {
+  "id": 100795,
+  "name": "Relic Chest",
+  "icon": "https://render.guildwars2.com/file/04F1D492CB0B181BBC5233AC9F90492D730C60CF/3122158.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgG7iQEA]"
  },
  {
   "id": 100798,
@@ -2790,11 +5352,39 @@
   "chat_link": "[&AgGyiwEA]"
  },
  {
+  "id": 101519,
+  "name": "Gift of Relics",
+  "icon": "https://render.guildwars2.com/file/D6E27E21C6B7125D756E4316F2D4576BD9E4D550/3255338.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGPjAEA]"
+ },
+ {
+  "id": 101540,
+  "name": "Mystic Facet",
+  "icon": "https://render.guildwars2.com/file/EDA0452ED3DD2A0DB0C0340ACCC83FE2DB0599BB/3255339.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgGkjAEA]"
+ },
+ {
+  "id": 101582,
+  "name": "Legendary Relic",
+  "icon": "https://render.guildwars2.com/file/08DED07BF6DF37E69A08D1C49D9C45D81BD8A5CA/3255567.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHOjAEA]"
+ },
+ {
   "id": 101595,
   "name": "Gift of Inner Nayos",
   "icon": "https://render.guildwars2.com/file/39E830DF5892D30A09CDE2AAF80D75E071DA07D0/3122199.png",
   "rarity": "Exotic",
   "chat_link": "[&AgHbjAEA]"
+ },
+ {
+  "id": 101728,
+  "name": "Tincture of Distilled World Bosses",
+  "icon": "https://render.guildwars2.com/file/37F1D06AA1A0B5D47EB341610D5C5A63FFA25F7B/3302540.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFgjQEA]"
  },
  {
   "id": 101771,
@@ -2804,11 +5394,67 @@
   "chat_link": "[&AgGLjQEA]"
  },
  {
+  "id": 101859,
+  "name": "Tincture of Distilled Convergences",
+  "icon": "https://render.guildwars2.com/file/37DDD1D41B3E060B36EC0E53C17B0C9E9C07DE01/3302539.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHjjQEA]"
+ },
+ {
   "id": 101882,
   "name": "Runestone of Suffusion",
   "icon": "https://render.guildwars2.com/file/4DA70151E547D3FE9C76E30607BA67964522D8A2/3302547.png",
   "rarity": "Legendary",
   "chat_link": "[&AgH6jQEA]"
+ },
+ {
+  "id": 102255,
+  "name": "Rotted Titan Amber",
+  "icon": "https://render.guildwars2.com/file/504227ABF7272B9DD8ECC4C494FBEBBF4296E368/3375062.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFvjwEA]"
+ },
+ {
+  "id": 102367,
+  "name": "Salmon of Knowledge Backpiece",
+  "icon": "https://render.guildwars2.com/file/73656EDEFFC3F55A0B3D3263704D99AD71DCB833/3593172.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHfjwEA]"
+ },
+ {
+  "id": 102467,
+  "name": "Neutralized Titan Alloy",
+  "icon": "https://render.guildwars2.com/file/92B1D6C8C1CF1908DBF10F24659D5D25080BA1EC/3375058.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFDkAEA]"
+ },
+ {
+  "id": 102503,
+  "name": "Lowland Pine Log",
+  "icon": "https://render.guildwars2.com/file/3FDB469FA0B15612A43B1534EDD8F6747C032EF4/3375064.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFnkAEA]"
+ },
+ {
+  "id": 102558,
+  "name": "Honey Flower",
+  "icon": "https://render.guildwars2.com/file/B4E067EC20C4020F707B61B45139B3012EDFB219/3375060.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGekAEA]"
+ },
+ {
+  "id": 102655,
+  "name": "Titan Heatstone",
+  "icon": "https://render.guildwars2.com/file/ADFDE2390DB1BC9109BA51CB5D55339C620357D5/3592778.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH/kAEA]"
+ },
+ {
+  "id": 102891,
+  "name": "Tier 1",
+  "icon": "https://render.guildwars2.com/file/49069F403CE4354C4415A02B5E2697172165D104/3374903.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHrkQEA]"
  },
  {
   "id": 102923,
@@ -2818,6 +5464,27 @@
   "chat_link": "[&AgELkgEA]"
  },
  {
+  "id": 102929,
+  "name": "Gift of Lowland Shore",
+  "icon": "https://render.guildwars2.com/file/0F4A10790EDB51CC038006155AB510458096050D/3375055.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgERkgEA]"
+ },
+ {
+  "id": 102958,
+  "name": "Gift of Janthir Syntri",
+  "icon": "https://render.guildwars2.com/file/D8C2FB01050308CFB0B251286B0334AC0F46027C/3375054.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgEukgEA]"
+ },
+ {
+  "id": 103103,
+  "name": "Sweet-Treated Pine Plank",
+  "icon": "https://render.guildwars2.com/file/770805EB02013F99C26574C05B245544A4060EED/3375065.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgG/kgEA]"
+ },
+ {
   "id": 103167,
   "name": "Titanplate Medium Shoulders",
   "icon": "https://render.guildwars2.com/file/BABCA521F79AA626974BFEBB6D6799D12B696D71/3376787.png",
@@ -2825,11 +5492,39 @@
   "chat_link": "[&AgH/kgEA]"
  },
  {
+  "id": 103279,
+  "name": "Charged Titan Ore",
+  "icon": "https://render.guildwars2.com/file/04800AD00DFEB801C3DF77973D49FC1D017C9A04/3375061.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFvkwEA]"
+ },
+ {
+  "id": 103351,
+  "name": "Mursaat Runestone",
+  "icon": "https://render.guildwars2.com/file/636FCB6D19952BE2AC1A7DF20F0A78AF1DFC7E60/3376085.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgG3kwEA]"
+ },
+ {
+  "id": 103427,
+  "name": "Mursaat Obsidian Chunk",
+  "icon": "https://render.guildwars2.com/file/E75844E3E9DA02E2520D03FC55540944F93A05D2/3592776.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgEDlAEA]"
+ },
+ {
   "id": 103518,
   "name": "Tier 2",
   "icon": "https://render.guildwars2.com/file/49069F403CE4354C4415A02B5E2697172165D104/3374903.png",
   "rarity": "Basic",
   "chat_link": "[&AgFelAEA]"
+ },
+ {
+  "id": 103530,
+  "name": "Kodan Cache Key",
+  "icon": "https://render.guildwars2.com/file/03C10F16F618B0170D5810DFDC2CC8557B4AD60A/3374822.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFqlAEA]"
  },
  {
   "id": 103598,
@@ -2846,11 +5541,102 @@
   "chat_link": "[&AgG1lAEA]"
  },
  {
+  "id": 103913,
+  "name": "Pile of Recycled Siege Equipment",
+  "icon": "https://render.guildwars2.com/file/B3DF01B49E3C299B09FAC338E9383F13C1F43706/3442798.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHplQEA]"
+ },
+ {
+  "id": 104229,
+  "name": "Vial of Titan Melted Liquid Obsidian",
+  "icon": "https://render.guildwars2.com/file/A26C0D6F7BF50D443FC4C971DE0CA423F85E4C39/3592775.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEllwEA]"
+ },
+ {
+  "id": 104282,
+  "name": "Shard of Mistburned Barrens",
+  "icon": "https://render.guildwars2.com/file/EF3CD8AD0528426901E9E6547D475E01E841DB95/3592774.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFalwEA]"
+ },
+ {
+  "id": 104313,
+  "name": "Gift of Mistburned Barrens",
+  "icon": "https://render.guildwars2.com/file/37CB6FBE986F04B75664750A0108CD07F80A0623/3592773.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgF5lwEA]"
+ },
+ {
+  "id": 104331,
+  "name": "Curious Mursaat Ruin Shard",
+  "icon": "https://render.guildwars2.com/file/3E0F9E2B9CEA649D540160AFB22AB650301B5171/3592777.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGLlwEA]"
+ },
+ {
   "id": 104570,
   "name": "WvW Exclusives Choice Chest",
   "icon": "https://render.guildwars2.com/file/76D2420F52E610E1521FC8D57EB15F2E2FAA31C9/1423782.png",
   "rarity": "Basic",
   "chat_link": "[&AgF6mAEA]"
+ },
+ {
+  "id": 104690,
+  "name": "Orrax Contained",
+  "icon": "https://render.guildwars2.com/file/C61975234AD30103EF7DAD0BD52578F00B0CDF5B/3629148.png",
+  "rarity": "Ascended",
+  "chat_link": "[&AgHymAEA]"
+ },
+ {
+  "id": 104699,
+  "name": "Gift of Janthir Wanderlust",
+  "icon": "https://render.guildwars2.com/file/6E3EF535D833F7049BC8DC75C728B6149873143B/3629247.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgH7mAEA]"
+ },
+ {
+  "id": 104704,
+  "name": "Askur Camping Cookout Backpiece",
+  "icon": "https://render.guildwars2.com/file/EE555B3777E24EFD0AC4219803DC343866E39B23/3629028.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEAmQEA]"
+ },
+ {
+  "id": 104717,
+  "name": "Gift of the Dessert",
+  "icon": "https://render.guildwars2.com/file/261F0E030546DD4143F8DCD305E90823C39DE1C8/3629211.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgENmQEA]"
+ },
+ {
+  "id": 104763,
+  "name": "Gift of the Mursaat Ruins",
+  "icon": "https://render.guildwars2.com/file/6CD1C40D04200F4AB55565C3BA02BAB0507BD42D/3629249.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgE7mQEA]"
+ },
+ {
+  "id": 104777,
+  "name": "Binding of the Dragon",
+  "icon": "https://render.guildwars2.com/file/7F1598BC4BEE3BBB9DA87EDB9046FBFB4D30E7CA/3629147.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFJmQEA]"
+ },
+ {
+  "id": 104791,
+  "name": "Gift of Titan Understanding",
+  "icon": "https://render.guildwars2.com/file/D4F635BDDA08E8B978B67605ED9DC406CED37F60/3629250.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFXmQEA]"
+ },
+ {
+  "id": 104829,
+  "name": "Curious Mursaat Remnants",
+  "icon": "https://render.guildwars2.com/file/96EF0A1708920D059FAFAAF05AFE18FD1CF39504/3630025.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgF9mQEA]"
  },
  {
   "id": 104838,
@@ -2860,11 +5646,81 @@
   "chat_link": "[&AgGGmQEA]"
  },
  {
+  "id": 104839,
+  "name": "Gift of the Side Course",
+  "icon": "https://render.guildwars2.com/file/262BE922052F65A77345CD68F6284BB20DE6972D/3629214.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGHmQEA]"
+ },
+ {
+  "id": 104844,
+  "name": "Fruit of the Shadow",
+  "icon": "https://render.guildwars2.com/file/3A0EBFF2690B38456F7A3D6E2046ADEFB81FB8F4/3629208.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGMmQEA]"
+ },
+ {
+  "id": 104846,
+  "name": "Gift of Shadows",
+  "icon": "https://render.guildwars2.com/file/3ECEAF5B1346BA6A63C85BB7C8590DFEE4EE53E8/3629209.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGOmQEA]"
+ },
+ {
+  "id": 104855,
+  "name": "Shard of Bava Nisos",
+  "icon": "https://render.guildwars2.com/file/38A5D5A2FF921BE476696EACFA0F015C24E629F9/3629254.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGXmQEA]"
+ },
+ {
+  "id": 104857,
+  "name": "Orrax Manifested",
+  "icon": "https://render.guildwars2.com/file/9C5948587832ACA31FD01298DE081BDE626CC607/3629149.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGZmQEA]"
+ },
+ {
+  "id": 104872,
+  "name": "Gift of the Feast",
+  "icon": "https://render.guildwars2.com/file/D1A66A94620B95736698D4D9AE0ECEC94AC66791/3629213.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGomQEA]"
+ },
+ {
+  "id": 104896,
+  "name": "Gift of Bava Nisos",
+  "icon": "https://render.guildwars2.com/file/CC2AF85864FDB592EE5638977C0A7D70AF745134/3629251.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHAmQEA]"
+ },
+ {
+  "id": 104908,
+  "name": "Shadowfruit Seeds",
+  "icon": "https://render.guildwars2.com/file/1743F86577B7EC0880B7E9C272F1B71BDAD01CF9/219415.png",
+  "rarity": "Rare",
+  "chat_link": "[&AgHMmQEA]"
+ },
+ {
+  "id": 104932,
+  "name": "Gift of the Entrée",
+  "icon": "https://render.guildwars2.com/file/3B4C651C0A72217DA35E4E11D1E1ECB5EA4B2407/3629212.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHkmQEA]"
+ },
+ {
   "id": 104934,
   "name": "Peer Reviewed Research",
   "icon": "https://render.guildwars2.com/file/A79203CF5D7739282BA9CF496647DDBEFE571D3A/3629401.png",
   "rarity": "Fine",
   "chat_link": "[&AgHmmQEA]"
+ },
+ {
+  "id": 104962,
+  "name": "Gift of the Mistburned Isles",
+  "icon": "https://render.guildwars2.com/file/DA0A3DDF1E067FF992210FC7984D6D140B3405F9/3629248.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgECmgEA]"
  },
  {
   "id": 104963,
@@ -2874,11 +5730,25 @@
   "chat_link": "[&AgEDmgEA]"
  },
  {
+  "id": 104965,
+  "name": "Gift of the Appetizer",
+  "icon": "https://render.guildwars2.com/file/B872EFDB02520AA29080EA19A76E3D38FCC9E7BA/3629210.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgEFmgEA]"
+ },
+ {
   "id": 105001,
   "name": "Tangled Depths Commander's Choice Chest",
   "icon": "https://render.guildwars2.com/file/2127D47C74BCCC26AA2DB5DFA75DBF7B4D42D43F/1424067.png",
   "rarity": "Exotic",
   "chat_link": "[&AgEpmgEA]"
+ },
+ {
+  "id": 105004,
+  "name": "Mists Gate Residue",
+  "icon": "https://render.guildwars2.com/file/7D6DC32F35F729761760399247FAFD2B1150053C/3630026.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEsmgEA]"
  },
  {
   "id": 105428,
@@ -2888,6 +5758,111 @@
   "chat_link": "[&AgHUmwEA]"
  },
  {
+  "id": 105686,
+  "name": "Raw Enchanting Stone",
+  "icon": "https://render.guildwars2.com/file/AA420C667F369E59BC075D6B06117613ED71DC0D/3710076.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHWnAEA]"
+ },
+ {
+  "id": 105804,
+  "name": "Gift of the People",
+  "icon": "https://render.guildwars2.com/file/45B44097576D0F0A7D0C5E06985E18AB77D8F8F5/3708961.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFMnQEA]"
+ },
+ {
+  "id": 105848,
+  "name": "Concentrated Chromatic Sap",
+  "icon": "https://render.guildwars2.com/file/62B6A3561704ED626FE46046F041A3B1DA7ADB51/3710069.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgF4nQEA]"
+ },
+ {
+  "id": 105933,
+  "name": "Patron of the Magical Arts Plaque",
+  "icon": "https://render.guildwars2.com/file/04BBDBF2746479F9F4DA2EE0ED5AE35CA602DEA8/3710055.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHNnQEA]"
+ },
+ {
+  "id": 106370,
+  "name": "Survivor's Enchanted Compass",
+  "icon": "https://render.guildwars2.com/file/3DF23197BD570150B071C7949BE9F5BBFE50D434/3710062.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGCnwEA]"
+ },
+ {
+  "id": 106385,
+  "name": "Chromatic Sap",
+  "icon": "https://render.guildwars2.com/file/2714DAB2CB9C40510190E7C4E30F1BFAED732B99/3710068.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGRnwEA]"
+ },
+ {
+  "id": 106467,
+  "name": "Gift of Shipwreck Strand Exploration",
+  "icon": "https://render.guildwars2.com/file/69490A215111E1BA0A7C307AC590316E560D2DB4/3708957.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHjnwEA]"
+ },
+ {
+  "id": 106627,
+  "name": "Seer Wreath of Service",
+  "icon": "https://render.guildwars2.com/file/0D36C238C4EB0337FA32D6D507D8F3C925BE10F6/3710056.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgGDoAEA]"
+ },
+ {
+  "id": 106672,
+  "name": "Gift of Starlit Weald Exploration",
+  "icon": "https://render.guildwars2.com/file/7236FF7200ADFA3F973E51B40A582FF00316F2AD/3708958.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGwoAEA]"
+ },
+ {
+  "id": 106712,
+  "name": "Gift of the Survivors",
+  "icon": "https://render.guildwars2.com/file/CAE0204429420B293DBD30C864E82C1A17EF7E1D/3708963.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHYoAEA]"
+ },
+ {
+  "id": 106732,
+  "name": "Chromatic Resin Box",
+  "icon": "https://render.guildwars2.com/file/335F2935AFB5C5E0A6FD140EE8E25B154CA278A9/3653507.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgHsoAEA]"
+ },
+ {
+  "id": 106957,
+  "name": "Core Relic Chest",
+  "icon": "https://render.guildwars2.com/file/67F8D3DBD1F9FBD516579579F66E1F243B23CAE7/3744654.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgHNoQEA]"
+ },
+ {
+  "id": 106975,
+  "name": "Gift of Infused Gems",
+  "icon": "https://render.guildwars2.com/file/A4BC3958B8D52F1C667535DE0C0911DE40ECC892/3744703.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHfoQEA]"
+ },
+ {
+  "id": 106986,
+  "name": "Gift of the Hylek",
+  "icon": "https://render.guildwars2.com/file/BBCEE0C2745C1D33D61F9BA6487B4B4826BC947C/3744702.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHqoQEA]"
+ },
+ {
+  "id": 107007,
+  "name": "Shard of Zintl",
+  "icon": "https://render.guildwars2.com/file/582641FE0D5FD2AB0903CA0050049167A89CB97C/67028.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgH/oQEA]"
+ },
+ {
   "id": 107019,
   "name": "Weekly Quickplay Raid Cache",
   "icon": "https://render.guildwars2.com/file/B70ACA7417249C2A01081D6E1D6FEBC34391B645/1302747.png",
@@ -2895,10 +5870,164 @@
   "chat_link": "[&AgELogEA]"
  },
  {
+  "id": 107022,
+  "name": "Endless Summer",
+  "icon": "https://render.guildwars2.com/file/2869C8BF337BBA66173504119A0380C7BB13EB31/3745902.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgEOogEA]"
+ },
+ {
+  "id": 107040,
+  "name": "Gift of Rays",
+  "icon": "https://render.guildwars2.com/file/2B6B0EB936F6AE206C7A5B1D579108B9A8019CFC/3744704.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgEgogEA]"
+ },
+ {
+  "id": 107076,
+  "name": "Dragonfly Steaks",
+  "icon": "https://render.guildwars2.com/file/D73E64D9801DDA9D27213DCFFB12F228EB3F1B65/63084.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgFEogEA]"
+ },
+ {
+  "id": 107136,
+  "name": "Gift of the Sun",
+  "icon": "https://render.guildwars2.com/file/4E0EE392D03662746C5ECBFAFCD2D8C480D23BA6/3744705.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGAogEA]"
+ },
+ {
+  "id": 107201,
+  "name": "Gift of the Beach",
+  "icon": "https://render.guildwars2.com/file/97E3FC0631BD177AF7EEF8BF05949D344C0BF13D/3744701.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHBogEA]"
+ },
+ {
   "id": 108838,
   "name": "WvW Weapons Locker",
   "icon": "https://render.guildwars2.com/file/6B0636394DD273CA3ED6D56C76D7ADDFAD0310CA/3762134.png",
   "rarity": "Exotic",
   "chat_link": "[&AgEmqQEA]"
+ },
+ {
+  "id": 109012,
+  "name": "Strife Unending",
+  "icon": "https://render.guildwars2.com/file/5B3A01AC083B965D2077F2D402D00847E2D41B01/3769860.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHUqQEA]"
+ },
+ {
+  "id": 109070,
+  "name": "Stella Radians",
+  "icon": "https://render.guildwars2.com/file/2E4C9D4766C40BB9CBAE28749D78B7B32A9CE608/3769859.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgEOqgEA]"
+ },
+ {
+  "id": 109114,
+  "name": "Gift of Eternity's Garden Exploration",
+  "icon": "https://render.guildwars2.com/file/365171412593DC2E1B0F4ED1C15874D2DF25E263/3770116.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgE6qgEA]"
+ },
+ {
+  "id": 109141,
+  "name": "Preserved Eidolon Hide",
+  "icon": "https://render.guildwars2.com/file/23BAF7DA1D44B145E1BCB4B97E50B1D9AFFC64F5/3771064.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFVqgEA]"
+ },
+ {
+  "id": 109161,
+  "name": "Gift of Shadowstones",
+  "icon": "https://render.guildwars2.com/file/54746B32C110D5303B56D4800C5B32C40DBF2EED/3770119.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFpqgEA]"
+ },
+ {
+  "id": 109274,
+  "name": "Shadowstone Orb",
+  "icon": "https://render.guildwars2.com/file/653814587FD90F210CE9716D2DE3741ABADF0F9A/3771069.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgHaqgEA]"
+ },
+ {
+  "id": 109361,
+  "name": "Gift of Regrowth",
+  "icon": "https://render.guildwars2.com/file/3607916D32C495D82AD450020DDDD365F050FDD1/3770117.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgExqwEA]"
+ },
+ {
+  "id": 109363,
+  "name": "Gift of the Warclaw",
+  "icon": "https://render.guildwars2.com/file/141392C30AB1E5790213F83837154969F74C791A/3770122.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEzqwEA]"
+ },
+ {
+  "id": 109391,
+  "name": "Vial of Liquid Shadowstone",
+  "icon": "https://render.guildwars2.com/file/E609A5B574AF97E4E74E9ED3250FCC7F6AFF28FF/3771060.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgFPqwEA]"
+ },
+ {
+  "id": 109459,
+  "name": "Shadowstone Fragment",
+  "icon": "https://render.guildwars2.com/file/E775F80195D7B835E4C81CA47EB19A5924E4ADF1/3771067.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGTqwEA]"
+ },
+ {
+  "id": 109469,
+  "name": "Gift of Galdra",
+  "icon": "https://render.guildwars2.com/file/693C4E2B1494A297CA4E6F15B503AD22CAE8404E/3770115.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGdqwEA]"
+ },
+ {
+  "id": 109489,
+  "name": "Gift of Restoration",
+  "icon": "https://render.guildwars2.com/file/DEC4CE0CB767CF720977D103D95072FE976A917D/3770118.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGxqwEA]"
+ },
+ {
+  "id": 109618,
+  "name": "Gift of the Mistwalker",
+  "icon": "https://render.guildwars2.com/file/B6559537EFDA0EC9E50DF7CAEC74A2220EE114A4/3770120.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgEyrAEA]"
+ },
+ {
+  "id": 109666,
+  "name": "Seer Runestone",
+  "icon": "https://render.guildwars2.com/file/EF7653289B033CBCAD3412370A930FA2001AE59F/3771072.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgFirAEA]"
+ },
+ {
+  "id": 109686,
+  "name": "Gift of the Mist Warrior",
+  "icon": "https://render.guildwars2.com/file/1404BD5F61AECA05FD06C8D89B9F98A20BF4CE7B/3770121.png",
+  "rarity": "Exotic",
+  "chat_link": "[&AgF2rAEA]"
+ },
+ {
+  "id": 109715,
+  "name": "Shadowstone Containment Frame",
+  "icon": "https://render.guildwars2.com/file/31B61E164159B1FAC2561E5BC135072255A27512/3771068.png",
+  "rarity": "Legendary",
+  "chat_link": "[&AgGTrAEA]"
+ },
+ {
+  "id": 110470,
+  "name": "Sunspear Sanctuary",
+  "icon": "https://render.guildwars2.com/file/591C805535FCAB23A408B20864D1C01F3F1B282C/1766886.png",
+  "rarity": "Basic",
+  "chat_link": "[&AgGGrwEA]"
  }
 ]

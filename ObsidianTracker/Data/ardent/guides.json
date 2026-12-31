@@ -4,7 +4,7 @@
  "topics": [
   {
    "id": "overview",
-   "title": "Start here: Ardent Glorious",
+   "title": "Ardent Glorious armor",
    "group": "Start here",
    "summary": "Ardent Glorious is a legendary armor set that you earn through ranked PvP, which means player-versus-player battles. It has six pieces (helm, shoulders, coat, gloves, leggings and boots) in each of three weights: light, medium and heavy. You make each legendary piece in the Mystic Forge, a crafting station in Lion's Arch and other hubs. It takes one ascended Ardent piece and three gifts.",
    "items": [
@@ -114,6 +114,58 @@
        ]
       },
       {
+       "title": "How long it takes",
+       "text": "League Tickets are the slowest part. A full ranked season gives at most 120 of them, so one weight takes about 3 full seasons. You can collect the other parts while you wait. See the Between seasons guide to tell if a season is running."
+      }
+     ]
+    },
+    {
+     "title": "Daily & weekly",
+     "sections": [
+      {
+       "title": "The loop",
+       "text": "Play ranked while a season runs, with the Glorious reward track selected in every PvP game. A season pays at most 120 League Tickets, so the seasons set the pace.",
+       "image": "guides/ardent/diag_daily_weekly_ardent.png",
+       "image_note": "Daily and weekly loop."
+      },
+      {
+       "title": "Daily",
+       "steps": [
+        "Ranked matches (from PvP rank 20, while a season runs): a win gives 10 pips and a loss 3. The 6 tier chests (670 pips) pay 100 League Tickets and 400 Ascended Shards of Glory; after that, each Byzantium repeat (180 pips) pays 100 shards.",
+        "Glorious Reward Track: 20,000 points a run (a win gives 700, a loss 350), ranked or unranked. Each run gives 1 Mist Core Fragment plus a choice of a second. WvW does not advance it."
+       ]
+      },
+      {
+       "title": "Weekly",
+       "steps": [
+        "Weekly automated tournament (Sundays): 10 Ascended Shards of Glory for joining, and a box with 50 shards and 5 League Tickets for the top 16.",
+        "PvP League Vendor: 5 Mystic Clovers a week."
+       ]
+      },
+      {
+       "title": "Every season",
+       "steps": [
+        "Up to 120 League Tickets: 100 from the six tier chests and 20 from two envelopes.",
+        "Emblem of Victory: 120 ranked wins, counted across seasons, give a season reward item (not tickets)."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Recipe tree",
+     "sections": [
+      {
+       "title": "One piece, three levels",
+       "text": "A legendary piece comes from an ascended Ardent piece and three gifts. Each gift is made from its own parts, shown below.",
+       "image": "guides/ardent/diag_recipe_tree.png",
+       "image_note": "Counts are per piece."
+      }
+     ]
+    },
+    {
+     "title": "Totals",
+     "sections": [
+      {
        "title": "What you need per weight",
        "text": "For all six pieces of one weight you need 300 League Tickets, 3,200 Ascended Shards of Glory, 7,500 Shards of Glory and 6 Mist Core Fragments. The Ardent pieces also cost 20 Grandmaster Marks and about 13 gold. You craft the marks at level 500. Learning the recipe and buying the recipe book for the components cost 10 League Tickets each, on top of the 300.",
        "items": [
@@ -132,21 +184,6 @@
          "id": 77531
         }
        ]
-      },
-      {
-       "title": "How long it takes",
-       "text": "League Tickets are the slowest part. A full ranked season gives at most 120 of them, so one weight takes about 3 full seasons. You can collect the other parts while you wait. See the Between seasons guide to tell if a season is running."
-      }
-     ]
-    },
-    {
-     "title": "Recipe tree",
-     "sections": [
-      {
-       "title": "One piece, three levels",
-       "text": "A legendary piece comes from an ascended Ardent piece and three gifts. Each gift is made from its own parts, shown below.",
-       "image": "guides/ardent/diag_recipe_tree.png",
-       "image_note": "Counts are per piece."
       },
       {
        "title": "Per weight (6 pieces)",
@@ -194,15 +231,26 @@
       }
      ]
     }
-   ],
-   "menu": "Start here"
+   ]
   },
   {
    "id": "league_start",
    "title": "Ranked PvP for newcomers",
    "group": "Start here",
    "summary": "Never played ranked PvP? This guide covers how to get into ranked games, a few habits that help a lot, and how to pace yourself.",
-   "items": [],
+   "items": [
+    {
+     "id": 30,
+     "kind": "currency"
+    },
+    {
+     "id": 33,
+     "kind": "currency"
+    },
+    {
+     "id": 70820
+    }
+   ],
    "links": [
     {
      "site": "MetaBattle",
@@ -1731,15 +1779,15 @@
    ]
   },
   {
-   "id": 80714,
+   "id": 81346,
    "forms": [
-    "Carbonized Mithrillium Ingot"
+    "Boxes of Grandmaster Marks"
    ]
   },
   {
-   "id": 49960,
+   "id": 80714,
    "forms": [
-    "Chests of the Mists"
+    "Carbonized Mithrillium Ingot"
    ]
   },
   {
@@ -1778,6 +1826,12 @@
    "id": 86745,
    "forms": [
     "Envelope of 10 League Tickets"
+   ]
+  },
+  {
+   "id": 38022,
+   "forms": [
+    "Fractal Relics"
    ]
   },
   {
@@ -1887,123 +1941,15 @@
    ]
   },
   {
-   "id": 67166,
-   "forms": [
-    "Glorious Armguards"
-   ]
-  },
-  {
    "id": 67324,
    "forms": [
     "Glorious Armor Box"
    ]
   },
   {
-   "id": 67159,
-   "forms": [
-    "Glorious Breastplate"
-   ]
-  },
-  {
-   "id": 67140,
-   "forms": [
-    "Glorious Brigandine"
-   ]
-  },
-  {
-   "id": 67138,
-   "forms": [
-    "Glorious Cap"
-   ]
-  },
-  {
-   "id": 67167,
-   "forms": [
-    "Glorious Crown"
-   ]
-  },
-  {
-   "id": 67150,
-   "forms": [
-    "Glorious Epaulets"
-   ]
-  },
-  {
-   "id": 67164,
-   "forms": [
-    "Glorious Footgear"
-   ]
-  },
-  {
-   "id": 67160,
-   "forms": [
-    "Glorious Gauntlets"
-   ]
-  },
-  {
-   "id": 67168,
-   "forms": [
-    "Glorious Leggings"
-   ]
-  },
-  {
-   "id": 67137,
-   "forms": [
-    "Glorious Legguards"
-   ]
-  },
-  {
-   "id": 67162,
-   "forms": [
-    "Glorious Legplates"
-   ]
-  },
-  {
-   "id": 67163,
-   "forms": [
-    "Glorious Pauldrons"
-   ]
-  },
-  {
-   "id": 67161,
-   "forms": [
-    "Glorious Plate Helm"
-   ]
-  },
-  {
-   "id": 67165,
-   "forms": [
-    "Glorious Raiment"
-   ]
-  },
-  {
-   "id": 67155,
-   "forms": [
-    "Glorious Shinplates"
-   ]
-  },
-  {
-   "id": 67136,
-   "forms": [
-    "Glorious Shoulderguards"
-   ]
-  },
-  {
    "id": 67323,
    "forms": [
     "Glorious Victor's Armor Box"
-   ]
-  },
-  {
-   "id": 67135,
-   "forms": [
-    "Glorious Wargreaves"
-   ]
-  },
-  {
-   "id": 67139,
-   "forms": [
-    "Glorious Wristplates"
    ]
   },
   {
@@ -2083,6 +2029,12 @@
    ]
   },
   {
+   "id": 63872,
+   "forms": [
+    "Mini Llama"
+   ]
+  },
+  {
    "id": 77531,
    "forms": [
     "Mist Core Fragment",
@@ -2118,8 +2070,7 @@
   {
    "id": 24277,
    "forms": [
-    "Pile of Crystalline Dust",
-    "Crystalline Dust"
+    "Pile of Crystalline Dust"
    ]
   },
   {
@@ -2170,7 +2121,8 @@
   {
    "id": 46,
    "forms": [
-    "PvP Tournament Vouchers"
+    "PvP Tournament Vouchers",
+    "Tournament Vouchers"
    ],
    "kind": "currency"
   },

@@ -1,0 +1,949 @@
+{
+ "_about": "Guides for the Runes, Sigils & Relic set. The text is our own summary of the linked sources; items are listed by id and their names, icons and details come from shared/items.json. Topics shared by every set live in shared/guides.json, and a set topic with the same id wins.",
+ "topics": [
+  {
+   "id": "overview",
+   "title": "Runes, Sigils & Relic",
+   "group": "Start here",
+   "summary": "16 legendary upgrades: 7 runes, 8 sigils and 1 relic. Each is forged from its own gift, a Gift of Craftsmanship, Condensed Might and Condensed Magic.",
+   "items": [
+    {
+     "id": 91536
+    },
+    {
+     "id": 91505
+    },
+    {
+     "id": 101582
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Rune",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Rune"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Sigil",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Sigil"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Relic",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Relic"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Armory",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Armory"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "What they do",
+       "text": "A legendary rune can act as any other superior rune, a legendary sigil as any other superior sigil, and the legendary relic as any other relic you have unlocked. Runes and sigils come out of any gear without an Upgrade Extractor. They have no visual effects of their own."
+      },
+      {
+       "title": "How many you can own",
+       "text": "The Legendary Armory holds up to 7 runes (6 armor pieces and the breathing apparatus), 8 sigils (all land and aquatic weapon sets) and 1 relic."
+      },
+      {
+       "title": "Step by step",
+       "steps": [
+        "Pick the copies you want in the Settings tab. Every tab counts only those.",
+        "Buy the recipe sheets you need from a master craftsman: Recipe: Mystic Aspect for runes, Recipe: Mystic Mote for sigils. Each costs 35,000 karma and 25 Piles of Lucent Crystal.",
+        "Learn the eight recipes behind Condensed Might and Condensed Magic. Miyani sells each for 10 gold.",
+        "Trade for 50 Provisioner Tokens per copy: they buy its Gift of Craftsmanship.",
+        "Make the gift of the rune, sigil or relic, then forge the four gifts together in the Mystic Forge."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Daily & weekly",
+     "sections": [
+      {
+       "title": "The loop",
+       "text": "Provisioner Tokens and Mystic Clovers set the pace: trade for tokens every day and buy the capped clovers every week. Weekly reset: Monday 07:30 UTC.",
+       "image": "guides/upgrades/diag_daily_weekly_upgrades.png",
+       "image_note": "Daily and weekly loop."
+      },
+      {
+       "title": "Daily",
+       "steps": [
+        "Provisioner Tokens: one trade a day per vendor tab in the Horn of Maguuma, Inner Nayos and Janthir (Ward Member Bones: 7 a week). In Skywatch Archipelago, Amnytas and Inner Nayos one trade locks that provisioner until the daily reset.",
+        "Lyhr and Ward Crafter Lucirae sell Mystic Clovers with no limit."
+       ]
+      },
+      {
+       "title": "Weekly",
+       "steps": [
+        "Provisioner Tokens: 7 trades a week per item in the major cities and per vendor tab in the Heart of Maguuma.",
+        "Mystic Clovers: 10 from Miyani and the Mystic Forge Attendants (one shared limit), 10 from BUY-4373, 15 from Manfred Njallson, 5 from the PvP League Vendor and 5 from Dugan."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Totals",
+     "sections": [
+      {
+       "title": "All copies",
+       "text": "Every copy together takes 405 Mystic Clovers, 2,050 ecto, 950 Obsidian Shards and 800 Provisioner Tokens."
+      },
+      {
+       "title": "Per copy",
+       "text": "Rune: 20 Mystic Clovers, 100 ecto, 50 Obsidian Shards and 50 Provisioner Tokens. Sigil: 30 clovers, 150 ecto, 75 Obsidian Shards and 50 tokens. Relic: 25 clovers, 150 ecto and 50 tokens, no Obsidian Shards.",
+       "collapsed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rune",
+   "guide": {
+    "charm_*": "",
+    "lucent": ""
+   },
+   "title": "Legendary Rune",
+   "menu": "Legendary Rune",
+   "group": "Upgrades",
+   "summary": "Gift of Runes: 50 Mystic Aspects, 20 Mystic Clovers, 100 ecto and 50 Obsidian Shards per rune.",
+   "items": [
+    {
+     "id": 91536
+    },
+    {
+     "id": 89218
+    },
+    {
+     "id": 89105
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Rune",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Rune"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Runes",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Runes"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Mystic Aspect",
+     "url": "https://wiki.guildwars2.com/wiki/Mystic_Aspect"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "The rune",
+       "text": "In the Mystic Forge, combine the Gift of Runes, a Gift of Craftsmanship, a Gift of Condensed Might and a Gift of Condensed Magic.",
+       "items": [
+        {
+         "id": 91536
+        },
+        {
+         "id": 89218
+        }
+       ],
+       "image": "guides/upgrades/diag_rune.png",
+       "image_note": "Legendary Rune recipe tree.",
+       "wps": [
+        {
+         "name": "Trader's Forum Waypoint",
+         "code": "[&BBAEAAA=]",
+         "note": "Mystic Forge, Lion's Arch.",
+         "map": 50
+        }
+       ]
+      },
+      {
+       "title": "Mystic Aspect",
+       "text": "A Tailor, Leatherworker or Armorsmith at rating 75 makes one from 10 Piles of Lucent Crystal and one Charm each of Brilliance, Potence and Skill. One rune needs 500 crystals and 50 of each charm.",
+       "items": [
+        {
+         "id": 89105
+        },
+        {
+         "id": 89271
+        },
+        {
+         "id": 89103
+        },
+        {
+         "id": 89258
+        },
+        {
+         "id": 89216
+        }
+       ]
+      },
+      {
+       "title": "Charms",
+       "text": "Buy them on the trading post or salvage runes. In the Mystic Forge, any three charms and a Philosopher's Stone give a random charm, more often one you did not put in."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sigil",
+   "guide": {
+    "symbol_*": ""
+   },
+   "title": "Legendary Sigil",
+   "menu": "Legendary Sigil",
+   "group": "Upgrades",
+   "summary": "Gift of Sigils: 75 Mystic Motes, 30 Mystic Clovers, 150 ecto and 75 Obsidian Shards per sigil.",
+   "items": [
+    {
+     "id": 91505
+    },
+    {
+     "id": 91449
+    },
+    {
+     "id": 89133
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Sigil",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Sigil"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Sigils",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Sigils"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Mystic Mote",
+     "url": "https://wiki.guildwars2.com/wiki/Mystic_Mote"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "The sigil",
+       "text": "In the Mystic Forge, combine the Gift of Sigils, a Gift of Craftsmanship, a Gift of Condensed Might and a Gift of Condensed Magic.",
+       "items": [
+        {
+         "id": 91505
+        },
+        {
+         "id": 91449
+        }
+       ],
+       "image": "guides/upgrades/diag_sigil.png",
+       "image_note": "Legendary Sigil recipe tree.",
+       "wps": [
+        {
+         "name": "Trader's Forum Waypoint",
+         "code": "[&BBAEAAA=]",
+         "note": "Mystic Forge, Lion's Arch.",
+         "map": 50
+        }
+       ]
+      },
+      {
+       "title": "Mystic Mote",
+       "text": "An Artificer, Huntsman or Weaponsmith at rating 75 makes one from 10 Piles of Lucent Crystal and one Symbol each of Control, Enhancement and Pain. One sigil needs 750 crystals and 75 of each symbol.",
+       "items": [
+        {
+         "id": 89133
+        },
+        {
+         "id": 89271
+        },
+        {
+         "id": 89098
+        },
+        {
+         "id": 89141
+        },
+        {
+         "id": 89182
+        }
+       ]
+      },
+      {
+       "title": "Symbols",
+       "text": "Buy them on the trading post or salvage sigils. In the Mystic Forge, any three symbols and a Philosopher's Stone give a random symbol, more often one you did not put in."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "relic",
+   "guide": {
+    "facet": "",
+    "notes": "Gift of Research",
+    "thermo": "Gift of Research",
+    "eol": "Gift of Research"
+   },
+   "title": "Legendary Relic",
+   "menu": "Legendary Relic",
+   "group": "Upgrades",
+   "summary": "Gift of Relics: 25 Mystic Facets, 25 Mystic Clovers, 150 ecto and 1 Gift of Research.",
+   "items": [
+    {
+     "id": 101582
+    },
+    {
+     "id": 101519
+    },
+    {
+     "id": 101540
+    },
+    {
+     "id": 97655
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Relic",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Relic"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Relics",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Relics"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Mystic Facet",
+     "url": "https://wiki.guildwars2.com/wiki/Mystic_Facet"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Research",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Research"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "The relic",
+       "text": "In the Mystic Forge, combine the Gift of Relics, a Gift of Craftsmanship, a Gift of Condensed Might and a Gift of Condensed Magic.",
+       "items": [
+        {
+         "id": 101582
+        },
+        {
+         "id": 101519
+        }
+       ],
+       "image": "guides/upgrades/diag_relic.png",
+       "image_note": "Legendary Relic recipe tree.",
+       "wps": [
+        {
+         "name": "Trader's Forum Waypoint",
+         "code": "[&BBAEAAA=]",
+         "note": "Mystic Forge, Lion's Arch.",
+         "map": 50
+        }
+       ]
+      },
+      {
+       "title": "Mystic Facet",
+       "text": "Buy them on the trading post, or forge 1 exotic relic with 3 stacks of 250 Piles of Lucent Crystal. That gives 1 facet, rarely 5. Forging all 25 takes 25 relics and up to 18,750 crystals.",
+       "items": [
+        {
+         "id": 101540
+        },
+        {
+         "id": 89271
+        }
+       ]
+      },
+      {
+       "title": "Gift of Research",
+       "text": "In the Mystic Forge, combine 500 Hydrocatalytic Reagents, 250 Thermocatalytic Reagents and 250 exotic Essences of Luck. Master craftsmen sell 10 Hydrocatalytic Reagents for 50 Research Notes, so the gift takes 2,500 notes.",
+       "items": [
+        {
+         "id": 97655
+        }
+       ]
+      },
+      {
+       "title": "Relics it can use",
+       "text": "Core relics always work. Relics from Secrets of the Obscure work if you own that expansion. Relics from Janthir Wilds and Visions of Eternity work once you have credit for them in their relic collection."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "condensed",
+   "title": "Condensed Might and Magic",
+   "menu": "Condensed gifts",
+   "group": "Materials",
+   "summary": "One Gift of Condensed Might and one Gift of Condensed Magic per copy: eight smaller gifts of 100 T6, 250 T5, 50 T4 and 50 T3 materials each.",
+   "items": [
+    {
+     "id": 70867
+    },
+    {
+     "id": 76530
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Condensed Might",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Condensed_Might"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Condensed Magic",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Condensed_Magic"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Making them",
+       "text": "An Artificer, Huntsman or Weaponsmith at rating 400 makes the eight smaller gifts: Claws, Scales, Bones and Fangs for Might; Blood, Venom, Totems and Dust for Magic. Miyani sells each recipe for 10 gold. The Mystic Forge combines four into one Condensed gift.",
+       "items": [
+        {
+         "id": 70867
+        },
+        {
+         "id": 76530
+        }
+       ],
+       "image": "guides/upgrades/diag_condensed.png",
+       "image_note": "Gift of Condensed Might and Gift of Condensed Magic recipe trees.",
+       "wps": [
+        {
+         "name": "Trader's Forum Waypoint",
+         "code": "[&BBAEAAA=]",
+         "note": "Miyani, Lion's Arch.",
+         "map": 50
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ecto",
+   "guide": {
+    "ecto": ""
+   },
+   "title": "Glob of Ectoplasm",
+   "menu": "Ectoplasm",
+   "group": "Materials",
+   "summary": "100 per rune, 150 per sigil and 150 for the relic: 2,050 for all 16.",
+   "items": [
+    {
+     "id": 19721
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Glob of Ectoplasm",
+     "url": "https://wiki.guildwars2.com/wiki/Glob_of_Ectoplasm"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Where it goes",
+       "text": "The Gift of Runes, the Gift of Sigils and the Gift of Relics take it. Mystic Clovers made in the Mystic Forge take more. The trading post sells it.",
+       "items": [
+        {
+         "id": 19721
+        }
+       ]
+      },
+      {
+       "title": "Where it comes from",
+       "text": "Ecto only comes from salvage and a few chests, or the trading post.",
+       "image": "guides/shared/diag_ecto.png",
+       "image_note": "Where ecto comes from."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tokens",
+   "adapts": true,
+   "summary": "50 per copy, for its Gift of Craftsmanship: 800 for all 16. Horn of Maguuma, Inner Nayos and Janthir provisioners trade once a day per tab (Ward Member Bones: 7 a week), those in the cities 7 times a week per item and those in the Heart of Maguuma 7 times a week per tab. No limit: time-gated materials in the cities, and Rend Scorchmaul in the Wizard's Tower."
+  },
+  {
+   "id": "clovers",
+   "adapts": true,
+   "summary": "20 per rune, 30 per sigil and 25 for the relic: 405 for all 16."
+  },
+  {
+   "id": "shards",
+   "adapts": true,
+   "summary": "50 per rune and 75 per sigil: 950 for all 15, plus clovers if forged. The relic itself takes none."
+  },
+  {
+   "id": "t6",
+   "adapts": true,
+   "summary": "Each copy takes one Gift of Condensed Might and one Gift of Condensed Magic: 100 T6, 250 T5, 50 T4 and 50 T3 of each of their eight types.",
+   "texts": {
+    "What you need": "Might: Vicious Fang, Ancient Bone, Vicious Claw, Armored Scale. Magic: Vial of Powerful Blood, Elaborate Totem, Powerful Venom Sac, Pile of Crystalline Dust. Each copy needs both gifts, so 3,600 T3-T6 materials."
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "id": 24358,
+   "forms": [
+    "Ancient Bone"
+   ]
+  },
+  {
+   "id": 24289,
+   "forms": [
+    "Armored Scale"
+   ]
+  },
+  {
+   "id": 89103,
+   "forms": [
+    "Charm of Brilliance"
+   ]
+  },
+  {
+   "id": 89258,
+   "forms": [
+    "Charm of Potence"
+   ]
+  },
+  {
+   "id": 89216,
+   "forms": [
+    "Charm of Skill"
+   ]
+  },
+  {
+   "id": 24300,
+   "forms": [
+    "Elaborate Totem"
+   ]
+  },
+  {
+   "id": 24363,
+   "forms": [
+    "Engraved Totem"
+   ]
+  },
+  {
+   "id": 45178,
+   "forms": [
+    "Exotic Essence of Luck"
+   ]
+  },
+  {
+   "id": 38022,
+   "forms": [
+    "Fractal Relics"
+   ]
+  },
+  {
+   "id": 72606,
+   "forms": [
+    "Fractal Reliquary"
+   ]
+  },
+  {
+   "id": 24281,
+   "forms": [
+    "Full Venom Sac"
+   ]
+  },
+  {
+   "id": 71655,
+   "forms": [
+    "Gift of Blood"
+   ]
+  },
+  {
+   "id": 71123,
+   "forms": [
+    "Gift of Bones"
+   ]
+  },
+  {
+   "id": 70801,
+   "forms": [
+    "Gift of Claws"
+   ]
+  },
+  {
+   "id": 76530,
+   "forms": [
+    "Gift of Condensed Magic"
+   ]
+  },
+  {
+   "id": 70867,
+   "forms": [
+    "Gift of Condensed Might"
+   ]
+  },
+  {
+   "id": 77451,
+   "forms": [
+    "Gift of Craftsmanship"
+   ]
+  },
+  {
+   "id": 73196,
+   "forms": [
+    "Gift of Dust"
+   ]
+  },
+  {
+   "id": 75744,
+   "forms": [
+    "Gift of Fangs"
+   ]
+  },
+  {
+   "id": 101519,
+   "forms": [
+    "Gift of Relics"
+   ]
+  },
+  {
+   "id": 97655,
+   "forms": [
+    "Gift of Research"
+   ]
+  },
+  {
+   "id": 89218,
+   "forms": [
+    "Gift of Runes"
+   ]
+  },
+  {
+   "id": 75299,
+   "forms": [
+    "Gift of Scales"
+   ]
+  },
+  {
+   "id": 91449,
+   "forms": [
+    "Gift of Sigils"
+   ]
+  },
+  {
+   "id": 73236,
+   "forms": [
+    "Gift of Totems"
+   ]
+  },
+  {
+   "id": 71787,
+   "forms": [
+    "Gift of Venom"
+   ]
+  },
+  {
+   "id": 19721,
+   "forms": [
+    "Glob of Ectoplasm",
+    "Globs of Ectoplasm",
+    "ecto"
+   ]
+  },
+  {
+   "id": 24345,
+   "forms": [
+    "Heavy Bone"
+   ]
+  },
+  {
+   "id": 95813,
+   "forms": [
+    "Hydrocatalytic Reagent",
+    "Hydrocatalytic Reagents"
+   ]
+  },
+  {
+   "id": 24299,
+   "forms": [
+    "Intricate Totem"
+   ]
+  },
+  {
+   "id": 24341,
+   "forms": [
+    "Large Bone"
+   ]
+  },
+  {
+   "id": 24350,
+   "forms": [
+    "Large Claw"
+   ]
+  },
+  {
+   "id": 24356,
+   "forms": [
+    "Large Fang"
+   ]
+  },
+  {
+   "id": 24288,
+   "forms": [
+    "Large Scale"
+   ]
+  },
+  {
+   "id": 24366,
+   "forms": [
+    "Large Skulls"
+   ]
+  },
+  {
+   "id": 101582,
+   "forms": [
+    "Legendary Relic"
+   ]
+  },
+  {
+   "id": 91536,
+   "forms": [
+    "Legendary Rune"
+   ]
+  },
+  {
+   "id": 91505,
+   "forms": [
+    "Legendary Sigil"
+   ]
+  },
+  {
+   "id": 89140,
+   "forms": [
+    "Lucent Motes"
+   ]
+  },
+  {
+   "id": 89105,
+   "forms": [
+    "Mystic Aspect",
+    "Mystic Aspects"
+   ]
+  },
+  {
+   "id": 19675,
+   "forms": [
+    "Mystic Clover",
+    "Mystic Clovers"
+   ]
+  },
+  {
+   "id": 101540,
+   "forms": [
+    "Mystic Facet",
+    "Mystic Facets"
+   ]
+  },
+  {
+   "id": 89133,
+   "forms": [
+    "Mystic Mote",
+    "Mystic Motes"
+   ]
+  },
+  {
+   "id": 19925,
+   "forms": [
+    "Obsidian Shard",
+    "Obsidian Shards"
+   ]
+  },
+  {
+   "id": 20796,
+   "forms": [
+    "Philosopher's Stone"
+   ]
+  },
+  {
+   "id": 24277,
+   "forms": [
+    "Pile of Crystalline Dust"
+   ]
+  },
+  {
+   "id": 24276,
+   "forms": [
+    "Pile of Incandescent Dust"
+   ]
+  },
+  {
+   "id": 89271,
+   "forms": [
+    "Pile of Lucent Crystal",
+    "Piles of Lucent Crystal"
+   ]
+  },
+  {
+   "id": 24275,
+   "forms": [
+    "Pile of Luminous Dust"
+   ]
+  },
+  {
+   "id": 24274,
+   "forms": [
+    "Pile of Radiant Dust"
+   ]
+  },
+  {
+   "id": 24282,
+   "forms": [
+    "Potent Venom Sac"
+   ]
+  },
+  {
+   "id": 24283,
+   "forms": [
+    "Powerful Venom Sac"
+   ]
+  },
+  {
+   "id": 29,
+   "forms": [
+    "Provisioner Token",
+    "Provisioner Tokens"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 95906,
+   "forms": [
+    "Research Kit"
+   ]
+  },
+  {
+   "id": 61,
+   "forms": [
+    "Research Note",
+    "Research Notes"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 24349,
+   "forms": [
+    "Sharp Claw"
+   ]
+  },
+  {
+   "id": 24355,
+   "forms": [
+    "Sharp Fang"
+   ]
+  },
+  {
+   "id": 24287,
+   "forms": [
+    "Smooth Scale"
+   ]
+  },
+  {
+   "id": 89098,
+   "forms": [
+    "Symbol of Control"
+   ]
+  },
+  {
+   "id": 89141,
+   "forms": [
+    "Symbol of Enhancement"
+   ]
+  },
+  {
+   "id": 89182,
+   "forms": [
+    "Symbol of Pain"
+   ]
+  },
+  {
+   "id": 46747,
+   "forms": [
+    "Thermocatalytic Reagent",
+    "Thermocatalytic Reagents"
+   ]
+  },
+  {
+   "id": 20349,
+   "forms": [
+    "Upgrade Extractor"
+   ]
+  },
+  {
+   "id": 24292,
+   "forms": [
+    "Vial of Blood"
+   ]
+  },
+  {
+   "id": 24294,
+   "forms": [
+    "Vial of Potent Blood"
+   ]
+  },
+  {
+   "id": 24295,
+   "forms": [
+    "Vial of Powerful Blood"
+   ]
+  },
+  {
+   "id": 24293,
+   "forms": [
+    "Vial of Thick Blood"
+   ]
+  },
+  {
+   "id": 24351,
+   "forms": [
+    "Vicious Claw"
+   ]
+  },
+  {
+   "id": 24357,
+   "forms": [
+    "Vicious Fang"
+   ]
+  }
+ ]
+}

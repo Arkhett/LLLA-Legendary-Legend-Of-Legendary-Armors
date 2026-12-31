@@ -3,7 +3,7 @@
   "name": "Obsidian Armor",
   "short": "Obsidian",
   "piece_word": "Obsidian",
-  "features": [ "map_gifts", "suffused" ],
+  "features": [ "map_gifts", "suffused", "api_today" ],
   "piece_where": "Lyhr, Wizard's Tower",
   "piece_note": "Lyhr crafts the piece from the four parts.",
   "suffused": {

@@ -4,8 +4,7 @@
  "topics": [
   {
    "id": "overview",
-   "title": "Start here: Perfected Envoy",
-   "menu": "Start here",
+   "title": "Perfected Envoy armor",
    "group": "Start here",
    "summary": "There are 18 pieces: 3 weights with 6 slots each. To make one Perfected piece, you combine a Refined piece with a Gift of Prosperity, a Gift of Prowess and a Gift of Dedication in the Mystic Forge.",
    "items": [
@@ -63,11 +62,11 @@
         "Start Envoy Armor I. Double-click The Lost Art of Armor Crafting. It drops in the boss chest of any raid boss (this needs Heart of Thorns) and in Old Lion's Court with challenge mode. Armor I has 18 items, and its reward is the free Chest of Experimental Armor.",
         "In week 1, kill Gorseval for your first Spirit Thread, and repeat once every week. You need five threads, so this takes at least five weeks. Nothing speeds it up, which is why you start on day one.",
         "Infuse each thread by killing a Legendary Chak Gerent in Tangled Depths. Then combine the five infused threads into a Spirit Weave. The Spirit Weave is one of the 18 items for Armor I.",
-        "Once Armor I is done, finish Envoy Armor II. It has 14 hearts. You begin it by talking to one of the armor crafters in Lion's Arch, at the Trader's Forum Waypoint [&BBAEAAA=].",
+        "Once Armor I is done, finish Envoy Armor II. It has 14 hearts. You begin it by talking to one of the armor crafters in Lion's Arch, at the Trader's Forum Waypoint.",
         "Open the Chest of Refined Envoy Armor and pick your first weight. The Refined pieces must match the weight you want to finish, so choose carefully. Do not change the stats of a Refined piece in the Mystic Forge: it turns into plain ascended armor.",
         "Collect Legendary Insight (LI) every week, up to 78 a week. The Gift of Prowess costs 25 LI per piece, so the first weight needs 150 LI. The Weekly raid route for max LI guide shows how to reach 78.",
         "Build the three gifts for every piece. Six pieces need six of each gift. The gifts are the Gift of Prosperity, the Gift of Prowess and the Gift of Dedication. The gifts are explained in their own topics.",
-        "Forge each piece in the Mystic Forge at the Trader's Forum Waypoint [&BBAEAAA=]. Put in one Refined piece and the three gifts. The Refined piece must be the same slot and weight as the piece you want. Do this six times to finish your first weight.",
+        "Forge each piece in the Mystic Forge at the Trader's Forum Waypoint. Put in one Refined piece and the three gifts. The Refined piece must be the same slot and weight as the piece you want. Do this six times to finish your first weight.",
         "For each extra weight, buy six Envoy Insignia. You can only buy them after Armor II. Each one costs 25 LI and 5 gold. The Extra weights: Insignia and crafting guide shows where to buy them.",
         "Craft the six Refined pieces of that weight at crafting level 500, using one Envoy Insignia for each piece. Each extra weight needs 25 LI for the Gift of Prowess and 25 LI for the Insignia on every piece, which is 50 LI per piece and 300 LI per extra weight.",
         "Repeat steps 7 to 9 for the gifts and forging of each extra weight. After three weights, you have all 18 pieces."
@@ -85,16 +84,16 @@
        ],
        "wps": [
         {
-         "n": 1,
-         "name": "Lion's Arch Aerodrome Waypoint",
+         "n": 0,
+         "name": "Aerodrome Waypoint",
          "code": "[&BCAJAAA=]",
          "note": "Raid portals and the Magnetite Shard Exchange."
         },
         {
-         "n": 2,
+         "n": 0,
          "name": "Trader's Forum Waypoint",
          "code": "[&BBAEAAA=]",
-         "note": "Mystic Forge, Miyani, and the master crafters for step 2."
+         "note": "Mystic Forge, Miyani, and the master crafters for step 5."
         }
        ]
       },
@@ -109,6 +108,36 @@
      ]
     },
     {
+     "title": "Daily & weekly",
+     "sections": [
+      {
+       "title": "The loop",
+       "text": "Do the daily chests and bounties every day and the raid clears once a week. Daily reset: 00:00 UTC. Weekly reset: Monday 07:30 UTC.",
+       "image": "guides/envoy/diag_daily_weekly_envoy.png",
+       "image_note": "Daily and weekly loop."
+      },
+      {
+       "title": "Daily",
+       "steps": [
+        "4 Daily Raid Bounties: 1 Legendary Insight each, so 28 a week. Quickplay does not count for a bounty.",
+        "Verdant Brink night boss: kill any of the five canopy bosses, open the Hero's Choice chest and pick the Reclaimed Metal Plate (one chest a day).",
+        "Tangled Depths meta (Chak Gerent): open the Hero's Choice chest and pick the Chak Egg (one chest a day).",
+        "Provisioner Tokens: one trade a day per vendor tab in the Horn of Maguuma, Inner Nayos and Janthir (Ward Member Bones: 7 a week)."
+       ]
+      },
+      {
+       "title": "Weekly",
+       "steps": [
+        "First clear of each raid encounter: 1 Legendary Insight from each coffer, 44 a week.",
+        "10 Quickplay raid clears: 3 Legendary Insight at 5 clears and 3 more at 10.",
+        "Gorseval: 1 Spirit Thread a week while Envoy Armor I is open. The first weight needs 5.",
+        "Wing achievements: Magnetite Shards, which buy Mystic Clovers from the raid vendor (no Legendary Insight).",
+        "Provisioner Tokens: 7 trades a week per item in the major cities and per vendor tab in the Heart of Maguuma."
+       ]
+      }
+     ]
+    },
+    {
      "title": "Recipe tree",
      "sections": [
       {
@@ -116,10 +145,14 @@
        "text": "Each Perfected piece is built in three levels. The top is the Perfected piece. Below it are the Refined piece and the three gifts. Below those are the parts of each gift. The Gift of Prosperity needs Craftsmanship, clovers, Condensed Might and Condensed Magic. The Gift of Prowess needs Legendary Insight, shards, a scroll and a cube. The Gift of Dedication needs ingots, plates, eggs and the Gift of the Pact.",
        "image": "guides/envoy/diag_recipe_tree.png",
        "image_note": "The counts in the picture are for one piece."
-      },
+      }
+     ]
+    },
+    {
+     "title": "Totals",
+     "sections": [
       {
        "title": "Per set (6 pieces, one weight)",
-       "collapsed": true,
        "text": "For one weight (6 pieces) you need 6 Gifts of Prosperity, 6 Gifts of Prowess and 6 Gifts of Dedication. That adds up to 300 Provisioner Tokens, 90 Mystic Clovers and 48 Condensed sub-gifts. The sub-gifts are 4800 T6, 12000 T5, 2400 T4 and 2400 T3 materials. You also need 150 Legendary Insight, 6 Eldritch Scrolls (300 Spirit Shards in all) and 300 Obsidian Shards. You need 6 cubes, which take 6 Balls of Dark Energy and 450 Stabilizing Matrix. Finally you need 30 Auric Ingots, 30 Reclaimed Metal Plates and 30 Chak Eggs. The Gifts of the Pact need 1500 each of Airship Parts, Ley Line Crystals and Lumps of Aurillium.",
        "items": [
         {
@@ -219,7 +252,7 @@
       },
       {
        "title": "Which door first",
-       "text": "Quickplay is the easiest first step, because it needs no group and no expansion. Wings need a squad, so start in a training group. The single encounters (the former strikes) are one boss instead of a whole wing, so learn those first."
+       "text": "Quickplay is the easiest first step, because it needs no group and no expansion. Wings need a squad, so start in a training group. The single encounters are one boss instead of a whole wing, so learn those first."
       }
      ]
     },
@@ -232,7 +265,7 @@
       },
       {
        "title": "Special Forces Training Area",
-       "text": "The Special Forces Training Area is reached from the Lion's Arch Aerodrome. You get your own squad, a damage golem and buff consoles, so you can practise a rotation alone. Take your build and rotation from the Snow Crows or MetaBattle Builds guides (buttons above), or a similar site. The arcdps add-on is not needed, but it is recommended: it shows your damage and what it is made of, so you can see what to improve. Inside the Aerodrome, the training portal is next to the bank. If you are in Lion's Arch instead, it is the portal to the left of the Aerodrome entrances. Start at the Aerodrome Waypoint [&BCAJAAA=].",
+       "text": "The Special Forces Training Area is reached from the Lion's Arch Aerodrome. You get your own squad, a damage golem and buff consoles, so you can practise a rotation alone. Take your build and rotation from the Snow Crows or MetaBattle Builds guides (buttons above), or a similar site. The arcdps add-on is not needed, but it is recommended: it shows your damage and what it is made of, so you can see what to improve. Inside the Aerodrome, the training portal is next to the bank. If you are in Lion's Arch instead, it is the portal to the left of the Aerodrome entrances. Start at the Aerodrome Waypoint.",
        "wps": [
         {
          "n": 1,
@@ -465,21 +498,35 @@
        ],
        "wps": [
         {
-         "n": 1,
+         "n": 0,
          "name": "Aerodrome Waypoint",
          "code": "[&BCAJAAA=]",
          "note": "Raid portals. The wing 1 portal has no waypoint of its own.",
          "map": 1155
         },
         {
-         "n": 2,
+         "n": 0,
          "name": "Raid Forsaken Thicket portal",
          "code": "[&BCAIAAA=]",
-         "note": "Open-world portal to wings 1 to 3. The nearest waypoints are Shipwreck Peak [&BN4HAAA=] and Jaka Itzel [&BOAHAAA=].",
+         "note": "Open-world portal to wings 1 to 3. The nearest waypoints are Shipwreck Peak and Jaka Itzel.",
          "map": 1052
         },
         {
-         "n": 3,
+         "n": 0,
+         "name": "Shipwreck Peak Waypoint",
+         "code": "[&BN4HAAA=]",
+         "map": 1052,
+         "note": "Nearest waypoint to the Raid Forsaken Thicket portal."
+        },
+        {
+         "n": 0,
+         "name": "Jaka Itzel Waypoint",
+         "code": "[&BOAHAAA=]",
+         "map": 1052,
+         "note": "Also close to the Raid Forsaken Thicket portal."
+        },
+        {
+         "n": 0,
          "name": "Gorseval's Perch",
          "code": "[&BAoJAAA=]",
          "note": "The Spirit Vale lobby has no waypoint. Gorseval's fight is inside the instance.",
@@ -489,9 +536,9 @@
       },
       {
        "title": "Infusing at a Chak Gerent",
-       "text": "Each thread needs its own Gerent kill, and the meta event itself does not have to succeed. During the event you can switch lanes to reach another Gerent and infuse more threads. The Champion Ley Colossal also infuses a thread. It is in the Defeat the Ley Colossal event, near the Sealed Vestibule Waypoint [&BBYQAAA=]. The lane waypoints are Ogre Camp [&BMwHAAA=], Teku Nuhoch [&BAwIAAA=], Rata Novus [&BAMIAAA=] and SCAR Camp [&BAAIAAA=].",
+       "text": "Each thread needs its own Gerent kill, and the meta event itself does not have to succeed. During the event you can switch lanes to reach another Gerent and infuse more threads. The Champion Ley Colossal also infuses a thread. It is in the Defeat the Ley Colossal event, near the Sealed Vestibule Waypoint. The lane waypoints are Ogre Camp, Teku Nuhoch, Rata Novus and SCAR Camp.",
        "steps": [
-        "Go to the Ley-Line Confluence Waypoint [&BPUHAAA=] in Tangled Depths and join the Chak Gerent meta.",
+        "Go to the Ley-Line Confluence Waypoint in Tangled Depths and join the Chak Gerent meta.",
         "Kill a Legendary Chak Gerent while the thread is in your inventory. One Gerent infuses only one thread.",
         "Repeat in another lane or in a later meta until all your threads are infused."
        ],
@@ -546,6 +593,20 @@
          "code": "[&BBYQAAA=]",
          "note": "Leyspring Hollows, for the Ley Colossal; not on the map image",
          "map": 1633
+        },
+        {
+         "n": 0,
+         "name": "Ogre Camp Waypoint",
+         "code": "[&BMwHAAA=]",
+         "map": 1045,
+         "note": "Lane waypoint; not on the map image."
+        },
+        {
+         "n": 0,
+         "name": "SCAR Camp Waypoint",
+         "code": "[&BAAIAAA=]",
+         "map": 1045,
+         "note": "Lane waypoint; not on the map image."
         }
        ]
       },
@@ -571,7 +632,7 @@
        ],
        "wps": [
         {
-         "n": 1,
+         "n": 0,
          "name": "Trader's Forum Waypoint",
          "code": "[&BBAEAAA=]",
          "map": 50,
@@ -609,11 +670,11 @@
       },
       {
        "title": "Infusion locations and Bastion",
-       "text": "The open-world hearts are in Auric Basin, Verdant Brink, Tangled Depths (the Great Tree) and the Dragon's Stand ley lines. Three hearts are in fractals: Volcanic, Snowblind and Aquatic Ruins. Six hearts are in raid wing 4, the Bastion of the Penitent: Penitent (at the start area before the first boss), Jade (Cairn), Protected (Mursaat Overseer), Tormented (Samarog), Demonic (Deimos) and Redeemed (the Tree of Solitude at the end). The nearest waypoint is the Depths of the Maw Waypoint [&BD8JAAA=] on Bloodstone Fen. The Bastion is its own instance.",
+       "text": "The open-world hearts are in Auric Basin, Verdant Brink, Tangled Depths (the Great Tree) and the Dragon's Stand ley lines. Three hearts are in fractals: Volcanic, Snowblind and Aquatic Ruins. Six hearts are in raid wing 4, the Bastion of the Penitent: Penitent (at the start area before the first boss), Jade (Cairn), Protected (Mursaat Overseer), Tormented (Samarog), Demonic (Deimos) and Redeemed (the Tree of Solitude at the end). The nearest waypoint is the Depths of the Maw Waypoint on Bloodstone Fen. The Bastion is its own instance.",
        "collapsed": true,
        "wps": [
         {
-         "n": 1,
+         "n": 0,
          "name": "Depths of the Maw Waypoint",
          "code": "[&BD8JAAA=]",
          "map": 1165,
@@ -632,7 +693,7 @@
      "sections": [
       {
        "title": "Open the chest",
-       "text": "Double-click the Chest of Refined Envoy Armor and pick Heavy, Medium or Light. Do not change the stats of the Refined pieces in the Mystic Forge, because that turns them into plain ascended armor. Opening the chest also unlocks 18 Refined recipes. According to the wiki, they cost 5 gold each at master crafters, but I have not rechecked this.",
+       "text": "Double-click the Chest of Refined Envoy Armor and pick Heavy, Medium or Light. Do not change the stats of the Refined pieces in the Mystic Forge, because that turns them into plain ascended armor. Opening the chest also unlocks 18 Refined recipes. They cost 5 gold each at master crafters.",
        "items": [
         {
          "id": 78938
@@ -767,7 +828,7 @@
        "text": "You can buy an Envoy Insignia only after you finish Envoy Armor II. It is account-bound, and one Insignia goes into every crafted Refined piece.",
        "steps": [
         "Finish Envoy Armor II. Then open the Chest of Refined Envoy Armor to pick your first weight.",
-        "Clear a raid wing that has a Scholar Glenna, or use a portable Magnetite Shard Exchange. Every raid portal is at the Aerodrome Waypoint [&BCAJAAA=].",
+        "Clear a raid wing that has a Scholar Glenna, or use a portable Magnetite Shard Exchange. Every raid portal is at the Aerodrome Waypoint.",
         "Buy one Insignia for every piece you want to craft. Each one costs 25 Legendary Insight and 5 gold."
        ],
        "items": [
@@ -781,7 +842,7 @@
        ],
        "wps": [
         {
-         "n": 1,
+         "n": 0,
          "name": "Aerodrome Waypoint",
          "code": "[&BCAJAAA=]",
          "note": "Raid portals for every wing."
@@ -790,7 +851,7 @@
       },
       {
        "title": "Where Glenna sells it",
-       "text": "Glenna sells the Insignia only in wings 1 to 4: Spirit Vale, Salvation Pass, Stronghold of the Faithful and Bastion of the Penitent. You reach wings 1 to 3 from the Shipwreck Peak Waypoint [&BN4HAAA=] and wing 4 from the Depths of the Maw Waypoint [&BD8JAAA=]. In her Boss Rewards tab, the Insignia is listed under the last boss of each wing: Sabetha, Matthias Gabrel, Xera and Deimos. That tab unlocks only after you clear that encounter. The price is 25 LI and 5 gold. The Magnetite Shard Exchange stands and the Wizard's Gobbler also sell it.",
+       "text": "Glenna sells the Insignia only in wings 1 to 4: Spirit Vale, Salvation Pass, Stronghold of the Faithful and Bastion of the Penitent. You reach wings 1 to 3 from the Shipwreck Peak Waypoint and wing 4 from the Depths of the Maw Waypoint. In her Boss Rewards tab, the Insignia is listed under the last boss of each wing: Sabetha, Matthias Gabrel, Xera and Deimos. That tab unlocks only after you clear that encounter. The price is 25 LI and 5 gold. The Magnetite Shard Exchange stands and the Wizard's Gobbler also sell it.",
        "wps": [
         {
          "n": 1,
@@ -837,7 +898,7 @@
      "sections": [
       {
        "title": "Before you start",
-       "text": "Each weight has its own crafting discipline, and you need it at level 500. Heavy needs an Armorsmith, Medium needs a Leatherworker and Light needs a Tailor. You learn the Refined recipes from items. After you open the chest from Envoy Armor II, you can buy them for 5 gold each from the master crafters at the Trader's Forum Waypoint [&BBAEAAA=] in Lion's Arch. This price is from the wiki.",
+       "text": "Each weight has its own crafting discipline, and you need it at level 500. Heavy needs an Armorsmith, Medium needs a Leatherworker and Light needs a Tailor. You learn the Refined recipes from items. After you open the chest from Envoy Armor II, you can buy them for 5 gold each from the master crafters at the Trader's Forum Waypoint in Lion's Arch.",
        "image": "guides/envoy/crafting_la.jpg",
        "image_note": "Marker 1 is the Trader's Forum Waypoint. Marker 2 is the Mystic Forge.",
        "map_image": {
@@ -870,7 +931,7 @@
       },
       {
        "title": "Components per piece",
-       "text": "Every piece needs 1 Envoy Insignia, 1 Lesser Vision Crystal and 2 parts for its slot. The coat is the one exception: it takes a full Vision Crystal instead of the Lesser one. I have not looked up the part prices yet.",
+       "text": "Every piece needs 1 Envoy Insignia, 1 Lesser Vision Crystal and 2 parts for its slot. The coat is the one exception: it takes a full Vision Crystal instead of the Lesser one. You craft the parts at 500 (the recipes are learned automatically) or buy them on the trading post.",
        "items": [
         {
          "id": 80516
@@ -1183,7 +1244,14 @@
          "n": 1,
          "name": "Shipwreck Peak Waypoint",
          "code": "[&BN4HAAA=]",
-         "note": "Wings 1 to 3 in Verdant Brink. The Jaka Itzel Waypoint [&BOAHAAA=] is also close."
+         "note": "Wings 1 to 3 in Verdant Brink. The Jaka Itzel Waypoint is also close."
+        },
+        {
+         "n": 0,
+         "name": "Jaka Itzel Waypoint",
+         "code": "[&BOAHAAA=]",
+         "map": 1052,
+         "note": "Wings 1 to 3, also close to the Verdant Brink portal."
         },
         {
          "n": 2,
@@ -1208,7 +1276,14 @@
          "n": 5,
          "name": "Stricken Plains Waypoint",
          "code": "[&BCoPAAA=]",
-         "note": "Wing 8, in Janthir Syntri. The portal is the Path to Balrior landmark [&BCsPAAA=]."
+         "note": "Wing 8, in Janthir Syntri. The portal is the Path to Balrior landmark."
+        },
+        {
+         "n": 0,
+         "name": "Path to Balrior",
+         "code": "[&BCsPAAA=]",
+         "map": 1554,
+         "note": "Wing 8 portal (landmark), west of the Stricken Plains Waypoint."
         }
        ]
       },
@@ -1217,38 +1292,52 @@
        "text": "The Aerodrome portal reaches every wing and encounter. Open-world portals are quicker when you are already nearby.",
        "wps": [
         {
-         "n": 1,
+         "n": 0,
          "name": "Shipwreck Peak Waypoint",
          "code": "[&BN4HAAA=]",
-         "note": "Wings 1 to 3 in Verdant Brink. The Jaka Itzel Waypoint [&BOAHAAA=] is also close."
+         "note": "Wings 1 to 3 in Verdant Brink. The Jaka Itzel Waypoint is also close."
         },
         {
-         "n": 2,
+         "n": 0,
+         "name": "Jaka Itzel Waypoint",
+         "code": "[&BOAHAAA=]",
+         "map": 1052,
+         "note": "Wings 1 to 3, also close to the Verdant Brink portal."
+        },
+        {
+         "n": 0,
          "name": "Depths of the Maw Waypoint",
          "code": "[&BD8JAAA=]",
          "note": "Wing 4, in Bloodstone Fen."
         },
         {
-         "n": 3,
+         "n": 0,
          "name": "Lamentation Waypoint",
          "code": "[&BOoAAAA=]",
          "note": "Wing 5, in Lornar's Pass. The portal is to the south, near Grenth's Door."
         },
         {
-         "n": 4,
+         "n": 0,
          "name": "Market Ruins Waypoint",
          "code": "[&BHQKAAA=]",
          "note": "Wing 7, in Domain of Vabbi. The portal is north-west of the Mirror of Lyss ruins.",
          "map": 1248
         },
         {
-         "n": 5,
+         "n": 0,
          "name": "Stricken Plains Waypoint",
          "code": "[&BCoPAAA=]",
-         "note": "Wing 8, in Janthir Syntri. The portal is the Path to Balrior landmark [&BCsPAAA=]."
+         "note": "Wing 8, in Janthir Syntri. The portal is the Path to Balrior landmark."
         },
         {
-         "n": 6,
+         "n": 0,
+         "name": "Path to Balrior",
+         "code": "[&BCsPAAA=]",
+         "map": 1554,
+         "note": "Wing 8 portal (landmark), west of the Stricken Plains Waypoint."
+        },
+        {
+         "n": 0,
          "name": "Aerodrome Waypoint",
          "code": "[&BCAJAAA=]",
          "note": "Raid portals. The combined portal reaches all 8 wings. Wing 6 has no open-world portal."
@@ -1257,8 +1346,8 @@
        "collapsed": true
       },
       {
-       "title": "Single encounters (former strikes)",
-       "text": "Since 3 February 2026, these are raid encounters. They give a weekly coffer with 1 LI each. The Aerodrome also reaches all of them. The map shows Eye of the North only.",
+       "title": "Single encounters",
+       "text": "These count as raid encounters. They give a weekly coffer with 1 LI each. The Aerodrome also reaches all of them. The map shows Eye of the North only.",
        "wps": [
         {
          "n": 1,
@@ -1312,7 +1401,14 @@
          "n": 0,
          "name": "Ministry Ward Waypoint",
          "code": "[&BBkNAAA=]",
-         "note": "Close to the Kaineng Overlook scrying stone, which is at the Ministry of Security HQ in New Kaineng City. It is in the neighbouring district. The Promenade Waypoint [&BMYMAAA=] is about as near."
+         "note": "Close to the Kaineng Overlook scrying stone, which is at the Ministry of Security HQ in New Kaineng City. It is in the neighbouring district. The Promenade Waypoint is about as near."
+        },
+        {
+         "n": 0,
+         "name": "Promenade Waypoint",
+         "code": "[&BMYMAAA=]",
+         "map": 1438,
+         "note": "About as near the Kaineng Overlook scrying stone as the Ministry Ward Waypoint."
         }
        ],
        "image": "guides/envoy/strike_entrances.jpg",
@@ -1356,7 +1452,7 @@
       },
       {
        "title": "12-day rotation",
-       "text": "The four bounties repeat every 12 days. The cycle restarts on 1 January, so it is not one continuous loop across New Year. Day 1 falls on 14 December 2026 (a Monday). The Today tab shows the live four. The wiki table is a formula with no end date. It warns that its new-year logic may be wrong around 1 January (and for 1 to 8 March), so check the Today tab against the game around those dates.",
+       "text": "The four bounties repeat every 12 days and start again at Day 1 on 1 January (Day 1 also fell on 14 December 2026); the Today tab always shows the live four.",
        "steps": [
         "Day 1: Shiverpeaks Pass, Aetherblade Hideout, Slothasor and Qadim.",
         "Day 2: Voice and Claw of the Fallen, Cardinal Sabir, Matthias and Qadim the Peerless.",
@@ -1380,7 +1476,7 @@
      "sections": [
       {
        "title": "Quickplay tiers",
-       "text": "The weekly achievement Weekly Quickplay Raid Encounters has 10 tiers, one for each clear. At 5 clears you get 3 LI, and at 10 clears you get another 3 LI. This comes from the wiki. Quickplay gives no encounter coffer, no daily progress and no collection progress. The weekly achievement at 10 clears pays up to 8 Weekly Quickplay Raid Caches. The pool has 8 encounters: Aetherblade Hideout, Whisper of Jormag, Boneskinner, Cosmic Observatory, Temple of Febe, Xunlai Jade Junkyard, Old Lion's Court and Kaineng Overlook.",
+       "text": "The weekly achievement Weekly Quickplay Raid Encounters has 10 tiers, one for each clear. At 5 clears you get 3 LI, and at 10 clears you get another 3 LI. Quickplay gives no encounter coffer, no daily progress and no collection progress. The weekly achievement at 10 clears pays up to 8 Weekly Quickplay Raid Caches. The pool has 8 encounters: Aetherblade Hideout, Whisper of Jormag, Boneskinner, Cosmic Observatory, Temple of Febe, Xunlai Jade Junkyard, Old Lion's Court and Kaineng Overlook.",
        "items": [
         {
          "id": 70,
@@ -1503,13 +1599,13 @@
       },
       {
        "title": "Meta schedule (UTC)",
-       "text": "These times come from the event timers: the gw2.ninja timer, which is mirrored on the wiki Event timers page. Every event repeats every 2 hours, every day. Even hours are 00, 02, 04 and so on up to 22. Odd hours are 01, 03, 05 and so on up to 23.",
+       "text": "Every event repeats every 2 hours, every day. Even hours are 00, 02, 04 and so on up to 22. Odd hours are 01, 03, 05 and so on up to 23.",
        "steps": [
-        "Verdant Brink night bosses start at :10 past every even hour at the Pact Encampment Waypoint [&BAgIAAA=] and last 20 minutes. The night itself starts at :45 of the odd hour before.",
-        "Tangled Depths starts with a 5 minute prep at :25 past every even hour. The Chak Gerent follows at :30 and lasts 20 minutes. Go to the Ley-Line Confluence Waypoint [&BPUHAAA=].",
-        "Auric Basin Octovine starts at :00 of every odd hour at the Southwatch Waypoint [&BAIIAAA=]. It lasts 20 minutes, and then there is a 10 minute reset. Its pylon phase starts 1 hour 30 minutes earlier, at :30 of the previous odd hour. For example, the 03:00 Octovine has its pylons at 01:30. The challenges follow at :45, which is 15 minutes before the Octovine. For the 03:00 Octovine, that is 02:45.",
-        "Dragon's Stand starts at :30 past every odd hour at the Pact Base Camp Waypoint [&BBAIAAA=] and runs for up to 2 hours.",
-        "As one 2-hour chain, this is 00:10 Verdant Brink, 00:30 Tangled Depths, 01:00 Auric Basin and 01:30 Dragon's Stand. I have not measured the walking time between maps."
+        "Verdant Brink night bosses start at :10 past every even hour at the Pact Encampment Waypoint and last 20 minutes. The night itself starts at :45 of the odd hour before.",
+        "Tangled Depths starts with a 5 minute prep at :25 past every even hour. The Chak Gerent follows at :30 and lasts 20 minutes. Go to the Ley-Line Confluence Waypoint.",
+        "Auric Basin Octovine starts at :00 of every odd hour at the Southwatch Waypoint. It lasts 20 minutes, and then there is a 10 minute reset. Its pylon phase starts 1 hour 30 minutes earlier, at :30 of the previous odd hour. For example, the 03:00 Octovine has its pylons at 01:30. The challenges follow at :45, which is 15 minutes before the Octovine. For the 03:00 Octovine, that is 02:45.",
+        "Dragon's Stand starts at :30 past every odd hour at the Pact Base Camp Waypoint and runs for up to 2 hours.",
+        "As one 2-hour chain, this is 00:10 Verdant Brink, 00:30 Tangled Depths, 01:00 Auric Basin and 01:30 Dragon's Stand."
        ],
        "wps": [
         {
@@ -1601,7 +1697,7 @@
       },
       {
        "title": "Auric Basin meta",
-       "text": "Battle in Tarir gives the Hero's Choice Chest. Tarir has four gates, each with an Octovine. After the first Octovine dies, the other three must die within 2 minutes. The chest is not one you walk to: it arrives as a pop-up reward when the event ends, once a day per account. Use the Northwatch Waypoint [&BN0HAAA=] for the pylons, the Eastwatch Waypoint [&BGwIAAA=] for the challenges, the Southwatch Waypoint [&BAIIAAA=] for the Octovine, and the Westwatch Waypoint [&BAYIAAA=] for the fourth gate.",
+       "text": "Battle in Tarir gives the Hero's Choice Chest. Tarir has four gates, each with an Octovine. After the first Octovine dies, the other three must die within 2 minutes. The chest is not one you walk to: it arrives as a pop-up reward when the event ends, once a day per account. Use the Northwatch Waypoint for the pylons, the Eastwatch Waypoint for the challenges, the Southwatch Waypoint for the Octovine, and the Westwatch Waypoint for the fourth gate.",
        "image": "guides/envoy/dedi_ab.jpg",
        "image_note": "Marker 1 is the pylons, 2 is the challenges, 3 is the Octovine and 4 is Westwatch, the fourth gate.",
        "map_image": {
@@ -1686,7 +1782,7 @@
       },
       {
        "title": "Verdant Brink route",
-       "text": "The night bosses start at :10 past every even hour at the Pact Encampment Waypoint [&BAgIAAA=]. You get one chest a day, and every one of the five canopy boss events pays it, so one kill is enough. The closest waypoints for the bosses are Faren's Flyer [&BO8HAAA=] (Axemaster Gwyllion), Jaka Itzel [&BOAHAAA=] (Cotoni and Huetzi), Mellaggan's Valor [&BNUHAAA=] (the four champions), the Pact Encampment [&BAgIAAA=] (Wyvern Matriarch) and Shipwreck Peak [&BN4HAAA=] (Wyvern Patriarch). The markers show three of them. The order of the stops is my suggestion.",
+       "text": "The night bosses start at :10 past every even hour at the Pact Encampment Waypoint. You get one chest a day, and every one of the five canopy boss events pays it, so one kill is enough. The closest waypoints for the bosses are Faren's Flyer (Axemaster Gwyllion), Jaka Itzel (Cotoni and Huetzi), Mellaggan's Valor (the four champions), the Pact Encampment (Wyvern Matriarch) and Shipwreck Peak (Wyvern Patriarch). The markers show three of them. The order of the stops is my suggestion.",
        "image": "guides/envoy/dedi_vb.jpg",
        "image_note": "Marker 1 is the Pact Encampment, where you start. Stops 2 to 4 are in my suggested order.",
        "map_image": {
@@ -1732,6 +1828,12 @@
           36479.7,
           31660.6
          ]
+        },
+        {
+         "n": 0,
+         "name": "Faren's Flyer Waypoint",
+         "code": "[&BO8HAAA=]",
+         "note": "Closest waypoint for Axemaster Gwyllion; not on the map image."
         }
        ]
       }
@@ -1760,7 +1862,7 @@
       },
       {
        "title": "Tangled Depths route",
-       "text": "The prep starts at :25 and the Chak Gerent at :30 past every even hour, at the Ley-Line Confluence Waypoint [&BPUHAAA=]. The map shows four stops: Ogre Camp [&BMwHAAA=], Ley-Line Confluence, Teku Nuhoch [&BAwIAAA=] and Rata Novus [&BAMIAAA=]. The numbers are only labels, not an order. The Order of Whispers Camp Waypoint [&BA4IAAA=] is a spare.",
+       "text": "The prep starts at :25 and the Chak Gerent at :30 past every even hour, at the Ley-Line Confluence Waypoint. The map shows four stops: Ogre Camp, Ley-Line Confluence, Teku Nuhoch and Rata Novus. The numbers are only labels, not an order. The Order of Whispers Camp Waypoint is a spare.",
        "image": "guides/envoy/dedi_td.jpg",
        "image_note": "Markers 1 to 4 are the stops, numbered only as labels. Marker 5 is the spare waypoint.",
        "map_image": {
@@ -1826,7 +1928,7 @@
      "sections": [
       {
        "title": "The vendor",
-       "text": "The vendor is Whispers Keeper in Dragon's Stand, south of the Pact Base Camp Waypoint [&BBAIAAA=]. A Gift of the Pact costs 250 Airship Part, 250 Ley Line Crystal and 250 Lump of Aurillium. The wiki lists no weekly or daily limit on this sale.",
+       "text": "The vendor is Whispers Keeper in Dragon's Stand, south of the Pact Base Camp Waypoint. A Gift of the Pact costs 250 Airship Part, 250 Ley Line Crystal and 250 Lump of Aurillium. This sale has no weekly or daily limit.",
        "image": "guides/envoy/dedi_ds.jpg",
        "image_note": "Marker 1 is the Pact Base Camp, with the vendor nearby. Markers 2 to 4 are forward camps.",
        "map_image": {
@@ -2141,21 +2243,21 @@
        "text": "This lists, for each wing, whether Glenna sells Prowess and Insignia, and which waypoint is the entrance. Wing 6 has no open-world portal.",
        "collapsed": true,
        "steps": [
-        "Wing 1, Spirit Vale: Glenna sells Prowess and the Insignia. Enter from the Shipwreck Peak Waypoint [&BN4HAAA=].",
-        "Wing 2, Salvation Pass: Glenna sells Prowess and the Insignia. Enter from the Shipwreck Peak Waypoint [&BN4HAAA=].",
-        "Wing 3, Stronghold of the Faithful: Glenna sells Prowess and the Insignia. Enter from the Shipwreck Peak Waypoint [&BN4HAAA=].",
-        "Wing 4, Bastion of the Penitent: Glenna sells Prowess and the Insignia. Enter from the Depths of the Maw Waypoint [&BD8JAAA=].",
-        "Wing 5, Hall of Chains: Glenna sells Prowess but not the Insignia. Enter from the Lamentation Waypoint [&BOoAAAA=].",
-        "Wing 6, Mythwright Gambit: Glenna sells Prowess but not the Insignia. Enter from the Aerodrome Waypoint [&BCAJAAA=], because this wing has no open-world portal.",
-        "Wing 7, The Key of Ahdashim: Glenna sells Prowess but not the Insignia. Enter from the Market Ruins Waypoint [&BHQKAAA=].",
-        "Wing 8, Mount Balrior: Glenna does not list Prowess and does not sell the Insignia. Enter from the Stricken Plains Waypoint [&BCoPAAA=]. She is not listed as a seller there."
+        "Wing 1, Spirit Vale: Glenna sells Prowess and the Insignia. Enter from the Shipwreck Peak Waypoint.",
+        "Wing 2, Salvation Pass: Glenna sells Prowess and the Insignia. Enter from the Shipwreck Peak Waypoint.",
+        "Wing 3, Stronghold of the Faithful: Glenna sells Prowess and the Insignia. Enter from the Shipwreck Peak Waypoint.",
+        "Wing 4, Bastion of the Penitent: Glenna sells Prowess and the Insignia. Enter from the Depths of the Maw Waypoint.",
+        "Wing 5, Hall of Chains: Glenna sells Prowess but not the Insignia. Enter from the Lamentation Waypoint.",
+        "Wing 6, Mythwright Gambit: Glenna sells Prowess but not the Insignia. Enter from the Aerodrome Waypoint, because this wing has no open-world portal.",
+        "Wing 7, The Key of Ahdashim: Glenna sells Prowess but not the Insignia. Enter from the Market Ruins Waypoint.",
+        "Wing 8, Mount Balrior: Glenna does not list Prowess and does not sell the Insignia. Enter from the Stricken Plains Waypoint. She is not listed as a seller there."
        ]
       },
       {
        "title": "Where",
-       "text": "The raid instances have no waypoints of their own. Use the wing's entrance waypoint, or the Aerodrome portal. Wings 1 to 3 share the Shipwreck Peak Waypoint. The Jaka Itzel Waypoint [&BOAHAAA=] is also close.",
+       "text": "The raid instances have no waypoints of their own. Use the wing's entrance waypoint, or the Aerodrome portal. Wings 1 to 3 share the Shipwreck Peak Waypoint. The Jaka Itzel Waypoint is also close.",
        "image": "guides/envoy/glenna_wings.jpg",
-       "image_note": "Markers 1 to 8 are wings 1 to 8. Wing 6 has no open-world portal, so use the Aerodrome in Lion's Arch.",
+       "image_note": "Markers are the wing numbers. Wing 6 has none: use the Aerodrome in Lion's Arch.",
        "map_image": {
         "file": "guides/envoy/glenna_wings.jpg",
         "map": 1052,
@@ -2175,6 +2277,12 @@
          "code": "[&BN4HAAA=]",
          "npc": "Scholar Glenna",
          "note": "Wing 1, Spirit Vale. Glenna sells Prowess and the Insignia."
+        },
+        {
+         "n": 0,
+         "name": "Jaka Itzel Waypoint",
+         "code": "[&BOAHAAA=]",
+         "note": "Also close to the wings 1 to 3 portal."
         },
         {
          "n": 2,
@@ -2236,7 +2344,7 @@
      "sections": [
       {
        "title": "Miyani, Trader's Forum",
-       "text": "An Eldritch Scroll costs 50 Spirit Shards. Buy it from Miyani or any Mystic Forge Attendant, at the Trader's Forum Waypoint [&BBAEAAA=]. Six pieces need 6 scrolls, which is 300 Spirit Shards. The Spirit Shards guide shows how to earn them.",
+       "text": "An Eldritch Scroll costs 50 Spirit Shards. Buy it from Miyani or any Mystic Forge Attendant, at the Trader's Forum Waypoint. Six pieces need 6 scrolls, which is 300 Spirit Shards. The Spirit Shards guide shows how to earn them.",
        "items": [
         {
          "id": 20852
@@ -2387,7 +2495,7 @@
        "text": "All the T3 to T6 materials can be traded. The T6 materials guide lists the sources and the Promotion route. T6 is the expensive part. You learn each of the 8 recipes from a recipe sheet, which Miyani or a Mystic Forge Attendant sells once per account. Each sheet costs 10 gold.",
        "wps": [
         {
-         "n": 1,
+         "n": 0,
          "name": "Trader's Forum Waypoint",
          "code": "[&BBAEAAA=]",
          "npc": "Miyani",
@@ -2500,13 +2608,6 @@
    ]
   },
   {
-   "id": 72244,
-   "forms": [
-    "Chak Cache",
-    "Chak Caches"
-   ]
-  },
-  {
    "id": 72205,
    "forms": [
     "Chak Egg",
@@ -2523,12 +2624,6 @@
    "id": 78938,
    "forms": [
     "Chest of Refined Envoy Armor"
-   ]
-  },
-  {
-   "id": 49960,
-   "forms": [
-    "Chests of the Mists"
    ]
   },
   {
@@ -2761,12 +2856,6 @@
    ]
   },
   {
-   "id": 84938,
-   "forms": [
-    "Elonian Helmet"
-   ]
-  },
-  {
    "id": 45860,
    "forms": [
     "Elonian Helmet Padding"
@@ -2848,6 +2937,12 @@
    "id": 94990,
    "forms": [
     "Forging Steel"
+   ]
+  },
+  {
+   "id": 38022,
+   "forms": [
+    "Fractal Relics"
    ]
   },
   {
@@ -2969,8 +3064,7 @@
    "id": 19721,
    "forms": [
     "Glob of Ectoplasm",
-    "Globs of Ectoplasm",
-    "ectoplasm"
+    "Globs of Ectoplasm"
    ]
   },
   {
@@ -3048,7 +3142,8 @@
   {
    "id": 70,
    "forms": [
-    "Legendary Insight"
+    "Legendary Insight",
+    "Legendary Insights"
    ],
    "kind": "currency"
   },
@@ -3092,12 +3187,6 @@
    "id": 91252,
    "forms": [
     "Matthias's Coffer"
-   ]
-  },
-  {
-   "id": 71697,
-   "forms": [
-    "Mushroom Cap"
    ]
   },
   {
@@ -3148,8 +3237,7 @@
   {
    "id": 24277,
    "forms": [
-    "Pile of Crystalline Dust",
-    "Crystalline Dust"
+    "Pile of Crystalline Dust"
    ]
   },
   {

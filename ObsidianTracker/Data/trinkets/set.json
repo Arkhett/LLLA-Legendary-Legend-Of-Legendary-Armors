@@ -1,0 +1,82 @@
+{
+ "id": "trinkets",
+ "name": "Legendary Trinkets",
+ "short": "Trinkets",
+ "piece_word": "Legendary",
+ "piece_where": "Mystic Forge",
+ "piece_note": "Each trinket has its own recipe.",
+ "weightless": true,
+ "pick_pieces": true,
+ "features": [
+  "api_today"
+ ],
+ "palette": {
+  "accent": [
+   225,
+   150,
+   205
+  ],
+  "title": [
+   245,
+   215,
+   238
+  ],
+  "text": [
+   238,
+   224,
+   234
+  ],
+  "muted": [
+   168,
+   132,
+   158
+  ],
+  "head": [
+   220,
+   150,
+   200
+  ],
+  "shade": [
+   22,
+   4,
+   18,
+   62
+  ],
+  "card": [
+   38,
+   10,
+   32,
+   70
+  ],
+  "row_alt": [
+   31,
+   8,
+   26,
+   55
+  ],
+  "hover": [
+   225,
+   150,
+   205,
+   12
+  ],
+  "edge": [
+   220,
+   150,
+   200,
+   28
+  ],
+  "track": [
+   12,
+   2,
+   10,
+   80
+  ],
+  "line": [
+   220,
+   150,
+   200,
+   25
+  ]
+ }
+}

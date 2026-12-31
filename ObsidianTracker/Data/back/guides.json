@@ -1,0 +1,2612 @@
+{
+ "_about": "Guides for the Legendary Back Items set. The text is our own summary of the linked sources; items are listed by id and their names, icons and details come from shared/items.json. Topics shared by every set live in shared/guides.json, and a set topic with the same id wins.",
+ "topics": [
+  {
+   "id": "overview",
+   "title": "Legendary Back Items",
+   "group": "Start here",
+   "summary": "Wings and backpacks, each made in its own way. Pick the ones you want in the Settings tab.",
+   "items": [
+    {
+     "id": 81462
+    },
+    {
+     "id": 77474
+    },
+    {
+     "id": 74155
+    },
+    {
+     "id": 104857
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary back item",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_back_item"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Warbringer",
+     "url": "https://wiki.guildwars2.com/wiki/Warbringer"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "The Ascension",
+     "url": "https://wiki.guildwars2.com/wiki/The_Ascension"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Ad Infinitum",
+     "url": "https://wiki.guildwars2.com/wiki/Ad_Infinitum"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Orrax Manifested",
+     "url": "https://wiki.guildwars2.com/wiki/Orrax_Manifested"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Which one first",
+       "text": "Warbringer comes from WvW and needs no expansion. The Ascension comes from ranked PvP seasons. Ad Infinitum comes from fractals and needs any expansion. Orrax Manifested comes from the maps of Janthir Wilds and needs that expansion. You can own one of each."
+      },
+      {
+       "title": "Step by step",
+       "steps": [
+        "Pick the back items you want in the Settings tab. Every tab counts only those.",
+        "Look at the Timegate Plan: weekly WvW tickets, league seasons and Fractal Journals take longer than the gold."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Daily & weekly",
+     "sections": [
+      {
+       "title": "The loop",
+       "text": "Each back item has its own clock: WvW tickets for Warbringer, ranked seasons for The Ascension, daily fractals for Ad Infinitum and the Janthir vendors for Orrax Manifested. WvW weekly reset: Friday 18:00 UTC (EU), Saturday 02:00 UTC (NA). Weekly reset: Monday 07:30 UTC.",
+       "image": "guides/back/diag_daily_weekly_back.png",
+       "image_note": "Daily and weekly loop."
+      },
+      {
+       "title": "Daily",
+       "steps": [
+        "Daily and recommended fractals at tier 4: 3 Fractal Research Pages for Ad Infinitum and 15 Pristine Fractal Relics.",
+        "Ranked PvP while a season runs (from PvP rank 20): a full season's league track pays 100 League Tickets and 400 Ascended Shards of Glory.",
+        "A Titanic Voyage (Bava Nisos meta): up to 32 Curious Mursaat Remnants, plus 10 from the daily choice chest. Of Mists and Monsters (Janthir Syntri meta): 20 Ursus Oblige from the daily choice chest, plus 2-10 a run.",
+        "Curious Mursaat Ruin Shards: 1 from Kodan Landspeaker (1,050 karma, heart complete) and 5 from Ward Trader Sampaguita.",
+        "Gift of Battle reward track in WvW: 1 Gift of Battle and 25 Memories of Battle per run."
+       ]
+      },
+      {
+       "title": "Weekly",
+       "steps": [
+        "Skirmish track to Diamond (1,450 pips): 365 WvW Skirmish Claim Tickets and 104 Memories of Battle. Pips come every 5 minutes at participation tier 3 or higher, in Eternal Battlegrounds or a borderland.",
+        "9 weekly WvW achievements: a Transcendent Chest each, with 10 tickets and 20 Badges of Honor (90 tickets a week).",
+        "Match reward: reach Platinum (595 pips) during the match for 150, 125 or 100 tickets (1st, 2nd or 3rd).",
+        "20 Shards of Mistburned Barrens from Kodan Landspeaker and 20 Shards of Bava Nisos from Ward Trader Sampaguita. Orrax Manifested takes 100 of each.",
+        "Mystic Clovers: 10 from Miyani and the Mystic Forge Attendants (one shared limit), 10 from BUY-4373, 15 from Manfred Njallson, 5 from the PvP League Vendor and 5 from Dugan."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Totals",
+     "sections": [
+      {
+       "title": "All copies",
+       "text": "This is what all four back items take together; the other tabs count only the back items picked in the Settings tab.",
+       "steps": [
+        "WvW: 2,800 WvW Skirmish Claim Tickets and 1,000 Badges of Honor.",
+        "PvP: 125 League Tickets and 500 Shards of Glory.",
+        "Fractals: 4 Fractal Journals and 140 Pristine Fractal Relics.",
+        "Janthir Wilds: 20 Fruits of the Shadow, 325 Curious Mursaat Ruin Shards and 725 Curious Mursaat Remnants.",
+        "Common: 299 Mystic Clovers, 2,035 ecto, 210 Obsidian Shards and 364 Spirit Shards."
+       ],
+       "items": [
+        {
+         "id": 26,
+         "kind": "currency"
+        },
+        {
+         "id": 15,
+         "kind": "currency"
+        },
+        {
+         "id": 30,
+         "kind": "currency"
+        },
+        {
+         "id": 75439
+        },
+        {
+         "id": 24,
+         "kind": "currency"
+        },
+        {
+         "id": 104829
+        },
+        {
+         "id": 104331
+        },
+        {
+         "id": 19675
+        },
+        {
+         "id": 19721
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warbringer",
+   "guide": {
+    "ecto": "",
+    "gift_battle": "",
+    "tickets": "Tickets",
+    "badges": "",
+    "castoran": "",
+    "mob": "",
+    "spike": "",
+    "bloodstone": "",
+    "empyreal": "",
+    "dragonite": "",
+    "dark_matter": ""
+   },
+   "title": "Warbringer",
+   "menu": "Warbringer",
+   "group": "Back items",
+   "summary": "Legendary back item from WvW. In the Mystic Forge: Warcry, Gift of Warfare, Gift of Fortune and Gift of Conquering.",
+   "items": [
+    {
+     "id": 81462
+    },
+    {
+     "id": 81467
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Warbringer",
+     "url": "https://wiki.guildwars2.com/wiki/Warbringer"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Warcry",
+     "url": "https://wiki.guildwars2.com/wiki/Warcry"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Warfare",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Warfare"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Conquering",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Conquering"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Warcry",
+       "text": "The Mystic Forge makes it from the four Wings of War. Legendary Commander War Razor sells them for 350, 525, 700 and 875 WvW Skirmish Claim Tickets, 2,450 in all. Each one needs the one before it.",
+       "items": [
+        {
+         "id": 81467
+        }
+       ],
+       "image": "guides/back/diag_warbringer.png",
+       "image_note": "Warbringer recipe tree."
+      },
+      {
+       "title": "What the Wings of War need",
+       "steps": [
+        "Recruit's: WvW rank 50. Soldier's: rank 100. General's: rank 200.",
+        "Commander's: rank 350, and a used Commander's Compendium or Catmander's Compendium."
+       ]
+      },
+      {
+       "title": "Gift of Warfare",
+       "text": "The Mystic Essences of Strategy, Animosity, Carnage and Annihilation. Each one takes its own Essence: Strategy costs 1,000 Badges of Honor, Animosity 500 Testimonies of Castoran Heroics, Carnage 500 Memories of Battle and Annihilation 350 tickets. Each also takes blood, bones, scales or claws and an ascended material."
+      },
+      {
+       "title": "Tickets",
+       "text": "2,800 WvW Skirmish Claim Tickets in all. The skirmish track and the weekly achievements give up to 455 a week, so plan about 7 weeks. Match and skirmish rewards add some more."
+      },
+      {
+       "title": "Gift of Conquering",
+       "text": "1 Legendary Spike, 4 Gifts of Battle, 250 Memories of Battle and 2 Vision Crystals. The Spike is a random drop, so play WvW and keep the first one you get.",
+       "items": [
+        {
+         "id": 81296
+        }
+       ]
+      },
+      {
+       "title": "Gift of Fortune",
+       "text": "77 Mystic Clovers, 250 Globs of Ectoplasm, a Gift of Magic and a Gift of Might."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ascension",
+   "guide": {
+    "thrill": "",
+    "tapestry": "",
+    "monument": "",
+    "hymn": "",
+    "league_tickets": "",
+    "perfect_core": "",
+    "glory": ""
+   },
+   "title": "The Ascension",
+   "menu": "The Ascension",
+   "group": "Back items",
+   "summary": "Legendary back item from ranked PvP seasons. In the Mystic Forge: Gift of the Competitor, Gift of Skirmishing, Gift of Fortune and Wings of Ascension.",
+   "items": [
+    {
+     "id": 77474
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "The Ascension",
+     "url": "https://wiki.guildwars2.com/wiki/The_Ascension"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of the Competitor",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_the_Competitor"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Gift of Skirmishing",
+     "url": "https://wiki.guildwars2.com/wiki/Gift_of_Skirmishing"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Wings of Ascension",
+     "url": "https://wiki.guildwars2.com/wiki/Wings_of_Ascension"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Year of the Ascension Part I",
+     "url": "https://wiki.guildwars2.com/wiki/Year_of_the_Ascension_Part_I"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Year of the Ascension Part II",
+     "url": "https://wiki.guildwars2.com/wiki/Year_of_the_Ascension_Part_II"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Year of the Ascension Part III",
+     "url": "https://wiki.guildwars2.com/wiki/Year_of_the_Ascension_Part_III"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Year of the Ascension Part IV",
+     "url": "https://wiki.guildwars2.com/wiki/Year_of_the_Ascension_Part_IV"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Gift of the Competitor",
+       "text": "Four achievements, one after the other, each with 11 parts: The Thrill of Battle, Tapestry of Sacrifice, Monument of Legends and Hymn of Glory. The parts you play advance only in ranked matches, which need PvP rank 20, while a season runs. The other parts are buying the wings and buying and forging an Essence. The Mystic Forge joins the four rewards into the gift. The tab Achievements lists what each one asks for.",
+       "image": "guides/back/diag_ascension.png",
+       "image_note": "The Ascension recipe tree."
+      },
+      {
+       "title": "Good to know",
+       "steps": [
+        "One win with a profession counts for every tier you have unlocked.",
+        "Several top stats in one match all count.",
+        "The day you open a new tier does not count for its daily participation.",
+        "You can make The Ascension only once, because the four achievements pay only once."
+       ]
+      },
+      {
+       "title": "Wings of Ascension",
+       "text": "The League Vendor sells the four Wings of Glory for 10, 20, 30 and 40 PvP League Tickets, 100 in all. Buying them also counts for the four achievements."
+      },
+      {
+       "title": "Gift of Skirmishing",
+       "text": "2 Vision Crystals, 250 Shards of Glory, 5 Certificates of Support and 1 Perfect Mist Core. The League Vendor sells the certificates for 5 tickets each.",
+       "items": [
+        {
+         "id": 77520
+        }
+       ]
+      },
+      {
+       "title": "Gift of Fortune",
+       "text": "77 Mystic Clovers, 250 Globs of Ectoplasm, a Gift of Magic and a Gift of Might."
+      }
+     ]
+    },
+    {
+     "title": "Achievements",
+     "sections": [
+      {
+       "title": "Path I: The Thrill of Battle",
+       "steps": [
+        "Complete 1 league track, win 15 ranked matches, and win 3 of them in one day.",
+        "Kill 30 players, earn 25 top stats and 40,000 rank points in ranked matches.",
+        "Complete 2 profession achievements: each asks for 5 wins with one profession.",
+        "Buy an Essence of Determination and the Recruit's Wings of Glory from the League Vendor.",
+        "Make the Mystic Essence of Determination in the Mystic Forge.",
+        "Play 3 ranked matches a day on 15 days."
+       ]
+      },
+      {
+       "title": "Path II: Tapestry of Sacrifice",
+       "steps": [
+        "Complete 2 league tracks, win 30 ranked matches, and win 4 of them in one day.",
+        "Kill 70 players, earn 50 top stats and 60,000 rank points in ranked matches.",
+        "Complete 3 profession achievements: each asks for 5 wins with one profession.",
+        "Buy an Essence of Challenge and the Veteran's Wings of Glory from the League Vendor. The wings need the Recruit's Wings of Glory first.",
+        "Make the Mystic Essence of Challenge in the Mystic Forge.",
+        "Play 3 ranked matches a day on 15 days."
+       ]
+      },
+      {
+       "title": "Path III: Monument of Legends",
+       "steps": [
+        "Complete 3 league tracks, win 45 ranked matches, and win 5 of them in one day.",
+        "Kill 120 players, earn 75 top stats and 80,000 rank points in ranked matches.",
+        "Complete 3 profession achievements: each asks for 7 wins with one profession.",
+        "Buy an Essence of Discipline and the Champion's Wings of Glory from the League Vendor. The wings need the Veteran's Wings of Glory first.",
+        "Make the Mystic Essence of Discipline in the Mystic Forge.",
+        "Play 3 ranked matches a day on 15 days."
+       ]
+      },
+      {
+       "title": "Path IV: Hymn of Glory",
+       "steps": [
+        "Complete 4 league tracks, win 60 ranked matches, and win 6 of them in one day.",
+        "Kill 200 players, earn 100 top stats and 100,000 rank points in ranked matches.",
+        "Complete 3 profession achievements: each asks for 10 wins with one profession.",
+        "Buy an Essence of Success and the Elite's Wings of Glory from the League Vendor. The wings need the Champion's Wings of Glory first.",
+        "Make the Mystic Essence of Success in the Mystic Forge.",
+        "Play 3 ranked matches a day on 15 days."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ad-infinitum",
+   "guide": {
+    "thermo": "Good to know",
+    "spiritwood": "",
+    "deldrimor": "",
+    "elonian_leather": "",
+    "damask": "",
+    "silk": "",
+    "thick_leather": "",
+    "mithril": "",
+    "elder_wood": "",
+    "gossamer": "",
+    "rugged_leather": "",
+    "seasoned_wood": "",
+    "hard_wood": "",
+    "darksteel": "",
+    "platinum": "",
+    "fractal_relic": "",
+    "pristine_relic": "",
+    "journal": "",
+    "dark_ball": "",
+    "mist_vial": "",
+    "mist_glob": "",
+    "mist_shard": "",
+    "sol_unbound": "",
+    "spirit_upper": "",
+    "infinity": "",
+    "luck": ""
+   },
+   "title": "Ad Infinitum",
+   "menu": "Ad Infinitum",
+   "group": "Back items",
+   "summary": "Legendary back item from fractals. In the Mystic Forge: Unbound, Gift of Infinity, Gift of Fortune and Gift of Ascension.",
+   "items": [
+    {
+     "id": 74155
+    },
+    {
+     "id": 72309
+    },
+    {
+     "id": 74377
+    },
+    {
+     "id": 37070
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Ad Infinitum",
+     "url": "https://wiki.guildwars2.com/wiki/Ad_Infinitum"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Ad Infinitum I: Finite Result",
+     "url": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_I:_Finite_Result"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Ad Infinitum II: Upper Bound",
+     "url": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_II:_Upper_Bound"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Ad Infinitum III: Unbound",
+     "url": "https://wiki.guildwars2.com/wiki/Ad_Infinitum_III:_Unbound"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Backpack: Ad Infinitum",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Ad_Infinitum"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Kelvei, the Legendary Observer",
+     "url": "https://wiki.guildwars2.com/wiki/Kelvei,_the_Legendary_Observer"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Fractal Journal",
+     "url": "https://wiki.guildwars2.com/wiki/Fractal_Journal"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Order of the steps",
+       "steps": [
+        "Talk to Kelvei in the Mistlock Observatory and use the Theory of the Finite Result. It unlocks the first collection.",
+        "Finish the collection. Its Proof gives you a recipe, a Solution and some Stabilizing Matrices.",
+        "Craft the back item and talk to Kelvei for the next collection: Finite Result, then Upper Bound, then Unbound.",
+        "Then salvage Finite Result and Upper Bound with an ascended salvage kit or tool. The next back item needs the Spirit they give. Keep Unbound for the Mystic Forge."
+       ],
+       "image": "guides/back/diag_ad-infinitum.png",
+       "image_note": "Ad Infinitum recipe tree.",
+       "wps": [
+        {
+         "name": "Fort Marriner Waypoint",
+         "code": "[&BDAEAAA=]",
+         "note": "Fractals of the Mists, Lion's Arch.",
+         "map": 50
+        }
+       ]
+      },
+      {
+       "title": "Good to know",
+       "steps": [
+        "Buy four Gifts of Ascension from BUY-4373, 500 Fractal Relics and 25 silver 20 copper each: three for the Fractal Capacitor and one for the last forge.",
+        "Each collection takes a Fractal Journal, four in all. Hand them in, in collection order.",
+        "Challenge motes: turn the mote on and finish the fractal. Healing is 80% weaker. The mote item is in the last chest.",
+        "Agony Infusions: buy them on the trading post, or let an Artificer combine two of the same value with a Thermocatalytic Reagent. The totals do not count them.",
+        "The Aetherblade Quartermaster is in a cabin of the Captain Mai Trin Boss Fractal. At the entrance, turn around, go through the wooden door and follow the path. You do not have to fight.",
+        "Ad Infinitum uses 17 Balls of Dark Energy: Finite Result gives back 5 and Upper Bound 9, so 3 come from other ascended gear. The Fractal Capacitor (Infused) can give 1 of them."
+       ]
+      },
+      {
+       "title": "Gift of Fortune",
+       "text": "77 Mystic Clovers, 250 Globs of Ectoplasm, a Gift of Magic and a Gift of Might."
+      }
+     ]
+    },
+    {
+     "title": "I: Finite Result",
+     "sections": [
+      {
+       "title": "Step by step",
+       "steps": [
+        "Mistlock Observatory: buy the Defender of Ascalon from BUY-2046 PFR for 20 Pristine Fractal Relics, and the Charr-Nip (100 Fractal Relics and 80 silver) and the Prototype Fractal Capacitor (1,350 Fractal Relics, 21 silver and 12 copper) from BUY-4373. You need the mastery Follows Advice for the Charr-Nip. Keep the Capacitor.",
+        "Swampland and Aquatic Ruins at scales 1-20: finish each with the challenge mote on.",
+        "Solid Ocean at scale 20: beat the Jade Maw in under 5 minutes.",
+        "Urban Battleground: give a Fractal Journal to the Urban Battlegrounds Field Researcher for the Ascalonian Fractal Field Research Paper.",
+        "Burning Frozen Core: get a Gigantic Ice Elemental Core from the Svanir Shaman Chief in Wayfarer Foothills and take it to the magma at the end of the Volcanic Fractal.",
+        "Charged Clump of Swamp Moss: finish the Swampland Fractal for a Clump of Swamp Moss and charge it in the tank at the Opticalium in Metrica Province.",
+        "Take a +4 Agony Infusion to the Mist Geyser at the end of the Swampland Fractal.",
+        "Buy the Aetherblade Recruitment Form from the Aetherblade Quartermaster for 1 Ball of Dark Energy.",
+        "Reward: the Proof: Finite Result, with the recipe, the Solution and 3 Stabilizing Matrices. Craft Finite Result at rating 500. Talk to Kelvei before you salvage it."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "II: Upper Bound",
+     "sections": [
+      {
+       "title": "Step by step",
+       "steps": [
+        "Mistlock Observatory: buy the Dredge Spiral Drill from BUY-2046 PFR for 30 Pristine Fractal Relics and the Glob of Molten Fire from BUY-4373 for 200 Fractal Relics and 80 silver. The Glob needs the mastery Agony Channeler.",
+        "Uncategorized at scale 36 and Snowblind at scale 27: finish each with the challenge mote on.",
+        "Thaumanova Reactor at scale 15: finish it in under 20 minutes.",
+        "Molten Boss: when it is done, take the optional path and give a Fractal Journal to the Molten Furnace Field Researcher for the Molten Alliance Fractal Field Research Paper.",
+        "Jade Maw Fang: get a Vinewrath Tendril from the Vinewrath Chest in the Silverwastes and trade it with the Frozen Jade Researcher at the end of the Solid Ocean Fractal.",
+        "Pollenated Ice Elemental Core: first get an Ice Elemental Core from Shaman Lornarr Dragonseeker in the Snowblind Fractal. Then take it to a Luminescent Pollen Cloud during The Breach in the Silverwastes.",
+        "Take a +6 Agony Infusion to the Mist Geyser in the Molten Furnace Fractal.",
+        "Buy the Aetherblade Handbook from the Aetherblade Quartermaster for 2 Balls of Dark Energy.",
+        "Mystic Forge: Prototype Fractal Capacitor, Vial of Condensed Mists Essence, Gift of Ascension and 40 Mystic Crystals. 240 Philosopher's Stones work instead of the crystals.",
+        "Mystic Forge again: the new Capacitor, Glob of Coagulated Mists Essence, Gift of Ascension and 250 Globs of Ectoplasm. It makes the Beta Fractal Capacitor (Infused). Keep it.",
+        "Reward: the Proof: Upper Bound, with the recipe, the Solution and 5 Stabilizing Matrices. Craft Upper Bound at rating 500, with the Spirit of the Finite Result. Talk to Kelvei before you salvage it."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "III: Unbound",
+     "sections": [
+      {
+       "title": "Step by step",
+       "steps": [
+        "Mistlock Observatory: buy the Inquest Dragon Energy Research Cube from BUY-2046 PFR for 40 Pristine Fractal Relics and the Essence of Subject 2 from BUY-4373 for 400 Fractal Relics and 80 silver. The Essence needs the mastery Agony Channeler.",
+        "Volcanic at scale 28 and Cliffside at scale 46: finish each with the challenge mote on.",
+        "Molten Boss at scale 10: beat the boss in under 5 minutes.",
+        "Thaumanova Reactor: give a Fractal Journal to the Field Researcher at the end for the Thaumanova Fractal Field Research Paper.",
+        "Old Tom's Vital Reading: take Vexa's Golem Diagnostic Reader from Vexa's Lab in Fireheart Rise and use it on Old Tom's remains in the Uncategorized Fractal. The lab entrance is in western Sloven Pitch.",
+        "Rabsovich's Lost Treasure: get the key from Champion Rabsovich in the Underground Facility Fractal and open Rabsovich's Locker in Dociu Excavation, Dredgehaunt Cliffs.",
+        "Mystic Forge: Beta Fractal Capacitor (Infused), Shard of Crystallized Mists Essence, Gift of Ascension and 250 Globs of Ectoplasm. It makes the Fractal Capacitor (Infused).",
+        "Take a +8 Agony Infusion to the Mist Geyser in the Snowblind Fractal.",
+        "Buy the Aetherblade Secret Handshake Tutorial Book from the Aetherblade Quartermaster for 3 Balls of Dark Energy.",
+        "Reward: the Proof: Unbound, with the recipe, the Solution and 10 Stabilizing Matrices. Craft Unbound at rating 500, with the Spirit of the Upper Bound. Then talk to Kelvei."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Legendary Backpack",
+     "sections": [
+      {
+       "title": "Step by step",
+       "steps": [
+        "Mistlock Observatory: buy the Aetherblade Pirate Eye Patch from BUY-2046 PFR for 50 Pristine Fractal Relics and the Aetherblade Airship Steering Wheel from BUY-4373 for 600 Fractal Relics and 80 silver.",
+        "Underground Facility and Aetherblade at scale 51 or higher: finish each with the challenge mote on.",
+        "Captain Mai Trin Boss at scale 76 or higher: finish it in under 25 minutes.",
+        "In the same fractal, trade a Fractal Journal for the Aetherblade Fractal Field Research Paper.",
+        "Jungle Wurm Omelet: get a Jungle Wurm Egg from the Greater Nightmare Vine in Twilight Arbor and bring it to the Mossman's hut in the Swampland Fractal.",
+        "Charged Archdiviner's Mallet: take the mallet from the Archdiviner's remains at the top of the Cliffside Fractal, then go to the exploded Thaumanova Reactor in Metrica Province. Charge a Matrix Cube Key with the 4 elements to remove the shield around the core, and jump into the middle.",
+        "Take a +10 Agony Infusion to the Mist Geyser in the Cliffside Fractal.",
+        "Buy the Aetherblade Diploma from the Aetherblade Quartermaster for 3 Balls of Dark Energy.",
+        "Lessons in Arbology: beat Captain Ashym in the Urban Battleground Fractal and take a Gift of Wood to the Ascalonian woodcutter there.",
+        "Lessons in Metallurgy: take a Gift of Metal to the workbench in the Molten Furnace Fractal.",
+        "Reward: the Gift of Infinity."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orrax",
+   "guide": {
+    "ancient_wood": "",
+    "orichalcum": "",
+    "karma": "",
+    "dungeon_tales": "",
+    "hardened_leather": "",
+    "amalg": "Gift of Shadows",
+    "poultry_satay": "Gift of the Feast",
+    "saobosa": "Gift of the Feast",
+    "marinated_mushroom": "Gift of the Feast",
+    "steak_frittes": "Gift of the Feast",
+    "truffle_steak": "Gift of the Feast",
+    "herbed_chicken": "Gift of the Feast",
+    "asparagus_skewer": "Gift of the Feast",
+    "cactus_salad": "Gift of the Feast",
+    "pear_sorbet": "Gift of the Feast",
+    "tapioca": "Gift of the Feast",
+    "shadow_fruit": "Gift of the Feast",
+    "mursaat_runestone": "Gift of the Mistburned Isles",
+    "mystic_runestone": "Gift of the Mistburned Isles",
+    "obsidian_chunk": "Gift of the Mistburned Isles",
+    "heatstone": "Gift of the Mistburned Isles",
+    "titan_amber": "Gift of the Mistburned Isles",
+    "titan_ore": "Gift of the Mistburned Isles",
+    "honey_flower": "Gift of the Mistburned Isles",
+    "pine_log": "Gift of the Mistburned Isles",
+    "gemstone": "Gift of the Mistburned Isles",
+    "gift_lowland": "Gift of the Mistburned Isles",
+    "gift_syntri": "Gift of the Mistburned Isles",
+    "gift_barrens": "Gift of the Mistburned Isles",
+    "gift_nisos": "Gift of the Mistburned Isles",
+    "onyx_lodestone": "Gift of Shadows",
+    "ursus_oblige": "Gift of Shadows",
+    "mursaat_remnants": "Gift of Shadows",
+    "ruin_shard": "Gift of Shadows",
+    "salmon_back": "Orrax Contained",
+    "askur_back": "Orrax Contained",
+    "draconic_lodestone": "Orrax Contained",
+    "dragon_binding": "Experiments in the Shadows"
+   },
+   "title": "Orrax Manifested",
+   "menu": "Orrax Manifested",
+   "group": "Back items",
+   "summary": "Legendary back item from Janthir Wilds. In the Mystic Forge: Orrax Contained, Gift of the Mistburned Isles, Gift of Shadows and Gift of the Feast.",
+   "items": [
+    {
+     "id": 104857
+    },
+    {
+     "id": 104690
+    },
+    {
+     "id": 104777
+    },
+    {
+     "id": 104844
+    }
+   ],
+   "links": [
+    {
+     "site": "GW2 wiki",
+     "title": "Orrax Manifested",
+     "url": "https://wiki.guildwars2.com/wiki/Orrax_Manifested"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Orrax Contained",
+     "url": "https://wiki.guildwars2.com/wiki/Orrax_Contained"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Legendary Backpack: Orrax Manifested",
+     "url": "https://wiki.guildwars2.com/wiki/Legendary_Backpack:_Orrax_Manifested"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Unknown Nightmares: Experiments in the Shadows",
+     "url": "https://wiki.guildwars2.com/wiki/Unknown_Nightmares:_Experiments_in_the_Shadows"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Unknown Nightmares: Gift of the Mistburned Isles",
+     "url": "https://wiki.guildwars2.com/wiki/Unknown_Nightmares:_Gift_of_the_Mistburned_Isles"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Unknown Nightmares: Gift of Shadows",
+     "url": "https://wiki.guildwars2.com/wiki/Unknown_Nightmares:_Gift_of_Shadows"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Unknown Nightmares: Gift of the Feast",
+     "url": "https://wiki.guildwars2.com/wiki/Unknown_Nightmares:_Gift_of_the_Feast"
+    },
+    {
+     "site": "GW2 wiki",
+     "title": "Unknown Nightmares: Orrax Contained",
+     "url": "https://wiki.guildwars2.com/wiki/Unknown_Nightmares:_Orrax_Contained"
+    }
+   ],
+   "tabs": [
+    {
+     "title": "Overview",
+     "sections": [
+      {
+       "title": "Before you start",
+       "text": "Finish the story of Janthir Wilds up to Salvation's Cost. It opens five achievements: Experiments in the Shadows is the one you need, the other four are checklists of the gifts and the precursor.",
+       "image": "guides/back/diag_orrax.png",
+       "image_note": "Orrax Manifested recipe tree."
+      },
+      {
+       "title": "Orrax Contained",
+       "text": "The precursor, from the Mystic Forge: Binding of the Dragon, Draconic Tribute, Salmon of Knowledge Backpiece and Askur Camping Cookout Backpiece. The backpieces are the rewards of Mistburned Barrens Mastery and Bava Nisos Mastery. If you do not have one, its vendor sells a Remnant that works the same.",
+       "items": [
+        {
+         "id": 104690
+        }
+       ]
+      },
+      {
+       "title": "Gift of the Mistburned Isles",
+       "steps": [
+        "Gift of Janthir Wanderlust: complete Lowland Shore, Janthir Syntri, Mistburned Barrens and Bava Nisos.",
+        "Gift of the Mursaat Ruins: 100 Shards of Mistburned Barrens and 100 Shards of Bava Nisos, 100 Vials of Titan Melted Liquid Obsidian and 50 Mists Gate Residue.",
+        "The vendors sell 20 Shards of each map per week, so 100 take 5 weeks. The trading post sells them too.",
+        "Ward Trader Sampaguita in Bava Nisos sells the Mists Gate Residue and the Shards of Bava Nisos. Kodan Landspeaker in Mistburned Barrens sells the Shards of Mistburned Barrens while the heart is not complete, and the cheaper Discounted Shards once it is.",
+        "250 Mursaat Runestones and 250 Mystic Runestones. Mystic Forge vendors sell the Mystic Runestones only with the mastery Scholar of Secrets."
+       ],
+       "wps": [
+        {
+         "n": 4,
+         "name": "Mantle's Arrival Waypoint",
+         "code": "[&BGEPAAA=]",
+         "note": "Ward Trader Sampaguita, Bava Nisos.",
+         "map": 1574,
+         "coord": [
+          35992,
+          11514
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Alliance Staging Ground",
+         "code": "[&BFAPAAA=]",
+         "note": "Kodan Landspeaker, Mistburned Barrens.",
+         "map": 1575
+        }
+       ],
+       "image": "guides/back/map_orrax_isles.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/back/map_orrax_isles.jpg",
+        "map": 1574,
+        "bounds": "map",
+        "overview": [
+         1574,
+         1575
+        ]
+       }
+      },
+      {
+       "title": "Gift of Shadows",
+       "text": "Gift of Darkness, Gift of Scales, Gift of Titan Understanding and a Bloodstone Shard. Kodan Landspeaker or Ward Trader Sampaguita sells the Gift of Titan Understanding for 25 Amalgamated Rift Essences, 25 Curious Mursaat Remnants, 25 Curious Mursaat Ruin Shards and 1,250 Ursus Oblige. Kodan Landspeaker asks for a completed heart."
+      },
+      {
+       "title": "Gift of the Feast",
+       "steps": [
+        "Four gifts of food, each with 5 Fruits of the Shadow: 20 in all.",
+        "Every dish can be cooked by a Chef at 400 or bought on the trading post. Eight need a recipe sheet, and four of those dishes need an expansion: Path of Fire for Bowl of Poultry Satay (with the episode A Bug in the System) and Red-Lentil Saobosa, End of Dragons for Meaty Asparagus Skewer, Heart of Thorns for Bowl of Passion Fruit Tapioca Pudding.",
+        "The Side Course also takes 30 Mystic Clovers, the Dessert 2 Amalgamated Rift Essences.",
+        "Shadowfruit grows only in your homestead: buy the seeds from Deft Lahar or Castaway for 25 gold, one a day, and harvest after the next daily reset. A plant gives 2-4 fruits, so 20 fruits take 5-10 seeds. Deft Lahar sells them once the story step Salvation's Cost is done."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Experiments in the Shadows",
+     "sections": [
+      {
+       "title": "Step by step",
+       "steps": [
+        "Talk to Jorvik Jorundsson in Bava Nisos, near Mantle's Arrival Waypoint.",
+        "Charge the battery with one event: \"Collect lightning to keep the asura turrets charged\" in Mistburned Barrens, or \"Collect jars, fill them with lightning, and deposit them in the drop-off locations\" in Janthir Syntri.",
+        "Give the battery to Jorvik.",
+        "Godslost Swamp in Queensdale: use the Suspicious Portal to the Underworld, just east of Swamplost Haven Waypoint.",
+        "Give the sensor back to Jorvik.",
+        "Iron Marches: finish the jumping puzzle Chaos Crystal Cavern. It starts west of Old Piken Ruins Waypoint.",
+        "Show the crystal to Jorvik.",
+        "Hall of Monuments: put the crystal in the scrying pool, northwest of Eye of the North Waypoint.",
+        "Give the crystal to Jorvik.",
+        "Use the crystal mirror to the right of Jorvik, Nightmare Contained. Reward: the Binding of the Dragon."
+       ],
+       "wps": [
+        {
+         "n": 1,
+         "name": "Mantle's Arrival Waypoint",
+         "code": "[&BGEPAAA=]",
+         "note": "Jorvik Jorundsson, Bava Nisos.",
+         "map": 1574,
+         "coord": [
+          35950,
+          11495
+         ]
+        },
+        {
+         "n": 4,
+         "name": "Swamplost Haven Waypoint",
+         "code": "[&BPcAAAA=]",
+         "note": "Godslost Swamp, Queensdale.",
+         "map": 15
+        },
+        {
+         "n": 6,
+         "name": "Old Piken Ruins Waypoint",
+         "code": "[&BOQBAAA=]",
+         "note": "Chaos Crystal Cavern, Iron Marches.",
+         "map": 25
+        },
+        {
+         "n": 8,
+         "name": "Eye of the North Waypoint",
+         "code": "[&BAkMAAA=]",
+         "note": "Hall of Monuments, Eye of the North.",
+         "map": 1370
+        }
+       ],
+       "image": "guides/back/map_orrax_experiments.jpg",
+       "image_note": "The numbers are the steps.",
+       "map_image": {
+        "file": "guides/back/map_orrax_experiments.jpg",
+        "map": 1574,
+        "bounds": "map",
+        "overview": [
+         1574,
+         15,
+         25,
+         1370
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "mentions": [
+  {
+   "id": 74155,
+   "forms": [
+    "Ad Infinitum"
+   ]
+  },
+  {
+   "id": 72794,
+   "forms": [
+    "Aetherblade Airship Steering Wheel"
+   ]
+  },
+  {
+   "id": 75268,
+   "forms": [
+    "Aetherblade Challenge Mote"
+   ]
+  },
+  {
+   "id": 77141,
+   "forms": [
+    "Aetherblade Diploma"
+   ]
+  },
+  {
+   "id": 71444,
+   "forms": [
+    "Aetherblade Fractal Field Research Paper"
+   ]
+  },
+  {
+   "id": 75887,
+   "forms": [
+    "Aetherblade Handbook"
+   ]
+  },
+  {
+   "id": 73681,
+   "forms": [
+    "Aetherblade Pirate Eye Patch"
+   ]
+  },
+  {
+   "id": 71281,
+   "forms": [
+    "Aetherblade Recruitment Form"
+   ]
+  },
+  {
+   "id": 75018,
+   "forms": [
+    "Aetherblade Secret Handshake Tutorial Book"
+   ]
+  },
+  {
+   "id": 92687,
+   "forms": [
+    "Amalgamated Draconic Lodestone"
+   ]
+  },
+  {
+   "id": 68063,
+   "forms": [
+    "Amalgamated Gemstone",
+    "Amalgamated Gemstones"
+   ]
+  },
+  {
+   "id": 100930,
+   "forms": [
+    "Amalgamated Rift Essence",
+    "Amalgamated Rift Essences"
+   ]
+  },
+  {
+   "id": 24358,
+   "forms": [
+    "Ancient Bone"
+   ]
+  },
+  {
+   "id": 100477,
+   "forms": [
+    "Ancient Coins"
+   ]
+  },
+  {
+   "id": 19725,
+   "forms": [
+    "Ancient Wood Logs"
+   ]
+  },
+  {
+   "id": 19712,
+   "forms": [
+    "Ancient Wood Plank"
+   ]
+  },
+  {
+   "id": 76918,
+   "forms": [
+    "Aquatic Ruin Challenge Mote"
+   ]
+  },
+  {
+   "id": 71017,
+   "forms": [
+    "Archdiviner's Mallet"
+   ]
+  },
+  {
+   "id": 24289,
+   "forms": [
+    "Armored Scale"
+   ]
+  },
+  {
+   "id": 75871,
+   "forms": [
+    "Ascalonian Fractal Field Research Paper"
+   ]
+  },
+  {
+   "id": 73481,
+   "forms": [
+    "Ascended Salvage Kit"
+   ]
+  },
+  {
+   "id": 33,
+   "forms": [
+    "Ascended Shards of Glory"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 104704,
+   "forms": [
+    "Askur Camping Cookout Backpiece"
+   ]
+  },
+  {
+   "id": 46752,
+   "forms": [
+    "Augur's Stone"
+   ]
+  },
+  {
+   "id": 15,
+   "forms": [
+    "Badge of Honor",
+    "Badges of Honor"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 71994,
+   "forms": [
+    "Ball of Dark Energy",
+    "Balls of Dark Energy"
+   ]
+  },
+  {
+   "id": 104777,
+   "forms": [
+    "Binding of the Dragon"
+   ]
+  },
+  {
+   "id": 46730,
+   "forms": [
+    "Bloodstone Brick",
+    "Bloodstone Bricks"
+   ]
+  },
+  {
+   "id": 20797,
+   "forms": [
+    "Bloodstone Shard"
+   ]
+  },
+  {
+   "id": 46741,
+   "forms": [
+    "Bolt of Damask"
+   ]
+  },
+  {
+   "id": 19746,
+   "forms": [
+    "Bolt of Gossamer"
+   ]
+  },
+  {
+   "id": 19747,
+   "forms": [
+    "Bolt of Silk"
+   ]
+  },
+  {
+   "id": 19663,
+   "forms": [
+    "Bottle of Elonian Wine"
+   ]
+  },
+  {
+   "id": 66529,
+   "forms": [
+    "Bowl of Black Pepper Cactus Salad"
+   ]
+  },
+  {
+   "id": 71826,
+   "forms": [
+    "Bowl of Passion Fruit Tapioca Pudding"
+   ]
+  },
+  {
+   "id": 87076,
+   "forms": [
+    "Bowl of Poultry Satay"
+   ]
+  },
+  {
+   "id": 66539,
+   "forms": [
+    "Bowl of Prickly Pear Sorbet"
+   ]
+  },
+  {
+   "id": 71165,
+   "forms": [
+    "Burning Frozen Core"
+   ]
+  },
+  {
+   "id": 83739,
+   "forms": [
+    "Catmander's Compendium"
+   ]
+  },
+  {
+   "id": 77486,
+   "forms": [
+    "Certificate of Support",
+    "Certificates of Support"
+   ]
+  },
+  {
+   "id": 77477,
+   "forms": [
+    "Champion's Wings of Glory"
+   ]
+  },
+  {
+   "id": 71533,
+   "forms": [
+    "Charged Archdiviner's Mallet"
+   ]
+  },
+  {
+   "id": 71158,
+   "forms": [
+    "Charged Clump of Swamp Moss"
+   ]
+  },
+  {
+   "id": 103279,
+   "forms": [
+    "Charged Titan Ore"
+   ]
+  },
+  {
+   "id": 71427,
+   "forms": [
+    "Cliffside Challenge Mote"
+   ]
+  },
+  {
+   "id": 73204,
+   "forms": [
+    "Clump of Swamp Moss"
+   ]
+  },
+  {
+   "id": 67335,
+   "forms": [
+    "Commander's Compendium"
+   ]
+  },
+  {
+   "id": 81294,
+   "forms": [
+    "Commander's Wings of War"
+   ]
+  },
+  {
+   "id": 73137,
+   "forms": [
+    "Cube of Stabilized Dark Energy"
+   ]
+  },
+  {
+   "id": 19737,
+   "forms": [
+    "Cured Hardened Leather Square"
+   ]
+  },
+  {
+   "id": 19736,
+   "forms": [
+    "Cured Rugged Leather Square"
+   ]
+  },
+  {
+   "id": 19735,
+   "forms": [
+    "Cured Thick Leather Square"
+   ]
+  },
+  {
+   "id": 104829,
+   "forms": [
+    "Curious Mursaat Remnants"
+   ]
+  },
+  {
+   "id": 104331,
+   "forms": [
+    "Curious Mursaat Ruin Shard",
+    "Curious Mursaat Ruin Shards"
+   ]
+  },
+  {
+   "id": 19681,
+   "forms": [
+    "Darksteel Ingot",
+    "Darksteel Ingots"
+   ]
+  },
+  {
+   "id": 70580,
+   "forms": [
+    "Defender of Ascalon"
+   ]
+  },
+  {
+   "id": 46738,
+   "forms": [
+    "Deldrimor Steel Ingot"
+   ]
+  },
+  {
+   "id": 96137,
+   "forms": [
+    "Draconic Tribute"
+   ]
+  },
+  {
+   "id": 46732,
+   "forms": [
+    "Dragonite Ingot"
+   ]
+  },
+  {
+   "id": 46733,
+   "forms": [
+    "Dragonite Ore"
+   ]
+  },
+  {
+   "id": 75816,
+   "forms": [
+    "Dredge Spiral Drill"
+   ]
+  },
+  {
+   "id": 24300,
+   "forms": [
+    "Elaborate Totem"
+   ]
+  },
+  {
+   "id": 19722,
+   "forms": [
+    "Elder Wood Logs"
+   ]
+  },
+  {
+   "id": 19709,
+   "forms": [
+    "Elder Wood Plank"
+   ]
+  },
+  {
+   "id": 77503,
+   "forms": [
+    "Elite's Wings of Glory"
+   ]
+  },
+  {
+   "id": 46739,
+   "forms": [
+    "Elonian Leather Square"
+   ]
+  },
+  {
+   "id": 46735,
+   "forms": [
+    "Empyreal Fragment"
+   ]
+  },
+  {
+   "id": 46734,
+   "forms": [
+    "Empyreal Star"
+   ]
+  },
+  {
+   "id": 24363,
+   "forms": [
+    "Engraved Totem"
+   ]
+  },
+  {
+   "id": 81522,
+   "forms": [
+    "Essence of Animosity"
+   ]
+  },
+  {
+   "id": 81320,
+   "forms": [
+    "Essence of Annihilation"
+   ]
+  },
+  {
+   "id": 81469,
+   "forms": [
+    "Essence of Carnage"
+   ]
+  },
+  {
+   "id": 77488,
+   "forms": [
+    "Essence of Challenge"
+   ]
+  },
+  {
+   "id": 77552,
+   "forms": [
+    "Essence of Determination"
+   ]
+  },
+  {
+   "id": 77541,
+   "forms": [
+    "Essence of Discipline"
+   ]
+  },
+  {
+   "id": 81326,
+   "forms": [
+    "Essence of Strategy",
+    "Essences of Strategy"
+   ]
+  },
+  {
+   "id": 70980,
+   "forms": [
+    "Essence of Subject 2"
+   ]
+  },
+  {
+   "id": 77535,
+   "forms": [
+    "Essence of Success"
+   ]
+  },
+  {
+   "id": 76030,
+   "forms": [
+    "Explosive Magically Charged Infusion Sample"
+   ]
+  },
+  {
+   "id": 73624,
+   "forms": [
+    "Finite Result"
+   ]
+  },
+  {
+   "id": 94013,
+   "forms": [
+    "Fractal Fighter's Cache",
+    "Fractal Fighter's Caches"
+   ]
+  },
+  {
+   "id": 75439,
+   "forms": [
+    "Fractal Journal",
+    "Fractal Journals"
+   ]
+  },
+  {
+   "id": 7,
+   "forms": [
+    "Fractal Relic",
+    "Fractal Relics"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 72606,
+   "forms": [
+    "Fractal Reliquary"
+   ]
+  },
+  {
+   "id": 73834,
+   "forms": [
+    "Fractal Research Pages"
+   ]
+  },
+  {
+   "id": 104844,
+   "forms": [
+    "Fruit of the Shadow",
+    "Fruits of the Shadow"
+   ]
+  },
+  {
+   "id": 24281,
+   "forms": [
+    "Full Venom Sac"
+   ]
+  },
+  {
+   "id": 81288,
+   "forms": [
+    "General's Wings of War"
+   ]
+  },
+  {
+   "id": 19664,
+   "forms": [
+    "Gift of Ascalon"
+   ]
+  },
+  {
+   "id": 37070,
+   "forms": [
+    "Gift of Ascension",
+    "Gifts of Ascension"
+   ]
+  },
+  {
+   "id": 19678,
+   "forms": [
+    "Gift of Battle",
+    "Gifts of Battle"
+   ]
+  },
+  {
+   "id": 104896,
+   "forms": [
+    "Gift of Bava Nisos"
+   ]
+  },
+  {
+   "id": 71655,
+   "forms": [
+    "Gift of Blood"
+   ]
+  },
+  {
+   "id": 71123,
+   "forms": [
+    "Gift of Bones"
+   ]
+  },
+  {
+   "id": 70801,
+   "forms": [
+    "Gift of Claws"
+   ]
+  },
+  {
+   "id": 76530,
+   "forms": [
+    "Gift of Condensed Magic"
+   ]
+  },
+  {
+   "id": 70867,
+   "forms": [
+    "Gift of Condensed Might"
+   ]
+  },
+  {
+   "id": 81371,
+   "forms": [
+    "Gift of Conquering"
+   ]
+  },
+  {
+   "id": 19631,
+   "forms": [
+    "Gift of Darkness"
+   ]
+  },
+  {
+   "id": 73196,
+   "forms": [
+    "Gift of Dust"
+   ]
+  },
+  {
+   "id": 75744,
+   "forms": [
+    "Gift of Fangs"
+   ]
+  },
+  {
+   "id": 19626,
+   "forms": [
+    "Gift of Fortune"
+   ]
+  },
+  {
+   "id": 74377,
+   "forms": [
+    "Gift of Infinity"
+   ]
+  },
+  {
+   "id": 102958,
+   "forms": [
+    "Gift of Janthir Syntri"
+   ]
+  },
+  {
+   "id": 104699,
+   "forms": [
+    "Gift of Janthir Wanderlust"
+   ]
+  },
+  {
+   "id": 102929,
+   "forms": [
+    "Gift of Lowland Shore"
+   ]
+  },
+  {
+   "id": 19673,
+   "forms": [
+    "Gift of Magic"
+   ]
+  },
+  {
+   "id": 19621,
+   "forms": [
+    "Gift of Metal"
+   ]
+  },
+  {
+   "id": 19672,
+   "forms": [
+    "Gift of Might"
+   ]
+  },
+  {
+   "id": 104313,
+   "forms": [
+    "Gift of Mistburned Barrens"
+   ]
+  },
+  {
+   "id": 75299,
+   "forms": [
+    "Gift of Scales"
+   ]
+  },
+  {
+   "id": 104846,
+   "forms": [
+    "Gift of Shadows"
+   ]
+  },
+  {
+   "id": 77485,
+   "forms": [
+    "Gift of Skirmishing"
+   ]
+  },
+  {
+   "id": 104791,
+   "forms": [
+    "Gift of Titan Understanding"
+   ]
+  },
+  {
+   "id": 73236,
+   "forms": [
+    "Gift of Totems"
+   ]
+  },
+  {
+   "id": 71787,
+   "forms": [
+    "Gift of Venom"
+   ]
+  },
+  {
+   "id": 81478,
+   "forms": [
+    "Gift of Warfare"
+   ]
+  },
+  {
+   "id": 19622,
+   "forms": [
+    "Gift of Wood"
+   ]
+  },
+  {
+   "id": 104965,
+   "forms": [
+    "Gift of the Appetizer"
+   ]
+  },
+  {
+   "id": 77509,
+   "forms": [
+    "Gift of the Competitor"
+   ]
+  },
+  {
+   "id": 104717,
+   "forms": [
+    "Gift of the Dessert"
+   ]
+  },
+  {
+   "id": 104932,
+   "forms": [
+    "Gift of the Entrée"
+   ]
+  },
+  {
+   "id": 104872,
+   "forms": [
+    "Gift of the Feast"
+   ]
+  },
+  {
+   "id": 104962,
+   "forms": [
+    "Gift of the Mistburned Isles"
+   ]
+  },
+  {
+   "id": 104763,
+   "forms": [
+    "Gift of the Mursaat Ruins"
+   ]
+  },
+  {
+   "id": 104839,
+   "forms": [
+    "Gift of the Side Course"
+   ]
+  },
+  {
+   "id": 76312,
+   "forms": [
+    "Gigantic Ice Elemental Core"
+   ]
+  },
+  {
+   "id": 38023,
+   "forms": [
+    "Glob of Coagulated Mists Essence"
+   ]
+  },
+  {
+   "id": 46681,
+   "forms": [
+    "Glob of Dark Matter"
+   ]
+  },
+  {
+   "id": 19721,
+   "forms": [
+    "Glob of Ectoplasm",
+    "Globs of Ectoplasm",
+    "ectos",
+    "ecto"
+   ]
+  },
+  {
+   "id": 76417,
+   "forms": [
+    "Glob of Molten Fire"
+   ]
+  },
+  {
+   "id": 67324,
+   "forms": [
+    "Glorious Armor Box"
+   ]
+  },
+  {
+   "id": 19745,
+   "forms": [
+    "Gossamer Scraps"
+   ]
+  },
+  {
+   "id": 19724,
+   "forms": [
+    "Hard Wood Logs"
+   ]
+  },
+  {
+   "id": 19711,
+   "forms": [
+    "Hard Wood Plank",
+    "Hard Wood Planks"
+   ]
+  },
+  {
+   "id": 19732,
+   "forms": [
+    "Hardened Leather Sections"
+   ]
+  },
+  {
+   "id": 24345,
+   "forms": [
+    "Heavy Bone"
+   ]
+  },
+  {
+   "id": 102558,
+   "forms": [
+    "Honey Flower"
+   ]
+  },
+  {
+   "id": 77548,
+   "forms": [
+    "Hymn of Glory"
+   ]
+  },
+  {
+   "id": 75294,
+   "forms": [
+    "Ice Elemental Core"
+   ]
+  },
+  {
+   "id": 74878,
+   "forms": [
+    "Inquest Dragon Energy Research Cube"
+   ]
+  },
+  {
+   "id": 24299,
+   "forms": [
+    "Intricate Totem"
+   ]
+  },
+  {
+   "id": 70523,
+   "forms": [
+    "Jade Kraken Timed Mote"
+   ]
+  },
+  {
+   "id": 76964,
+   "forms": [
+    "Jade Maw Fang"
+   ]
+  },
+  {
+   "id": 73751,
+   "forms": [
+    "Jungle Wurm Egg"
+   ]
+  },
+  {
+   "id": 2,
+   "forms": [
+    "Karma"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 24341,
+   "forms": [
+    "Large Bone"
+   ]
+  },
+  {
+   "id": 24350,
+   "forms": [
+    "Large Claw"
+   ]
+  },
+  {
+   "id": 24356,
+   "forms": [
+    "Large Fang"
+   ]
+  },
+  {
+   "id": 24288,
+   "forms": [
+    "Large Scale"
+   ]
+  },
+  {
+   "id": 30,
+   "forms": [
+    "League Tickets"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 81296,
+   "forms": [
+    "Legendary Spike"
+   ]
+  },
+  {
+   "id": 72757,
+   "forms": [
+    "Lessons in Arbology"
+   ]
+  },
+  {
+   "id": 71597,
+   "forms": [
+    "Lessons in Metallurgy"
+   ]
+  },
+  {
+   "id": 102503,
+   "forms": [
+    "Lowland Pine Log"
+   ]
+  },
+  {
+   "id": 19924,
+   "forms": [
+    "Lump of Primordium"
+   ]
+  },
+  {
+   "id": 77266,
+   "forms": [
+    "Magically Charged Infusion Sample"
+   ]
+  },
+  {
+   "id": 70910,
+   "forms": [
+    "Mai Trin Timed Mote"
+   ]
+  },
+  {
+   "id": 19389,
+   "forms": [
+    "Matrix Cube Key"
+   ]
+  },
+  {
+   "id": 95942,
+   "forms": [
+    "Meaty Asparagus Skewer"
+   ]
+  },
+  {
+   "id": 71581,
+   "forms": [
+    "Memory of Battle",
+    "Memories of Battle"
+   ]
+  },
+  {
+   "id": 63872,
+   "forms": [
+    "Mini Llama"
+   ]
+  },
+  {
+   "id": 77531,
+   "forms": [
+    "Mist Core Fragments"
+   ]
+  },
+  {
+   "id": 105004,
+   "forms": [
+    "Mists Gate Residue"
+   ]
+  },
+  {
+   "id": 19684,
+   "forms": [
+    "Mithril Ingot"
+   ]
+  },
+  {
+   "id": 19700,
+   "forms": [
+    "Mithril Ore"
+   ]
+  },
+  {
+   "id": 76623,
+   "forms": [
+    "Molten Alliance Fractal Field Research Paper"
+   ]
+  },
+  {
+   "id": 72120,
+   "forms": [
+    "Molten Boss Timed Mote"
+   ]
+  },
+  {
+   "id": 77538,
+   "forms": [
+    "Monument of Legends"
+   ]
+  },
+  {
+   "id": 70842,
+   "forms": [
+    "Mordrem Lodestones"
+   ]
+  },
+  {
+   "id": 103427,
+   "forms": [
+    "Mursaat Obsidian Chunk",
+    "Mursaat Obsidian Chunks"
+   ]
+  },
+  {
+   "id": 103351,
+   "forms": [
+    "Mursaat Runestone",
+    "Mursaat Runestones"
+   ]
+  },
+  {
+   "id": 19675,
+   "forms": [
+    "Mystic Clover",
+    "Mystic Clovers"
+   ]
+  },
+  {
+   "id": 20799,
+   "forms": [
+    "Mystic Crystal",
+    "Mystic Crystals"
+   ]
+  },
+  {
+   "id": 81494,
+   "forms": [
+    "Mystic Essence of Animosity"
+   ]
+  },
+  {
+   "id": 81407,
+   "forms": [
+    "Mystic Essence of Annihilation"
+   ]
+  },
+  {
+   "id": 81449,
+   "forms": [
+    "Mystic Essence of Carnage"
+   ]
+  },
+  {
+   "id": 77492,
+   "forms": [
+    "Mystic Essence of Challenge"
+   ]
+  },
+  {
+   "id": 77479,
+   "forms": [
+    "Mystic Essence of Determination"
+   ]
+  },
+  {
+   "id": 77510,
+   "forms": [
+    "Mystic Essence of Discipline"
+   ]
+  },
+  {
+   "id": 81319,
+   "forms": [
+    "Mystic Essence of Strategy"
+   ]
+  },
+  {
+   "id": 77519,
+   "forms": [
+    "Mystic Essence of Success"
+   ]
+  },
+  {
+   "id": 79418,
+   "forms": [
+    "Mystic Runestone",
+    "Mystic Runestones"
+   ]
+  },
+  {
+   "id": 102467,
+   "forms": [
+    "Neutralized Titan Alloy",
+    "Neutralized Titan Alloys"
+   ]
+  },
+  {
+   "id": 19925,
+   "forms": [
+    "Obsidian Shard",
+    "Obsidian Shards"
+   ]
+  },
+  {
+   "id": 24309,
+   "forms": [
+    "Onyx Cores"
+   ]
+  },
+  {
+   "id": 24310,
+   "forms": [
+    "Onyx Lodestone"
+   ]
+  },
+  {
+   "id": 19685,
+   "forms": [
+    "Orichalcum Ingot"
+   ]
+  },
+  {
+   "id": 19701,
+   "forms": [
+    "Orichalcum Ore"
+   ]
+  },
+  {
+   "id": 104690,
+   "forms": [
+    "Orrax Contained"
+   ]
+  },
+  {
+   "id": 104857,
+   "forms": [
+    "Orrax Manifested"
+   ]
+  },
+  {
+   "id": 77520,
+   "forms": [
+    "Perfect Mist Core"
+   ]
+  },
+  {
+   "id": 20796,
+   "forms": [
+    "Philosopher's Stones"
+   ]
+  },
+  {
+   "id": 46731,
+   "forms": [
+    "Pile of Bloodstone Dust"
+   ]
+  },
+  {
+   "id": 24277,
+   "forms": [
+    "Pile of Crystalline Dust"
+   ]
+  },
+  {
+   "id": 24276,
+   "forms": [
+    "Pile of Incandescent Dust"
+   ]
+  },
+  {
+   "id": 24275,
+   "forms": [
+    "Pile of Luminous Dust"
+   ]
+  },
+  {
+   "id": 24274,
+   "forms": [
+    "Pile of Radiant Dust"
+   ]
+  },
+  {
+   "id": 12468,
+   "forms": [
+    "Plate of Orrian Steak Frittes"
+   ]
+  },
+  {
+   "id": 41567,
+   "forms": [
+    "Plate of Spicy Herbed Chicken"
+   ]
+  },
+  {
+   "id": 12467,
+   "forms": [
+    "Plate of Truffle Steak"
+   ]
+  },
+  {
+   "id": 19686,
+   "forms": [
+    "Platinum Ingot"
+   ]
+  },
+  {
+   "id": 19702,
+   "forms": [
+    "Platinum Ore"
+   ]
+  },
+  {
+   "id": 75164,
+   "forms": [
+    "Pollenated Ice Elemental Core"
+   ]
+  },
+  {
+   "id": 24282,
+   "forms": [
+    "Potent Venom Sac"
+   ]
+  },
+  {
+   "id": 24283,
+   "forms": [
+    "Powerful Venom Sac"
+   ]
+  },
+  {
+   "id": 24,
+   "forms": [
+    "Pristine Fractal Relic",
+    "Pristine Fractal Relics"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 75781,
+   "forms": [
+    "Pristine Mist Essence"
+   ]
+  },
+  {
+   "id": 31,
+   "forms": [
+    "Proofs of Heroics"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 37020,
+   "forms": [
+    "Prototype Fractal Capacitor"
+   ]
+  },
+  {
+   "id": 30,
+   "forms": [
+    "PvP League Ticket",
+    "PvP League Tickets",
+    "League Tickets"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 71128,
+   "forms": [
+    "Rabsovich's Locker Key"
+   ]
+  },
+  {
+   "id": 74474,
+   "forms": [
+    "Rabsovich's Lost Treasure"
+   ]
+  },
+  {
+   "id": 45177,
+   "forms": [
+    "Rare Essence of Luck"
+   ]
+  },
+  {
+   "id": 100055,
+   "forms": [
+    "Rare Rift Essences"
+   ]
+  },
+  {
+   "id": 77507,
+   "forms": [
+    "Recruit's Wings of Glory"
+   ]
+  },
+  {
+   "id": 81455,
+   "forms": [
+    "Recruit's Wings of War"
+   ]
+  },
+  {
+   "id": 84550,
+   "forms": [
+    "Red-Lentil Saobosa"
+   ]
+  },
+  {
+   "id": 96675,
+   "forms": [
+    "Research Paper"
+   ]
+  },
+  {
+   "id": 102255,
+   "forms": [
+    "Rotted Titan Amber"
+   ]
+  },
+  {
+   "id": 19731,
+   "forms": [
+    "Rugged Leather Sections"
+   ]
+  },
+  {
+   "id": 102367,
+   "forms": [
+    "Salmon of Knowledge Backpiece"
+   ]
+  },
+  {
+   "id": 19727,
+   "forms": [
+    "Seasoned Wood Logs"
+   ]
+  },
+  {
+   "id": 19714,
+   "forms": [
+    "Seasoned Wood Plank"
+   ]
+  },
+  {
+   "id": 104908,
+   "forms": [
+    "Shadowfruit Seeds"
+   ]
+  },
+  {
+   "id": 104855,
+   "forms": [
+    "Shard of Bava Nisos",
+    "Shards of Bava Nisos"
+   ]
+  },
+  {
+   "id": 38024,
+   "forms": [
+    "Shard of Crystallized Mists Essence"
+   ]
+  },
+  {
+   "id": 70820,
+   "forms": [
+    "Shard of Glory",
+    "Shards of Glory"
+   ]
+  },
+  {
+   "id": 104282,
+   "forms": [
+    "Shard of Mistburned Barrens",
+    "Shards of Mistburned Barrens"
+   ]
+  },
+  {
+   "id": 24349,
+   "forms": [
+    "Sharp Claw"
+   ]
+  },
+  {
+   "id": 24355,
+   "forms": [
+    "Sharp Fang"
+   ]
+  },
+  {
+   "id": 19748,
+   "forms": [
+    "Silk Scraps"
+   ]
+  },
+  {
+   "id": 81324,
+   "forms": [
+    "Skirmish Chest"
+   ]
+  },
+  {
+   "id": 26,
+   "forms": [
+    "Skirmish Claim Tickets"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 24287,
+   "forms": [
+    "Smooth Scale"
+   ]
+  },
+  {
+   "id": 75477,
+   "forms": [
+    "Snowblind Challenge Mote"
+   ]
+  },
+  {
+   "id": 81356,
+   "forms": [
+    "Soldier's Wings of War"
+   ]
+  },
+  {
+   "id": 75469,
+   "forms": [
+    "Solution: Unbound"
+   ]
+  },
+  {
+   "id": 41563,
+   "forms": [
+    "Spicy Marinated Mushroom"
+   ]
+  },
+  {
+   "id": 23,
+   "forms": [
+    "Spirit Shard",
+    "Spirit Shards"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 75066,
+   "forms": [
+    "Spirit of the Finite Result"
+   ]
+  },
+  {
+   "id": 70642,
+   "forms": [
+    "Spirit of the Upper Bound"
+   ]
+  },
+  {
+   "id": 46736,
+   "forms": [
+    "Spiritwood Plank"
+   ]
+  },
+  {
+   "id": 73248,
+   "forms": [
+    "Stabilizing Matrix"
+   ]
+  },
+  {
+   "id": 75039,
+   "forms": [
+    "Swampland Challenge Mote"
+   ]
+  },
+  {
+   "id": 103103,
+   "forms": [
+    "Sweet-Treated Pine Plank",
+    "Sweet-Treated Pine Planks"
+   ]
+  },
+  {
+   "id": 69,
+   "forms": [
+    "Tales of Dungeon Delving"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 77497,
+   "forms": [
+    "Tapestry of Sacrifice"
+   ]
+  },
+  {
+   "id": 82,
+   "forms": [
+    "Testimony of Castoran Heroics",
+    "Testimonies of Castoran Heroics"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 73929,
+   "forms": [
+    "Thaumanova Fractal Field Research Paper"
+   ]
+  },
+  {
+   "id": 77109,
+   "forms": [
+    "Thaumanova Reactor Timed Mote"
+   ]
+  },
+  {
+   "id": 77474,
+   "forms": [
+    "The Ascension"
+   ]
+  },
+  {
+   "id": 77493,
+   "forms": [
+    "The Thrill of Battle"
+   ]
+  },
+  {
+   "id": 71610,
+   "forms": [
+    "Theory of the Finite Result"
+   ]
+  },
+  {
+   "id": 46747,
+   "forms": [
+    "Thermocatalytic Reagent"
+   ]
+  },
+  {
+   "id": 19729,
+   "forms": [
+    "Thick Leather Sections"
+   ]
+  },
+  {
+   "id": 71885,
+   "forms": [
+    "Third Order Mist Frame"
+   ]
+  },
+  {
+   "id": 102655,
+   "forms": [
+    "Titan Heatstone",
+    "Titan Heatstones"
+   ]
+  },
+  {
+   "id": 68124,
+   "forms": [
+    "Transcendent Chest"
+   ]
+  },
+  {
+   "id": 72309,
+   "forms": [
+    "Unbound"
+   ]
+  },
+  {
+   "id": 72613,
+   "forms": [
+    "Unbound Wings"
+   ]
+  },
+  {
+   "id": 72905,
+   "forms": [
+    "Uncategorized Challenge Mote"
+   ]
+  },
+  {
+   "id": 71082,
+   "forms": [
+    "Underground Facility Challenge Mote"
+   ]
+  },
+  {
+   "id": 76172,
+   "forms": [
+    "Unstable Magically Charged Infusion Sample"
+   ]
+  },
+  {
+   "id": 73251,
+   "forms": [
+    "Upper Bound"
+   ]
+  },
+  {
+   "id": 76,
+   "forms": [
+    "Ursus Oblige"
+   ],
+   "kind": "currency"
+  },
+  {
+   "id": 77522,
+   "forms": [
+    "Veteran's Wings of Glory"
+   ]
+  },
+  {
+   "id": 71750,
+   "forms": [
+    "Vexa's Golem Diagnostic Reader"
+   ]
+  },
+  {
+   "id": 24292,
+   "forms": [
+    "Vial of Blood"
+   ]
+  },
+  {
+   "id": 38014,
+   "forms": [
+    "Vial of Condensed Mists Essence"
+   ]
+  },
+  {
+   "id": 24294,
+   "forms": [
+    "Vial of Potent Blood"
+   ]
+  },
+  {
+   "id": 24295,
+   "forms": [
+    "Vial of Powerful Blood"
+   ]
+  },
+  {
+   "id": 24293,
+   "forms": [
+    "Vial of Thick Blood"
+   ]
+  },
+  {
+   "id": 104229,
+   "forms": [
+    "Vial of Titan Melted Liquid Obsidian",
+    "Vials of Titan Melted Liquid Obsidian"
+   ]
+  },
+  {
+   "id": 24351,
+   "forms": [
+    "Vicious Claw"
+   ]
+  },
+  {
+   "id": 24357,
+   "forms": [
+    "Vicious Fang"
+   ]
+  },
+  {
+   "id": 72528,
+   "forms": [
+    "Vinewrath Tendril"
+   ]
+  },
+  {
+   "id": 46746,
+   "forms": [
+    "Vision Crystal",
+    "Vision Crystals"
+   ]
+  },
+  {
+   "id": 74889,
+   "forms": [
+    "Volcanic Challenge Mote"
+   ]
+  },
+  {
+   "id": 81462,
+   "forms": [
+    "Warbringer"
+   ]
+  },
+  {
+   "id": 81467,
+   "forms": [
+    "Warcry"
+   ]
+  },
+  {
+   "id": 73755,
+   "forms": [
+    "Weak Magically Charged Infusion Sample"
+   ]
+  },
+  {
+   "id": 77536,
+   "forms": [
+    "Wings of Ascension"
+   ]
+  },
+  {
+   "id": 26,
+   "forms": [
+    "WvW Skirmish Claim Ticket",
+    "WvW Skirmish Claim Tickets",
+    "Skirmish Claim Tickets"
+   ],
+   "kind": "currency"
+  }
+ ]
+}
